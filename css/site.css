@@ -132,6 +132,7 @@ html{-webkit-text-size-adjust:100%}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:36px}
 .code{font-size:34px;font-weight:800;letter-spacing:.14em;background:var(--sun);color:#1e1b4b;border-radius:16px;padding:8px 18px;justify-self:start}
 .sync{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:14px;font-weight:600;margin-top:8px}
+.beta{margin:0;padding:12px 20px;text-align:center;font-size:14px;font-weight:600;background:var(--sun);color:#1e1b4b}
 .group-h{margin:36px 0 18px}
 .s.soon{opacity:1}.s .open{color:var(--link)}
 .mem{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;border-bottom:2px solid var(--line);padding:10px 0}.mem b{flex:1 1 140px}

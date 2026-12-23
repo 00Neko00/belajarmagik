@@ -1,4 +1,4 @@
-const {chromium}=require('playwright');const B='http://127.0.0.1:8077/';
+const {chromium}=require('playwright');const B=process.env.BM_URL||'http://127.0.0.1:8077/';
 exports.B=B;
 exports.start=async()=>{const b=await chromium.launch();return b};
 exports.ctx=async(b,o={})=>{const c=await b.newContext({viewport:{width:1280,height:900},serviceWorkers:'block',...o});await c.addInitScript(()=>{window.BM_EMU=1});

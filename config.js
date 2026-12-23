@@ -3,6 +3,7 @@ window.BM_CONFIG = {
   name: 'BelajarMagik',
   owner: 'Amirul',           // untuk baris hak cipta
   contactEmail: '',          // e-mel untuk soalan privasi (wajib diisi sebelum pelancaran)
+  beta: true,                // papar "Versi percubaan"; tukar kepada false (dan buang meta robots dalam index.html) semasa pelancaran
   privacyDraft: true,        // tukar kepada false selepas notis privasi disahkan
   // Alamat MateMagik (kemajuan Matematik dibaca sahaja, tidak pernah diubah)
   mate: { mm: 'https://00neko00.github.io/matemagik/rendah/', m2: 'https://00neko00.github.io/matemagik/menengah/' },
