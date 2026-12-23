@@ -2,7 +2,7 @@
 (function () {
   const C = window.BM_CONFIG, BM = window.BM, F = BM.F, { SUBJEK, IKON, WARNA } = window.BM_APPS, { ICON, ART, logo, book, svg } = window.BM_ART, { PRIV, TODO } = window.BM_PRIV, TOPIK = window.BM_TOPIK;
   const $ = (q, el = document) => el.querySelector(q), esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt() + ';');
-  const pref = BM.jget('bmk.laman', {}), S = { lang: pref.lang || 'ms', level: pref.level || 'r', role: 'parent', who: '', kids: [{ n: '', y: '' }], talk: 0, mean: 'ms', cls: '', sync: '', group: undefined, members: null, busy: false, next: '' };
+  const pref = BM.jget('bmk.laman', {}), S = { lang: pref.lang || 'ms', level: ['r', 'm1', 'm4'].includes(pref.level) ? pref.level : pref.level === 'm' ? 'm1' : '', role: 'parent', who: '', kids: [{ n: '', y: '' }], talk: 0, mean: 'ms', cls: '', sync: '', group: undefined, members: null, busy: false, next: '' };
   const savePref = () => BM.jset('bmk.laman', { lang: S.lang, level: S.level });
   const L = (m, e) => (S.lang === 'ms' ? m : e), name = () => esc(C.name), on = (b) => `aria-pressed="${!!b}"`;
   const yr = (y) => (y > 6 ? L('Tingkatan ', 'Form ') + (y - 6) : L('Tahun ', 'Year ') + y);
@@ -14,7 +14,7 @@
   const subj = (i) => L(SUBJEK[i][1], SUBJEK[i][2]), ready = (i) => ['ada', 'luar'].includes(SUBJEK[i][8]), url = (i) => (SUBJEK[i][8] === 'luar' ? C.mate[i] : `#buka-${i}`);
   const topic = (a, k) => { const t = (TOPIK[a] || {})[k]; return t ? L(t[0], t[1]) : k; };
   const card = (i, p) => { const s = SUBJEK[i], ok = ready(i), t = subj(i), st = s[8] === 'semak' ? L('Sedang disemak ustaz atau ustazah', 'Being checked by an ustaz or ustazah') : L('Akan datang', 'Coming soon');
-    const inner = `${ico(i)}<div><h3>${t}</h3><small>${s[0] && s[0] !== t ? s[0] + ' · ' : ''}${L(s[3], s[4])}</small><b>${!ok ? st : p == null ? L('Buka', 'Open') : p.n ? L('Sambung', 'Continue') : L('Mula', 'Start')}</b></div>${p && ok ? bar(i, p.p) : ''}`;
+    const inner = `${ico(i)}<div><h3>${t}</h3>${s[0] && s[0] !== t ? `<small>${s[0]}</small>` : ''}<span class="lv ${s[5] === 'm' && s[7] - s[6] < 4 ? 'only' : ''}">${L(s[3], s[4])}</span><b>${!ok ? st : p == null ? L('Buka', 'Open') : p.n ? L('Sambung', 'Continue') : L('Mula', 'Start')}</b></div>${p && ok ? bar(i, p.p) : ''}`;
     return ok ? `<a class="s" href="${url(i)}">${inner}</a>` : `<div class="s soon">${inner}</div>`; };
   const bar = (i, p) => `<div class="bar" style="--g:linear-gradient(90deg,${grad(i)});--w:${p}%"><i></i>${p}%</div>`;
   const ids = (lv) => Object.keys(SUBJEK).filter((i) => SUBJEK[i][5] === lv).sort((a, b) => ready(b) - ready(a));
@@ -29,8 +29,12 @@
   const ROLES = () => [['parent', L('Ibu Bapa', 'Parent'), L('hingga 5 anak', 'up to 5 children'), L('Lihat kemajuan setiap anak dalam semua subjek.', 'See how each child is doing in every subject.')], ['student', L('Murid', 'Student'), L('akaun sendiri', 'own account'), L('Pilih subjek dan sambung belajar.', 'Pick a subject and carry on learning.')], ['teacher', L('Guru', 'Teacher'), L('kelas 30 murid', 'class of 30'), L('Lihat siapa yang perlukan bantuan.', 'See who needs help.')]];
   const LANGS = [['Tamil', 'Tamil', 'காலை வணக்கம்', 'Kaalai vanakkam', 'ta'], ['Mandarin', 'Mandarin', '早上好', 'Zǎoshang hǎo', 'zh'], ['Arab', 'Arabic', 'صباح الخير', 'Sabah al-khayr', 'ar'], ['Jerman', 'German', 'Guten Morgen', 'GOO-ten MOR-gen', 'de'], ['Jepun', 'Japanese', 'おはようございます', 'Ohayō gozaimasu', 'ja']];
   const POS = [['mm', 14, 33, -14], ['bm', 34, 16, -7], ['en', 56, 12, 4], ['sn', 77, 20, 9], ['sj', 88, 40, 15], ['m2', 35, 43, -5]];
-  const levels = () => `<div class="seg">${[['r', L('Sekolah Rendah', 'Primary')], ['m', L('Sekolah Menengah', 'Secondary')]].map(([k, l]) => `<button data-a="level" data-v="${k}" ${on(S.level === k)}>${l}</button>`).join('')}</div>`;
-  const allSubs = (pr) => `<div class="subs">${ids(S.level).map((i) => card(i, pr && (pr[i] || { p: 0, n: 0 }))).join('')}</div><h3 class="group-h">${L('Bahasa baharu untuk pemula', 'New languages for beginners')}</h3><div class="subs">${ids('b').map((i) => card(i, pr && (pr[i] || { p: 0, n: 0 }))).join('')}</div>`;
+  // Pilihan tahap: [kunci, tajuk, keterangan, peringkat, tahun minimum, tahun maksimum]. Subjek Tingkatan 1–5 muncul dalam kedua-dua tahap menengah.
+  const TAHAP = () => [['r', L('Tahun 1–6', 'Year 1–6'), L('Sekolah Rendah', 'Primary'), 'r', 1, 6], ['m1', L('Tingkatan 1–3', 'Form 1–3'), L('Menengah Rendah', 'Lower Secondary'), 'm', 7, 9], ['m4', L('Tingkatan 4–5', 'Form 4–5'), L('Menengah Atas', 'Upper Secondary'), 'm', 10, 11]];
+  const level = () => { if (S.level) return S.level; const k = BM.sesi() && BM.kid(), y = k ? BM.year(k) : 1; return y > 9 ? 'm4' : y > 6 ? 'm1' : 'r'; };
+  const levels = () => `<div class="seg tahap" role="group" aria-label="${L('Pilih tahap', 'Pick a level')}">${TAHAP().map(([k, l, d]) => `<button data-a="level" data-v="${k}" ${on(level() === k)}>${l}<small>${d}</small></button>`).join('')}</div>`;
+  const allSubs = (pr) => { const [, , , lv, a, b] = TAHAP().find((t) => t[0] === level()), list = ids(lv).filter((i) => SUBJEK[i][6] <= b && SUBJEK[i][7] >= a), cards = (x) => `<div class="subs">${x.map((i) => card(i, pr && (pr[i] || { p: 0, n: 0 }))).join('')}</div>`;
+    return `${cards(list)}<h3 class="group-h">${L('Bahasa baharu untuk pemula', 'New languages for beginners')}</h3>${cards(ids('b'))}`; };
 
   // ---------- halaman ----------
   const V = {
