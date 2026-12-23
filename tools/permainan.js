@@ -1,0 +1,25 @@
+/* Salin Geng Haiwan Piksel dan Kancil Kilat daripada MateMagik ke main/, dengan sedikit perubahan untuk BelajarMagik.
+   Guna: node tools/permainan.js <folder matemagik>. Jangan ubah main/piksel.js, main/kancil.js atau main/landscape.js dengan tangan. */
+const fs = require('fs'), path = require('path');
+const SRC = path.join(process.argv[2] || '', 'rendah/js'), OUT = path.join(__dirname, '../main');
+const ubah = { 'piksel.js': [
+  // kemajuan disimpan melalui CFG.cloud / CFG.sync sahaja (storan murid BelajarMagik), tanpa salinan kedua yang tertinggal selepas log keluar
+  ["try { s = JSON.parse(localStorage.getItem(SKEY()) || 'null'); } catch (e) { /* */ }", ''],
+  ["try { if (s) localStorage.setItem(SKEY() + '_bak', JSON.stringify(s)); localStorage.setItem(SKEY(), JSON.stringify(SAVE)); } catch (e) { /* */ }", ''],
+  ["SAVE.t = Date.now(); try { localStorage.setItem(SKEY(), JSON.stringify(SAVE)); } catch (e) { /* */ } cloudSoon();", 'SAVE.t = Date.now(); cloudSoon();'],
+  ['clearTimeout(syncT); syncT = setTimeout(() => { try { CFG.sync(JSON.parse(JSON.stringify(SAVE))); } catch (e) { /* */ } }, 1500);', 'try { CFG.sync(JSON.parse(JSON.stringify(SAVE))); } catch (e) { /* */ }'],
+  ['  let syncT = 0;\n', ''],
+  ['if (i === q.ans) { onUnlock && onUnlock();', 'if (i === q.ans) { try { CFG.onRight && CFG.onRight(); } catch (x) { /* */ } onUnlock && onUnlock();'],
+  ['jawab satu soalan matematik untuk membuka', 'jawab satu soalan untuk membuka'], ['answer one maths question to unlock', 'answer one question to unlock'],
+  ['Jawab soalan matematik untuk buka', 'Jawab soalan untuk buka'], [/Answer a maths question/g, 'Answer a question'],
+  [/Belum boleh — admin perlu Publish peraturan Firestore terkini\./g, 'Main dalam talian belum dibuka. Cuba lagi nanti.'], [/Not yet — the admin must Publish the latest Firestore rules\./g, 'Online play is not open yet. Please try again later.'],
+], 'kancil.js': [
+  ['Jawab soalan matematik untuk buka', 'Jawab soalan untuk buka'], [/[Aa]nswer a maths question/g, (m) => m.replace(' maths', '')],
+  [/Belum boleh — admin perlu Publish peraturan Firestore terkini\./g, 'Main dalam talian belum dibuka. Cuba lagi nanti.'], [/Not yet — the admin must Publish the latest Firestore rules\./g, 'Online play is not open yet. Please try again later.'],
+], 'landscape.js': [] };
+for (const [f, l] of Object.entries(ubah)) {
+  let s = fs.readFileSync(path.join(SRC, f), 'utf8');
+  for (const [a, b] of l) { const n = typeof a === 'string' ? s.split(a).length - 1 : (s.match(a) || []).length; if (!n || (typeof a === 'string' && n !== 1)) throw new Error(`${f}: jumpa ${n} kali: ${a}`); s = s.replace(a, typeof b === 'string' ? () => b : b); }
+  if (/soalan matematik|maths question/i.test(s.replace(/^\/\*[\s\S]*?\*\//, ''))) console.log(f, 'masih menyebut matematik');
+  fs.writeFileSync(path.join(OUT, f), s); console.log(f, Math.round(s.length / 1024) + ' KB');
+}

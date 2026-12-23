@@ -186,6 +186,14 @@ header .btn,.brand span{white-space:nowrap}
 .frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:18px}.frames button{display:grid;justify-items:center;align-content:start;gap:18px;padding:24px 8px 14px;border:2px solid var(--line);border-radius:22px;background:var(--card);font-size:14px}.frames button b{font-weight:700}.frames small{margin-top:-12px;font-size:14px}.frames button:disabled .av{opacity:.55}
 .seas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}.seas>div{padding:18px;border-radius:24px;background:var(--sbg);color:#1e1b4b}.seas>div>div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.seas span{display:grid;justify-items:center;gap:4px;text-align:center;font-size:14px;font-weight:600;line-height:1.25;padding:10px 4px;border-radius:16px;background:#ffffffb8}.seas i{font:normal 36px/1.1 system-ui,sans-serif}.seas .no i{color:transparent;text-shadow:0 0 0 #1e1b4b59}
 @media(max-width:860px){.maker,.seas{grid-template-columns:minmax(0,1fr)}.stage{position:sticky;top:8px;z-index:4;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:32px;padding:22px;border:2px solid var(--line)}.stage .av.xxl{width:96px;height:96px;font-size:58px}}@media(max-width:480px){.frames{grid-template-columns:1fr 1fr}}
+
+/* permainan bersama */
+.gcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.gcards.tiga{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gcard{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:#241a4d;color:#fff;text-decoration:none}
+.gcard img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.gcard>div{padding:16px 20px 20px}.gcard h3{font-size:21px}.gcard p{margin:4px 0 0}.gcard small{display:block;margin-top:8px;color:#d9d5f7}
+.gcard:focus-visible{outline:4px solid #ffd84d;outline-offset:3px}
+@media(max-width:860px){.gcards.tiga{grid-template-columns:minmax(0,1fr)}.gcards.tiga .gcard{flex-direction:row;align-items:center}.gcards.tiga .gcard img{width:42%;align-self:stretch}.gcards.tiga .gcard>div{flex:1;min-width:0}}
+@media(max-width:560px){.gcards{gap:12px}.gcards:not(.tiga) .gcard>div{padding:12px 14px 16px}.gcard h3{font-size:17px}.gcards:not(.tiga) .gcard p{display:none}}
 /* Pelayar dan WebView sebelum Chrome 123 tidak mengenali light-dark(): guna warna cerah sahaja. */
 @supports not (color:light-dark(#fff,#000)){
 :root,:root[data-theme]{color-scheme:light}
