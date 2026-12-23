@@ -26,6 +26,10 @@ Hak Cipta © 2026 Amirul. Hak cipta terpelihara.
 
 Ujian guna emulator Firebase sahaja, tidak pernah data sebenar. `npm i`, kemudian `npm run emulator` dan `npm run web` dalam dua tetingkap, dan `node tests/<nama>.js` (atau `node tests/rules.mjs`).
 
+## Percubaan peribadi dalam talian
+
+`vercel.json` dan `.vercelignore` menyediakan laman untuk Vercel. Repo peribadi tidak menjadikan laman peribadi: tetapkan Settings > Deployment Protection > Vercel Authentication > **All Deployments** supaya alamat utama juga dikunci. Enjin carian ditolak dengan `X-Robots-Tag`; buang tajuk itu semasa pelancaran.
+
 ## Sebelum pelancaran
 
 - Terbitkan `firestore.rules` di Firebase Console (simpan salinan peraturan semasa dahulu). Sebelum itu, kemajuan akaun kekal pada peranti sahaja.
