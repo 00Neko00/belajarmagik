@@ -140,7 +140,7 @@
   // ---------- MateMagik (baca sahaja) ----------
   F.mate = async () => { const one = async (c) => { try { return (await F.u().collection(c).get()).docs.map((d) => d.data().profile).filter((p) => p && p.id && p.kind !== 'parent'); } catch (e) { return []; } }; const [r, m] = await Promise.all([one('profiles'), one('menengah')]); return { r, m }; };
   F.mateYear = (p) => (p.form ? +p.form + 6 : p.tahunAuto !== false && p.dob ? Math.min(11, Math.max(1, new Date().getFullYear() - +String(p.dob).slice(0, 4) - 6)) : +p.tahun || 1);
-  F.saveMate = (uid, kids, x) => { const top = (o) => Object.fromEntries(Object.entries(o || {}).map(([k, u]) => [k, [u.n || 0, u.c || 0, u.best || 0]])); kids.forEach((k) => { const o = {}, a = x.r.find((p) => p.id === k.mm), b = x.m.find((p) => p.id === k.m2); if (a) o.mm = { t: top(a.units), s: a.stickers || {}, av: a.avatar || null, sea: a.seasonOwn || [], xp: a.xp || 0 }; if (b) o.m2 = { t: top(b.ch), xp: b.xp || 0 }; if (a || b) jset(`bmk.mate.${uid}.${k.id}`, o); }); };
+  F.saveMate = (uid, kids, x) => { const top = (o) => Object.fromEntries(Object.entries(o || {}).map(([k, u]) => [k, [u.n || 0, u.c || 0, u.best || 0]])); kids.forEach((k) => { const o = {}, a = x.r.find((p) => p.id === k.mm), b = x.m.find((p) => p.id === k.m2); if (a) o.mm = { t: top(a.units), s: a.stickers || {}, av: a.avatar || null, sea: a.seasonOwn || [], xp: a.xp || 0, pk: (a.pk || {}).r || null }; if (b) o.m2 = { t: top(b.ch), xp: b.xp || 0, pk: (b.pk || {}).m || null }; if (a || b) jset(`bmk.mate.${uid}.${k.id}`, o); }); };
 
   // ---------- kelas guru dan kod keluarga ----------
   const G = (id) => F.db.collection('bmGroups').doc(id);

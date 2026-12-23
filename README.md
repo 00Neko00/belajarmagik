@@ -14,6 +14,8 @@ Hak Cipta © 2026 Amirul. Hak cipta terpelihara.
 | `js/bm.js` | Murid, storan, penyegerakan akaun |
 | `js/bridge.js` | Dimuatkan dahulu dalam setiap app supaya kemajuannya masuk ke akaun murid |
 | `apps/<id>/` | Salinan setiap app subjek. Jangan ubah di sini; ubah sumbernya dan jalankan `tools/build.js` |
+| `js/permainan.js`, `main/` | Geng Haiwan Piksel, Kancil Kilat dan Kedai Haiwan. Tiga fail permainan disalin daripada MateMagik dengan `tools/permainan.js` |
+| `soalan/` | Soalan objektif daripada setiap app untuk permainan, dijana oleh `tools/soalan.js` |
 | `firestore.rules` | Peraturan MateMagik + bahagian BelajarMagik |
 
 ## Tambah subjek
@@ -21,6 +23,7 @@ Hak Cipta © 2026 Amirul. Hak cipta terpelihara.
 1. Tambah sumber app dalam `tools/build.js`.
 2. Tukar statusnya kepada `ada` dalam `SUBJEK` dan tambah baris `SIMPAN` dalam `js/apps.js`.
 3. `NODE_PATH=$(npm root -g) node tools/build.js <folder sumber> <folder matemagik>`
+4. `NODE_PATH=$(npm root -g) node tools/soalan.js <folder matemagik> <id>`, kemudian `node tests/soalan.js`
 
 ## Ujian
 
