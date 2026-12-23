@@ -2,7 +2,7 @@
    App membaca dan menulis localStorage seperti biasa; bridge menukar setiap kunci kepada kunci murid itu dan menyimpannya ke akaun. */
 (function () {
   const BM = window.BM, A = window.BM_APPS, app = document.currentScript.dataset.app, se = BM.sesi(), kid = BM.kid();
-  const home = (h) => BM.root + '#' + h;
+  const home = (h) => BM.root + 'index.html#' + h;
   if (!se || !kid) { location.replace(home('buka-' + app)); document.write('<plaintext hidden>'); return; }
   const uid = se.uid, guest = uid === BM.GUEST, a = A.SIMPAN[app], pre = BM.base(uid, kid.id, app), g = BM.g(uid, kid.id, app), s = BM.s(uid, kid.id, app);
   const year = BM.year(kid), en = se.lang === 'en', L = (m, e) => ((document.documentElement.lang || (en ? 'en' : 'ms')).startsWith('en') ? e : m);
