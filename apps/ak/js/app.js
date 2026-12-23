@@ -60,8 +60,9 @@
   function vBab(id) {
     const b = bab[id]; if (!b) return vHome(S.p.form); const ds = dOf(id), all = BAB, i = all.indexOf(b), c = S.p.ch[id];
     return shell(`${crumb([`t${b.f}`, T(b.f)], ['', bn(b)])}<section class="uh" style="--c:${b.c}"><span class="ui">${b.i}</span><div><h1>${tx(b.t)}</h1><p>${c && c.n ? L(`${c.n} soalan dijawab, ${pct(c.c, c.n)}% betul`, `${c.n} questions answered, ${pct(c.c, c.n)}% correct`) : L('Baca nota, kemudian cuba latihan.', 'Read the notes, then try the practice.')}</p></div><a class="btn primary" href="#latih-${id}">${L('Latihan objektif', 'Objective practice')}</a></section>
-      <div class="cols"><article class="notes">${b.n.map(([t, a]) => `<h2>${tx(t)}</h2>${a.map((x) => { const s = tx(x); return /^<(table|span class="fx")/.test(s) ? s : `<p>${s}</p>`; }).join('')}`).join('')}</article>
+      ${PELBAGAI.video(id)}<div class="cols"><article class="notes">${b.n.map(([t, a]) => `<h2>${tx(t)}</h2>${a.map((x) => { const s = tx(x); return /^<(table|span class="fx")/.test(s) ? s : `<p>${s}</p>`; }).join('')}`).join('')}</article>
       <aside>${ds.length ? `<h2>${L('Latihan format', 'Format drills')}</h2><div class="drills">${ds.map(drillCard).join('')}</div>` : ''}<h2>${L('Istilah penting', 'Key terms')}</h2><dl>${b.T.map(([t, d]) => `<div><dt>${tx(t)}</dt><dd>${tx(d)}</dd></div>`).join('')}</dl><div class="warn"><h2>${L('Kesilapan lazim', 'Common mistakes')}</h2><ul>${b.x.map((x) => `<li>${tx(x)}</li>`).join('')}</ul></div></aside></div>
+      ${PELBAGAI.nota(id)}
       <div class="actions between">${all[i - 1] ? `<a class="btn" href="#bab-${all[i - 1].id}">‹ ${tx(all[i - 1].t)}</a>` : '<span></span>'}${all[i + 1] ? `<a class="btn" href="#bab-${all[i + 1].id}">${tx(all[i + 1].t)} ›</a>` : ''}</div>`, 'utama');
   }
 
