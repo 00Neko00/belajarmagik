@@ -23,6 +23,12 @@ jobs:
   apk:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nama: asal, ram: '', teras: 2 }
+          - { nama: besar, ram: 4096M, teras: 4 }
     steps:
       - uses: actions/checkout@v4
 
@@ -72,6 +78,12 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
+      - name: Rekod memori dan log semasa ujian
+        run: |
+          nproc; free -m; df -h /
+          nohup sh -c 'while sleep 5; do date +%T; free -m | sed -n 2,3p; ps -eo rss,comm --sort=-rss | head -4; done' > "$RUNNER_TEMP/memori.txt" 2>&1 &
+          nohup sh -c 'while sleep 2; do "$ANDROID_HOME/platform-tools/adb" -s emulator-5554 logcat -b main,system,crash -v time; done' > "$RUNNER_TEMP/logcat.txt" 2>/dev/null &
+
       - name: Uji pada telefon maya
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -79,12 +91,22 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_6
+          cores: ${{ matrix.teras }}
+          ram-size: ${{ matrix.ram }}
           disable-animations: true
           script: cd android-app/uji && npm install --no-save --no-package-lock playwright-core@1 && CSS=../../css/site.css node uji.js "$RUNNER_TEMP/out/app-debug.apk" "$RUNNER_TEMP/out/uji" ../../download/BelajarMagik.apk
+
+      - name: Punca kegagalan
+        if: failure()
+        run: |
+          tail -60 "$RUNNER_TEMP/memori.txt"
+          sudo dmesg | grep -iE "oom|killed|segfault|qemu|emulator" | tail -20 || true
+          grep -aiE "lowmemorykiller|FATAL|has died|Fatal signal|am_crash|crashed|renderer|OutOfMemory|onTrimMemory" "$RUNNER_TEMP/logcat.txt" | tail -80 || true
+          tail -30 "$RUNNER_TEMP/logcat.txt"
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: BelajarMagik-apk
+          name: BelajarMagik-apk-${{ matrix.nama }}
           path: ${{ runner.temp }}/out/
           retention-days: 30
