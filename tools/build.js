@@ -2,7 +2,7 @@
    Guna: node tools/build.js [folder sumber] [folder MateMagik] [id,id]   (perlu playwright). Senarai id: bina app itu sahaja. */
 const fs = require('fs'), path = require('path'), http = require('http'), { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..'), SRC = process.argv[2] || '/mnt/project-files', MATE = process.argv[3] || '';
-const FROM = { bm: 'bahasamagik', en: 'english/EnglishMagik-website.zip', sn: 'sainsmagik', sj: 'sejarah/sejarahmagik-rendah', rb: 'rekamagik', am: 'addmathmagik', fz: 'fizikmagik', km: 'kimiamagik', bi: 'biomagik', ak: 'akaunmagik', b2: 'bahasamagik-menengah', e2: 'english-menengah', n2: 'sainsmenengah', r2: 'rekamagik-menengah',
+const FROM = { bm: 'bahasamagik', en: 'english/EnglishMagik-website.zip', sn: 'sainsmagik', sj: 'sejarah/sejarahmagik-rendah', rb: 'rekamagik', am: 'addmathmagik', fz: 'fizikmagik', km: 'kimiamagik', bi: 'biomagik', ak: 'akaunmagik', b2: 'bahasamagik-menengah', e2: 'english-menengah', n2: 'sainsmenengah', r2: 'rekamagik-menengah', z2: 'muzikmagik-menengah',
   ta: 'tamilmagik', zh: 'mandarinmagik', ar: 'arabmagik', de: 'deutschmagik', ja: 'jepun' };
 const ONLY = (process.argv[4] || '').split(',').filter(Boolean), want = (id) => !ONLY.length || ONLY.includes(id);
 const SKIP = /^(src|src-kamus|build\.py|extra\.css|README\.md|sw\.js|manifest\.json)$/;
@@ -29,7 +29,7 @@ for (const [id, from] of Object.entries(FROM)) {
       const E = (n) => { try { return (0, eval)(n); } catch (e) { return undefined; } }, o = {}, two = (s) => { const [a, b] = String(s).split('|'); return [a, b || a]; };
       const setL = window.setLang, title = (u) => { if (u.raw && u.raw.n) return two(u.raw.n); return two(u.title); };
       const C = E('CURRICULUM');
-      if (['bm', 'en', 'sn', 'sj', 'rb', 'b2', 'e2', 'r2', 'mm'].includes(id)) for (const t in C) for (const u of C[t].units) { let n = title(u); if (id === 'mm') { const s = (l) => { window.setLang ? window.setLang(l) : 0; const x = window.CURRICULUM[t].units.find((v) => v.id === u.id); return String(x.title); }; if (window.setLang) { const a = s('ms'), e = s('en'); s('ms'); n = [a, e]; } } o[`${t}-${u.id}`] = [...n, +t === 7 ? 1 : +t]; }
+      if (['bm', 'en', 'sn', 'sj', 'rb', 'b2', 'e2', 'r2', 'z2', 'mm'].includes(id)) for (const t in C) for (const u of C[t].units) { let n = title(u); if (id === 'mm') { const s = (l) => { window.setLang ? window.setLang(l) : 0; const x = window.CURRICULUM[t].units.find((v) => v.id === u.id); return String(x.title); }; if (window.setLang) { const a = s('ms'), e = s('en'); s('ms'); n = [a, e]; } } o[`${t}-${u.id}`] = [...n, +t === 7 ? 1 : +t]; }
       else if (id === 'ta') COURSE.UNITS.forEach((u) => { o[u.id] = [u.ms, u.en, 0]; });
       else if (id === 'ar') SOAL.UNITS.forEach((u) => { o[u.id] = [u.ms, u.en, 0]; });
       else if (id === 'zh') LESSONS.forEach((u) => { o[u.id] = [u.ms, u.en, 0]; });

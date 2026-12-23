@@ -24,7 +24,7 @@
     ak: ['AkaunMagik', 'Prinsip Perakaunan', 'Principles of Accounting', 'Tingkatan 4–5 SPM', 'Form 4–5 SPM', 'm', 10, 11, 'ada'],
     r2: ['RekaMagik Menengah', 'Reka Bentuk dan Teknologi', 'Design and Technology', 'Tingkatan 1–3', 'Form 1–3', 'm', 7, 9, 'ada'],
     p2: ['', 'Pendidikan Islam', 'Islamic Education', 'Tingkatan 1–5', 'Form 1–5', 'm', 7, 11, 'semak'],
-    z2: ['', 'Pendidikan Muzik', 'Music', 'Sekolah menengah', 'Secondary school', 'm', 7, 11, 'nanti'],
+    z2: ['MuzikMagik Menengah', 'Pendidikan Muzik', 'Music', 'Tingkatan 1–5', 'Form 1–5', 'm', 7, 11, 'ada'],
     ta: ['TamilMagik', 'Bahasa Tamil', 'Tamil', 'Untuk pemula', 'For beginners', 'b', 1, 11, 'ada'],
     zh: ['MandarinMagik', 'Bahasa Mandarin', 'Mandarin', 'Untuk pemula', 'For beginners', 'b', 1, 11, 'ada'],
     ar: ['ArabMagik', 'Bahasa Arab', 'Arabic', 'Untuk pemula', 'For beginners', 'b', 1, 11, 'ada'],
@@ -53,7 +53,7 @@
       top: (p) => { const o = {}; for (const k in p.ch || {}) { const u = p.ch[k]; o[k] = [u.n || 0, u.c || 0, u.b || 0]; } return o; } });
   const SIMPAN = {
     bm: sekolah('bm_', 1), en: sekolah('em_', 1), sj: sekolah('sj_', 4), rb: sekolah('rk_', 4),
-    b2: menengah('bmm_', 5), e2: menengah('emm_', 5), r2: menengah('rt_', 3),
+    b2: menengah('bmm_', 5), e2: menengah('emm_', 5), r2: menengah('rt_', 3), z2: menengah('mm_', 5),
     // Kurikulum 2027 menukar Sains Tahun 1; app Sains menamakannya tahun 7
     sn: sekolah('sm_', 1, (t) => (t === 1 && new Date().getFullYear() >= 2027 ? 7 : t)),
     ta: std('tm_', 'current', false, (n) => ({ id: ID, name: n, lv: 1, createdAt: NOW(), xp: 0, streak: strk(), units: {}, words: {}, tests: [], games: {}, stickers: {}, showRo: true, showTr: true })),
