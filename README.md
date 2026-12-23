@@ -9,6 +9,7 @@ Hak Cipta © 2026 Amirul. Hak cipta terpelihara.
 | Tempat | Kegunaan |
 |---|---|
 | `config.js` | Nama laman, e-mel privasi, alamat MateMagik, projek Firebase |
+| `js/pindah.js`, `pindah.html` | Membawa pelawat dan kemajuan mereka ke alamat baharu; tidur sehingga `alamatBaru` diisi |
 | `js/apps.js` | Senarai subjek dan status setiap satu (`ada`, `luar`, `nanti`, `semak`) |
 | `js/app.js` | Halaman utama, daftar, log masuk, murid, ibu bapa, guru |
 | `js/bm.js` | Murid, storan, penyegerakan akaun |
@@ -35,7 +36,18 @@ Ujian guna emulator Firebase sahaja, tidak pernah data sebenar. `npm i`, kemudia
 
 Paling mudah: buka `https://codespaces.new/00Neko00/belajarmagik?quickstart=1`. `.devcontainer/` menjalankan laman pada port 8080, yang peribadi secara lalai (pemilik sahaja). Jangan tukar port itu kepada Public.
 
-Pilihan lain, Vercel: `vercel.json` dan `.vercelignore` menyediakan laman untuk Vercel. Repo peribadi tidak menjadikan laman peribadi: tetapkan Settings > Deployment Protection > Vercel Authentication > **All Deployments** supaya alamat utama juga dikunci. Enjin carian ditolak dengan `X-Robots-Tag`; buang tajuk itu semasa pelancaran.
+Pilihan lain, Vercel: `vercel.json` dan `.vercelignore` menyediakan laman untuk Vercel. Repo peribadi tidak menjadikan laman peribadi: tetapkan Settings > Deployment Protection > Vercel Authentication > **All Deployments** supaya alamat utama juga dikunci. Enjin carian ditolak dengan `X-Robots-Tag`; buang tajuk itu semasa pelancaran (juga dalam `_headers`).
+
+## Pindah ke Cloudflare
+
+`wrangler.jsonc`, `.assetsignore`, `_headers` dan `_redirects` sudah sedia; tiada langkah bina. Sambungkan repo ini di Cloudflare (Workers & Pages > Create > Import a repository), dan setiap perubahan pada `main` disiarkan sendiri.
+
+Selepas laman baharu diuji:
+
+1. Isi `alamatBaru` dalam `config.js`. Pelawat alamat lama melihat kotak "Kami sudah berpindah", dan kemajuan pada peranti (kunci `bmk.*`) dibawa ke alamat baharu. Ujian: `node tests/pindah.js`.
+2. Tukar GitHub kepada Cloudflare dalam `js/privasi.js`.
+3. Tukar alamat dalam `android-app/` (`capacitor.config.json`, `offline.html`, `ApkPlugin.java`, `uji/uji.js`), naikkan versi dan bina APK baharu.
+4. Jangan tutup GitHub Pages: app Android lama dan kemajuan Tetamu masih berada di sana.
 
 ## Sebelum pelancaran
 

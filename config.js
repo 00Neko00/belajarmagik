@@ -5,6 +5,8 @@ window.BM_CONFIG = {
   contactEmail: '',          // e-mel untuk soalan privasi (wajib diisi sebelum pelancaran)
   beta: true,                // papar "Versi percubaan"; tukar kepada false (dan buang meta robots dalam index.html) semasa pelancaran
   privacyDraft: true,        // tukar kepada false selepas notis privasi disahkan
+  alamatLama: 'https://00neko00.github.io/belajarmagik/',
+  alamatBaru: '',            // isi (dengan / di hujung) hanya apabila laman sudah berpindah; pelawat alamat lama kemudian dibawa ke sana bersama kemajuan mereka
   // Alamat MateMagik (kemajuan Matematik dibaca sahaja, tidak pernah diubah)
   mate: { mm: 'https://00neko00.github.io/matemagik/rendah/', m2: 'https://00neko00.github.io/matemagik/menengah/' },
   // Projek Firebase yang sama dengan MateMagik, jadi satu akaun untuk kedua-duanya.

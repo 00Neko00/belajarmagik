@@ -1,0 +1,10 @@
+// Cloudflare: laman statik sahaja, tiada langkah bina. Fail yang tidak perlu disiarkan ada dalam .assetsignore.
+{
+  "name": "belajarmagik",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    // Alamat .html dihantar tepat seperti di GitHub Pages. Lalai Cloudflare mengalihkan index.html, dan itu merosakkan salinan luar talian (sw.js).
+    "html_handling": "none"
+  }
+}

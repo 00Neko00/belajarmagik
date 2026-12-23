@@ -1,0 +1,12 @@
+.*
+android-app
+tests
+tools
+node_modules
+README.md
+package.json
+package-lock.json
+firebase.json
+firestore.rules
+vercel.json
+wrangler.jsonc
