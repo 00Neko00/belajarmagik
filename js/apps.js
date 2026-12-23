@@ -93,5 +93,6 @@
     let t = {}; try { t = a.top(p, (window.BM_TOPIK || {})[app] || {}); } catch (e) { /* profil rosak: anggap kosong */ }
     return { xp: p.xp || 0, t };
   }
-  window.BM_APPS = { SUBJEK, IKON, WARNA, SIMPAN, seed, read };
+  const TANPA_ALBUM = ['am', 'fz', 'km', 'bi', 'ak', 'n2', 'ar']; // app yang tiada album pelekat sendiri: bridge.js memberi pelekat untuknya
+  window.BM_APPS = { SUBJEK, IKON, WARNA, SIMPAN, TANPA_ALBUM, seed, read };
 })();
