@@ -1,2 +1,9 @@
 node_modules/
 *-debug.log
+# Kunci tandatangan app Android: JANGAN sekali-kali commit
+*.jks
+*.keystore
+keys/
+KUNCI-RAHSIA*
+# Binaan app Android
+android-app/www/
