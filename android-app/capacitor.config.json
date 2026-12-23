@@ -1,0 +1,11 @@
+{
+  "appId": "com.belajarmagik.app",
+  "appName": "BelajarMagik",
+  "webDir": "www",
+  "server": {
+    "url": "https://00neko00.github.io/belajarmagik/#belajar",
+    "errorPath": "offline.html",
+    "allowNavigation": ["00neko00.github.io"]
+  },
+  "android": { "backgroundColor": "#ffffff", "allowMixedContent": false }
+}
