@@ -23,13 +23,6 @@ jobs:
   apk:
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { nama: swangle34, api: 34, gpu: swangle_indirect }
-          - { nama: lavapipe34, api: 34, gpu: lavapipe }
-          - { nama: asal35, api: 35, gpu: swiftshader_indirect }
     steps:
       - uses: actions/checkout@v4
 
@@ -88,11 +81,12 @@ jobs:
       - name: Uji pada telefon maya
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: ${{ matrix.api }}
+          api-level: 34
           target: google_apis
           arch: x86_64
           profile: pixel_6
-          emulator-options: -no-window -gpu ${{ matrix.gpu }} -no-snapshot -noaudio -no-boot-anim
+          # swiftshader_indirect (lalai) menghentikan seluruh telefon maya apabila Matematik Tambahan dilukis
+          emulator-options: -no-window -gpu swangle_indirect -no-snapshot -noaudio -no-boot-anim
           disable-animations: true
           script: cd android-app/uji && npm install --no-save --no-package-lock playwright-core@1 && CSS=../../css/site.css node uji.js "$RUNNER_TEMP/out/app-debug.apk" "$RUNNER_TEMP/out/uji" ../../download/BelajarMagik.apk
 
@@ -107,6 +101,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: BelajarMagik-apk-${{ matrix.nama }}
+          name: BelajarMagik-apk
           path: ${{ runner.temp }}/out/
           retention-days: 30
