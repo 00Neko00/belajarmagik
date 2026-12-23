@@ -15,6 +15,7 @@ Hak Cipta © 2026 Amirul. Hak cipta terpelihara.
 | `js/bridge.js` | Dimuatkan dahulu dalam setiap app supaya kemajuannya masuk ke akaun murid |
 | `apps/<id>/` | Salinan setiap app subjek. Jangan ubah di sini; ubah sumbernya dan jalankan `tools/build.js` |
 | `js/permainan.js`, `main/` | Geng Haiwan Piksel, Kancil Kilat dan Kedai Haiwan. Tiga fail permainan disalin daripada MateMagik dengan `tools/permainan.js` |
+| `js/tugasan.js` | Tugasan guru dan ibu bapa: borang, senarai murid dan halaman menjawab. Ujian: `tests/tugasan.js` |
 | `main/talian.html`, `main/langsung.js` | Kuiz kelas langsung, Serigala Nombor, Blackgate, Duel dan Battle Online. `live.js`, `blackgate.js`, `duel.js`, `rduel.js` dan `talian.css` dijana daripada MateMagik dengan `tools/talian.js`. Ujian: `tests/talian.js` |
 | `soalan/` | Soalan objektif daripada setiap app untuk permainan, dijana oleh `tools/soalan.js` |
 | `firestore.rules` | Peraturan MateMagik + bahagian BelajarMagik |
