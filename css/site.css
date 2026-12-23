@@ -203,3 +203,5 @@ header .btn,.brand span{white-space:nowrap}
 .err{color:#b3142b}
 .stk.no .pic1{text-shadow:0 0 0 #cfc9ec}
 }
+.beza{width:100%;margin-top:14px;padding:10px 14px;border-radius:16px;border:2px dashed var(--line);font-size:14px;color:var(--ink2);text-align:center}.beza b{display:block;color:var(--ink)}.beza.on{border:2px solid var(--sun);background:var(--sun);color:#1e1b4b}.beza.on b{color:#1e1b4b}
+#bmbar[hidden]{display:none}
