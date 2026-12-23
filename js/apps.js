@@ -15,7 +15,7 @@
     m2: ['MateMagik Menengah', 'Matematik', 'Mathematics', 'Tingkatan 1–5', 'Form 1–5', 'm', 7, 11, 'luar'],
     b2: ['BahasaMagik Menengah', 'Bahasa Melayu', 'Bahasa Melayu', 'Tingkatan 1–5', 'Form 1–5', 'm', 7, 11, 'ada'],
     e2: ['EnglishMagik Menengah', 'Bahasa Inggeris', 'English', 'Tingkatan 1–5', 'Form 1–5', 'm', 7, 11, 'ada'],
-    n2: ['', 'Sains', 'Science', 'Sekolah menengah', 'Secondary school', 'm', 7, 11, 'nanti'],
+    n2: ['SainsMagik Menengah', 'Sains', 'Science', 'Tingkatan 1–5', 'Form 1–5', 'm', 7, 11, 'ada'],
     s2: ['', 'Sejarah', 'History', 'Tingkatan 1–5', 'Form 1–5', 'm', 7, 11, 'nanti'],
     am: ['AddMathMagik', 'Matematik Tambahan', 'Additional Mathematics', 'Tingkatan 4–5 SPM', 'Form 4–5 SPM', 'm', 10, 11, 'ada'],
     fz: ['FizikMagik', 'Fizik', 'Physics', 'Tingkatan 4–5 SPM', 'Form 4–5 SPM', 'm', 10, 11, 'ada'],
@@ -23,7 +23,7 @@
     bi: ['BioMagik', 'Biologi', 'Biology', 'Tingkatan 4–5 SPM', 'Form 4–5 SPM', 'm', 10, 11, 'ada'],
     ak: ['AkaunMagik', 'Prinsip Perakaunan', 'Principles of Accounting', 'Tingkatan 4–5 SPM', 'Form 4–5 SPM', 'm', 10, 11, 'ada'],
     r2: ['RekaMagik Menengah', 'Reka Bentuk dan Teknologi', 'Design and Technology', 'Tingkatan 1–3', 'Form 1–3', 'm', 7, 9, 'ada'],
-    p2: ['', 'Pendidikan Islam', 'Islamic Education', 'Tingkatan 1–5', 'Form 1–5', 'm', 7, 11, 'nanti'],
+    p2: ['', 'Pendidikan Islam', 'Islamic Education', 'Tingkatan 1–5', 'Form 1–5', 'm', 7, 11, 'semak'],
     z2: ['', 'Pendidikan Muzik', 'Music', 'Sekolah menengah', 'Secondary school', 'm', 7, 11, 'nanti'],
     ta: ['TamilMagik', 'Bahasa Tamil', 'Tamil', 'Untuk pemula', 'For beginners', 'b', 1, 11, 'ada'],
     zh: ['MandarinMagik', 'Bahasa Mandarin', 'Mandarin', 'Untuk pemula', 'For beginners', 'b', 1, 11, 'ada'],
@@ -48,6 +48,9 @@
   const ratio = (n, c) => (n ? Math.round((c / Math.max(n, 10)) * 100) : 0); // app yang tidak simpan markah terbaik: perlu sekurang-kurangnya 10 soalan
   /* App menengah menyimpan Tingkatan 1–5 dalam `tahun` */
   const menengah = (pre, max) => { const T = (y) => clamp(y - 6, 1, max); return std(pre, 'current', false, (n, y) => ({ id: ID, name: n, dob: '', tahunAuto: false, tahun: T(y), createdAt: NOW(), updatedAt: NOW(), xp: 0, streak: strk(), units: {}, tests: [], games: {}, sound: true }), (p, y) => { p.tahun = T(y); p.tahunAuto = false; }); };
+  /* BioMagik dan SainsMagik Menengah berkongsi susunan simpanan yang sama */
+  const bab = (pre, f) => std(pre, 'cur', true, (n, y) => ({ id: ID, name: n, form: f(y), guest: false, xp: 0, st: { d: '', n: 0 }, ch: {}, tests: [], day: {}, seen: {}, g: {} }), (p, y) => { p.form = f(y); }, {
+      top: (p) => { const o = {}; for (const k in p.ch || {}) { const u = p.ch[k]; o[k] = [u.n || 0, u.c || 0, u.b || 0]; } return o; } });
   const SIMPAN = {
     bm: sekolah('bm_', 1), en: sekolah('em_', 1), sj: sekolah('sj_', 4), rb: sekolah('rk_', 4),
     b2: menengah('bmm_', 5), e2: menengah('emm_', 5), r2: menengah('rt_', 3),
@@ -60,8 +63,7 @@
     de: std('dm_', 'current', true, (n) => ({ id: ID, name: n, createdAt: NOW(), xp: 0, streak: strk(), units: {}, tests: [], games: {}, stickers: {}, talks: {}, said: {}, lv: 1 })),
     ak: std('am_', 'cur', true, (n, y) => ({ id: ID, name: n, form: form(y), xp: 0, streak: 0, last: '', ch: {}, dr: {}, gm: {}, papers: [] }), (p, y) => { p.form = form(y); }, {
       top: (p, T) => { const o = {}; for (const k in T) { const c = (p.ch || {})[k] || {}, ds = (T[k][3] || []).map((d) => (p.dr || {})[d] || 0), a = [c.best || 0, ...ds]; if (c.n || ds.some(Boolean)) o[k] = [(c.n || 0) + ds.filter(Boolean).length, c.c || 0, Math.round(a.reduce((x, v) => x + v, 0) / a.length)]; } return o; } }),
-    bi: std('bio_', 'cur', true, (n, y) => ({ id: ID, name: n, form: form(y), guest: false, xp: 0, st: { d: '', n: 0 }, ch: {}, tests: [], day: {}, seen: {}, g: {} }), (p, y) => { p.form = form(y); }, {
-      top: (p) => { const o = {}; for (const k in p.ch || {}) { const u = p.ch[k]; o[k] = [u.n || 0, u.c || 0, u.b || 0]; } return o; } }),
+    bi: bab('bio_', form), n2: bab('snm_', (y) => clamp(y - 6, 1, 5)),
     fz: { pre: 'fz_', key: 'fz_state', langKey: 'fz_lang', inner: 'user', make: (n, y) => ({ user: { name: n, form: form(y) }, xp: 0, log: {}, sub: {}, read: {}, days: [], k1: [], k2: {}, best: {} }),
       sign: (p, n, y) => { p.user = { ...(p.user || {}), name: n, form: form(y) }; }, top: (p) => { const o = {}; for (const k in p.log || {}) { const [n, c] = p.log[k]; o[k] = [n, c, ratio(n, c)]; } return o; } },
     am: { pre: 'addmathmagik', key: 'addmathmagik.v1', inner: 'name', make: (n, y, lang) => ({ lang, name: n, pr: {}, hist: [], paper: null, prac: null, best: {} }),

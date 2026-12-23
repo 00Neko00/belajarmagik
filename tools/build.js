@@ -2,7 +2,7 @@
    Guna: node tools/build.js [folder sumber] [folder MateMagik] [id,id]   (perlu playwright). Senarai id: bina app itu sahaja. */
 const fs = require('fs'), path = require('path'), http = require('http'), { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..'), SRC = process.argv[2] || '/mnt/project-files', MATE = process.argv[3] || '';
-const FROM = { bm: 'bahasamagik', en: 'english/EnglishMagik-website.zip', sn: 'sainsmagik', sj: 'sejarah/sejarahmagik-rendah', rb: 'rekamagik', am: 'addmathmagik', fz: 'fizikmagik', km: 'kimiamagik', bi: 'biomagik', ak: 'akaunmagik', b2: 'bahasamagik-menengah', e2: 'english-menengah', r2: 'rekamagik-menengah',
+const FROM = { bm: 'bahasamagik', en: 'english/EnglishMagik-website.zip', sn: 'sainsmagik', sj: 'sejarah/sejarahmagik-rendah', rb: 'rekamagik', am: 'addmathmagik', fz: 'fizikmagik', km: 'kimiamagik', bi: 'biomagik', ak: 'akaunmagik', b2: 'bahasamagik-menengah', e2: 'english-menengah', n2: 'sainsmenengah', r2: 'rekamagik-menengah',
   ta: 'tamilmagik', zh: 'mandarinmagik', ar: 'arabmagik', de: 'deutschmagik', ja: 'jepun' };
 const ONLY = (process.argv[4] || '').split(',').filter(Boolean), want = (id) => !ONLY.length || ONLY.includes(id);
 const SKIP = /^(src|src-kamus|build\.py|extra\.css|README\.md|sw\.js|manifest\.json)$/;
@@ -35,7 +35,7 @@ for (const [id, from] of Object.entries(FROM)) {
       else if (id === 'zh') LESSONS.forEach((u) => { o[u.id] = [u.ms, u.en, 0]; });
       else if (id === 'de') COURSE.units.forEach((u) => { o[u.id] = [...u.title, 0]; });
       else if (id === 'ja') { const g = () => COURSE.units.map((u) => u.title); setLang('ms'); const m = g(); setLang('en'); const e = g(); COURSE.units.forEach((u, i) => { o[u.id] = [m[i], e[i], 0]; }); }
-      else if (id === 'bi') BABS.forEach((u) => { o[u.key] = [...two(u.t), u.f]; });
+      else if (id === 'bi' || id === 'n2') BABS.forEach((u) => { o[u.key] = [...two(u.t), u.f]; });
       else if (id === 'fz') FZ.CH.forEach((u) => { o[u.id] = [...two(u.t), +u.id[0]]; });
       else if (id === 'km') BAB.forEach((u) => { o[u.id] = [...two(u.t), u.f]; });
       else if (id === 'am') App.chapters.forEach((u) => { o[u.id] = [...u.t, u.f, u.gens.map((g) => g.id)]; });
