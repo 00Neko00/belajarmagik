@@ -1,0 +1,15 @@
+const {B,start,ctx,ok}=require('./lib');(async()=>{const b=await start();const p=await ctx(b);const S='/tmp/shots/';require('fs').mkdirSync(S,{recursive:true});
+p.setDefaultTimeout(8000);
+const step=async(n,f)=>{try{await f()}catch(e){ok(0,n+': '+e.message.split('\n')[0]);await p.screenshot({path:S+'fail-'+n+'.png'})}};
+await step('home',async()=>{await p.goto(B);await p.waitForSelector('.hero');await p.screenshot({path:S+'home.png',fullPage:true});ok(1,'home');await p.click('.seg [data-v=m]');await p.screenshot({path:S+'home-m.png',fullPage:true})});
+// guest
+await step('guest',async()=>{await p.goto(B+'#buka-bm');await p.waitForSelector('#masuk');await p.click('[data-a=go][data-v=tetamu]');await p.fill('#n','Tamu <b>');await p.selectOption('#y','4');await p.click('#tetamu .btn.wide');await p.waitForURL(/apps\/bm/);await p.waitForSelector('#bmbar');ok(1,'guest opens bm: '+await p.title());await p.waitForTimeout(500);await p.screenshot({path:S+'bm.png'});await p.click('#bmbar a');await p.waitForSelector('.plan');await p.screenshot({path:S+'guest-belajar.png',fullPage:true})});
+await step('sim',async()=>{ // fake progress in guest app through the app's own key
+ const r=await p.evaluate(()=>{const s=BM.sesi();return BM.dump(s.uid,s.kid,'bm')});console.log(JSON.stringify(r).slice(0,300))});
+// parent sign up
+await step('parent',async()=>{await p.goto(B+'#daftar');await p.waitForSelector('#daftar');await p.click('[data-a=who][data-v=ibu]');await p.fill('#em','ibu'+Date.now()+'@test.com');await p.fill('#pw','rahsia1');await p.fill('#kn0','Aisyah');await p.selectOption('#ky0','4');await p.click('[data-a=morekid]');await p.fill('#kn1','Danish');await p.selectOption('#ky1','9');ok(await p.inputValue('#pw')==='rahsia1','form kept on re-render');await p.screenshot({path:S+'daftar.png',fullPage:true});await p.click('#daftar .btn.wide');ok(/persetujuan/.test(await p.textContent('#err')),'consent needed');await p.check('#ok');await p.click('#daftar .btn.wide');await p.waitForSelector('.plan');await p.waitForFunction(()=>/disimpan dalam akaun/.test(document.querySelector('#sync')?.textContent||''));await p.screenshot({path:S+'parent.png',fullPage:true});ok(await p.locator('[data-a=kid]').count()===2,'2 kids')});
+console.log(await p.evaluate(()=>JSON.stringify([BM.sesi(),BM.kids(BM.sesi().uid),BM.kids('tetamu')])));
+await step('famcode',async()=>{await p.goto(B+'#kelas');await p.waitForSelector('#mkgroup');await p.fill('#gn','Keluarga A');await p.fill('#gb','Ibu Siti');await p.click('#mkgroup .btn');await p.waitForSelector('.code');ok(1,'code '+await p.textContent('.code'));require('fs').writeFileSync('/tmp/code',await p.textContent('.code'))});
+await step('acct',async()=>{await p.goto(B+'#akaun');await p.waitForSelector('[data-a=delall]');await p.screenshot({path:S+'akaun.png',fullPage:true});await p.goto(B+'#privasi');await p.screenshot({path:S+'privasi.png',fullPage:true})});
+// logout → relogin on second device
+console.log('errs',[...new Set(p.errs)]);await b.close()})()

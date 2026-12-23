@@ -1,0 +1,34 @@
+# BelajarMagik
+
+Semua subjek, satu akaun. Laman statik (HTML, CSS, JavaScript biasa, tiada langkah bina untuk laman itu sendiri).
+
+Hak Cipta © 2026 Amirul. Hak cipta terpelihara.
+
+## Isi
+
+| Tempat | Kegunaan |
+|---|---|
+| `config.js` | Nama laman, e-mel privasi, alamat MateMagik, projek Firebase |
+| `js/apps.js` | Senarai subjek dan status setiap satu (`ada`, `luar`, `nanti`, `semak`) |
+| `js/app.js` | Halaman utama, daftar, log masuk, murid, ibu bapa, guru |
+| `js/bm.js` | Murid, storan, penyegerakan akaun |
+| `js/bridge.js` | Dimuatkan dahulu dalam setiap app supaya kemajuannya masuk ke akaun murid |
+| `apps/<id>/` | Salinan setiap app subjek. Jangan ubah di sini; ubah sumbernya dan jalankan `tools/build.js` |
+| `firestore.rules` | Peraturan MateMagik + bahagian BelajarMagik |
+
+## Tambah subjek
+
+1. Tambah sumber app dalam `tools/build.js`.
+2. Tukar statusnya kepada `ada` dalam `SUBJEK` dan tambah baris `SIMPAN` dalam `js/apps.js`.
+3. `NODE_PATH=$(npm root -g) node tools/build.js <folder sumber> <folder matemagik>`
+
+## Ujian
+
+Ujian guna emulator Firebase sahaja, tidak pernah data sebenar. `npm i`, kemudian `npm run emulator` dan `npm run web` dalam dua tetingkap, dan `node tests/<nama>.js` (atau `node tests/rules.mjs`).
+
+## Sebelum pelancaran
+
+- Terbitkan `firestore.rules` di Firebase Console (simpan salinan peraturan semasa dahulu). Sebelum itu, kemajuan akaun kekal pada peranti sahaja.
+- Isi `contactEmail`, sahkan notis privasi, kemudian tukar `privacyDraft` kepada `false`.
+- Pendidikan Islam kekal tertutup sehingga disemak ustaz atau ustazah.
+- Persetujuan ibu bapa untuk akaun murid ialah kotak semak sahaja; tiada pengesahan e-mel kepada ibu bapa.

@@ -1,0 +1,91 @@
+/* Senarai subjek BelajarMagik. Untuk menambah subjek: letak foldernya dalam apps/, tambah satu baris di SUBJEK dan satu di SIMPAN,
+   tambah sumbernya dalam tools/build.js, kemudian jalankan: node tools/build.js */
+(function () {
+  // id: [nama app, subjek BM, subjek EN, tahap ms, tahap en, peringkat (r|m|b), tahun minimum, tahun maksimum, status]
+  // Tahun 1–6 = 1–6, Tingkatan 1–5 = 7–11. Status: 'ada' | 'luar' (dibuka di laman MateMagik) | 'nanti' | 'semak' (menunggu ustaz/ustazah)
+  const SUBJEK = {
+    mm: ['MateMagik', 'Matematik', 'Mathematics', 'Tahun 1–6', 'Year 1–6', 'r', 1, 6, 'luar'],
+    bm: ['BahasaMagik', 'Bahasa Melayu', 'Bahasa Melayu', 'Tahun 1–6', 'Year 1–6', 'r', 1, 6, 'ada'],
+    en: ['EnglishMagik', 'Bahasa Inggeris', 'English', 'Tahun 1–6', 'Year 1–6', 'r', 1, 6, 'ada'],
+    sn: ['SainsMagik', 'Sains', 'Science', 'Tahun 1–6', 'Year 1–6', 'r', 1, 6, 'ada'],
+    sj: ['SejarahMagik', 'Sejarah', 'History', 'Tahun 4–6', 'Year 4–6', 'r', 4, 6, 'ada'],
+    rb: ['RekaMagik', 'Reka Bentuk dan Teknologi', 'Design and Technology', 'Tahun 4–6', 'Year 4–6', 'r', 4, 6, 'ada'],
+    pi: ['NurIlmu', 'Pendidikan Islam', 'Islamic Education', 'Tahun 1–6', 'Year 1–6', 'r', 1, 6, 'semak'],
+    mz: ['', 'Pendidikan Muzik', 'Music', 'Tahun 1–6', 'Year 1–6', 'r', 1, 6, 'nanti'],
+    m2: ['MateMagik Menengah', 'Matematik', 'Mathematics', 'Tingkatan 1–5', 'Form 1–5', 'm', 7, 11, 'luar'],
+    b2: ['', 'Bahasa Melayu', 'Bahasa Melayu', 'Tingkatan 1–5', 'Form 1–5', 'm', 7, 11, 'nanti'],
+    e2: ['', 'Bahasa Inggeris', 'English', 'Tingkatan 1–5', 'Form 1–5', 'm', 7, 11, 'nanti'],
+    n2: ['', 'Sains', 'Science', 'Sekolah menengah', 'Secondary school', 'm', 7, 11, 'nanti'],
+    s2: ['', 'Sejarah', 'History', 'Tingkatan 1–5', 'Form 1–5', 'm', 7, 11, 'nanti'],
+    am: ['AddMathMagik', 'Matematik Tambahan', 'Additional Mathematics', 'Tingkatan 4–5 SPM', 'Form 4–5 SPM', 'm', 10, 11, 'ada'],
+    fz: ['FizikMagik', 'Fizik', 'Physics', 'Tingkatan 4–5 SPM', 'Form 4–5 SPM', 'm', 10, 11, 'ada'],
+    km: ['KimiaMagik', 'Kimia', 'Chemistry', 'Tingkatan 4–5 SPM', 'Form 4–5 SPM', 'm', 10, 11, 'ada'],
+    bi: ['BioMagik', 'Biologi', 'Biology', 'Tingkatan 4–5 SPM', 'Form 4–5 SPM', 'm', 10, 11, 'ada'],
+    ak: ['AkaunMagik', 'Prinsip Perakaunan', 'Principles of Accounting', 'Tingkatan 4–5 SPM', 'Form 4–5 SPM', 'm', 10, 11, 'ada'],
+    r2: ['', 'Reka Bentuk dan Teknologi', 'Design and Technology', 'Sekolah menengah', 'Secondary school', 'm', 7, 11, 'nanti'],
+    p2: ['', 'Pendidikan Islam', 'Islamic Education', 'Tingkatan 1–5', 'Form 1–5', 'm', 7, 11, 'nanti'],
+    z2: ['', 'Pendidikan Muzik', 'Music', 'Sekolah menengah', 'Secondary school', 'm', 7, 11, 'nanti'],
+    ta: ['TamilMagik', 'Bahasa Tamil', 'Tamil', 'Untuk pemula', 'For beginners', 'b', 1, 11, 'ada'],
+    zh: ['MandarinMagik', 'Bahasa Mandarin', 'Mandarin', 'Untuk pemula', 'For beginners', 'b', 1, 11, 'ada'],
+    ar: ['ArabMagik', 'Bahasa Arab', 'Arabic', 'Untuk pemula', 'For beginners', 'b', 1, 11, 'ada'],
+    de: ['DeutschMagik', 'Bahasa Jerman', 'German', 'Untuk pemula', 'For beginners', 'b', 1, 11, 'ada'],
+    ja: ['JepunMagik', 'Bahasa Jepun', 'Japanese', 'Untuk pemula', 'For beginners', 'b', 1, 11, 'ada'],
+  };
+  const IKON = { b2: 'bm', e2: 'en', n2: 'sn', r2: 'rb', p2: 'pi', z2: 'mz' }; // subjek menengah guna ikon rendah
+  const WARNA = { ta: '#c2185b,#ff8f00', zh: '#c8102e,#ffc53d', ar: '#7a3fc4,#d65db1', de: '#d7263d,#ffc21a', ja: '#d93a5e,#ff8f6b' };
+
+  const NOW = () => Date.now(), ID = 'saya', clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const J = (g, k, d) => { try { const v = JSON.parse(g(k)); return v == null ? d : v; } catch (e) { return d; } };
+  const strk = () => ({ last: '', count: 0 });
+  /* Setiap app menyimpan satu profil murid. `cur` = kunci profil semasa, `key` = profil, `list` = senarai, `make` = profil baharu,
+     `lv` = tukar Tahun/Tingkatan pada profil sedia ada, `top` = [bilangan soalan, betul, terbaik %] bagi setiap topik. */
+  const unitTop = (p) => { const o = {}; for (const k in p.units || {}) { const u = p.units[k] || {}; o[k] = [u.n || 0, u.c || 0, u.best || 0]; } return o; };
+  const std = (pre, cur, json, make, lv, extra) => ({ pre, cur: pre + cur, json, key: pre + 'p_' + ID, list: pre + 'list', nm: 'name', make, lv, top: unitTop, langKey: pre + 'lang', ...extra });
+  const tahun = (a) => (y) => clamp(y, a, 6);
+  const sekolah = (pre, min, map) => { const T = (y) => { const t = tahun(min)(y); return map ? map(t) : t; };
+    return std(pre, 'current', false, (n, y) => ({ id: ID, name: n, dob: '', tahunAuto: false, tahun: T(y), createdAt: NOW(), updatedAt: NOW(), xp: 0, streak: strk(), units: {}, tests: [], games: {}, sound: true }), (p, y) => { p.tahun = T(y); p.tahunAuto = false; }); };
+  const form = (y) => clamp(y - 6, 4, 5);
+  const ratio = (n, c) => (n ? Math.round((c / Math.max(n, 10)) * 100) : 0); // app yang tidak simpan markah terbaik: perlu sekurang-kurangnya 10 soalan
+  const SIMPAN = {
+    bm: sekolah('bm_', 1), en: sekolah('em_', 1), sj: sekolah('sj_', 4), rb: sekolah('rk_', 4),
+    // Kurikulum 2027 menukar Sains Tahun 1; app Sains menamakannya tahun 7
+    sn: sekolah('sm_', 1, (t) => (t === 1 && new Date().getFullYear() >= 2027 ? 7 : t)),
+    ta: std('tm_', 'current', false, (n) => ({ id: ID, name: n, lv: 1, createdAt: NOW(), xp: 0, streak: strk(), units: {}, words: {}, tests: [], games: {}, stickers: {}, showRo: true, showTr: true })),
+    ja: std('jp_', 'current', false, (n) => ({ id: ID, name: n, createdAt: NOW(), xp: 0, streak: strk(), units: {}, tests: {}, stamps: {}, kana: {}, miss: {}, games: {}, stickers: {} })),
+    ar: std('arm_', 'cur', true, (n) => ({ id: ID, name: n, xp: 0, streak: 0, units: {}, games: {}, stage: 1 })),
+    zh: std('mdr_', 'cur', true, (n) => ({ id: ID, name: n, createdAt: NOW(), xp: 0, streak: strk(), units: {}, tests: [], games: {}, stickers: {}, writes: {}, talks: {} })),
+    de: std('dm_', 'current', true, (n) => ({ id: ID, name: n, createdAt: NOW(), xp: 0, streak: strk(), units: {}, tests: [], games: {}, stickers: {}, talks: {}, said: {}, lv: 1 })),
+    ak: std('am_', 'cur', true, (n, y) => ({ id: ID, name: n, form: form(y), xp: 0, streak: 0, last: '', ch: {}, dr: {}, gm: {}, papers: [] }), (p, y) => { p.form = form(y); }, {
+      top: (p, T) => { const o = {}; for (const k in T) { const c = (p.ch || {})[k] || {}, ds = (T[k][3] || []).map((d) => (p.dr || {})[d] || 0), a = [c.best || 0, ...ds]; if (c.n || ds.some(Boolean)) o[k] = [(c.n || 0) + ds.filter(Boolean).length, c.c || 0, Math.round(a.reduce((x, v) => x + v, 0) / a.length)]; } return o; } }),
+    bi: std('bio_', 'cur', true, (n, y) => ({ id: ID, name: n, form: form(y), guest: false, xp: 0, st: { d: '', n: 0 }, ch: {}, tests: [], day: {}, seen: {}, g: {} }), (p, y) => { p.form = form(y); }, {
+      top: (p) => { const o = {}; for (const k in p.ch || {}) { const u = p.ch[k]; o[k] = [u.n || 0, u.c || 0, u.b || 0]; } return o; } }),
+    fz: { pre: 'fz_', key: 'fz_state', langKey: 'fz_lang', inner: 'user', make: (n, y) => ({ user: { name: n, form: form(y) }, xp: 0, log: {}, sub: {}, read: {}, days: [], k1: [], k2: {}, best: {} }),
+      sign: (p, n, y) => { p.user = { ...(p.user || {}), name: n, form: form(y) }; }, top: (p) => { const o = {}; for (const k in p.log || {}) { const [n, c] = p.log[k]; o[k] = [n, c, ratio(n, c)]; } return o; } },
+    am: { pre: 'addmathmagik', key: 'addmathmagik.v1', inner: 'name', make: (n, y, lang) => ({ lang, name: n, pr: {}, hist: [], paper: null, prac: null, best: {} }),
+      sign: (p, n) => { p.name = n; }, top: (p, T) => { const o = {}; for (const k in T) { let n = 0, c = 0, m = 0; const gs = T[k][3] || []; gs.forEach((g) => { const [ok, all] = (p.pr || {})[g] || [0, 0]; n += all; c += ok; m += Math.min(2, ok); }); if (n) o[k] = [n, c, Math.round((m / (2 * gs.length)) * 100)]; } return o; } },
+    km: { pre: 'km_', key: 'km_d_' + ID, langKey: 'km_lang', users: 'km_users', cur: 'km_cur', json: true, make: () => ({ xp: 0, read: {}, st: {}, hist: [], days: [], wrong: [], last: '', daily: '' }),
+      top: (p) => { const o = {}; for (const k in p.st || {}) { const [n, c] = p.st[k]; o[k] = [n, c, ratio(n, c)]; } return o; } },
+  };
+
+  /** Pastikan app ada profil murid ini (nama + Tahun) sebelum ia dibuka. g/s = baca/tulis storan app itu. */
+  function seed(app, g, s, kid, year, lang) {
+    const a = SIMPAN[app]; if (!a) return;
+    const old = J(g, a.key, null), mark = kid.name + '|' + year, was = g('_tanda');
+    let p = old || a.make(kid.name, year, lang);
+    if (!old && a.langKey && !g(a.langKey)) s(a.langKey, lang);
+    if (old && was !== mark) { if (a.nm) p[a.nm] = kid.name; if (a.lv) a.lv(p, year); }
+    if (a.sign && (!old || was !== mark || !p[a.inner])) a.sign(p, kid.name, year);
+    if (!old || was !== mark || a.sign) s(a.key, JSON.stringify(p));
+    if (a.list) s(a.list, JSON.stringify([ID]));
+    if (a.users) s(a.users, JSON.stringify([{ id: ID, n: kid.name, f: form(year) }]));
+    if (a.cur) s(a.cur, a.json ? JSON.stringify(ID) : ID);
+    if (was !== mark) s('_tanda', mark);
+  }
+  /** Ringkasan satu app: { xp, t: { topik: [soalan, betul, terbaik%] } } */
+  function read(app, g) {
+    const a = SIMPAN[app], p = a && J(g, a.key, null); if (!p) return null;
+    let t = {}; try { t = a.top(p, (window.BM_TOPIK || {})[app] || {}); } catch (e) { /* profil rosak: anggap kosong */ }
+    return { xp: p.xp || 0, t };
+  }
+  window.BM_APPS = { SUBJEK, IKON, WARNA, SIMPAN, seed, read };
+})();

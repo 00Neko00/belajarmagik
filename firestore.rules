@@ -1,0 +1,380 @@
+rules_version = '2';
+// MateMagik — Firestore security rules (accounts, pilot, plans, classes)
+// Paste into Firebase console → Firestore Database → Rules → Publish.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function isAdmin() { return signedIn() && request.auth.token.email in ['amirul12mukminin@gmail.com']; }
+    function userOf(uid) { return get(/databases/$(db)/documents/users/$(uid)).data; }
+    function premiumOf(u) {
+      return u.get('pilot', false) == true
+        || u.get('tempUntil', 0) > request.time.toMillis()
+        || (u.get('plan', 'free') == 'premium' && (u.get('planUntil', null) == null || u.get('planUntil', 0) > request.time.toMillis()));
+    }
+    // which app(s) a class / family Premium covers must match the owner's own plan ('rendah' | 'menengah' | 'both')
+    function appsOk(u, a) {
+      return a in ['rendah', 'menengah', 'both'] && (u.get('pilot', false) == true
+        || (u.get('plan', 'free') == 'premium' && (a == u.get('planApps', 'both') || u.get('planApps', 'both') == 'both'))
+        || (u.get('tempUntil', 0) > request.time.toMillis() && (a == u.get('tempApps', 'both') || u.get('tempApps', 'both') == 'both'))
+        || (a == 'both' && u.get('plan', 'free') == 'premium' && u.get('tempUntil', 0) > request.time.toMillis()
+            && [u.get('planApps', 'both'), u.get('tempApps', 'both')].toSet() == ['rendah', 'menengah'].toSet()));
+    }
+    function isCoParent(pid) {
+      return signedIn() && exists(/databases/$(db)/documents/families/$(pid))
+        && me() in get(/databases/$(db)/documents/families/$(pid)).data.get('coparents', []);
+    }
+    // parent: 5 children + Ayah & Ibu player profiles (the app keeps children at 5)
+    function limitFor(role) { return role == 'parent' ? 7 : 1; }
+    function pilotPath() { return /databases/$(db)/documents/meta/pilot; }
+    // a new user may mark themselves "pilot" only while taking one free slot in the same transaction
+    // a role's own pilot counter / limit (missing = 30)
+    function pRole(d, role) { return d.get('roles', {}).get(role, {'n': 0, 'max': 30}); } // default 30 per role
+    function pilotClaimOk(role) {
+      return !exists(pilotPath())
+        ? getAfter(pilotPath()).data.count == 1
+        : (get(pilotPath()).data.get('open', true) == true
+           && get(pilotPath()).data.count < get(pilotPath()).data.get('max', 10)
+           && (get(pilotPath()).data.get('until', null) == null || get(pilotPath()).data.until > request.time.toMillis())
+           && pRole(get(pilotPath()).data, role).n < pRole(get(pilotPath()).data, role).max
+           && getAfter(pilotPath()).data.count == get(pilotPath()).data.count + 1
+           && pRole(getAfter(pilotPath()).data, role).n == pRole(get(pilotPath()).data, role).n + 1);
+    }
+
+    // ---------- live class games (Kuiz Langsung / Serigala Nombor) ----------
+    // Host = a Premium teacher (or admin). Players join with an anonymous login + nickname using the 6-digit PIN.
+    // Blackgate: any Premium account may host, also a student who is Premium through a teacher's class (viaClass)
+    // or a parent's family (viaFam), unless that teacher / parent blocked Blackgate or blocked this student from hosting.
+    match /live/{pin} {
+      function game() { return get(/databases/$(db)/documents/live/$(pin)).data; }
+      function bgCoverOk(c, owner) {
+        return me() in c.get('students', []) && c.get('premium', false) == true && c.get('noBlackgate', false) != true
+          && !(me() in c.get('noBgHost', [])) && premiumOf(userOf(owner));
+      }
+      function bgVia(d) {
+        return (d.get('viaClass', null) is string && exists(/databases/$(db)/documents/classes/$(d.viaClass))
+                && bgCoverOk(get(/databases/$(db)/documents/classes/$(d.viaClass)).data, d.viaClass))
+          || (d.get('viaFam', null) is string && exists(/databases/$(db)/documents/families/$(d.viaFam))
+                && bgCoverOk(get(/databases/$(db)/documents/families/$(d.viaFam)).data, d.viaFam));
+      }
+      function isHost() { return signedIn() && game().host == me(); }
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn() && pin.matches('^[0-9]{6}$') && request.resource.data.host == me()
+        && request.resource.data.kind in ['quiz', 'serigala', 'blackgate']
+        && (isAdmin() || (userOf(me()).role == 'teacher' && premiumOf(userOf(me())))
+            || (request.resource.data.kind == 'blackgate' && (premiumOf(userOf(me())) || bgVia(request.resource.data))));
+      allow update, delete: if signedIn() && resource.data.host == me();
+
+      match /players/{uid} {
+        allow read: if signedIn();
+        // demo players ("bot_…") may be added by the host for practice runs
+        allow create: if (isHost() && uid.matches('^bot_[a-z0-9]{4,12}$') && request.resource.data.score == 0) || signedIn() && me() == uid && game().state == 'lobby'
+          && request.resource.data.keys().hasOnly(['name', 'score', 'at', 'ok', 'streak', 'status'])
+          && request.resource.data.name is string && request.resource.data.name.size() >= 1 && request.resource.data.name.size() <= 16
+          && request.resource.data.score == 0;
+        // the host changes anything; a player may only say "I'm here" (hb) and "I'm ready" (ready) on their own entry
+        allow update: if isHost() || (signedIn() && me() == uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['hb', 'ready']));
+        allow delete: if isHost() || (signedIn() && me() == uid);
+      }
+      // one answer per player per question/phase; the time is the server's own clock
+      match /answers/{aid} {
+        allow create: if signedIn() && aid == me() + '_' + game().i
+          && request.resource.data.uid == me() && request.resource.data.i == game().i
+          && game().state in ['q', 'night', 'vote']
+          && request.resource.data.at == request.time
+          && request.resource.data.keys().hasOnly(['uid', 'i', 'c', 'target', 'at'])
+          && exists(/databases/$(db)/documents/live/$(pin)/players/$(me()));
+        allow read, delete: if isHost();
+      }
+      match /secret/{doc} { allow read, write: if isHost(); }
+      match /roles/{uid} {
+        allow read: if signedIn() && (me() == uid || isHost());
+        allow write: if isHost();
+      }
+    }
+
+    // ---------- 📲 Duel 2 Peranti: two logged-in players, each on their own device ----------
+    match /duels/{code} {
+      function duel() { return get(/databases/$(db)/documents/duels/$(code)).data; }
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn() && code.matches('^[A-Z0-9]{6}$')
+        && request.resource.data.host == me() && request.resource.data.guest == null
+        && request.resource.data.state == 'lobby' && request.resource.data.qs.size() <= 15;
+      allow update: if signedIn() && (
+          (resource.data.host == me() && request.resource.data.host == me() && request.resource.data.guest == resource.data.guest
+            && request.resource.data.qs.size() <= 15)
+          // the room owner removes the other player (frees the seat)
+          || (resource.data.host == me() && request.resource.data.host == me() && request.resource.data.guest == null
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['guest', 'guestName', 'state']))
+          // the second player takes the free seat (only the seat)
+          || (resource.data.guest == null && request.resource.data.guest == me() && resource.data.host != me()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['guest', 'guestName'])));
+      allow delete: if signedIn() && resource.data.host == me();
+      match /p/{uid} {
+        allow read: if signedIn() && (duel().host == me() || duel().guest == me());
+        allow create, update: if signedIn() && me() == uid && (duel().host == me() || duel().guest == me());
+        allow delete: if signedIn() && (me() == uid || duel().host == me());
+      }
+    }
+
+    // ---------- 🐾 Geng Haiwan Piksel: online race rooms (2–4 logged-in players, each on their own device) ----------
+    match /races/{code} {
+      function race() { return get(/databases/$(db)/documents/races/$(code)).data; }
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn() && code.matches('^[A-Z0-9]{6}$')
+        && request.resource.data.host == me() && request.resource.data.seats == [me()]
+        && request.resource.data.state == 'lobby';
+      allow update: if signedIn() && (
+          // the host runs the room (level, start, back to lobby, remove a player) and stays host
+          (resource.data.host == me() && request.resource.data.host == me() && request.resource.data.seats.size() <= 4)
+          // a player takes a free seat in the lobby (only their own seat)
+          || (resource.data.state == 'lobby' && !(me() in resource.data.seats)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['seats'])
+            && request.resource.data.seats.size() == resource.data.seats.size() + 1
+            && request.resource.data.seats.hasAll(resource.data.seats) && me() in request.resource.data.seats
+            && request.resource.data.seats.size() <= 4)
+          // a player leaves (only removes their own seat)
+          || (me() in resource.data.seats && resource.data.host != me()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['seats'])
+            && !(me() in request.resource.data.seats) && request.resource.data.seats.size() == resource.data.seats.size() - 1
+            && resource.data.seats.hasAll(request.resource.data.seats)));
+      allow delete: if signedIn() && resource.data.host == me();
+      match /p/{uid} {
+        allow read: if signedIn() && me() in race().seats;
+        allow create, update: if signedIn() && me() == uid && me() in race().seats;
+        allow delete: if signedIn() && (me() == uid || race().host == me());
+      }
+    }
+
+    match /meta/pilot {
+      allow get: if true;
+      allow create: if isAdmin() || (signedIn() && request.resource.data.count == 1 && request.resource.data.max == 10
+                        && getAfter(/databases/$(db)/documents/users/$(request.auth.uid)).data.pilot == true);
+      allow update: if isAdmin() || (signedIn()
+                        && request.resource.data.count == resource.data.count + 1
+                        && request.resource.data.max == resource.data.max
+                        && request.resource.data.open == resource.data.open
+                        && request.resource.data.get('until', null) == resource.data.get('until', null)
+                        && !exists(/databases/$(db)/documents/users/$(request.auth.uid))
+                        && getAfter(/databases/$(db)/documents/users/$(request.auth.uid)).data.pilot == true
+                        // only the new user's own role counter goes up by one; role limits stay the same
+                        && request.resource.data.get('roles', {}).diff(resource.data.get('roles', {})).affectedKeys()
+                             .hasOnly([getAfter(/databases/$(db)/documents/users/$(request.auth.uid)).data.role])
+                        && pRole(request.resource.data, getAfter(/databases/$(db)/documents/users/$(request.auth.uid)).data.role).max
+                             == pRole(resource.data, getAfter(/databases/$(db)/documents/users/$(request.auth.uid)).data.role).max);
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (me() == uid || isAdmin());
+      allow create: if isAdmin() || signedIn() && me() == uid
+        && request.resource.data.role in ['parent', 'student', 'teacher']
+        && request.resource.data.get('plan', 'free') == 'free'
+        && request.resource.data.get('planUntil', null) == null
+        && request.resource.data.get('tempUntil', null) == null
+        && request.resource.data.get('planApps', null) == null && request.resource.data.get('tempApps', null) == null
+        && request.resource.data.get('apps', []) is list
+        && request.resource.data.profiles.size() <= limitFor(request.resource.data.role)
+        && (request.resource.data.get('pilot', false) == false || pilotClaimOk(request.resource.data.role));
+      allow update: if isAdmin() || (signedIn() && me() == uid
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.profiles.size() <= limitFor(resource.data.role)
+        && request.resource.data.get('plan', 'free') == resource.data.get('plan', 'free')
+        && request.resource.data.get('planUntil', null) == resource.data.get('planUntil', null)
+        && request.resource.data.get('pilot', false) == resource.data.get('pilot', false)
+        && request.resource.data.get('planApps', null) == resource.data.get('planApps', null)
+        && ((request.resource.data.get('tempUntil', null) == resource.data.get('tempUntil', null)
+             && request.resource.data.get('tempApps', null) == resource.data.get('tempApps', null))
+            // 7-day temporary Premium, once, only together with a new payment receipt
+            || (resource.data.get('tempUntil', null) == null
+                && request.resource.data.tempUntil is int
+                && request.resource.data.tempUntil <= request.time.toMillis() + 8 * 86400000
+                && getAfter(/databases/$(db)/documents/upgrades/$(uid)).data.get('status', '') == 'menunggu'
+                && getAfter(/databases/$(db)/documents/upgrades/$(uid)).data.get('receipt', '') is string
+                && getAfter(/databases/$(db)/documents/upgrades/$(uid)).data.get('receipt', '').size() > 2000
+                && request.resource.data.get('tempApps', 'both') == getAfter(/databases/$(db)/documents/upgrades/$(uid)).data.get('apps', 'both'))));
+      allow delete: if signedIn() && (me() == uid || isAdmin());
+
+      // MateMagik Menengah (Form 1–5) saves its own student profiles here
+      match /menengah/{pid} {
+        allow read, write: if signedIn() && me() == uid;
+      }
+
+      match /profiles/{pid} {
+        allow read: if signedIn() && (me() == uid || isAdmin() || isCoParent(uid));
+        allow create, update: if signedIn() && me() == uid
+          && (!exists(/databases/$(db)/documents/users/$(uid))
+              || pid in getAfter(/databases/$(db)/documents/users/$(uid)).data.profiles);
+        allow delete: if signedIn() && (me() == uid || isAdmin());
+      }
+    }
+
+    // email → account lookup (so a teacher can add a student by email)
+    match /emails/{em} {
+      allow get: if signedIn() && (resource.data.uid == me() || isAdmin()
+                                   || (exists(/databases/$(db)/documents/users/$(request.auth.uid)) && userOf(me()).role in ['teacher', 'parent']));
+      allow create, update: if signedIn() && em == request.auth.token.email.lower() && request.resource.data.uid == me();
+      allow delete: if signedIn() && (resource.data.uid == me() || isAdmin());
+    }
+
+    // one class per teacher (document id = teacher's uid), max 30 students
+    match /classes/{tid} {
+      allow read: if signedIn() && (me() == tid || me() in resource.data.students || isAdmin());
+      allow create: if signedIn() && me() == tid && userOf(tid).role == 'teacher' && premiumOf(userOf(tid))
+        && request.resource.data.teacher == tid
+        && request.resource.data.students.size() <= 30
+        && request.resource.data.premium == true
+        && appsOk(userOf(tid), request.resource.data.get('papps', 'both'));
+      allow update: if isAdmin() || (signedIn() && me() == tid
+        && request.resource.data.teacher == tid
+        && request.resource.data.students.size() <= 30
+        && request.resource.data.premium == premiumOf(userOf(tid))
+        && (request.resource.data.premium == false || appsOk(userOf(tid), request.resource.data.get('papps', 'both')))
+        && (premiumOf(userOf(tid)) || request.resource.data.students.size() <= resource.data.students.size()));
+      allow delete: if signedIn() && (me() == tid || isAdmin());
+
+      match /members/{sid} {
+        allow read: if signedIn() && (me() == tid || me() == sid || isAdmin());
+        allow create, update: if signedIn() && me() == sid
+          && sid in get(/databases/$(db)/documents/classes/$(tid)).data.students;
+        allow delete: if signedIn() && (me() == tid || me() == sid || isAdmin());
+      }
+      // login ID + password of student accounts the teacher made (teacher only)
+      match /creds/{sid} {
+        allow read, write: if signedIn() && me() == tid;
+      }
+      match /requests/{sid} {
+        allow read: if signedIn() && (me() == tid || me() == sid || isAdmin());
+        allow create, update: if signedIn() && me() == sid && request.resource.data.uid == sid;
+        allow delete: if signedIn() && (me() == tid || me() == sid || isAdmin());
+      }
+    }
+
+    // ---------- families: a parent links a child's own Student account (child must accept) ----------
+    match /families/{pid} {
+      function myEmail() { return request.auth.token.email.lower(); }
+      function famOk(d) {
+        return d.parent == pid && d.students is list && d.invites is list
+          && d.students.size() + d.invites.size() + userOf(pid).get('profiles', []).size() <= 7
+          && (d.premium == false || isAdmin() || (premiumOf(userOf(pid)) && appsOk(userOf(pid), d.get('papps', 'both'))));
+      }
+      allow read: if signedIn() && (me() == pid || me() in resource.data.students || myEmail() in resource.data.invites
+                                   || me() in resource.data.get('coparents', []) || myEmail() in resource.data.get('coInvites', []) || isAdmin());
+      allow create: if signedIn() && me() == pid && userOf(pid).role == 'parent' && famOk(request.resource.data)
+        && request.resource.data.students.size() == 0;
+      // parent: may invite / cancel / remove, but can never add a child's account directly
+      allow update: if signedIn() && me() == pid && famOk(request.resource.data)
+          && request.resource.data.students.toSet().difference(resource.data.students.toSet()).size() == 0
+          && request.resource.data.get('coparents', []).toSet().difference(resource.data.get('coparents', []).toSet()).size() == 0
+          && request.resource.data.get('coInvites', []).size() <= 3
+        // other parent (ayah / ibu): accept or decline my invite, or leave
+        || signedIn() && me() != pid && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['coparents', 'coInvites'])
+          && ((myEmail() in resource.data.get('coInvites', [])
+               && request.resource.data.coInvites.toSet() == resource.data.coInvites.toSet().difference([myEmail()].toSet())
+               && (request.resource.data.get('coparents', []).toSet() == resource.data.get('coparents', []).toSet().union([me()].toSet())
+                   || request.resource.data.get('coparents', []).toSet() == resource.data.get('coparents', []).toSet()))
+            || (me() in resource.data.get('coparents', [])
+               && request.resource.data.coparents.toSet() == resource.data.coparents.toSet().difference([me()].toSet())
+               && request.resource.data.get('coInvites', []).toSet() == resource.data.get('coInvites', []).toSet()))
+        // child: accept (add only myself, remove my e-mail), decline (remove my e-mail) or leave (remove only myself)
+        || signedIn() && me() != pid && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['students', 'invites'])
+          && ((myEmail() in resource.data.invites
+               && request.resource.data.invites.toSet() == resource.data.invites.toSet().difference([myEmail()].toSet())
+               && (request.resource.data.students.toSet() == resource.data.students.toSet().union([me()].toSet())
+                   || request.resource.data.students.toSet() == resource.data.students.toSet()))
+            || (me() in resource.data.students
+               && request.resource.data.students.toSet() == resource.data.students.toSet().difference([me()].toSet())
+               && request.resource.data.invites.toSet() == resource.data.invites.toSet()))
+        || isAdmin();
+      allow delete: if signedIn() && (me() == pid || isAdmin());
+      match /members/{sid} {
+        allow read: if signedIn() && (me() == pid || me() == sid || isAdmin() || isCoParent(pid));
+        allow create, update: if signedIn() && me() == sid && sid in get(/databases/$(db)/documents/families/$(pid)).data.students;
+        allow delete: if signedIn() && (me() == pid || me() == sid || isAdmin());
+      }
+      // login ID + password of a child account the parent made (parent only, so they can tell the child again)
+      match /creds/{sid} {
+        allow read: if signedIn() && (me() == pid || isCoParent(pid));
+        allow write: if signedIn() && me() == pid;
+      }
+    }
+
+    // a pupil with a login ID who forgot the password asks for help (no login needed; only says "help for this ID").
+    // The parent / teacher who made the ID sees it in the app.
+    // pupil login IDs in use (no data inside) so anyone — also on the sign-up page — can see if an ID is free
+    match /ids/{id} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if signedIn() && request.auth.token.email == id + '@murid.matemagik.app' && request.resource.data.keys().hasOnly(['at']);
+      allow delete: if signedIn() && (request.auth.token.email == id + '@murid.matemagik.app' || isAdmin());
+    }
+    match /idHelp/{id} {
+      allow create, update: if id.matches('^[a-z0-9][a-z0-9._-]{3,19}$') && request.resource.data.keys().hasOnly(['at']) && request.resource.data.at is int;
+      allow get, delete: if signedIn();
+      allow list: if false;
+    }
+
+    // ---------- BelajarMagik (laman semua subjek) ----------
+    // progress of every subject app, one document per pupil per app; only the account itself
+    match /users/{uid}/belajar/{doc} {
+      allow read, write: if signedIn() && me() == uid;
+    }
+    // a teacher's class or a parent's family (document id = owner's uid). Pupils join with the code, the owner accepts.
+    match /bmGroups/{gid} {
+      function gOk(d) {
+        return d.owner == gid && d.keys().hasOnly(['owner', 'kind', 'name', 'by', 'code', 'at'])
+          && ((d.kind == 'kelas' && userOf(gid).role == 'teacher') || (d.kind == 'keluarga' && userOf(gid).role == 'parent'))
+          && d.name is string && d.name.size() <= 40 && d.by is string && d.by.size() <= 40 && d.code.matches('^[A-Z0-9]{6}$');
+      }
+      allow read, delete: if signedIn() && me() == gid;
+      allow create, update: if signedIn() && me() == gid && gOk(request.resource.data);
+      match /members/{mid} {
+        function mOk(d) {
+          return d.keys().hasOnly(['uid', 'cid', 'code', 'ok', 'name', 'y', 'apps', 'streak', 'at'])
+            && d.uid == me() && mid == d.uid + '_' + d.cid && d.name is string && d.name.size() <= 40 && d.apps is map;
+        }
+        allow read, delete: if signedIn() && (me() == gid || resource.data.uid == me());
+        // a pupil asks to join (needs the right code) and can never accept themselves
+        allow create: if signedIn() && mOk(request.resource.data) && request.resource.data.ok == false
+          && request.resource.data.code == get(/databases/$(db)/documents/bmGroups/$(gid)).data.code;
+        allow update: if signedIn() && ((resource.data.uid == me() && mOk(request.resource.data)
+            && request.resource.data.ok == resource.data.ok && request.resource.data.code == resource.data.code)
+          || (me() == gid && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ok'])));
+      }
+    }
+    match /bmCodes/{code} {
+      allow get: if signedIn();
+      allow create: if signedIn() && request.resource.data.gid == me() && code.matches('^[A-Z0-9]{6}$')
+        && request.resource.data.keys().hasOnly(['gid', 'kind', 'name', 'by'])
+        && getAfter(/databases/$(db)/documents/bmGroups/$(me())).data.code == code;
+      allow delete: if signedIn() && resource.data.gid == me();
+    }
+
+    match /{path=**}/profiles/{pid} { allow read: if isAdmin(); }
+    match /{path=**}/menengah/{pid} { allow read: if isAdmin(); }
+
+    match /classCodes/{code} {
+      allow get: if signedIn();
+      allow create, update: if signedIn() && request.resource.data.cls == me()
+        && exists(/databases/$(db)/documents/users/$(request.auth.uid)) && userOf(me()).role == 'teacher';
+      allow delete: if signedIn() && (resource.data.cls == me() || isAdmin());
+    }
+
+    // "please give me Premium" requests and tester feedback / bug reports
+    match /upgrades/{uid} {
+      // the payer can only send / resend a request; only the admin can approve or reject
+      allow create, update: if isAdmin() || (signedIn() && me() == uid
+        && request.resource.data.get('status', 'menunggu') == 'menunggu'
+        && request.resource.data.get('receipt', '').size() < 950000);
+      allow read, delete: if signedIn() && (me() == uid || isAdmin());
+      allow list: if isAdmin();
+    }
+    match /feedback/{id} {
+      allow create: if request.resource.data.keys().hasAll(['msg', 'at']) && request.resource.data.msg is string && request.resource.data.msg.size() < 4000;
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}

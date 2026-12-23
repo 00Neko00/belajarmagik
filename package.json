@@ -1,0 +1,10 @@
+{
+  "name": "belajarmagik",
+  "private": true,
+  "description": "Semua subjek, satu akaun",
+  "scripts": {
+    "emulator": "firebase emulators:start --only auth,firestore --project matemagic-45e80",
+    "web": "python3 -m http.server 8077 --bind 127.0.0.1"
+  },
+  "devDependencies": { "@firebase/rules-unit-testing": "^3.0.4", "firebase": "^10.12.2", "firebase-tools": "13.35.1", "playwright": "^1.50.0" }
+}
