@@ -47,9 +47,9 @@
   // ---------- bab ----------
   const vBab = (id) => { const c = ch(id), i = CH.indexOf(c), pv = CH[i - 1], nx = CH[i + 1], ex = EXP.filter((e) => e.ch === id);
     return `${head(`Bab ${c.no}: ${c.t.split('|')[0]}|Chapter ${c.no}: ${c.t.split('|')[1]}`, '', ['utama', `Tingkatan ${fm(id)}|Form ${fm(id)}`])}<div class="bab" style="--c:${c.c}"><nav class="toc" aria-label="${t('Subtopik|Subtopics')}">${c.subs.map((s) => `<button data-a="jump" data-v="${s.n}">${s.n} ${t(s.t)}</button>`).join('')}<button class="go" data-a="chq" data-v="${id}">${t('Latihan bab ini|Practise this chapter')}</button></nav>
-      <div>${c.subs.map((s) => `<article class="card note" id="s${s.n.replace('.', '-')}"><h2><i>${s.n}</i>${t(s.t)}</h2>${s.b().join('')}<button class="btn sm" data-a="subq" data-v="${id}/${s.n}">${t('Latihan 5 soalan|Practise 5 questions')}</button></article>`).join('')}
+      <div>${PELBAGAI.video(id)}${c.subs.map((s) => `<article class="card note" id="s${s.n.replace('.', '-')}"><h2><i>${s.n}</i>${t(s.t)}</h2>${s.b().join('')}<button class="btn sm" data-a="subq" data-v="${id}/${s.n}">${t('Latihan 5 soalan|Practise 5 questions')}</button></article>`).join('')}
       <article class="card note warn"><h2>${t('Kesilapan lazim|Common mistakes')}</h2><ul>${c.err.map((e) => `<li>${t(e)}</li>`).join('')}</ul></article>
-      ${ex.length ? `<article class="card note"><h2>${t('Eksperimen berkaitan|Related experiments')}</h2><ul>${ex.map((e) => `<li><a href="#eks-${e.id}">${t(e.t)}</a></li>`).join('')}</ul></article>` : ''}
+      ${PELBAGAI.nota(id)}${ex.length ? `<article class="card note"><h2>${t('Eksperimen berkaitan|Related experiments')}</h2><ul>${ex.map((e) => `<li><a href="#eks-${e.id}">${t(e.t)}</a></li>`).join('')}</ul></article>` : ''}
       <div class="row between">${pv ? `<a class="btn" href="#bab-${pv.id}">← ${t(pv.t)}</a>` : '<span></span>'}${nx ? `<a class="btn" href="#bab-${nx.id}">${t(nx.t)} →</a>` : ''}</div></div></div>`; };
 
   // ---------- latihan ----------

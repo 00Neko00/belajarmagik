@@ -120,6 +120,8 @@
 
   window.ANIMS = A;
   window.animHtml = (id) => { const a = A[id]; if (!a) return ''; return `<figure class="anim" data-anim="${id}"><figcaption class="an-t">${T(a.t)}</figcaption><canvas width="${W}" height="${H}" role="img" aria-label="${T(a.t)}"></canvas><div class="an-steps" role="group" aria-label="${T('Langkah|Steps')}">${a.steps.map((_, i) => `<button data-s="${i}" aria-label="${T('Langkah|Step')} ${i + 1}">${i + 1}</button>`).join('')}</div><p class="an-cap" aria-live="polite"></p><div class="an-ctl"><button class="btn sm primary" data-p></button><button class="btn sm" data-r>${T('Ulang|Replay')}</button><input type="range" min="0" max="1000" value="0" aria-label="${T('Bar masa|Timeline')}"></div><p class="fine">${T(a.scale)}</p></figure>`; };
+  /** satu bingkai animasi pada kanvas W × H: langkah s, kemajuan p (0..1) */
+  window.animBingkai = (cv, id, s, p) => { const a = A[id], c = cv.getContext('2d'); if (cv.width !== W * 2) { cv.width = W * 2; cv.height = H * 2; } FS = 17; c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, W, H); a.draw(c, s, p, a.steps.slice(0, s).reduce((x, y) => x + y[0], 0) + a.steps[s][0] * p); };
   let live = [];
   window.stopAnims = () => { live.forEach((x) => x.stop()); live = []; };
   window.mountAnims = (root) => root.querySelectorAll('.anim').forEach((el) => {
