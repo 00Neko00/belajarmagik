@@ -153,17 +153,20 @@
       <details class="card snd" open><summary>${L('Huruf pinyin yang bunyinya berbeza', 'Pinyin letters that sound different')}</summary><dl>${T.map(([a, m, e]) => `<div><dt>${a}</dt><dd>${L(m, e)}</dd></div>`).join('')}</dl><p class="fine">${L('Ini panduan kasar. Dengar dan tiru suara sebenar.', 'This is a rough guide. Listen and copy a real voice.')}</p></details>
       <details class="card snd"><summary>${L('Nada yang berubah semasa bercakap', 'Tones that change when you speak')}</summary><dl><div><dt>3 + 3</dt><dd>${L('Nada 3 pertama menjadi nada 2: 你好 nǐ hǎo disebut ní hǎo.', 'The first tone 3 becomes tone 2: 你好 nǐ hǎo is said ní hǎo.')}</dd></div><div><dt>不 bù</dt><dd>${L('Sebelum nada 4, disebut bú: 不是 disebut bú shì.', 'Before a tone 4, say bú: 不是 is said bú shì.')}</dd></div><div><dt>一 yī</dt><dd>${L('Sebelum nada 4, disebut yí. Sebelum nada 1, 2 dan 3, disebut yì. Semasa membilang, kekal yī.', 'Before a tone 4, say yí. Before tones 1, 2 and 3, say yì. When counting, keep yī.')}</dd></div></dl><p class="fine">${L('Aplikasi ini menulis nada asal seperti dalam kamus.', 'This app writes the original tones, as a dictionary does.')}</p></details>`;
   }
+  // perkataan dan ayat pelajaran ini untuk "Contoh lain" dan "Cuba sendiri" (js/asas.js)
+  const isi = (l) => [...wordsOf(l).map((w) => ({ k: 'kata', t: hz(w), s: P.SAYAS[w.z] || w.z, a: w.z, b: w.p, m: mean(w), p: w.pic })), ...l.sents.map((s) => ({ k: 'ayat', t: sent(s), s: s.plain, m: s.mean() }))];
   function viewLesson(id) {
+    const as = ASAS.unit({ id: 'zh-' + id, items: isi(byId[id]) });
     const l = byId[id], ws = wordsOf(l), u = S.p.units[id] || { best: 0 }, i = LS.indexOf(l), nx = LS[i + 1];
     return shell(`<div class="crumbs"><a href="#utama">‹ ${L('Semua pelajaran', 'All lessons')}</a></div>
       <section class="unit-head" style="--uc:${l.color}"><span class="uicon big">${l.icon}</span><div><h2>${L(l.ms, l.en)}</h2><p>${stars(u.best)} ${u.best ? u.best + '%' : ''}</p></div></section>
-      <div class="actions-row"><a class="btn primary" href="#l-${id}">✏️ ${L('Latihan', 'Practice')}</a><a class="btn" href="#t-${id}">⌨️ ${L('Taip pinyin', 'Type the pinyin')}</a><a class="btn" href="#w-${id}">🖌️ ${L('Tulis aksara', 'Write characters')}</a></div>${novoice()}
+      <div class="actions-row"><a class="btn primary" href="#l-${id}">✏️ ${L('Latihan', 'Practice')}</a><a class="btn" href="#t-${id}">⌨️ ${L('Taip pinyin', 'Type the pinyin')}</a><a class="btn" href="#w-${id}">🖌️ ${L('Tulis aksara', 'Write characters')}</a></div>${as.atas}
       ${id === 'nada' ? toneGuide() : ''}
       <h3 class="sec">${L('Perkataan', 'Words')}</h3><section class="vocab">${ws.map((w) => `<div class="vw"><button class="vwb" data-act="sayw" data-z="${w.z}"><span class="vp">${w.pic || '<span class="nopic" lang="zh-Hans">' + w.z[0] + '</span>'}</span>${hz(w, 'lg')}<b class="vm">${mean(w)}</b></button>${how(w.z)}</div>`).join('')}</section>
       <h3 class="sec">${L('Ayat', 'Sentences')}</h3><p class="fine">${L('Ketik mana-mana perkataan untuk melihat maksudnya.', 'Tap any word to see what it means.')}</p><section class="sents">${l.sents.slice(0, l.s.length).map((s) => `<div class="srow"><span class="says">${say(s.plain)}${slow(s.plain)}</span><div>${sent(s)}<p class="tr">${s.mean()}</p>${spokenHtml(clauses(s))}</div></div>`).join('')}</section>
       ${l.d ? `<h3 class="sec">${L('Perbualan', 'Conversation')}</h3><div class="dlg">${l.sents.slice(l.s.length).map((s, k) => `<div class="${l.d[k][0].toLowerCase()}">${sent(s)} ${say(s.plain)}<p class="tr">${s.mean()}</p></div>`).join('')}</div><div class="actions-row"><a class="btn primary" href="#c-${id}">🗣️ ${L('Lakonkan perbualan ini', 'Act out this conversation')}</a></div>` : ''}
       <div class="nbox tip"><div class="nbox-t">💡 ${L('Tahukah awak?', 'Did you know?')}</div><span>${L(l.tip.ms, l.tip.en)}</span></div>
-      <div class="actions-row between"><a class="btn primary big" href="#l-${id}">✏️ ${L('Jom berlatih', "Let's practise")}</a>${nx ? `<a class="btn big" href="#p-${nx.id}">${nx.icon} ${L(nx.ms, nx.en)} ›</a>` : ''}</div>`, 'utama');
+      ${as.cuba}<div class="actions-row between"><a class="btn primary big" href="#l-${id}">✏️ ${L('Jom berlatih', "Let's practise")}</a>${nx ? `<a class="btn big" href="#p-${nx.id}">${nx.icon} ${L(nx.ms, nx.en)} ›</a>` : ''}</div>`, 'utama');
   }
 
   // ---------- practice and tests ----------

@@ -2,14 +2,14 @@
    gens: [question maker, settings, weight]. Makers that start with "kbat" are HOTS questions. */
 (function () {
   const L = (a, b) => window.L(a, b);
-  const { say } = window.ENGINE, W = window.WORDS;
+  const { say } = window.ENGINE, W = window.WORDS, E = window.ANEKA; // E: examples that change (js/aneka.js)
   const box = (cls, title, html) => `<div class="nbox ${cls}"><div class="nbox-t">${title}</div>${html}</div>`;
   const tip = (ms, en) => box('tip', '💡 Tip', L(ms, en));
   const ingat = (ms, en) => box('ingat', L('📌 Ingat!', '📌 Remember!'), L(ms, en));
   // wrong → right
-  const salah = (rows) => box('salah', L('⚠️ Kesilapan lazim', '⚠️ Common mistakes'), `<ul>${rows.map(([x, v]) => `<li>❌ <s>${x}</s> &nbsp; ✅ <b>${v}</b></li>`).join('')}</ul>`);
-  const contoh = (rows) => box('contoh', L('✏️ Contoh', '✏️ Examples'), `<ul class="ex">${rows.map((s) => `<li>${say(s)} ${s}</li>`).join('')}</ul>`);
-  const cuba = (items) => box('cuba', L('🎯 Cuba sendiri', '🎯 Try it yourself'), `<ol>${items.map(([q, a]) => `<li>${q} <details><summary>${L('Jawapan', 'Answer')}</summary>${a}</details></li>`).join('')}</ol>`);
+  const salah = (rows) => box('salah', L('⚠️ Kesilapan lazim', '⚠️ Common mistakes'), `<ul>${E.silap(rows).map(([x, v]) => `<li>❌ <s>${x}</s> &nbsp; ✅ <b>${v}</b></li>`).join('')}</ul>`);
+  const contoh = (rows) => box('contoh', L('✏️ Contoh', '✏️ Examples'), `<ul class="ex">${E.ayat(rows).map((s) => `<li>${say(s)} ${s}</li>`).join('')}</ul>`);
+  const cuba = (items, n) => box('cuba', L('🎯 Cuba sendiri', '🎯 Try it yourself'), `<ol>${E.senarai('cuba', items, n).map(([q, a]) => `<li><div class="cs">${q}</div><details class="jwp"><summary><span class="tunjuk">👀 Show the answer</span><span class="sorok">🙈 Hide the answer</span></summary><div class="jw">${a}</div></details></li>`).join('')}</ol>${E.bawah()}`);
   const table = (head, rows) => `<div class="scroll"><table class="ntable"><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
   const h4 = (ms, en) => `<h4>${L(ms, en)}</h4>`;
   const p = (ms, en) => `<p>${L(ms, en)}</p>`;
@@ -115,5 +115,7 @@
     y.units.forEach((u) => { if (!u.gens.some((g) => g[0].startsWith('kbat'))) u.gens.push(['kbatFikir', { t: +t }, 0]); });
     y.units.push(U('kbat', ['Cabaran KBAT', 'HOTS Challenge'], '🧠', '#24304f', kbatNote, [['kbatFikir', { t: +t }, 3], ['kbatBaca', { t: +t }, 2]]));
   });
+  // every topic ends with a "Try it yourself" box, and its examples change on each visit
+  Object.entries(C).forEach(([t, y]) => y.units.forEach((u) => { const k = `${t}-${u.id}`, asal = u.notes; u.notes = () => { E.guna(k); const h = asal(), l = (E.data[k] || {}).cuba || []; return h.includes('nbox cuba') || l.length < 3 ? h : h + cuba([], 3); }; }));
   window.CURRICULUM = C;
 })();

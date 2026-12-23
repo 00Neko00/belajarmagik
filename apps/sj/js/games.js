@@ -7,15 +7,16 @@
   const sfx = (n, ...a) => window.SFX && SFX[n](...a);
 
   // ---------- fakta ----------
-  const cache = {};
+  const L = window.LANG ? window.LANG.L : (ms) => ms;
+  const cache = {}; if (window.LANG) window.LANG.onSet.push(() => Object.keys(cache).forEach((k) => delete cache[k]));
   function facts(t) { // semua pasangan petunjuk → jawapan bagi satu Tahun
     if (cache[t]) return cache[t];
     const out = [];
     SJ[t].forEach((u) => u.p.forEach((g) => {
       const all = uniq(g.i.map((x) => first(x[1])));
-      g.i.forEach(([clue, a, why]) => { const ans = first(a), same = a.toLowerCase().split('|'); const wrong = [...all, ...(g.x || [])].filter((x) => x !== ans && !same.includes(x.toLowerCase())); if (wrong.length >= 3) out.push({ q: g.q.replace('{c}', clue), clue, ans, wrong, why: why || `Topik: ${u.title}.`, unit: u.id, open: !g.o }); });
+      g.i.forEach(([clue, a, why]) => { const ans = first(a), same = a.toLowerCase().split('|'); const wrong = [...all, ...(g.x || [])].filter((x) => x !== ans && !same.includes(x.toLowerCase())); if (wrong.length >= 3) out.push({ q: g.q.replace('{c}', clue), clue, ans, wrong, why: why || `${L('Topik', 'Topic')}: ${u.title}.`, unit: u.id, open: !g.o }); });
     }));
-    SJ[t].forEach((u) => { const ys = uniq((u.tl || []).map((x) => x[0])); if (ys.length >= 4) u.tl.forEach(([y, e]) => out.push({ q: `Tahun berapakah <b>${e}</b>?`, clue: e, ans: y, wrong: ys.filter((v) => v !== y), why: `Topik: ${u.title}.`, unit: u.id, open: true })); });
+    SJ[t].forEach((u) => { const ys = uniq((u.tl || []).map((x) => x[0])); if (ys.length >= 4) u.tl.forEach(([y, e]) => out.push({ q: L(`Tahun berapakah <b>${e}</b>?`, `In which year? <b>${cap(e)}</b>`), clue: e, ans: y, wrong: ys.filter((v) => v !== y), why: `${L('Topik', 'Topic')}: ${u.title}.`, unit: u.id, open: true })); });
     return (cache[t] = out);
   }
   let bag = [], bagKey = '';

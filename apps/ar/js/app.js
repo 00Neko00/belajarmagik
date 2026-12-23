@@ -81,8 +81,12 @@
       <button class="lex" data-act="say" data-a="${l.w.ar}"><span class="pic">${l.w.pic}</span><span>${ar(l.w.ar)}${ru(l.w.ar)}<span class="tr hid"><b>${L(l.w.ms, l.w.en)}</b></span></span></button><p class="ltip">👄 ${li(l.tip)}${l.joins ? '' : ' ' + L('Tidak bersambung dengan huruf selepasnya.', 'Does not join the next letter.')} <a href="#bunyi-${l.i}">${L('Cara sebut', 'How to say it')} ›</a></p></div>`; }).join('')}</div>
       <h3 class="sec">✍️ ${L('Tulis dengan jari', 'Write with your finger')}</h3><div class="trace"><div class="lpick">${ls.map((l, i) => `<button data-act="trace" data-i="${i}" class="${i === traceI ? 'on' : ''}" aria-label="${li(l.r)}">${ar(l.c)}</button>`).join('')}</div><canvas id="pad" aria-label="${L('Ruang menulis', 'Writing area')}"></canvas><div class="actions-row"><button class="btn" data-act="clear">${L('Padam', 'Clear')}</button><button class="btn primary" data-act="checkpad">${L('Semak', 'Check')} ✔</button></div><div class="fine" id="padmsg" aria-live="polite">${L('Ikut bentuk huruf yang kelabu.', 'Trace over the grey letter.')}</div></div>`;
   }
+  // huruf, bunyi, perkataan dan ayat topik ini untuk "Contoh lain" dan "Cuba sendiri" (js/asas.js)
+  const isi = (u) => [...(u.letters ? LETTERS.slice(...u.letters).map((l) => ({ k: 'huruf', t: l.c, s: l.nameAr, r: li(l.r) })) : []),
+    ...(u.on && !u.letters ? [...u.on].flatMap((c) => (u.kind === 'long' ? ['َا', 'ِي', 'ُو'] : ['َ', 'ِ', 'ُ']).map((v) => ({ k: 'huruf', t: c + v, s: c + v, r: RUMI(c + v) }))) : []),
+    ...S.words(u).map((w) => ({ k: 'kata', t: w.ar, s: w.ar, r: RUMI(w.ar), m: L(w.ms, w.en), p: pic(w.pic) })), ...S.sents(u).map((x) => ({ k: 'ayat', t: x.ar, s: x.ar, r: RUMI(x.ar), m: L(x.ms, x.en) }))];
   function vUnit(id) {
-    const u = S.unit(id); if (!u) return vHome(); const p = prog(id), w = S.words(u);
+    const u = S.unit(id); if (!u) return vHome(); const as = ASAS.unit({ id: 'ar-' + id, items: isi(u), kadR: opt.rumi }); const p = prog(id), w = S.words(u);
     let body = '';
     if (u.letters) body = letters(u);
     else if (u.on) { const V = u.kind === 'long' ? [['َ', 'ا'], ['ِ', 'ي'], ['ُ', 'و']] : [['َ', ''], ['ِ', ''], ['ُ', '']]; body = `<h3 class="sec">${L('Ketik untuk dengar', 'Tap to listen')}</h3><div class="vgrid">${[...u.on].map((c) => V.map((v) => { const s = c + v[0] + v[1]; return `<button data-act="say" data-a="${s}">${ar(s)}<b>${RUMI(s)}</b></button>`; }).join('')).join('')}</div>`; }
@@ -91,7 +95,7 @@
     if (u.s && u.s.length) body += `<h3 class="sec">${L('Ayat', 'Sentences')}</h3><div class="slist">${S.sents(u).map(sline).join('')}</div>`;
     const go = `<a class="btn primary big" href="#latihan-${id}">✏️ ${L('Mula latihan', 'Start practice')}</a>`;
     return shell(`<div class="crumbs"><a href="#tahap-${u.stage}">‹ ${li(TITLE[u.stage])}</a></div><section class="unit-head" style="--uc:${u.color}">${icon(u, 'big')}<div><h2>${title(u)}</h2><p>${stars(p.best)} ${p.n ? L(`Terbaik ${p.best}%`, `Best ${p.best}%`) : ''}</p></div></section>
-      <div class="actions-row">${go}</div>${optbar()}${voiceNote()}<article class="notes">${u.notes.map((n) => `<p>${note(li(n))}</p>`).join('')}</article>${body}<div class="actions-row center">${go}</div>`, 'utama');
+      <div class="actions-row">${go}</div>${optbar()}${as.atas}<article class="notes">${u.notes.map((n) => `<p>${note(li(n))}</p>`).join('')}</article>${body}${as.cuba}<div class="actions-row center">${go}</div>`, 'utama');
   }
 
   // ---------- latihan ----------

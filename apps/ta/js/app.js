@@ -207,17 +207,20 @@
     const V = COURSE.VOWELS;
     return `<div class="sylls"><table><tr><th></th>${V.map((v) => `<th><span class="ta">${v[0]}</span><br>${v[1]}</th>`).join('')}</tr>${u.bases.map((b) => `<tr><th class="ta" style="font-size:24px">${b}்</th>${u.items.filter((i) => i.base === b).map((i) => `<td><button class="ta" data-say="${i.ta}">${i.ta}<small>${i.ro}</small></button></td>`).join('')}</tr>`).join('')}</table></div><p class="fine">↔ ${L('Leret ke sisi untuk melihat semua. Ketik huruf untuk mendengarnya.', 'Swipe sideways to see them all. Tap a letter to hear it.')}</p>`;
   }
+  // huruf, perkataan dan ayat topik ini untuk "Contoh lain" dan "Cuba sendiri" (js/asas.js)
+  const isi = (u) => [...u.items.flatMap((i) => { const x = { t: i.ta, s: i.ta, r: i.ro }; if (i.type === 'sent') return [{ ...x, k: 'ayat', m: tr(i) }]; if (i.type === 'word') return [{ ...x, k: 'kata', m: tr(i), p: window.PIC(i.pic) }]; return [{ ...x, k: 'huruf' }, ...(i.ex ? [{ k: 'kata', t: i.ex.ta, s: i.ex.ta, r: i.ex.ro, m: tr(i.ex), p: window.PIC(i.ex.pic) }] : [])]; }), ...(u.dialogs || []).flatMap((d) => d.lines.map((i) => ({ k: 'ayat', t: i.ta, s: i.ta, r: i.ro, m: tr(i) })))];
   function viewUnit(u) {
+    const as = ASAS.unit({ id: 'ta-' + u.id, items: isi(u), kadR: S.p.showRo });
     const words = u.items.filter((i) => i.type === 'word' || i.type === 'letter'), sents = u.dialogs ? [] : u.items.filter((i) => i.type === 'sent');
     return shell(`${head(u, 'unit')}
       <div class="opts"><button data-act="opt" data-k="showRo" class="${S.p.showRo ? 'on' : ''}" aria-pressed="${S.p.showRo}">${S.p.showRo ? '✓ ' : ''}${L('Sebutan rumi', 'Pronunciation')}</button><button data-act="opt" data-k="showTr" class="${S.p.showTr ? 'on' : ''}" aria-pressed="${S.p.showTr}">${S.p.showTr ? '✓ ' : ''}${L('Terjemahan', 'Translation')}</button></div>
-      ${u.notes.map(([m, e]) => `<div class="nbox tip">💡 ${L(m, e)}</div>`).join('')}
+      ${as.atas}${u.notes.map(([m, e]) => `<div class="nbox tip">💡 ${L(m, e)}</div>`).join('')}
       ${u.kind === 'syll' ? syllTable(u) : ''}
       ${words.length ? `<div class="words">${words.map(wordCard).join('')}</div>` : ''}
       ${sents.length ? `${words.length ? `<h3 class="sec">${L('Contoh', 'Examples')}</h3>` : ''}<div class="sents">${sents.map(sentRow).join('')}</div>` : ''}
       ${(u.dialogs || []).map((d) => `<h3 class="sec">${L(d.ms, d.en)}</h3><div class="dlg">${d.lines.map((l) => `<div class="${l.who.toLowerCase()}"><b>${l.who}</b> ${say(l.ta, 1)} ${how(l.ta)} <span class="ta">${l.ta}</span>${roLine(l.ro)}${S.p.showTr ? `<small>${tr(l)}</small>` : trLine(tr(l))}</div>`).join('')}</div>`).join('')}
       ${u.dialogs ? `<div class="actions-row center"><a class="btn big" href="#cakap">🗣️ ${L('Lakonkan perbualan', 'Act out the conversations')}</a></div>` : ''}
-      <div class="actions-row center"><a class="btn primary big" href="#latih-${u.id}">✏️ ${L('Mula latihan', 'Start practice')}</a></div>`);
+      ${as.cuba}<div class="actions-row center"><a class="btn primary big" href="#latih-${u.id}">✏️ ${L('Mula latihan', 'Start practice')}</a></div>`);
   }
   function viewCards(u) {
     if (!S.card || S.card.id !== u.id) S.card = { id: u.id, list: shuffle(u.items), i: 0, back: false };

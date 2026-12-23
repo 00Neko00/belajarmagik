@@ -92,6 +92,8 @@
       d.querySelector('[data-n]').onclick = () => { d.remove(); res(null); };
     });
   }
+  if (window.MOMO) MOMO.pasang({ murid: () => S.p, simpan: (p) => Store.put(p), betul: (ok) => beep(ok), raikan: () => confetti() });
+  if (window.ANEKA) ANEKA.pasang({ nota: (k) => { const [t, id] = k.split('-'); return math(unitOf(+t, id).notes()); } });
   function beep(ok) { if (window.SFX) ok ? SFX.correct() : SFX.wrong(); }
   function confetti() {
     const box = document.createElement('div'); box.className = 'confetti';
@@ -354,6 +356,8 @@
         <button class="btn" data-act="print-notes" data-t="${t}" data-id="${id}">🖨️ ${L('Cetak Nota', 'Print Notes')}</button>
         <button class="btn" data-act="print-ws" data-t="${t}" data-id="${id}">📄 ${L('Cetak Lembaran Kerja', 'Print Worksheet')}</button>
       </div>
+      ${window.MOMO ? MOMO.view(t, id) : ''}
+      ${window.ANEKA ? ANEKA.atas(`${t}-${id}`) : ''}
       <article class="notes">${math(u.notes())}</article>`, '#/');
   }
 
@@ -1029,7 +1033,7 @@ body{background:#fff}#print{display:block!important;max-width:210mm;margin:0 aut
   document.addEventListener('click', (e) => { // 🔊 buttons read the English aloud
     const b = e.target.closest('[data-say]'); if (!b) return;
     e.preventDefault(); e.stopPropagation();
-    if (!window.SAY || !SAY.ok || !SAY.speak(b.dataset.say, +b.dataset.rate || 0.85)) toast(L('🔇 Peranti ini tiada suara bahasa Inggeris.', '🔇 This device has no English voice.'));
+    SUARA.togol(b, b.dataset.say, { rate: +b.dataset.rate || undefined }); // no voice: suara.js shows how to get one
   }, true);
   document.addEventListener('click', async (e) => {
     const b = e.target.closest('[data-act]'); if (!b) return;
@@ -1043,7 +1047,7 @@ body{background:#fff}#print{display:block!important;max-width:210mm;margin:0 aut
     }
     if (a === 'next') { const s = S.session; s.i++; if (s.i >= s.qs.length) { recordPractice(); if (pct(s.correct, s.qs.length) >= 80) confetti(); } render(); }
     if (a === 'again') { const s = S.session; const subj = b.dataset.subj ? b.dataset.subj === '1' : s.subj; const href = practiceHref(s, subj); S.navFresh = true; if (location.hash === href) render(); else go(href); }
-    if (a === 'tpick') { const Tt = S.test; Tt.picks[Tt.i] = +b.dataset.i; if (Tt.i < Tt.n - 1) { setTimeout(() => { if (Tt.done) return; Tt.i++; render(); startTimer(); }, 220); } rerenderKeepScroll(); startTimer(); }
+    if (a === 'tpick') { const Tt = S.test; Tt.picks[Tt.i] = +b.dataset.i; if (Tt.i < Tt.n - 1) { const kini = Tt.i; setTimeout(() => { if (Tt.done || S.test !== Tt || Tt.i !== kini) return; Tt.i++; render(); startTimer(); }, 220); } rerenderKeepScroll(); startTimer(); }
     if (a === 'tnext') { saveSubj(); S.test.i = Math.min(S.test.n - 1, S.test.i + 1); render(); startTimer(); }
     if (a === 'tprev') { saveSubj(); S.test.i = Math.max(0, S.test.i - 1); render(); startTimer(); }
     if (a === 'goto') { saveSubj(); S.test.i = +b.dataset.i; render(); startTimer(); }

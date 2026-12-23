@@ -47,6 +47,54 @@
     ['penyu', '🐢', '🏛️', 4, 'Penyu Muzium', 'Saya sendiri sudah macam sumber primer.', 'bubble'],
     ['kenyalang', '🦤', '🏅', 4, 'Burung Kenyalang Emas', 'Terbang khas dari Bumi Kenyalang.', 'fanfare'],
   ];
+  // [nama, gurauan] dalam bahasa Inggeris
+  const EN = {
+    kucing: ["Royal Cat", "We want fish. That is a royal order!"],
+    ayam: ["Early Chicken", "Cock-a-doodle! Wake up, history is waiting!"],
+    katak: ["Sultan Frog", "Daulat Tuanku! Ribbit!"],
+    kambing: ["Manuscript Goat", "I read first, then I eat. Wait, what?"],
+    monyet: ["Barter Monkey", "Swap a banana for some salt?"],
+    siput: ["Gua Cha Snail", "My house is now an artefact."],
+    itik: ["Sailing Duck", "Follow the monsoon wind to Melaka."],
+    lembu: ["Neolithic Cow", "Farming fills you up better than hunting. Moo!"],
+    anjing: ["Archaeology Dog", "This bone is 10,000 years old!"],
+    ketam: ["Merchant Crab", "I walk sideways, but my profit is straight!"],
+    gajah: ["Date-keeping Elephant", "An elephant never forgets 31 August 1957."],
+    panda: ["Ming Envoy Panda", "I bring gifts from China for the Sultan."],
+    penguin: ["Ice Age Penguin", "Pleistocene? My favourite weather!"],
+    burunghantu: ["KBAT Owl", "Why? How? Hoo!"],
+    musang: ["Detective Fox", "Where is the evidence?"],
+    beruang: ["Niah Cave Bear", "This cave has been cosy for ages."],
+    koala: ["Century Koala", "Wake me up in 100 years."],
+    singa: ["Temasik Lion", "My name is in Singapore!"],
+    zirafah: ["Fort Guard Giraffe", "I can see the Portuguese ships from here!"],
+    kudabelang: ["Fourteen-stripe Zebra", "Count my stripes. Are there 14?"],
+    badakair: ["Bendahara Hippo", "Calm, wise and heavy."],
+    unta: ["Caravan Camel", "A long way to trade, but always honest."],
+    kanggaru: ["Timeline Kangaroo", "I jump from 1511 straight to 1641!"],
+    arnab: ["Note-taking Rabbit", "Write notes now, remember forever."],
+    tupai: ["Pottery Squirrel", "I store food the Neolithic way."],
+    landak: ["Laksamana Hedgehog", "My weapons are always ready."],
+    kelawar: ["Old Cave Bat", "I am Perak Man’s neighbour."],
+    sotong: ["Scribe Octopus", "My own ink, for writing Jawi fast."],
+    jerung: ["Shark of the Strait", "Trading ships go by, and I keep watch!"],
+    paus: ["Pentas Sunda Whale", "It used to be land. Now it is my place!"],
+    lumbalumba: ["Guide Dolphin", "Follow me to the entrepot port."],
+    flamingo: ["Ngajat Flamingo", "I can dance on one leg."],
+    merak: ["Palace Peacock", "My formal wear is ready every day."],
+    kakaktua: ["Oral Source Parrot", "I heard it myself! I heard it myself!"],
+    lebah: ["Federation Bee", "United we make more honey!"],
+    kumbang: ["Rukun Negara Ladybird", "Five spots, five principles."],
+    ramarama: ["Bunga Raya Butterfly", "Five petals, and I visit them all."],
+    buaya: ["Perak River Crocodile", "I saw everything at Pasir Salak."],
+    ikan: ["Bertam Fish", "How did Melaka get its name? Under a tree!"],
+    kancil: ["White Mousedeer of Melaka", "I kicked a dog and a kingdom began!"],
+    harimau: ["Jata Negara Tiger", "My job is to hold the shield. Be brave!"],
+    orangutan: ["Archive Keeper Orangutan", "Shhh. The old documents are sleeping."],
+    penyu: ["Museum Turtle", "I am almost a primary source myself."],
+    kenyalang: ["Golden Hornbill", "A special flight from the Land of the Hornbills."],
+  };
+  const txt = (s, i) => (window.LANG && window.LANG.en ? EN[s.id][i] : i ? s.joke : s.name);
   const RARITY = { 1: ['Biasa', 'Biasa', '#8bc34a'], 2: ['Jarang', 'Jarang', '#4c9aff'], 3: ['Epik', 'Epik', '#a259ff'], 4: ['Legenda', 'Legenda', '#ffb300'] };
   const list = RAW.map(([id, a, x, r, name, joke, snd]) => ({ id, a, x, r, name, joke, snd }));
   const byId = Object.fromEntries(list.map((s) => [s.id, s]));
@@ -64,7 +112,7 @@
     return `<div class="stk ${big ? 'big' : ''} r${s.r}" data-act="stksnd" data-id="${s.id}" role="button" title="🔊" style="--rc:${col};--tilt:${tilt(s.id)}deg">
       ${count > 1 ? `<span class="stk-c">×${count}</span>` : ''}
       <div class="stk-art"><span class="stk-a">${s.a}</span><span class="stk-x">${s.x}</span></div>
-      <div class="stk-n">${s.name}</div><div class="stk-j">“${s.joke}”</div><div class="stk-r">${'★'.repeat(s.r)} ${rn}</div></div>`;
+      <div class="stk-n">${txt(s, 0)}</div><div class="stk-j">“${txt(s, 1)}”</div><div class="stk-r">${'★'.repeat(s.r)} ${rn}</div></div>`;
   }
   const sound = (id) => { const s = byId[id]; if (s && window.SFX) SFX.animal(s.snd); };
   window.STICKERS = { list, byId, pick, html, RARITY, sound };

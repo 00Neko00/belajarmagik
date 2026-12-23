@@ -1,0 +1,116 @@
+/* Lukisan bergerak untuk animasi geografi (dilukis sendiri). Setiap fungsi menerima (k, p): k = langkah, p = 0..1 dalam langkah itu.
+   Gambar akhir (langkah terakhir) dipakai juga sebagai rajah nota: js/visuals.js. Saiz lukisan 400 x 300. */
+window.ANIM_KHAS = ({ part, lerp, label, emoji, plate }) => {
+  const R = (x, y, w, h, f, x2 = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${x2}/>`, P = (d, f, s = 'none', w = 2, x2 = '') => `<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" ${x2}/>`;
+  const G = (o, h, t = '') => (o > 0.01 ? `<g opacity="${o.toFixed(2)}" ${t ? `transform="${t}"` : ''}>${h}</g>` : '');
+  const Q = (k, p) => (n, a = 0.05, b = 0.7) => (k > n ? 1 : k === n ? part(p, a, b) : 0);
+  // anak panah dari (x,y) ke (a,b), dilukis sebanyak q
+  const panah = (x, y, a, b, c = '#d9372c', q = 1, w = 4) => { if (q <= 0.02) return ''; const X = lerp(x, a, q), Y = lerp(y, b, q), t = (Math.atan2(b - y, a - x) * 180) / Math.PI; return `<path d="M${x} ${y}L${X.toFixed(1)} ${Y.toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/><path d="M9 0L-5 -7V7Z" fill="${c}" transform="translate(${X.toFixed(1)} ${Y.toFixed(1)}) rotate(${t.toFixed(1)})"/>`; };
+  const awan = (x, y, s = 1, f = '#fff') => `<g transform="translate(${x} ${y}) scale(${s})" fill="${f}" stroke="#8fa3bd" stroke-width="1.5"><path d="M-34 14a15 15 0 0 1 2-30 22 22 0 0 1 41-7 18 18 0 0 1 24 18 10 10 0 0 1-3 19Z"/></g>`;
+  const hujan = (x, y, w, h, n = 7) => Array.from({ length: n }, (_, i) => `<path d="M${x + (i * w) / n} ${y + (i % 2) * 8}l-5 ${h}" stroke="#2f7fe0" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="9 7"/>`).join('');
+  const suria = (x, y, r = 24) => `${Array.from({ length: 10 }, (_, i) => { const a = (i * Math.PI) / 5; return `<path d="M${x + (r + 4) * Math.cos(a)} ${y + (r + 4) * Math.sin(a)}L${x + (r + 11) * Math.cos(a)} ${y + (r + 11) * Math.sin(a)}" stroke="#f5a300" stroke-width="3" stroke-linecap="round"/>`; }).join('')}<circle cx="${x}" cy="${y}" r="${r}" fill="#ffc93c"/>`;
+  const L = (x, y, s, z = 12, f = '#24304f', o = {}) => label(x, y, s, z, { f, ...o });
+
+  const K = {
+    orbit(k, p) {
+      const AN = [90, 180, 270, 360], cx = 200, cy = 150, pos = (d) => { const a = (d * Math.PI) / 180; return [cx + 145 * Math.cos(a), cy - 88 * Math.sin(a)]; };
+      const bumi = ([x, y], r = 17) => { const t = (Math.atan2(y - cy, x - cx) * 180) / Math.PI; return `<circle cx="${x}" cy="${y}" r="${r}" fill="#4c9aff"/><path d="M0 ${-r}A${r} ${r} 0 0 1 0 ${r}Z" fill="#1d2550" opacity=".7" transform="translate(${x} ${y}) rotate(${t})"/><g transform="translate(${x} ${y}) rotate(23.5)"><path d="M0 ${-r - 9}V${r + 9}" stroke="#d9372c" stroke-width="2.5"/><path d="M${-r} 0H${r}" stroke="#fff" stroke-width="1.8"/></g>`; };
+      const T = [['21 Mac', 'Khatulistiwa', 0, -34, 'middle'], ['21 Jun', 'Garisan Sartan', 0, 42, 'middle'], ['23 Sep', 'Khatulistiwa', 0, 38, 'middle'], ['22 Dis', 'Garisan Jadi', 0, 42, 'middle']];
+      let o = R(0, 0, 400, 300, '#eef3ff') + `<ellipse cx="${cx}" cy="${cy}" rx="145" ry="88" fill="none" stroke="#9fb2d8" stroke-width="2" stroke-dasharray="6 5"/>` + suria(cx, cy, 24);
+      const n = Math.min(k, 4), now = n < 4 ? lerp(n ? AN[n - 1] : 90, AN[n], n ? part(p, 0, 0.7) : 1) : 0;
+      T.forEach(([a, b, dx, dy], i) => { if (i < n || (i === n && (!n || p > 0.7))) { const q = pos(AN[i]); o += G(i === n ? 1 : n === 4 ? 1 : 0.55, bumi(q) + L(q[0] + dx, q[1] + dy, a, 13, '#c22a1c') + L(q[0] + dx, q[1] + dy + 13, b, 10.5)); } });
+      if (n < 4) o += bumi(pos(now));
+      return o + (k === 4 ? '' : '') + L(200, 205, '365¼ hari', 13, '#5b6685');
+    },
+    putaran(k, p) {
+      const a0 = [0.45, 0.45, 1.57, 2.7, 0.45], a = k === 0 ? lerp(0.2, 2.9, part(p, 0.1, 1)) : k === 4 ? lerp(0.2, 2.9, part(p, 0.1, 1)) : lerp(a0[k - 1] === 0.45 && k === 1 ? 2.9 : a0[k - 1], a0[k], part(p, 0, 0.6)), r = 82, x = 220 - r * Math.cos(a);
+      return R(0, 0, 400, 300, '#1d2550') + suria(38, 150, 26) + [100, 150, 200].map((y) => panah(78, y, 118, y, '#ffd257', 1, 3)).join('') + `<circle cx="220" cy="150" r="${r}" fill="#4c9aff"/><path d="M220 ${150 - r}A${r} ${r} 0 0 1 220 ${150 + r}Z" fill="#0d1436" opacity=".75"/><path d="M${220 - r} 150H${220 + r}" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M220 50V60M220 240V252" stroke="#d9372c" stroke-width="4"/>` + `<circle cx="${x.toFixed(1)}" cy="146" r="7" fill="#d9372c" stroke="#fff" stroke-width="2"/>` + panah(170, 268, 270, 268, '#9fe0b8', 1, 4) + L(220, 290, 'Barat ke timur', 12, '#24304f') + [[1, 170, 120, 'Siang'], [2, 220, 40, 'Matahari terbenam'], [3, 262, 120, 'Malam']].filter((v) => v[0] === k || k === 4).map(([, X, Y, t]) => plate(X, Y, t, 12)).join('') + (k === 4 ? plate(348, 150, '24 jam', 14, 1, '#c22a1c') : '');
+    },
+    hujan(k, p) {
+      const q = Q(k, p), end = k > 4;
+      return R(0, 0, 400, 300, '#d9efff') + P('M0 245Q120 232 220 240T400 238V300H0Z', '#8ccf7c') + suria(52, 48) + G(q(0), [90, 130, 170].map((x, i) => panah(70 + i * 12, 78 - i * 6, x + 40, 226, '#f5a300', q(0), 2.5)).join('') + L(96, 262, 'Permukaan panas', 12, '#8a4b00'))
+        + G(q(1) * (k < 4 ? 1 : 0), [215, 245, 275].map((x) => panah(x, 230, x, 150, '#d9372c', q(1), 4)).join('') + L(245, 262, 'Udara lembap naik', 12, '#c22a1c')) + G(q(2) * (k >= 4 ? 0 : 1), L(330, 150, 'Udara menyejuk', 12, '#1f5fae')) + G(q(3), awan(250, 92, 1.7, k > 3 ? '#9fb0c6' : '#fff') + L(330, 46, 'Awan terbentuk', 12)) + G(q(4), hujan(205, 124, 90, 90, 8) + L(345, 200, 'Hujan', 14, '#1f5fae'));
+    },
+    rumahhijau(k, p) {
+      const q = Q(k, p);
+      return R(0, 0, 400, 300, '#cfe6ff') + P('M0 90Q200 40 400 90V128Q200 78 0 128Z', k > 3 ? '#f6b26b' : '#bfe3c9', 'none', 0, `opacity="${k >= 3 ? 0.9 : 0.55}"`) + P('M0 262Q200 212 400 262V300H0Z', k >= 1 ? '#8fbf5f' : '#9bd77a') + suria(48, 40, 22) + emoji(200, 246, '🏙️', 30)
+        + panah(74, 62, 150, 226, '#f5a300', q(0), 5) + G(q(0), L(76, 158, 'Cahaya matahari', 12, '#8a4b00')) + panah(232, 226, 262, 30, '#d9372c', q(2), 4) + G(q(2), L(318, 44, 'Sebahagian haba keluar', 12, '#c22a1c')) + G(q(3), panah(272, 226, 298, 118, '#d9372c', q(3), 4) + panah(304, 118, 332, 222, '#d9372c', k > 3 ? 1 : part(p, 0.4, 0.95), 4) + L(200, 88, 'Gas rumah hijau', 12.5, '#17603c') + L(318, 176, 'Haba terperangkap', 12, '#c22a1c')) + G(q(1), L(200, 288, k > 3 ? 'Bumi semakin panas' : 'Bumi menjadi panas', 13));
+    },
+    kontur(k, p) {
+      const q = Q(k, p), X = (f, s) => (s ? 345 - 185 * f : 95 + 65 * f), lv = [0, 0.27, 0.54, 0.81], C = ['#e6cf9c', '#d8b173', '#c98b4e', '#a4632b'];
+      let o = R(0, 0, 400, 300, '#fff8ea');
+      if (k === 0) return o + P('M95 268L160 150L345 268Z', '#c98b4e', '#7a4418') + L(160, 136, 'Bukit dari sisi', 14) + G(part(p, 0.4, 0.8), L(100, 200, 'Curam', 13, '#c22a1c') + L(296, 214, 'Landai', 13, '#1f5fae'));
+      lv.forEach((f, i) => { const g = q(1, i * 0.12, i * 0.12 + 0.35), y = 268 - 118 * f; o += P(`M${X(f)} ${y}L${X(Math.min(1, f + 0.27))} ${268 - 118 * Math.min(1, f + 0.27)}L${X(Math.min(1, f + 0.27), 1)} ${268 - 118 * Math.min(1, f + 0.27)}L${X(f, 1)} ${y}Z`, C[i], '#7a4418', 1) + G(g, `<path d="M60 ${y}H360" stroke="#24304f" stroke-width="1.2" stroke-dasharray="4 4"/>` + L(38, y + 4, `${i * 20} m`, 11)); });
+      if (k > 1) lv.forEach((f, i) => { const g = q(2, i * 0.12, i * 0.12 + 0.35), a = X(f), b = X(f, 1), y = 268 - 118 * f; o += G(g, `<path d="M${a} ${y}V72M${b} ${y}V72" stroke="#d9372c" stroke-width=".9" stroke-dasharray="3 3"/><ellipse cx="${(a + b) / 2}" cy="72" rx="${(b - a) / 2}" ry="${54 - i * 14}" fill="${C[i]}" fill-opacity=".45" stroke="#a4632b" stroke-width="2"/>`); });
+      return o + G(q(3), L(60, 40, 'Rapat = curam', 12, '#c22a1c') + L(334, 26, 'Jarang = landai', 12, '#1f5fae')) + (k > 1 ? L(200, 290, 'Atas: peta kontur. Bawah: keratan rentas.', 11.5, '#5b6685') : '');
+    },
+    grid(k, p) {
+      const q = Q(k, p), x0 = 92, y0 = 24, s = 72, px = x0 + 1.5 * s, py = y0 + 1.3 * s;
+      let o = R(0, 0, 400, 300, '#fff8ea') + R(x0, y0, s * 3, s * 3, '#eaf6da') + G(q(0) * (k > 0 ? 0.7 : 1), R(x0 + s, y0 + s, s, s, '#ffd98a'));
+      for (let i = 0; i < 4; i++) o += `<path d="M${x0 + i * s} ${y0}V${y0 + 3 * s}M${x0} ${y0 + i * s}H${x0 + 3 * s}" stroke="#4c9aff" stroke-width="1.5"/>` + L(x0 + i * s, y0 + 3 * s + 17, 22 + i, 13, k >= 1 && i === 1 ? '#c22a1c' : '#24304f') + L(x0 - 16, y0 + 3 * s - i * s + 5, 44 + i, 13, k >= 2 && i === 1 ? '#1f5fae' : '#24304f');
+      o += G(q(1), Array.from({ length: 9 }, (_, i) => `<path d="M${x0 + s + ((i + 1) * s) / 10} ${y0 + 2 * s}v${i === 4 ? -14 : -7}" stroke="#c22a1c" stroke-width="1.5"/>`).join('') + `<path d="M${px} ${y0 + 2 * s}V${py}" stroke="#c22a1c" stroke-width="2" stroke-dasharray="4 3"/>` + L(355, 92, 'Timuran', 12) + L(355, 112, '23 dan 5', 15, '#c22a1c'))
+        + G(q(2), Array.from({ length: 9 }, (_, i) => `<path d="M${x0 + s} ${y0 + 2 * s - ((i + 1) * s) / 10}h${i === 6 ? 14 : 7}" stroke="#1f5fae" stroke-width="1.5"/>`).join('') + `<path d="M${x0 + s} ${py}H${px}" stroke="#1f5fae" stroke-width="2" stroke-dasharray="4 3"/>` + L(355, 142, 'Utaraan', 12) + L(355, 162, '45 dan 7', 15, '#1f5fae'));
+      return o + `<circle cx="${px}" cy="${py}" r="7" fill="#d9372c" stroke="#fff" stroke-width="2"/>` + G(q(3), plate(355, 200, '235457', 17, 1, '#c22a1c')) + L(200, 288, 'Timuran dahulu, kemudian utaraan', 12.5, '#5b6685');
+    },
+    ladam(k, p) {
+      const g = [0.05, 0.35, 0.7, 0.7, 0.7], q = k === 0 ? 0.05 : lerp(g[k - 1], g[k], part(p, 0, 0.7)), n = (a, b) => a + b * q, sg = (d, c = '#4aa3df', w = 24) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="butt"/>`;
+      const y1 = lerp(150, 60, Math.min(1, q / 0.7)), liku = `M-10 230C70 230 ${n(160, 30)} 240 ${n(155, 32)} 190C${n(150, 0)} 150 ${n(150, -65)} ${y1} 200 ${y1}C${n(250, 65)} ${y1} ${n(250, 0)} 150 ${n(245, -32)} 190C${n(240, -30)} 240 330 230 410 230`;
+      let o = R(0, 0, 400, 300, '#bfe3a0');
+      if (k < 4) o += sg(liku, '#a98a58', 30) + sg(liku);
+      if (k >= 3) { const c = k > 3 ? 1 : part(p, 0.1, 0.7); o += k > 3 ? sg('M182 176C150 140 97 60 200 60C303 60 250 140 218 176', '#a98a58', 30) + sg('M182 176C150 140 97 60 200 60C303 60 250 140 218 176') : ''; o += G(c, sg('M120 231C160 236 240 236 280 231', '#a98a58', 30) + sg('M112 231C160 236 240 236 288 231')); if (k > 3) o += sg('M-10 230C120 236 280 236 410 230', '#a98a58', 30) + sg('M-10 230C120 236 280 236 410 230') + G(part(p, 0, 0.5), P('M160 204Q200 186 240 204Q240 218 200 216Q160 218 160 204Z', '#d9b56c') + `<ellipse cx="184" cy="180" rx="20" ry="13" fill="#d9b56c"/><ellipse cx="216" cy="180" rx="20" ry="13" fill="#d9b56c"/>`); }
+      const t = ['Likuan kecil', 'Tebing luar dihakis', 'Genting menjadi sempit', 'Banjir memintas genting', 'Tasik ladam'][k];
+      return o + (k === 1 ? panah(108, 120, 84, 104, '#d9372c', part(p, 0.4, 1)) + panah(292, 120, 316, 104, '#d9372c', part(p, 0.4, 1)) : '') + (k === 2 ? panah(120, 196, 160, 196, '#d9372c', part(p, 0.4, 1)) + panah(280, 196, 240, 196, '#d9372c', part(p, 0.4, 1)) : '') + panah(20, 262, 76, 262, '#1f5fae') + L(118, 267, 'Aliran', 11.5, '#1f5fae') + (k > 3 ? L(200, 126, 'Tasik ladam', 14) + L(292, 210, 'Mendapan', 11.5, '#7a4418') : '') + plate(200, 26, t, 14, 1, '#24304f');
+    },
+    plat(k, p) {
+      const m = part(p, 0.1, 0.9), M = R(0, 0, 400, 300, '#dff1ff') + R(0, 190, 400, 110, '#f29b63');
+      const kerak = (x, y, w, h, f, t) => R(x, y, w, h, f, 'stroke="#5b4a3a" stroke-width="1.5"') + (t ? L(x + w / 2, y + h / 2 + 4, t, 12) : '');
+      if (k === 0) return M + kerak(0, 160, 198, 32, '#c9a26b', 'Plat A') + kerak(202, 160, 198, 32, '#b98f58', 'Plat B') + G(part(p, 0.2, 0.7), P('M190 280C190 215 170 212 90 214', 'none', '#c22a1c', 5) + panah(98, 214, 84, 216, '#c22a1c') + P('M210 280C210 215 230 212 310 214', 'none', '#c22a1c', 5) + panah(302, 214, 316, 216, '#c22a1c') + L(200, 246, 'Arus perolakan', 13)) + L(200, 80, 'Bahan panas naik lalu menggerakkan plat', 13);
+      if (k === 1) { const h = 62 * m; return M + kerak(0, 160, 160, 34, '#c9a26b', 'Benua') + kerak(240, 160, 160, 34, '#b98f58', 'Benua') + P(`M150 194V160Q165 ${160 - h * 0.7} 176 ${160 - h * 0.45}Q190 ${160 - h * 1.5} 202 ${160 - h * 0.7}Q218 ${160 - h * 1.2} 230 ${160 - h * 0.4}Q240 ${160 - h * 0.6} 250 160V194Z`, '#a87f4b', '#5b4a3a', 1.5) + panah(20, 140, 100, 140, '#c22a1c', m) + panah(380, 140, 300, 140, '#c22a1c', m) + plate(200, 40, 'Pertembungan: gunung lipat', 14); }
+      if (k === 2) return M + R(0, 146, 170, 26, '#7cc4ec') + P(`M0 172H150L${lerp(150, 262, m)} ${lerp(172, 268, m)}L${lerp(150, 240, m)} ${lerp(190, 284, m)}L140 192H0Z`, '#6f7f8f', '#3c4650') + P('M160 194V160H232L262 104L276 104L306 160H400V194Z', '#c9a26b', '#5b4a3a') + L(70, 187, 'Plat lautan', 11.5) + L(350, 182, 'Plat benua', 11.5) + G(part(p, 0.5, 0.9), P('M258 262Q276 200 268 112', 'none', '#e5361f', 6) + emoji(269, 84, '🌋', 0.1) + P('M258 100Q269 70 252 52M272 100Q276 66 292 54', 'none', '#e5361f', 4)) + panah(20, 128, 96, 128, '#c22a1c', m) + L(155, 138, 'Jurang', 11.5) + plate(200, 26, 'Plat lautan terjunam', 14);
+      if (k === 3) { const d = 26 * m; return M + R(0, 110, 400, 60, '#7cc4ec') + kerak(-20 - d, 168, 200, 26, '#6f7f8f') + kerak(220 + d, 168, 200, 26, '#6f7f8f') + P(`M${178 - d} 194L${190 - d / 2} 150L200 146L${210 + d / 2} 150L${222 + d} 194Z`, '#e5611f', '#7a2a10') + panah(130, 140, 50, 140, '#c22a1c', m) + panah(270, 140, 350, 140, '#c22a1c', m) + panah(200, 270, 200, 205, '#c22a1c', m) + L(200, 132, 'Permatang tengah lautan', 12) + L(246, 250, 'Magma', 12) + plate(200, 40, 'Pencapahan: kerak baharu', 14); }
+      const d = 30 * m; return R(0, 0, 400, 300, '#bfe3a0') + R(0, 60, 200, 240, '#cfe3a8') + R(200, 60, 200, 240, '#b5cf8a') + `<path d="M200 60V300" stroke="#5b4a3a" stroke-width="4" stroke-dasharray="10 5"/>` + R(0, 172 - d, 200, 18, '#8d98ad') + R(200, 172 + d, 200, 18, '#8d98ad') + panah(100, 240, 100, 130, '#c22a1c', m) + panah(300, 120, 300, 230, '#c22a1c', m) + L(84, 162 - d, 'Jalan terputus', 11.5) + G(part(p, 0.4, 0.8), emoji(200, 176, '💥', 40)) + plate(200, 32, 'Perselisihan: gempa bumi', 14);
+    },
+    tunggul(k, p) {
+      const q = Q(k, p), laut = P(`M0 214Q25 206 50 214T100 214T150 214T200 214T250 214T300 214T350 214T400 214V300H0Z`, '#5fb0e0'), jatuh = k > 3 ? 1 : k === 3 ? part(p, 0.1, 0.8) : 0, c = '#d9b98a';
+      let o = R(0, 0, 400, 300, '#dff3ff') + P('M250 250V92Q330 80 400 88V250Z', c, '#7a5a36') + P('M250 92Q330 80 400 88V100Q330 92 250 104Z', '#8ccf7c');
+      const pendek = k > 3 ? 30 * 0 : 0; o += P(`M120 250L128 ${104 + pendek}Q150 94 172 100V250Z`, c, '#7a5a36') + P('M128 104Q150 94 172 100V110Q150 104 127 114Z', '#8ccf7c');
+      if (jatuh < 1) o += `<g transform="translate(0 ${(jatuh * 130).toFixed(1)}) rotate(${(jatuh * 14).toFixed(1)} 211 130)" opacity="${(1 - jatuh * 0.6).toFixed(2)}">${P(`M172 100Q210 92 250 92V${k < 2 ? 250 : 150}${k < 2 ? 'H172Z' : 'Q211 118 172 150Z'}`, c, k < 2 ? 'none' : '#7a5a36') + P('M172 100Q210 92 250 92V104Q210 104 172 110Z', '#8ccf7c')}</g>`;
+      if (k === 0) o += G(q(0), P('M206 214L214 176L208 158L216 140', 'none', '#5b4a3a', 4)); if (k === 1) o += G(q(1), P('M184 250V190Q211 150 238 190V250Z', '#3f3630')); if (k === 2 && p < 0.5) o += G(1 - part(p, 0, 0.5), P('M172 250V150Q211 118 250 150V250Z', '#3f3630'));
+      if (k > 2) o += [190, 208, 228].map((x, i) => `<path d="M${x - 10} 222l6-12h10l6 12Z" fill="#b9966a" opacity="${jatuh.toFixed(2)}"/>`).join('');
+      return o + laut + panah(20, 236, 100, 236, '#fff', 1, 4) + L(56, 262, 'Ombak', 12) + plate(200, 40, ['Ombak menghakis rekahan', 'Gua laut', 'Gerbang laut', 'Bumbung runtuh', 'Batu tunggul'][k], 15) + (k === 4 ? panah(80, 72, 126, 98, '#d9372c', part(p, 0.2, 0.7)) : '');
+    },
+    runtuh(k, p) {
+      const q = Q(k, p), s = k > 4 ? 1 : k === 4 ? part(p, 0.1, 0.9) : 0, basah = k >= 1;
+      return R(0, 0, 400, 300, k < 4 ? '#c9d6e4' : '#dcebf7') + P('M0 300V70Q60 66 100 92L300 252H400V300Z', '#8d7a66') + (s < 1 ? '' : '') + `<g transform="translate(${(s * 96).toFixed(1)} ${(s * 76).toFixed(1)})">${P('M60 66Q84 70 108 80L268 210L252 236L92 104Z', basah ? '#7a4a25' : '#b07a45', '#5b3a1e', 1.5) + emoji(124, 84, '🌳', 30) + emoji(176, 126, '🌳', 30)}</g>` + emoji(345, 238, '🏠', 38) + awan(120, 34, 1, '#8fa0b8') + awan(230, 30, 1.2, '#8fa0b8') + (k < 4 ? hujan(90, 56, 190, 44, 10) : '') + G(q(1) * (k < 4 ? 1 : 0), [110, 160, 210].map((x, i) => panah(x + 14, 108 + i * 40, x, 140 + i * 40, '#2f7fe0', q(1), 3)).join('')) + (k === 3 ? G(part(p, 0.2, 0.6), P('M66 62L74 78L68 92', 'none', '#111', 4) + L(120, 58, 'Retakan', 12, '#c22a1c')) : '') + (s > 0.5 ? panah(200, 110, 290, 180, '#d9372c', 1, 5) : '') + plate(200, 284, ['Hujan turun berhari-hari', 'Air meresap ke dalam tanah', 'Tanah berat dan licin', 'Cengkaman tanah lemah', 'Tanah menggelongsor'][k], 14);
+    },
+    hidro(k, p) {
+      const q = Q(k, p), t = (k > 2 ? 1 : 0) * 0 + (k >= 2 ? p * 360 : 0);
+      return R(0, 0, 400, 300, '#dff3ff') + P('M0 110L60 70L120 96V300H0Z', '#8ccf7c') + R(0, 112, 172, 190, '#4aa3df') + P('M160 86H186L226 300H160Z', '#a9b1bf', '#5b6685') + P('M226 270H400V300H226Z', '#4aa3df') + R(236, 196, 74, 74, '#f1e3c6', 'stroke="#7a6a48" stroke-width="2"') + P('M168 214L246 240', 'none', '#24304f', 14) + G(q(1), `<path d="M168 214L246 240" stroke="#7cd0ff" stroke-width="8" stroke-dasharray="10 6" stroke-dashoffset="${(-p * 60).toFixed(0)}"/>`) + `<g transform="translate(262 246) rotate(${t.toFixed(0)})">${[0, 60, 120].map((a) => `<rect x="-16" y="-3" width="32" height="6" fill="${k >= 2 ? '#d9372c' : '#8d98ad'}" transform="rotate(${a})"/>`).join('')}</g>` + R(276, 206, 26, 22, k >= 3 ? '#ffc93c' : '#c9cedb', 'stroke="#24304f" stroke-width="1.5"') + P('M262 246L282 226', 'none', '#24304f', 2.5) + P('M340 270L352 130L364 270M336 156H368M340 176H364', 'none', '#5b6685', 3) + G(q(4), P('M302 214Q330 190 338 158M366 158Q386 170 400 168', 'none', '#f5a300', 3) + emoji(382, 146, '💡', 28))
+        + G(q(0), L(86, 150, 'Empangan', 13) + L(86, 168, 'menakung air', 12)) + G(q(1), L(206, 200, 'Paip', 12)) + G(q(2), L(258, 288, 'Turbin', 12.5, '#c22a1c')) + G(q(3), L(290, 188, 'Penjana', 12.5, '#8a4b00')) + G(q(4), L(350, 118, 'Elektrik', 12.5, '#8a4b00'));
+    },
+    elnino(k, p) {
+      const X = [110, 110, 235, 235, 80], a = X[Math.max(0, k - 1)], x = lerp(a, X[k], part(p, 0, 0.7)), kuat = k === 4 ? 6 : k >= 2 ? 2 : 4, len = k === 4 ? 150 : k >= 2 ? 55 : 110, rx = x, kering = k === 3;
+      return R(0, 0, 400, 300, '#dff1ff') + R(0, 190, 400, 110, '#3f88c5') + `<ellipse cx="${x.toFixed(0)}" cy="196" rx="${k === 4 ? 82 : 100}" ry="26" fill="#f0643c" opacity=".85"/>` + R(0, 40, 400, 0, '#fff') + P('M0 172Q34 160 52 196V300H0Z', kering || k === 2 ? '#d8b45c' : '#7fbf62', '#5b6f45') + P('M400 130Q360 150 350 200V300H400Z', '#a9886a', '#5b4a3a') + awan(rx, 92, k === 4 ? 1.7 : 1.4, '#a9b9cd') + hujan(rx - 34, 116, 70, k === 4 ? 66 : 50, k === 4 ? 10 : 7) + panah(320, 170, 320 - len, 170, '#24304f', part(p, 0.1, 0.8), kuat) + (k >= 1 || p > 0.4 ? L(x, 201, 'Air panas', 12.5) : '') + L(40, 268, 'Malaysia,', 11) + L(40, 281, 'Indonesia', 11) + L(366, 268, 'Amerika', 11) + L(366, 281, 'Selatan', 11) + L(200, 268, 'Lautan Pasifik', 13) + L(300, 154, k === 4 ? 'Angin kuat' : k >= 2 ? 'Angin lemah' : 'Angin pasat', 11.5) + (kering ? G(part(p, 0.2, 0.6), emoji(26, 148, '☀️', 30) + L(56, 126, 'Kering', 13, '#c22a1c')) : '') + plate(200, 26, k < 2 ? 'Tahun biasa' : k < 4 ? 'El Niño' : 'La Niña', 16, 1, k < 2 ? '#24304f' : k < 4 ? '#c22a1c' : '#1f5fae');
+    },
+    enapan(k, p) {
+      const q = Q(k, p), C = ['#d9b56c', '#b9835a', '#9aa39a'], tekan = k > 3 ? 1 : k === 3 ? part(p, 0.1, 0.8) : 0;
+      let o = R(0, 0, 400, 300, '#dff3ff') + P('M0 70L60 40L120 96L170 140V300H0Z', '#8d98ad', '#5b6685') + R(150, 134, 250, 150, k > 3 ? '#4aa3df' : '#4aa3df') + P('M0 70L60 40L120 96L170 140', 'none', '#7cd0ff', 6);
+      o += C.map((c, i) => { const g = k > 2 ? 1 : k === 2 ? part(p, i * 0.25, i * 0.25 + 0.4) : 0, h = 30 - 8 * tekan; return G(g, R(150, 284 - h * (i + 1), 250, h, k > 3 ? ['#c79c50', '#a06c43', '#7f887f'][i] : c, 'stroke="#5b4a3a" stroke-width="1"')); }).join('') + R(0, 284, 400, 16, '#6b5a48');
+      return o + G(q(0) * (k < 2 ? 1 : 0), [40, 66, 92].map((x, i) => `<circle cx="${x}" cy="${70 + i * 14}" r="6" fill="#5b4a3a"/>`).join('')) + (k === 1 ? [0, 0.25, 0.5].map((d) => { const g = part(p, d, d + 0.5); return `<circle cx="${lerp(70, 200, g)}" cy="${lerp(48, 170, g)}" r="6" fill="#8a5a2a"/>`; }).join('') : '') + (k >= 3 ? [200, 275, 350].map((x) => panah(x, 150, x, 196, '#c22a1c', tekan, 4)).join('') + L(275, 146, 'Tekanan', 12.5, '#c22a1c') : '') + (k >= 2 ? G(part(k > 2 ? 1 : p, 0.6, 1), emoji(320, 268, '🐚', 18)) : '') + plate(200, 22, ['Batuan terluluhawa', 'Sungai mengangkut bahan', 'Bahan termendap', 'Lapisan termampat', 'Menjadi batuan enapan'][k], 14);
+    },
+    eutro(k, p) {
+      const q = Q(k, p), hijau = k >= 1 ? q(1) : 0;
+      return R(0, 0, 400, 300, '#dff3ff') + P('M0 120H90Q110 122 116 140V300H0Z', '#b98f58') + P('M0 112H92V124H0Z', '#8ccf7c') + emoji(26, 96, '🌾', 34) + emoji(62, 96, '🌾', 34) + R(112, 140, 288, 160, hijau > 0.5 && k > 2 ? '#7da98a' : '#5fb0e0') + R(112, 270, 288, 30, '#8a7355') + suria(350, 44, 20) + G(q(0), panah(60, 116, 140, 156, '#8a4b00', q(0), 5) + L(74, 150, 'Baja', 13, '#8a4b00')) + G(hijau, R(112, 134, 288, 16, '#2f9e44', 'rx="6"') + L(250, 128, 'Alga membiak', 13, '#17603c')) + [150, 210, 330, 372].map((x) => emoji(x, 262, k >= 3 ? '🍂' : '🌿', 26)).join('') + G(k < 2 ? 1 : 0, [230, 262, 294].map((x) => panah(x + 60, 70, x, 200, '#f5a300', 1, 2.5)).join('')) + G(q(2) * (k < 4 ? 1 : 0.0), L(262, 184, 'Cahaya terhalang', 13, '#c22a1c')) + G(q(3), L(262, 240, 'Tumbuhan mati dan mereput', 12)) + (k < 4 ? emoji(200, 205, '🐟', 30) + emoji(330, 215, '🐟', 30) : `<g transform="rotate(180 220 172)">${emoji(220, 172, '🐟', 30)}</g><g transform="rotate(180 320 172)">${emoji(320, 172, '🐟', 30)}</g>` + L(262, 206, 'Oksigen berkurang', 13, '#c22a1c'));
+    },
+  };
+  return K;
+};
+/* pembantu yang sama untuk rajah nota */
+window.KHAS_ALAT = (() => {
+  const clamp = (x) => Math.max(0, Math.min(1, x)), ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+  const W = (s, z) => [...String(s)].reduce((w, c) => w + (/[A-Z]/.test(c) ? 0.72 : 0.58), 0) * z;
+  return { lerp: (a, b, k) => a + (b - a) * k, part: (p, a, b) => ease((p - a) / (b - a)),
+    label: (x, y, s, z = 13, o = {}) => `<text x="${x}" y="${y}" font-size="${z}" font-weight="800" text-anchor="${o.a || 'middle'}" fill="${o.f || '#24304f'}" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">${s}</text>`,
+    emoji: (x, y, e, z, op = 1) => `<text x="${x}" y="${y}" font-size="${z}" text-anchor="middle" dominant-baseline="central" opacity="${op}">${e}</text>`,
+    plate: (x, y, s, z = 14, op = 1, c = '#24304f') => { const w = W(s, z) + 22; return `<g opacity="${op}"><rect x="${x - w / 2}" y="${y - z}" width="${w}" height="${z * 1.9}" rx="8" fill="#fff" stroke="${c}" stroke-width="2"/><text x="${x}" y="${y + z * 0.3}" font-size="${z}" font-weight="900" text-anchor="middle" fill="${c}">${s}</text></g>`; } };
+})();

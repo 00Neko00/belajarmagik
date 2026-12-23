@@ -1,0 +1,18 @@
+/* halaman Peta dan makmal peta */
+.peta-svg{display:block;width:100%;height:auto;max-height:70vh;border-radius:16px;border:2px solid #b9d8ea;touch-action:manipulation}
+.peta-svg .pk{cursor:pointer}.peta-svg path.pk:hover{filter:brightness(.93)}
+.peta-kotak{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(220px,1fr);gap:16px;align-items:start;margin:12px 0}
+.pk-info{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:0}.pk-info h3{margin:0 0 6px}.pk-info p{margin:4px 0}
+.pk-senarai{margin-top:8px}.peta-tabs .tt{cursor:pointer;border:0;font:inherit;font-weight:800}
+.peta-tabs .tt.on{background:var(--pri);color:#fff}.modesw button{cursor:pointer}
+.gpeta{max-width:720px;margin:0 auto}
+.labs{display:grid;grid-template-columns:1fr 1fr;gap:16px}.labs .card{margin:0;min-width:0}.labs .lebar{grid-column:1/-1}
+.lab-svg{display:block;width:min(100%,300px);margin:0 auto 10px}.lab-svg.lebar{width:min(100%,620px)}#labB{touch-action:none;cursor:grab}
+.lab-out{background:#e6f5ef;border-radius:12px;padding:10px 14px}.lab-bar{height:22px;border-radius:6px;background:repeating-linear-gradient(90deg,#fff 0 calc(5% - 1px),#9aa3b5 calc(5% - 1px) 5%);border:1px solid #9aa3b5}.lab-bar i{display:block;height:100%;background:#0b7d62aa;border-radius:5px 0 0 5px}
+.labs input[type=range]{padding:0!important;border:0!important;accent-color:var(--pri)}
+@media(max-width:760px){.peta-kotak,.labs{grid-template-columns:minmax(0,1fr)}}
+.peta-nota{border:0;border-radius:12px;margin-bottom:8px}.nvis1 .peta-nota{width:min(100%,520px);max-height:none}
+.modesw button{border:0;background:none;font:inherit;font-weight:800;padding:8px 16px;border-radius:10px;color:var(--ink2);min-height:40px}.modesw button.on{background:var(--ink);color:#fff}
+/* urutan bernombor dalam nota */
+.tline li{grid-template-columns:22px 1fr auto;gap:30px;align-items:start}.tline li::before{left:33px}.tline li::after{left:28px}
+.tline li>:nth-child(n+3){margin-left:-20px}

@@ -402,9 +402,9 @@ label.check input { width: 20px; height: 20px; accent-color: var(--pri); }
 .dot.sb { border-style: dashed; }
 .nbox.salah { background: #fff1f1; border-color: #f3b0b0; }
 .nbox.cuba { background: #fffbea; border-color: #f2d56b; border-style: solid; }
-.nbox.cuba details { display: inline-block; margin-left: 6px; }
-.nbox.cuba summary { cursor: pointer; color: #b7791f; font-weight: 800; font-size: 14px; display: inline; }
-.nbox.cuba li { margin: 6px 0; }
+
+
+
 .glossary { margin-top: 18px; }
 .glossary summary { cursor: pointer; font-weight: 900; font-size: 18px; color: #2f6fca; }
 .glossary .ntable td:first-child { font-weight: 800; }
@@ -593,9 +593,9 @@ input[hidden] { display: none !important; }
 .pdoc .workbox { border: 1px dashed #888; min-height: 110px; margin-top: 8px; padding: 4px 6px; font-size: 9pt; color: #555; }
 .pdoc .ansline { margin-top: 8px; font-weight: 800; }
 .pdoc .ansline i { display: inline-block; width: 220px; border-bottom: 1.5px solid #000; }
-.pdoc .nbox.cuba details { display: inline; }
-.pdoc .nbox.cuba details > *:not(summary) { display: none; }
-.pdoc .nbox.cuba summary { display: none; }
+.pdoc 
+.pdoc 
+.pdoc 
 .pdoc .glossary summary { font-size: 12pt; color: #000; }
 .pdoc .mk { background: none !important; color: #000; border: 1px solid #000; }
 
@@ -715,3 +715,28 @@ body.printfile { background: #eee; }
 .kcard dd .kun { display: table; margin-top: 2px; }
 .ksay { width: 38px; height: 38px; border: 0; border-radius: 50%; background: #fff1ea; font-size: 16px; cursor: pointer; }
 @media (min-width: 821px) and (max-width: 1120px) { .topnav a { padding: 8px 6px; font-size: 13px; } .top { gap: 8px; } .brand { font-size: 18px; } .topnav { gap: 0; } }
+
+/* ---------- animasi ---------- */
+.animbox { background: #fff; border: 3px solid var(--ink); border-radius: 22px; padding: 12px; max-width: 760px; margin: 0 auto; box-shadow: var(--sh); }
+.animstage { position: relative; } .animstage svg { display: block; width: 100%; height: auto; max-height: 62vh; font-family: var(--font); }
+.animyear { position: absolute; left: 8px; top: 8px; background: var(--ink); color: #fff; border-radius: 10px; padding: 3px 11px; font-size: clamp(12px, 3.4vw, 22px); font-weight: 900; }
+.animyear[hidden] { display: none; }
+.animcap { font-size: 18px; min-height: 5em; margin: 12px 4px 8px; } .animcap b { color: #b3401f; }
+.animsteps { display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px 8px; position: relative; }
+.animsteps button { flex: 0 0 auto; min-width: 40px; min-height: 40px; padding: 4px 10px; border-radius: 12px; border: 2px solid var(--line); background: #fff; font-weight: 800; font-size: 14px; cursor: pointer; }
+.animsteps button.done { background: #e7f8ef; border-color: #bfe6d0; } .animsteps button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.animctl { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.animlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.animcard { display: flex; gap: 12px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 14px; text-decoration: none; color: var(--ink); font-weight: 800; box-shadow: var(--sh); }
+.animcard > span { font-size: 34px; } .animcard small { display: block; color: var(--ink2); font-weight: 700; }
+.unit-anims { margin: 14px 0; }
+@media (max-width: 480px) { .animbox { padding: 8px; border-width: 2px; } .animcap { font-size: 17px; min-height: 6.2em; } .animctl .btn { padding: 8px 10px; } }
+/* suis bahasa */
+.langsw { display: inline-flex; flex: none; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; background: #fff; }
+.langsw button { border: 0; background: none; color: var(--ink); font: inherit; font-weight: 900; font-size: 14px; min-width: 40px; min-height: 34px; padding: 0 10px; cursor: pointer; }
+.langsw button[aria-pressed=true] { background: var(--ink); color: #fff; }
+.langsw button:focus-visible { outline: 3px solid var(--pri); outline-offset: -3px; }
+.login-card { position: relative; }
+.login-card > .langsw { position: absolute; top: 14px; right: 14px; }
+.langrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 800; margin-bottom: 12px; }
+@media (min-width: 821px) and (max-width: 899px) { .stats .pill:not(.install) { display: none; } }

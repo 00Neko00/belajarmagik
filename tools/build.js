@@ -2,8 +2,8 @@
    Guna: node tools/build.js [folder sumber] [folder MateMagik] [id,id]   (perlu playwright). Senarai id: bina app itu sahaja. */
 const fs = require('fs'), path = require('path'), http = require('http'), { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..'), SRC = process.argv[2] || '/mnt/project-files', MATE = process.argv[3] || '';
-const FROM = { bm: 'bahasamagik', en: 'english/EnglishMagik-website.zip', sn: 'sainsmagik', sj: 'sejarah/sejarahmagik-rendah', rb: 'rekamagik', am: 'addmathmagik', fz: 'fizikmagik', km: 'kimiamagik', bi: 'biomagik', ak: 'akaunmagik', b2: 'bahasamagik-menengah', e2: 'english-menengah', n2: 'sainsmenengah', s2: 'sejarah/sejarahmagik-menengah', r2: 'rekamagik-menengah', z2: 'muzikmagik-menengah',
-  ta: 'tamilmagik', zh: 'mandarinmagik', ar: 'arabmagik', de: 'deutschmagik', ja: 'jepun' };
+const FROM = { bm: 'rendah-duet/bm', en: 'rendah-duet/en', sn: 'rendah-duet/sains', sj: 'rendah-duet/sejarah', rb: 'rendah-duet/reka', mz: 'rendah-duet/muzik', am: 'addmathmagik', fz: 'fizikmagik', km: 'kimiamagik', bi: 'biomagik', ak: 'akaunmagik', b2: 'bahasamagik-menengah', e2: 'english-menengah', n2: 'sainsmenengah', s2: 'sejarah/sejarahmagik-menengah', g2: 'geografi/geografimagik-menengah', r2: 'rekamagik-menengah', z2: 'muzikmagik-menengah',
+  ta: 'rendah-duet/asal/tamil', zh: 'rendah-duet/asal/mandarin', ar: 'rendah-duet/asal/arab', de: 'rendah-duet/asal/jerman', ja: 'rendah-duet/asal/jepun' };
 const ONLY = (process.argv[4] || '').split(',').filter(Boolean), want = (id) => !ONLY.length || ONLY.includes(id);
 const SKIP = /^(src|src-kamus|build\.py|extra\.css|README\.md|sw\.js|manifest\.json)$/;
 for (const [id, from] of Object.entries(FROM)) {
@@ -12,7 +12,10 @@ for (const [id, from] of Object.entries(FROM)) {
   if (from.endsWith('.zip')) execFileSync('unzip', ['-q', '-o', src, '-d', out]); else fs.cpSync(src, out, { recursive: true });
   for (const f of fs.readdirSync(out)) if (SKIP.test(f)) fs.rmSync(path.join(out, f), { recursive: true });
   const ik = path.join(__dirname, 'ikon', id); if (fs.existsSync(ik)) fs.cpSync(ik, path.join(out, 'icons'), { recursive: true }); // ikon terkini yang tiada dalam folder sumber
+  // Rakaman suara ElevenLabs tidak dimasukkan: lesennya belum disahkan. App guna suara peranti.
+  for (const x of ['suara', 'js/rakaman.js']) fs.rmSync(path.join(out, x), { recursive: true, force: true });
   const f = path.join(out, 'index.html'); let h = fs.readFileSync(f, 'utf8');
+  h = h.replace(/\s*<script src="js\/rakaman\.js"><\/script>/, '');
   h = h.replace(/\s*<meta name="claude:search"[^>]*>/, '').replace(/\s*<link rel="manifest"[^>]*>/, '');
   const tags = ['config.js', 'js/apps.js', 'js/topik.js', 'js/bm.js'].map((x) => `<script src="../../${x}"></script>`).join('') + `<script src="../../js/bridge.js" data-app="${id}"></script>`;
   if (!/<link rel="icon"/.test(h)) h = h.replace('</title>', '</title>\n<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">');
@@ -30,7 +33,7 @@ for (const [id, from] of Object.entries(FROM)) {
       const E = (n) => { try { return (0, eval)(n); } catch (e) { return undefined; } }, o = {}, two = (s) => { const [a, b] = String(s).split('|'); return [a, b || a]; };
       const setL = window.setLang, title = (u) => { if (u.raw && u.raw.n) return two(u.raw.n); return two(u.title); };
       const C = E('CURRICULUM');
-      if (['bm', 'en', 'sn', 'sj', 'rb', 'b2', 'e2', 's2', 'r2', 'z2', 'mm'].includes(id)) for (const t in C) for (const u of C[t].units) { let n = title(u); if (id === 's2') { const x = (window.SJE[t] || []).find((v) => v.id === u.id); n = [n[0], x ? x.title : u.id === 'kbat' ? 'HOTS Challenge' : n[1]]; } if (id === 'mm') { const s = (l) => { window.setLang ? window.setLang(l) : 0; const x = window.CURRICULUM[t].units.find((v) => v.id === u.id); return String(x.title); }; if (window.setLang) { const a = s('ms'), e = s('en'); s('ms'); n = [a, e]; } } o[`${t}-${u.id}`] = [...n, +t === 7 ? 1 : +t]; }
+      if (['bm', 'en', 'sn', 'sj', 'rb', 'mz', 'b2', 'e2', 's2', 'g2', 'r2', 'z2', 'mm'].includes(id)) for (const t in C) for (const u of C[t].units) { let n = title(u); if (id === 's2' || id === 'sj') { const x = (window.SJE[t] || []).find((v) => v.id === u.id); n = [n[0], x ? x.title : u.id === 'kbat' ? 'HOTS Challenge' : n[1]]; } if (id === 'mm') { const s = (l) => { window.setLang ? window.setLang(l) : 0; const x = window.CURRICULUM[t].units.find((v) => v.id === u.id); return String(x.title); }; if (window.setLang) { const a = s('ms'), e = s('en'); s('ms'); n = [a, e]; } } o[`${t}-${u.id}`] = [...n, +t === 7 ? 1 : +t]; }
       else if (id === 'ta') COURSE.UNITS.forEach((u) => { o[u.id] = [u.ms, u.en, 0]; });
       else if (id === 'ar') SOAL.UNITS.forEach((u) => { o[u.id] = [u.ms, u.en, 0]; });
       else if (id === 'zh') LESSONS.forEach((u) => { o[u.id] = [u.ms, u.en, 0]; });

@@ -4,13 +4,14 @@
   const ENG = window.ENGINE, R = ENG.R, YEARS = ENG.years, Y0 = YEARS[0], Y1 = YEARS[YEARS.length - 1];
   const C = window.CURRICULUM;
   const CFG = window.SJ_CONFIG || {}, APP = CFG.appName || 'SejarahMagik', SUBJ = CFG.subject || 'Sejarah';
+  const LG = window.LANG, L = LG.L;
   const Sync = window.Sync;
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const math = (s) => String(s);
   const LET = 'ABCD';
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
-  const fmtDate = (ms) => new Date(ms).toLocaleDateString('ms-MY', { day: 'numeric', month: 'short', year: 'numeric' });
+  const fmtDate = (ms) => new Date(ms).toLocaleDateString(L('ms-MY', 'en-GB'), { day: 'numeric', month: 'short', year: 'numeric' });
   const fmtDur = (s) => `${Math.floor(s / 60)} min ${s % 60} saat`;
   const pct = (c, n) => (n ? Math.round((c / n) * 100) : 0);
   const unitOf = (t, id) => C[t] && C[t].units.find((u) => u.id === id);
@@ -91,6 +92,7 @@
       d.querySelector('[data-n]').onclick = () => { d.remove(); res(null); };
     });
   }
+  if (window.MOMO) MOMO.pasang({ murid: () => S.p, simpan: (p) => Store.put(p), betul: (ok) => beep(ok), raikan: () => confetti() });
   function beep(ok) { if (window.SFX) ok ? SFX.correct() : SFX.wrong(); }
   function confetti() {
     const box = document.createElement('div'); box.className = 'confetti';
@@ -169,6 +171,7 @@
   const kindLabel = (k) => ({ O: 'Objektif', S: 'Subjektif', C: 'Campuran (A + B)' }[k]);
 
   // ---------------- layout ----------------
+  const langSwitch = () => `<div class="langsw" role="group" aria-label="Bahasa / Language" data-raw>${[['ms', 'BM', 'Bahasa Melayu'], ['en', 'EN', 'English']].map(([k, l, n]) => `<button type="button" data-act="lang" data-l="${k}" aria-label="${n}" title="${n}" aria-pressed="${LG.en === (k === 'en')}">${l}</button>`).join('')}</div>`;
   function shell(inner, active = '') {
     const p = S.p;
     const nav = [['#/', '🏠', 'Utama'], ['#/main', '🎮', 'Main'], ['#/kamus', '📚', 'Kamus'], ['#/album', '🐾', 'Album'], ['#/ujian', '📝', 'Ujian'], ['#/cetak', '🖨️', 'Cetak'], ['#/laporan', '📈', 'Laporan'], ['#/profil', '👤', 'Profil']];
@@ -178,6 +181,7 @@
       <a class="brand" href="#/"><span class="logo">🏛️</span><span>${esc(APP)}</span></a>
       <nav class="topnav">${nav.map(([h, i, l]) => `<a href="${h}" class="${active === h ? 'on' : ''}">${i} <span>${l}</span></a>`).join('')}</nav>
       <div class="stats">
+        ${langSwitch()}
         <span class="pill" title="XP">⭐ ${p.xp}</span>
         <span class="pill" title="Hari berturut-turut">🔥 ${p.streak.count || 0}</span>
         ${S.deferredInstall ? `<button class="pill install" data-act="install">⬇ Pasang app</button>` : ''}
@@ -199,6 +203,7 @@
     const dis = Sync.enabled ? '' : 'disabled';
     return `<div class="login">
       <div class="login-card">
+        ${langSwitch()}
         <div class="hero-mark">🏛️</div>
         <h1>${esc(APP)}</h1>
         <p class="sub">Nota · Latihan · Ujian Rawak · KBAT · Permainan<br>${SUBJ} KSSR Tahun ${Y0} – ${Y1}</p>
@@ -284,6 +289,7 @@
           <a class="btn primary" href="#/ujian?t=${t}">📝 Ujian Rawak</a>
           <a class="btn dark" href="#/latihan/${t}/kbat">🧠 Cabaran KBAT</a>
           <a class="btn game-btn" href="#/main?t=${t}">🎮 Jom Main!</a>
+          <a class="btn" href="#/animasi?t=${t}">🎬 Animasi</a>
           <a class="btn album-btn" href="#/album">🐾 ${Object.keys(S.p.stickers || {}).length}/${STICKERS.list.length}</a>
         </div>
       </section>
@@ -296,7 +302,7 @@
             <span class="utitle">${u.title}</span>
             <span class="ustars">${stars(pr.best)}</span>
             <span class="ubar"><i style="width:${pr.best}%"></i></span>
-            <span class="umeta">${pr.n ? `${pr.n} soalan · ${pr.pct}% betul` : 'Belum dicuba'}</span>
+            <span class="umeta">${pr.n ? `${pr.n} soalan · ${pr.pct}% betul` : 'Belum dicuba'}</span>${window.VIDEO && VIDEO.ada(t, u.id) ? '<span class="vm-ada">🎬 Video</span>' : ''}
           </a>`; }).join('')}
       </section>`, '#/');
   }
@@ -318,7 +324,27 @@
         <button class="btn" data-act="print-notes" data-t="${t}" data-id="${id}">🖨️ Cetak Nota</button>
         <button class="btn" data-act="print-ws" data-t="${t}" data-id="${id}">📄 Cetak Lembaran Kerja</button>
       </div>
+      ${window.VIDEO ? VIDEO.html(t, id) : ''}
+      ${(() => { const l = window.ANIM.list(t, id); return l.length ? `<div class="animlist unit-anims">${l.map(animCard).join('')}</div>` : ''; })()}
+      ${window.MOMO ? MOMO.view(t, id) : ''}
+      ${window.ANEKA ? ANEKA.atas(`${t}-${id}`) : ''}
       <article class="notes">${math(u.notes())}</article>`, '#/');
+  }
+
+  // ----- animasi -----
+  const animCard = (A) => `<a class="animcard" href="#/animasi/${A.id}"><span>${A.e}</span><div>${window.ANIM.title(A)}<small>🎬 Animasi · ${A.s.length} langkah</small></div></a>`;
+  function viewAnims(params) {
+    const t = +(params.get('t') || S.p.tahun);
+    return shell(`<h2 class="page-t">🎬 Animasi Sejarah</h2><p class="lead">Tonton peristiwa bergerak pada peta dan garis masa. Boleh jeda, ulang atau maju selangkah demi selangkah.</p>
+      ${tahunTabs(t, '#/animasi?t=')}<section class="animlist">${window.ANIM.list(t).map(animCard).join('')}</section>`, '#/');
+  }
+  function viewAnim(id, params) {
+    const x = window.ANIM.find(id); if (!x) return viewAnims(params);
+    const places = x.at.map((q) => q.split('/')).map(([t, u]) => [+t, unitOf(+t, u)]).filter((q) => q[1]);
+    return shell(`<div class="crumbs"><a href="#/animasi?t=${places[0][0]}">‹ Animasi</a> · ${T(places[0][0])}</div>
+      <h2 class="page-t">${x.A.e} ${window.ANIM.title(x.A)}</h2>${window.ANIM.view(id)}
+      <p class="fine"><span>Lukisan ini ialah ilustrasi ringkas.</span>${x.A.map ? ' <span>Garisan sempadan pada peta ialah sempadan negara hari ini dan laluan ditunjukkan secara anggaran.</span>' : ''} ${window.ANIM.nota(x.A)}</p>
+      <div class="actions-row">${places.map(([t, u]) => `<a class="btn" href="#/unit/${t}/${u.id}">📖 Nota: ${u.title}</a><a class="btn primary" href="#/latihan/${t}/${u.id}">✏️ Uji diri</a>`).slice(0, 2).join('')}</div>`, '#/');
   }
 
   // ----- practice -----
@@ -648,7 +674,7 @@
   function certHTML(t) {
     const c = (S.p.certs || {})[t]; if (!c) return '';
     const [g, medal] = certGrade(c.avg), d = new Date(c.date);
-    const dateTxt = d.toLocaleDateString('ms-MY', { day: 'numeric', month: 'long', year: 'numeric' });
+    const dateTxt = d.toLocaleDateString(L('ms-MY', 'en-GB'), { day: 'numeric', month: 'long', year: 'numeric' });
     const nStick = Object.keys(S.p.stickers || {}).length;
     return `<div class="cert-page"><div class="cert">
       <div class="cert-in">
@@ -656,7 +682,7 @@
         ${CFG.schoolName ? `<div class="cert-school">${esc(CFG.schoolName)}</div>` : ''}
         <svg class="cert-seal" viewBox="0 0 100 100"><g fill="#ffb300">${Array.from({ length: 16 }, (_, i) => `<path d="M50 50 L${50 + 48 * Math.cos((i * Math.PI) / 8 - 0.12)} ${50 + 48 * Math.sin((i * Math.PI) / 8 - 0.12)} L${50 + 48 * Math.cos((i * Math.PI) / 8 + 0.12)} ${50 + 48 * Math.sin((i * Math.PI) / 8 + 0.12)}Z"/>`).join('')}</g><circle cx="50" cy="50" r="36" fill="#ff7a59" stroke="#fff" stroke-width="3"/><text x="50" y="47" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">TAHUN</text><text x="50" y="72" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">${t}</text></svg>
         <div class="cert-title">Sijil Pencapaian</div>
-        <div class="cert-sub">${SUBJ} KSSR · ${esc(APP)}</div>
+        <div class="cert-sub">${L(`${SUBJ} KSSR`, `KSSR ${SUBJ} (History)`)} · ${esc(APP)}</div>
         <div class="cert-small">Dengan bangganya disahkan bahawa</div>
         <div class="cert-name">${esc(S.p.name)}</div>
         <div class="cert-small">telah berjaya menamatkan dan menguasai semua topik <b>${SUBJ} Tahun ${t}</b></div>
@@ -681,13 +707,14 @@
 
   // ----- kamus -----
   // [kunci, nama, kedudukan dalam data (0 = Melayu), kod suara, arah tulisan]
-  const KLANG = [['en', 'Inggeris', 1, 'en'], ['zh', 'Mandarin', 5, 'zh-CN'], ['ta', 'Tamil', 6, 'ta-IN'], ['ar', 'Arab', 7, 'ar-SA'], ['de', 'Jerman', 8, 'de-DE'], ['ja', 'Jepun', 9, 'ja-JP']];
+  const KLANG = [['en', ['Inggeris', 'English'], 1, 'en'], ['zh', ['Mandarin', 'Mandarin'], 5, 'zh-CN'], ['ta', ['Tamil', 'Tamil'], 6, 'ta-IN'], ['ar', ['Arab', 'Arabic'], 7, 'ar-SA'], ['de', ['Jerman', 'German'], 8, 'de-DE'], ['ja', ['Jepun', 'Japanese'], 9, 'ja-JP']];
+  const maksud = (k) => L(k[2], (window.KAMUS_EN || {})[k[0]] || k[2]);
   const KM = { q: '', t: 0, u: '', off: null };
   const kfold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f\u064b-\u0652]/g, '').replace(/[ʿʾ'’\-\s]/g, '').toLowerCase();
   let kIndex = null;
   function kamusOff() { if (!KM.off) { try { KM.off = JSON.parse(localStorage.getItem('sj_kamus') || '[]'); } catch { KM.off = []; } } return KM.off; }
   function kamusList() {
-    if (!kIndex) kIndex = KAMUS.map((k) => [k[0], k[1], k[2], ...k.slice(5, 10).flat()].map((x) => kfold(x)));
+    if (!kIndex) kIndex = KAMUS.map((k) => [k[0], k[1], maksud(k), ...k.slice(5, 10).flat()].map((x) => kfold(x)));
     const q = kfold(KM.q.trim()), off = kamusOff();
     let ix = KAMUS.map((_, i) => i).filter((i) => (!KM.t || KAMUS[i][3] === KM.t) && (!KM.u || `${KAMUS[i][3]}-${KAMUS[i][4]}` === KM.u));
     if (q) {
@@ -697,8 +724,8 @@
     if (!ix.length) return '<div class="nbox tip">Tiada perkataan dijumpai. Cuba ejaan lain atau pilih <b>Semua</b>.</div>';
     const say = (i, l, name) => ('speechSynthesis' in window ? `<button class="ksay" data-act="ksay" data-i="${i}" data-l="${l}" aria-label="Dengar sebutan ${name}">🔊</button>` : '');
     return `<p class="fine">${ix.length} perkataan</p><div class="kgrid">${ix.map((i) => { const k = KAMUS[i], u = unitOf(k[3], k[4]); return `
-      <article class="kcard"><header><h3>${esc(k[0])}</h3>${say(i, 'ms', 'Melayu')}</header><p>${esc(k[2])}.</p>
-        <dl>${KLANG.filter((l) => !off.includes(l[0])).map(([l, name, n]) => { const v = [].concat(k[n]), un = k[10].includes(l), sub = v.slice(1).filter(Boolean).join(' · '); return `<div><dt>${name}</dt><dd><span lang="${l === 'zh' ? 'zh-Hans' : l}"${l === 'ar' ? ' dir="rtl"' : ''}>${esc(v[0])}</span>${sub ? `<small>${esc(sub)}</small>` : ''}${un ? '<em class="kun">Belum disahkan</em>' : ''}</dd>${say(i, l, name)}</div>`; }).join('')}</dl>
+      <article class="kcard"><header><h3>${esc(k[0])}</h3>${say(i, 'ms', L('Melayu', 'Malay'))}</header><p>${esc(maksud(k))}.</p>
+        <dl>${KLANG.filter((l) => !off.includes(l[0])).map(([l, name, n]) => { const v = [].concat(k[n]), un = k[10].includes(l), sub = v.slice(1).filter(Boolean).join(' · '); return `<div><dt>${L(...name)}</dt><dd><span lang="${l === 'zh' ? 'zh-Hans' : l}"${l === 'ar' ? ' dir="rtl"' : ''}>${esc(v[0])}</span>${sub ? `<small>${esc(sub)}</small>` : ''}${un ? '<em class="kun">Belum disahkan</em>' : ''}</dd>${say(i, l, L(...name))}</div>`; }).join('')}</dl>
         <a class="fine" href="#/unit/${k[3]}/${k[4]}">Tahun ${k[3]} · ${u ? u.title : ''}</a></article>`; }).join('')}</div>`;
   }
   function viewKamus(params) {
@@ -712,15 +739,15 @@
       <label class="ksearch"><span>Cari perkataan</span><input id="kq" type="search" autocomplete="off" value="${esc(KM.q)}" placeholder="Contoh: kemerdekaan, flag, 学校"></label>
       ${un ? `<p class="kchips"><b>Topik: ${un.title}</b> <a class="btn sm" href="#/kamus">Tunjuk semua topik</a></p>`
         : `<div class="kchips" role="group" aria-label="Tahun">${[0, ...YEARS].map((y) => `<button class="btn sm ${KM.t === y ? 'dark' : ''}" data-act="kyear" data-y="${y}" aria-pressed="${KM.t === y}">${y ? 'Tahun ' + y : 'Semua'}</button>`).join('')}</div>`}
-      <div class="kchips" role="group" aria-label="Bahasa yang ditunjukkan"><span class="fine">Tunjuk bahasa:</span>${KLANG.map(([l, name]) => `<button class="btn sm ${off.includes(l) ? '' : 'dark'}" data-act="klang" data-l="${l}" aria-pressed="${!off.includes(l)}">${name}</button>`).join('')}</div>
+      <div class="kchips" role="group" aria-label="Bahasa yang ditunjukkan"><span class="fine">Tunjuk bahasa:</span>${KLANG.map(([l, name]) => `<button class="btn sm ${off.includes(l) ? '' : 'dark'}" data-act="klang" data-l="${l}" aria-pressed="${!off.includes(l)}">${L(...name)}</button>`).join('')}</div>
       <p class="fine"><em class="kun">Belum disahkan</em> bermaksud terjemahan itu belum dijumpai dalam rujukan kami. Sila semak dengan guru bahasa. Rujukan: Wiktionary, CC-CEDICT, EJDict, glosari sejarah NYU dan Wikipedia. Sebutan Tamil ditulis secara anggaran.</p>
       <div id="klist" aria-live="polite">${kamusList()}</div>`, '#/kamus');
   }
   function kamusSay(i, l) {
-    const k = KAMUS[i], L = KLANG.find((x) => x[0] === l), code = L ? L[3] : 'ms-MY', text = L ? [].concat(k[L[2]])[0] : k[0];
+    const k = KAMUS[i], K = KLANG.find((x) => x[0] === l), code = K ? K[3] : 'ms-MY', text = K ? [].concat(k[K[2]])[0] : k[0];
     const vs = speechSynthesis.getVoices(), two = code.slice(0, 2);
     const v = vs.find((x) => x.lang.replace('_', '-') === code) || vs.find((x) => x.lang.slice(0, 2) === two) || (two === 'ms' && vs.find((x) => x.lang.slice(0, 2) === 'id'));
-    if (!v) { toast(`Suara bahasa ${L ? L[1] : 'Melayu'} tiada pada peranti ini.`); return; }
+    if (!v) { toast(LG.L(`Suara bahasa ${K ? K[1][0] : 'Melayu'} tiada pada peranti ini.`, `This device has no ${K ? K[1][1] : 'Malay'} voice.`)); return; }
     const s = new SpeechSynthesisUtterance(text); s.voice = v; s.lang = v.lang; s.rate = .85; speechSynthesis.cancel(); speechSynthesis.speak(s);
   }
 
@@ -765,6 +792,7 @@
       <div class="grid2">
         <form class="card" id="profForm">
           <h3>Maklumat murid</h3>
+          <div class="langrow"><span data-raw>Bahasa / Language</span>${langSwitch()}</div>
           <label>Nama<input name="name" value="${esc(p.name)}" maxlength="40"></label>
           ${dobPicker(p.dob || '', false)}
           <label>Tahun<select name="tahun"><option value="auto" ${p.tahunAuto !== false ? 'selected' : ''}>Automatik (${p.dob ? T(tahunFromDob(p.dob)) : '—'})</option>${YEARS.map((t) => `<option ${p.tahunAuto === false && t === p.tahun ? 'selected' : ''} value="${t}">${T(t)}</option>`).join('')}</select></label>
@@ -847,10 +875,11 @@
   }
   function printFile(title) { // satu fail HTML lengkap yang boleh dicetak dari mana-mana pelayar
     let css = ''; for (const sh of document.styleSheets) { try { css += [...sh.cssRules].map((r) => r.cssText).join('\n'); } catch (e) { /* helaian gaya luar */ } }
-    return `<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><style>${css.replace(/<\//g, '<\\/')}</style></head><body class="printfile"><div class="pbar"><b>${esc(title)}</b><button class="btn primary" onclick="window.print()">🖨️ Cetak / Simpan PDF</button></div><div class="paper">${$('#print').innerHTML}</div></body></html>`;
+    return `<!DOCTYPE html><html lang="${L('ms', 'en')}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><style>${css.replace(/<\//g, '<\\/')}</style></head><body class="printfile"><div class="pbar"><b>${esc(title)}</b><button class="btn primary" onclick="window.print()">${L('🖨️ Cetak / Simpan PDF', '🖨️ Print / Save PDF')}</button></div><div class="paper">${$('#print').innerHTML}</div></body></html>`;
   }
   function doPrint(html, title) {
-    const el = $('#print'); el.innerHTML = `<div class="pdoc">${html}<div class="pfoot">${esc(APP)} · ${SUBJ} KSSR</div></div>`;
+    html = LG.html(html); title = LG.tr(title);
+    const el = $('#print'); el.innerHTML = `<div class="pdoc">${html}<div class="pfoot">${esc(APP)} · ${L(`${SUBJ} KSSR`, `KSSR ${SUBJ} (History)`)}</div></div>`;
     const old = $('.pview'); old && old.remove();
     const d = document.createElement('div'); d.className = 'pview modal'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Pratonton cetakan');
     d.innerHTML = `<div class="pbar"><b>🖨️ ${esc(title)}</b><div class="pbar-b">${inFrame ? '' : '<button class="btn primary sm" data-p="print">🖨️ Cetak / PDF</button>'}<button class="btn sm ${inFrame ? 'primary' : ''}" data-p="save">⬇️ Muat turun fail cetakan</button><button class="btn sm" data-p="close">✖ Tutup</button></div></div>
@@ -874,6 +903,7 @@
     const app = $('#app');
     if (S.tick && parts[0] !== 'ujian') clearInterval(S.tick);
     window.GAMES && window.GAMES.stop();
+    window.ANIM.stop();
     if (!S.p) { app.innerHTML = Sync.user && parts[0] === 'anak' ? viewChildren() : viewLogin(); S.navFresh = false; return; }
     if (S.p.streak && S.p.streak.last !== today()) { touchStreak(); Store.put(S.p); } // daily gift when the app is opened
     let html;
@@ -896,6 +926,7 @@
         else html = viewTestSetup(params);
         break;
       case 'kamus': html = viewKamus(params); break;
+      case 'animasi': html = parts[1] ? viewAnim(parts[1], params) : viewAnims(params); break;
       case 'album': html = viewAlbum(); break;
       case 'sijil': html = viewCerts(); break;
       case 'main': html = parts[1] ? viewGame(parts[1], params) : viewGames(params); break;
@@ -906,6 +937,7 @@
     }
     S.navFresh = false;
     app.innerHTML = html;
+    if (parts[0] === 'animasi' && $('.animbox')) window.ANIM.mount($('.animbox'), { toast });
     if (parts[0] === 'main' && parts[1] && $('#gameArea')) { const t = +(params.get('t') || S.p.tahun), id = parts[1]; window.GAMES.start(id, $('#gameArea'), t, (sc, det) => gameDone(id, t, sc, det)); }
     const inp = $('#subjForm input[name=ans]:not([disabled])') || $('#testSubj input[name=ans]'); if (inp && window.innerWidth > 820) inp.focus();
     window.scrollTo(0, 0);
@@ -999,9 +1031,10 @@
     if (a === 'next') { const s = S.session; s.i++; if (s.i >= s.qs.length) { recordPractice(); if (pct(s.correct, s.qs.length) >= 80) confetti(); } render(); }
     if (a === 'ksay') { kamusSay(+b.dataset.i, b.dataset.l); return; }
     if (a === 'kyear') { KM.t = +b.dataset.y; rerenderKeepScroll(); return; }
+    if (a === 'lang') { setLang(b.dataset.l); return; }
     if (a === 'klang') { const o = kamusOff(), l = b.dataset.l; KM.off = o.includes(l) ? o.filter((x) => x !== l) : [...o, l]; try { localStorage.setItem('sj_kamus', JSON.stringify(KM.off)); } catch { /* storan penuh */ } rerenderKeepScroll(); return; }
     if (a === 'again') { const s = S.session; const subj = b.dataset.subj ? b.dataset.subj === '1' : s.subj; const href = practiceHref(s, subj); S.navFresh = true; if (location.hash === href) render(); else go(href); }
-    if (a === 'tpick') { const Tt = S.test; Tt.picks[Tt.i] = +b.dataset.i; if (Tt.i < Tt.n - 1) { setTimeout(() => { if (Tt.done) return; Tt.i++; render(); startTimer(); }, 220); } rerenderKeepScroll(); startTimer(); }
+    if (a === 'tpick') { const Tt = S.test; Tt.picks[Tt.i] = +b.dataset.i; if (Tt.i < Tt.n - 1) { const kini = Tt.i; setTimeout(() => { if (Tt.done || S.test !== Tt || Tt.i !== kini) return; Tt.i++; render(); startTimer(); }, 220); } rerenderKeepScroll(); startTimer(); }
     if (a === 'tnext') { saveSubj(); S.test.i = Math.min(S.test.n - 1, S.test.i + 1); render(); startTimer(); }
     if (a === 'tprev') { saveSubj(); S.test.i = Math.max(0, S.test.i - 1); render(); startTimer(); }
     if (a === 'goto') { saveSubj(); S.test.i = +b.dataset.i; render(); startTimer(); }
@@ -1076,6 +1109,16 @@
   window.addEventListener('hashchange', () => { S.navFresh = true; render(); });
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); S.deferredInstall = e; if (S.p) rerenderKeepScroll(); });
   window.addEventListener('afterprint', () => document.body.classList.remove('printing'));
+
+  // ---------------- bahasa ----------------
+  function setLang(l) {
+    if (LG.en === (l === 'en')) return;
+    const path = location.hash.slice(2).split('?')[0].split('/'), s = S.session, Tt = S.test;
+    saveSubj(); LG.set(l); kIndex = null;
+    if (path[0] === 'latihan' && s && s.i < s.qs.length) { if (!s.picks.length) S.navFresh = true; else toast(L('Soalan yang sedang dijawab kekal. Set baharu akan menggunakan Bahasa Melayu.', 'The questions you are answering stay the same. The next set will be in English.')); }
+    if (Tt) { const g = genTest(Tt.code); if (g && g.qs.length === Tt.qs.length && g.qs.every((q, i) => q.key === Tt.qs[i].key)) Tt.qs = g.qs; } // kod yang sama menghasilkan kertas yang sama dalam kedua-dua bahasa
+    render(); if (path[0] === 'ujian' && path[1] === 'jalan') startTimer();
+  }
 
   // ---------------- boot ----------------
   async function pullLatest() {

@@ -39,7 +39,7 @@
   function play(key, then) { const c = clips.get(key); if (!c) return; if (c.audio) c.audio.pause(); c.audio = new Audio(c.url); c.audio.onended = () => then && then(); c.audio.play().catch(() => {}); }
 
   // ---------- shared pieces ----------
-  const say = (text, rate) => { if (!window.SAY || !SAY.ok || !SAY.speak(text, rate)) ctx.toast('🔇 This device has no English voice.'); };
+  const say = (text, rate) => { if (!SAY.speak(text, rate)) SUARA.tiada(); };
   const beatsHtml = (text) => PRON.beats(text).map((w) => `<span class="bw">${w.map((b) => `<span class="bt ${b.strong && w.length > 1 ? 'strong' : ''}">${esc(b.t)}</span>`).join('')}</span>`).join(' ');
   const count = (text) => { const n = PRON.beats(text).flat().length; return `${'👏'.repeat(Math.min(n, 8))} ${n} ${n === 1 ? 'beat' : 'beats'}`; };
   const voiceNote = () => (window.SAY && SAY.ok ? '' : '<div class="notice vnote">🔇 This device has no English voice, so the listen buttons do not work. Read the tips and say the words with a parent, teacher or friend. On Android you can add an English voice in Settings, under Text-to-speech.</div>');

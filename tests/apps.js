@@ -1,5 +1,5 @@
-const {B,start,ctx,ok}=require('./lib');const S='/tmp/shots/';(async()=>{const b=await start();const IDS=process.argv[2]?process.argv[2].split(','):'bm en sn sj rb b2 e2 n2 s2 r2 z2 am fz km bi ak ta zh ar de ja'.split(' ');
-const N={b2:10,s2:10,z2:7,n2:8,e2:9,r2:8,bm:4,en:4,sn:4,sj:4,rb:4,am:10,fz:10,km:10,bi:10,ak:10};
+const {B,start,ctx,ok}=require('./lib');const S='/tmp/shots/';(async()=>{const b=await start();const IDS=process.argv[2]?process.argv[2].split(','):'bm en sn sj rb mz b2 e2 n2 s2 g2 r2 z2 am fz km bi ak ta zh ar de ja'.split(' ');
+const N={b2:10,g2:8,s2:10,z2:7,n2:8,e2:9,r2:8,bm:4,en:4,sn:4,sj:4,rb:4,am:10,fz:10,km:10,bi:10,ak:10};
 const run=async i=>{const p=await ctx(b,{viewport:{width:640,height:480}});try{await p.goto(B+'config.js');await p.evaluate(y=>{localStorage.setItem('bmk.sesi',JSON.stringify({uid:'tetamu',role:'student',name:'Zara',kid:'k1',lang:'ms'}));localStorage.setItem('bmk.murid.tetamu',JSON.stringify([{id:'k1',name:'Zara',y,ys:new Date().getFullYear(),groups:[]}]))},N[i]||4);
  await p.goto(B+'#buka-'+i);await p.waitForSelector('#bmbar',{timeout:15000});await p.waitForTimeout(1200);await p.screenshot({path:S+'app-'+i+'.png'});
  // progress through the app's own storage call

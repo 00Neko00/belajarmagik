@@ -18,7 +18,7 @@ window.YN = (t) => (+t === 7 ? '1 (2027)' : t);
   const li = (a) => a.map((x) => `<li>${x}</li>`).join('');
   const C = {};
 
-  function notes(u) {
+  function notes(u, t) {
     const h = [];
     h.push(`<ul class="points">${li(u.p.map(tx))}</ul>`);
     (u.v || []).forEach((v) => h.push(`<div class="visbox">${window.V[v]()}</div>`));
@@ -27,19 +27,18 @@ window.YN = (t) => (+t === 7 ? '1 (2027)' : t);
     (u.O || []).forEach((O) => h.push(`<h4>${tx(O.h)}</h4><ol class="flow">${li(O.seq.map((x) => cap(tx(x))))}</ol>${O.cyc ? `<p class="fine">🔁 ${L('Kitaran ini berulang semula dari awal.', 'The cycle then starts again.')}</p>` : ''}`));
     if (u.x && u.x.length) h.push(box('salah', L('⚠️ Kesilapan lazim', '⚠️ Common mistakes'), `<ul>${li(u.x.map(tx))}</ul>`));
     const k = u.b && u.b[0];
-    if (k) h.push(box('kbatbox', L('🧠 Contoh KBAT', '🧠 HOTS example'), `<div class="cq">${tx(k[0])}</div><ol class="steps">${li([...steps(k[5]), `${L('Jawapan', 'Answer')}: <b>${tx(k[1])}</b>`])}</ol>`));
-    if (u.m.length) h.push(box('cuba', L('🎯 Cuba sendiri', '🎯 Try it yourself'), `<ol>${li(u.m.slice(0, 3).map((q) => `${tx(q[0])} <details><summary>${L('Jawapan', 'Answer')}</summary> <b>${tx(q[1])}</b></details>`))}</ol>`));
+    if (window.ANEKA) h.push(ANEKA.kbat(t, u), ANEKA.cuba(t, u)); // contoh dan soalan bertukar: js/aneka.js
     return h.join('');
   }
 
   window.SAINS = (t, raw) => {
-    const units = raw.map((u) => ({ id: u.id, icon: u.i, color: u.c, raw: u, get title() { return tx(u.n); }, notes: () => notes(u), specs: () => specsOf(u) }));
+    const units = raw.map((u) => ({ id: u.id, icon: u.i, color: u.c, raw: u, get title() { return tx(u.n); }, notes: () => notes(u, t), specs: () => specsOf(u) }));
     units.push({
       id: 'kbat', icon: '🧠', color: '#24304f', raw: null,
       get title() { return L(`Cabaran KBAT Tahun ${window.YN(t)}`, `Year ${window.YN(t)} HOTS Challenge`); },
       notes: () => `<p>${L('Soalan <b>KBAT</b> (Kemahiran Berfikir Aras Tinggi) meminta kamu <b>mengaplikasi, menganalisis, menilai dan mencipta</b>, bukan sekadar mengingat fakta.', '<b>HOTS</b> (Higher Order Thinking Skills) questions ask you to <b>apply, analyse, evaluate and create</b>, not just remember facts.')}</p>
         <h4>${L('Cara menjawab', 'How to answer')}</h4><ol class="flow">${li([L('Baca situasi dua kali. Apakah yang <b>berubah</b> atau <b>berlaku</b>?', 'Read the situation twice. What <b>changes</b> or <b>happens</b>?'), L('Ingat semula <b>fakta sains</b> yang berkaitan.', 'Recall the <b>science fact</b> that fits.'), L('Sambungkan fakta dengan situasi: gunakan perkataan <b>“kerana”</b>.', 'Link the fact to the situation: use the word <b>“because”</b>.'), L('Semak setiap pilihan. Pilih yang menjawab soalan, bukan yang sekadar betul.', 'Check each choice. Pick the one that answers the question, not one that is merely true.')])}</ol>
-        ${raw.filter((u) => u.b && u.b.length > 1).slice(0, 4).map((u) => box('kbatbox', `${u.i} ${tx(u.n)}`, `<div class="cq">${tx(u.b[1][0])}</div><ol class="steps">${li([...steps(u.b[1][5]), `${L('Jawapan', 'Answer')}: <b>${tx(u.b[1][1])}</b>`])}</ol>`)).join('')}`,
+        ${window.ANEKA ? ANEKA.cabaran(t, raw) : ''}`,
       specs: () => units.filter((u) => u.raw).flatMap((u) => u.specs().filter((s) => s.kb).map((s) => ({ ...s, unit: u, grp: u.id, fact: u.id + s.fact }))),
     });
     C[t] = { units };

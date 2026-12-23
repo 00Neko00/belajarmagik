@@ -89,19 +89,22 @@
     if (u.table === 'verbs') return `<h3 class="sec">🧩 ${L('Kata kerja berubah mengikut orang', 'Verbs change with the person')}</h3><div class="scroll"><table class="ntable" lang="de"><tr><th></th><th>ich<small>${L('saya', 'I')}</small></th><th>du<small>${L('kamu', 'you')}</small></th><th>er / sie<small>${L('dia', 'he / she')}</small></th><th>wir<small>${L('kami', 'we')}</small></th></tr>${C.VERBS.map((v) => `<tr><td><b>${v[0]}</b></td>${v.slice(1).map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
     return '';
   }
+  // huruf, perkataan dan ayat topik ini untuk "Contoh lain" dan "Cuba sendiri" (js/asas.js)
+  const isi = (u) => [...(u.table === 'letters' ? C.LETTERS.map(([a, n]) => ({ k: 'huruf', t: `${a} ${a.toLowerCase()}`, s: n, r: pron(n) })) : []), ...u.words.map((w) => ({ k: 'kata', t: de(w), s: w.de, r: pron(w.de), m: mean(w), p: w.pic })), ...u.sents.map((x) => ({ k: 'ayat', t: x.de, s: x.de, r: pron(x.de), m: L(x.ms, x.en) }))];
   function viewUnit(u) {
+    const as = ASAS.unit({ id: 'de-' + u.id, items: isi(u) });
     const p = prog(u.id);
     return shell(`<div class="crumbs"><a href="#tahap-${u.lv}">‹ ${L('Tahap', 'Level')} ${u.lv}</a></div>
       <section class="unit-head" style="--uc:${u.color}"><span class="uicon big">${u.icon}</span><div><h2>${T(u)}</h2><p>${stars(p.best)} ${p.n ? L(`Skor terbaik ${p.best}%`, `Best score ${p.best}%`) : L('Belum dicuba', 'Not tried yet')}</p></div></section>
       <div class="actions-row"><a class="btn primary" href="#l-${u.id}">✏️ ${L('Latihan pilihan', 'Choose the answer')}</a><a class="btn" href="#lt-${u.id}">✍️ ${L('Latihan menulis', 'Write the answer')}</a><a class="btn" href="#s-${u.id}">👄 ${L('Latihan menyebut', 'Practise saying it')}</a></div>
-      ${voiceNote()}
+      ${as.atas}
       <section class="notes"><h3>💡 ${L('Nota ringkas', 'Quick notes')}</h3><ul class="tips">${u.tips.map((t) => `<li>${L(t[0], t[1])}</li>`).join('')}</ul></section>
       ${table(u)}
       <div class="sechead"><h3 class="sec">🗣️ ${L('Perkataan', 'Words')}</h3><button class="btn sm" data-act="hide" aria-pressed="${S.hide}">${S.hide ? '👁️ ' + L('Tunjuk maksud', 'Show meanings') : '🙈 ' + L('Sorok maksud', 'Hide meanings')}</button></div>
       ${pronKey()}
       <div class="words ${S.hide ? 'hidemean' : ''}">${u.words.map((w) => `<article class="wcard ${w.art ? 'b-' + w.art : ''}"><div class="wpic">${w.pic || '<i>✦</i>'}</div><div class="wtxt"><div class="wde" lang="de">${de(w)}</div>${how(w.de)}<div class="wmean" data-act="peek">${mean(w)}</div>${w.pl ? `<div class="wpl">${L('jamak', 'plural')}: <span lang="de">die ${w.pl}</span></div>` : ''}</div>${spk(w.de)}</article>`).join('')}</div>
       ${u.sents.length ? `<h3 class="sec">💬 ${L('Ayat', 'Sentences')}</h3><p class="fine">${L('Ketik mana-mana perkataan Jerman untuk melihat maksudnya.', 'Tap any German word to see what it means.')}</p><div class="sents ${S.hide ? 'hidemean' : ''}">${u.sents.map((s) => `<article class="scard"><div><div class="sde" lang="de">${tap(s.de)}</div>${how(s.de)}<div class="wmean" data-act="peek">${L(s.ms, s.en)}</div></div>${spk(s.de)}</article>`).join('')}</div>` : ''}
-      <div class="actions-row center"><a class="btn primary big" href="#l-${u.id}">${L('Mula latihan', 'Start practising')} ➜</a></div>`, 'utama');
+      ${as.cuba}<div class="actions-row center"><a class="btn primary big" href="#l-${u.id}">${L('Mula latihan', 'Start practising')} ➜</a></div>`, 'utama');
   }
   function wordPop(w) {
     const g = C.gloss(w), known = C.all.find((x) => x.noun === w), show = known ? de(known) : w;

@@ -108,12 +108,15 @@
   }
 
   // ---------------- topic ----------------
+  // perkataan, huruf dan ayat topik ini untuk "Contoh lain" dan "Cuba sendiri" (js/asas.js)
+  const isi = (u) => [...u.kana.filter((c) => !E.NOQUIZ.includes(c)).map((c) => ({ k: 'huruf', t: c, s: c, r: K.of(c) })), ...u.words.map((w) => ({ k: 'kata', t: K.html(w.jp), s: voiceOf(w), r: K.romaji(w.jp), m: tr(w), p: w.pic })), ...u.sents.map((w) => ({ k: 'ayat', t: K.html(w.jp), s: voiceOf(w), r: K.romaji(w.jp), m: tr(w) }))];
   function viewUnit(u) {
+    const as = ASAS.unit({ id: 'ja-' + u.id, items: isi(u), kadR: romajiOn() });
     const i = C.units.indexOf(u), nx = C.units[i + 1], canType = u.kind !== 'sent';
     return shell(`<div class="crumbs"><a href="#langkah-${u.stage}">‹ ${L('Langkah', 'Step')} ${u.stage} · ${C.stages[u.stage - 1].title}</a></div>
       <section class="unit-head" style="--uc:${u.color}"><span class="uicon big ja" lang="ja">${u.icon}</span><div><h2>${u.title}</h2><p>${stars(best(u.id))} ${best(u.id)}%</p></div></section>
       <div class="actions-row"><a class="btn primary" href="#latih-${u.id}">✏️ ${L('Latihan', 'Practice')}</a>${canType ? `<a class="btn" href="#taip-${u.id}">⌨️ ${L('Taip romaji', 'Type romaji')}</a>` : ''}${u.kana.length ? `<a class="btn" href="#tulis-u${u.kana[0].codePointAt(0).toString(16)}">✍️ ${L('Tulis', 'Write')}</a>` : ''}<a class="btn" href="#sebut-${u.id}">🗣️ ${L('Sebut', 'Say it')}</a>${TALKS.filter((t) => t.unit === u.id).map((t) => `<a class="btn" href="#bual-${t.id}">💬 ${L(t.ms, t.en)}</a>`).join('')}</div>
-      <article class="notes">${u.notes()}</article>
+      ${as.atas}<article class="notes">${u.notes()}</article>${as.cuba}
       <div class="actions-row between"><a class="btn primary" href="#latih-${u.id}">✏️ ${L('Mula latihan', 'Start practice')}</a>${nx ? `<a class="btn" href="#unit-${nx.id}">${nx.title} ›</a>` : ''}</div>`, 'utama');
   }
 

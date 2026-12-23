@@ -3,6 +3,7 @@
 const star='M256 222l10 22 24 3-18 16 5 24-21-12-21 12 5-24-18-16 24-3z';
 const four=(a,b,c,d)=>`<g fill="#fff" font-family="Lexend,Arial,sans-serif" font-weight="800" font-size="160" text-anchor="middle"><text x="150" y="222">${a}</text><text x="362" y="222">${b}</text><text x="150" y="424">${c}</text><text x="362" y="424">${d}</text></g><circle cx="256" cy="256" r="54" fill="#24304f"/><path d="${star}" fill="#ffd84d"/>`;
 const ICON={
+g2:['#0b7d62,#2f9fd0','<circle cx="256" cy="256" r="146" fill="none" stroke="#fff" stroke-width="20"/><path d="M110 256H402M132 180H380M132 332H380M256 110C180 190 180 322 256 402C332 322 332 190 256 110Z" fill="none" stroke="#fff" stroke-width="13"/><path d="M256 96L292 256H220Z" fill="#ffc93c"/><path d="M256 416L292 256H220Z" fill="#fff"/><circle cx="256" cy="256" r="16" fill="#24304f"/>'],
 mm:['#ff7a59,#ffb648',four('+','×','÷','=')],
 bm:['#d6336c,#ffb648',four('A','a','?','!')],
 en:['#2f7de1,#35c4dd',four('A','b','C','?')],

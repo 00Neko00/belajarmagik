@@ -1,33 +1,30 @@
-/* Reads words aloud. German is only read by a German voice: first the device's own voice; if it has none and the page is open
-   inside Claude, Claude's reading voice (only fixed course text is ever sent there, never a pupil's name or recording). */
+/* SAY untuk app Jepun, Mandarin, Tamil, Jerman dan Arab: semua bacaan kini melalui js/suara.js, jadi ada satu suara, satu butang berhenti dan satu kelajuan.
+   Fail ini mengekalkan cara lama app memanggil SAY. Muatkan selepas js/suara.js.  <script src="js/speech.js" data-lang="ja"></script> */
 (function () {
-  const synth = window.speechSynthesis, can = !!(synth && window.SpeechSynthesisUtterance);
-  let voices = [], cloud = null, turn = 0, finish = null;
-  const changed = () => { if (window.onVoices) window.onVoices(); };
-  const load = () => { voices = can ? synth.getVoices() : []; changed(); };
-  if (can) { load(); if (synth.addEventListener) synth.addEventListener('voiceschanged', load); }
-  if (window.claude && window.claude.use) Promise.resolve(window.claude.use('tts')).then((t) => { cloud = t || null; if (cloud) changed(); }).catch(() => {});
-  const find = (lang) => { const p = lang.slice(0, 2).toLowerCase(), l = voices.filter((v) => v.lang.toLowerCase().startsWith(p)); return l.find((v) => v.lang.replace('_', '-') === lang) || l[0] || null; };
-  const stop = () => { turn++; if (can) synth.cancel(); if (cloud) { try { Promise.resolve(cloud.stop()).catch(() => {}); } catch (e) { /* */ } } if (finish) { finish(false); finish = null; } };
-  // resolves true when the words have been spoken, false when they could not be or were stopped
-  function play(text, { rate = 0.8, lang = 'de-DE', who = '' } = {}) {
-    stop(); const me = turn, v = find(lang), t = String(text).replace(/_+/g, ' … ');
-    return new Promise((res) => {
-      let timer; const end = (ok) => { clearTimeout(timer); if (me === turn) finish = null; res(ok); }; finish = end;
-      if (!v && cloud && lang.startsWith('de')) {
-        cloud.speak(t, { language: 'de', rate: rate < 0.7 ? 0.7 : 0.95, ...(who ? { voice: who === 'A' ? 'airy' : 'rounded' } : {}) }).then(() => end(true), (e) => { if (e && e.code === 'not_granted') { cloud = null; changed(); } end(false); }); return;
-      }
-      if (!can || (voices.length && !v)) return end(false);
-      const u = new SpeechSynthesisUtterance(t); u.lang = v ? v.lang : lang; if (v) u.voice = v; u.rate = rate; if (who) u.pitch = who === 'A' ? 1.25 : 0.9;
-      u.onend = () => end(true); u.onerror = () => end(false); timer = setTimeout(() => end(false), 4000 + (t.length * 160) / rate); synth.speak(u);
-    });
-  }
-  window.SAY = {
-    has: (lang) => !!find(lang),
-    get ok() { return !!find('de-DE') || !!cloud; },
-    // some Android browsers list no voices at all but can still speak, so an empty list is worth a try
-    get maybe() { return !!cloud || (can && (!voices.length || !!find('de-DE'))); },
-    play, stop,
-    speak(text, rate = 0.8, lang = 'de-DE') { if (!find(lang) && !(cloud && lang.startsWith('de')) && (!can || voices.length)) return false; play(text, { rate, lang }); return true; },
+  const S = window.SUARA, LANG = document.currentScript.dataset.lang, kod = (l) => String(l || LANG).slice(0, 2).toLowerCase();
+  let giliran = 0, ketik = 0;
+  // murid menekan butang dengar tetapi tiada suara: tunjuk cara mendapatkannya, bukan senyap
+  document.addEventListener('click', (e) => { ketik = e.target.closest && e.target.closest('[data-say],[data-act="say"],[data-act="sayw"],[data-act="slow"],[data-act="playall"]') ? Date.now() : 0; }, true);
+  const tiada = (l) => { if (Date.now() - ketik > 400) return false; ketik = 0; S.tiada(l); return true; };
+  const ada = (l) => !!S.sumber(kod(l)), peranti = (l) => S.senarai(kod(l)).length > 0;
+  const bersih = { ar: (t) => t.replace(/\u0670/g, '\u064E').replace(/ـ/g, '') }; // alif kecil dan garis panjang tidak dikenali oleh sesetengah suara
+  const teks = (t, l) => (bersih[l] || ((x) => x.replace(/…+/g, ' ').replace(/\(.*?\)/g, '')))(String(t));
+  // janji: true = habis, false = gagal, null = dihentikan
+  const baca = (t, l, rate, nada) => { giliran++; return S.baca(teks(t, kod(l)), { l: kod(l), rate, nada }); };
+  const stop = () => { giliran++; S.berhenti(); };
+  const API = {
+    ja: { device: peranti, source: (l) => (peranti(l) ? 'device' : ada(l) ? 'claude' : ''), ok: ada, stop,
+      speak(t, l = 'ja', rate = 0.8) { if (!ada(l)) return tiada(l); baca(t, l, rate); return true; } },
+    zh: { has: ada, device: peranti, stop,
+      speak(t, l = 'zh', rate = 0.75) { if (!ada(l)) return tiada(l); baca(t, l, rate); return true; } },
+    ta: { has: ada, get ok() { return peranti('ta'); }, get source() { return peranti('ta') ? 'device' : ada('ta') ? 'claude' : ''; }, stop,
+      speak(t, l = 'ta', rate = 0.8) { if (!ada(l)) return tiada(l) ? Promise.resolve(true) : false; return baca(t, l, rate).then((x) => x !== false); } },
+    de: { has: ada, get ok() { return ada('de'); }, get maybe() { return ada('de'); }, stop,
+      play(t, { rate = 0.8, lang = 'de', who = '' } = {}) { return ada(lang) ? baca(t, lang, rate, who ? (who === 'A' ? 1.2 : 0.9) : 0).then((x) => x === true) : Promise.resolve(false); },
+      speak(t, rate = 0.8, lang = 'de') { if (!ada(lang)) return tiada(lang); baca(t, lang, rate); return true; } },
+    ar: { has: ada, cloud: (l = 'ar') => ada(l) && !peranti(l), stop,
+      speak(t, l = 'ar', siap, slow) { if (!ada(l)) return tiada(l); const p = baca(t, l, (l === 'ar' ? 0.8 : 0.9) * (slow ? 0.6 : 1)), saya = giliran; p.then((x) => { if (x !== null && saya === giliran && siap) siap(); }); return true; } },
   };
+  window.SAY = API[LANG];
+  addEventListener('sayready', () => { document.dispatchEvent(new Event('voicechange')); window.dispatchEvent(new Event('tamilvoice')); });
 })();

@@ -436,9 +436,9 @@ label.check input { width: 20px; height: 20px; accent-color: var(--pri); }
 .dot.sb { border-style: dashed; }
 .nbox.salah { background: #fff1f1; border-color: #f3b0b0; }
 .nbox.cuba { background: #fffbea; border-color: #f2d56b; border-style: solid; }
-.nbox.cuba details { display: inline-block; margin-left: 6px; }
-.nbox.cuba summary { cursor: pointer; color: #b7791f; font-weight: 800; font-size: 14px; display: inline; }
-.nbox.cuba li { margin: 6px 0; }
+
+
+
 .glossary { margin-top: 18px; }
 .glossary summary { cursor: pointer; font-weight: 900; font-size: 18px; color: #2f6fca; }
 .glossary .ntable td:first-child { font-weight: 800; }
@@ -451,7 +451,7 @@ label.check input { width: 20px; height: 20px; accent-color: var(--pri); }
   .workbox { border: 1px dashed #888; min-height: 110px; margin-top: 8px; padding: 4px 6px; font-size: 9pt; color: #555; }
   .ansline { margin-top: 8px; font-weight: 800; }
   .ansline i { display: inline-block; width: 220px; border-bottom: 1.5px solid #000; }
-  .nbox.cuba details { display: inline; } .nbox.cuba details > *:not(summary) { display: none; } .nbox.cuba summary { display: none; }
+    
   .glossary summary { font-size: 12pt; color: #000; }
   .mk { background: none !important; color: #000; border: 1px solid #000; }
 }
