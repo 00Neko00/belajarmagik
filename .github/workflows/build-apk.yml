@@ -27,8 +27,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { nama: asal, ram: '', teras: 2 }
-          - { nama: besar, ram: 4096M, teras: 4 }
+          - { nama: swangle34, api: 34, gpu: swangle_indirect }
+          - { nama: lavapipe34, api: 34, gpu: lavapipe }
+          - { nama: asal35, api: 35, gpu: swiftshader_indirect }
     steps:
       - uses: actions/checkout@v4
 
@@ -87,12 +88,11 @@ jobs:
       - name: Uji pada telefon maya
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
           profile: pixel_6
-          cores: ${{ matrix.teras }}
-          ram-size: ${{ matrix.ram }}
+          emulator-options: -no-window -gpu ${{ matrix.gpu }} -no-snapshot -noaudio -no-boot-anim
           disable-animations: true
           script: cd android-app/uji && npm install --no-save --no-package-lock playwright-core@1 && CSS=../../css/site.css node uji.js "$RUNNER_TEMP/out/app-debug.apk" "$RUNNER_TEMP/out/uji" ../../download/BelajarMagik.apk
 
