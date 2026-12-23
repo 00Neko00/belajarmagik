@@ -28,7 +28,9 @@ Ujian guna emulator Firebase sahaja, tidak pernah data sebenar. `npm i`, kemudia
 
 ## Percubaan peribadi dalam talian
 
-`vercel.json` dan `.vercelignore` menyediakan laman untuk Vercel. Repo peribadi tidak menjadikan laman peribadi: tetapkan Settings > Deployment Protection > Vercel Authentication > **All Deployments** supaya alamat utama juga dikunci. Enjin carian ditolak dengan `X-Robots-Tag`; buang tajuk itu semasa pelancaran.
+Paling mudah: buka `https://codespaces.new/00Neko00/belajarmagik?quickstart=1`. `.devcontainer/` menjalankan laman pada port 8080, yang peribadi secara lalai (pemilik sahaja). Jangan tukar port itu kepada Public.
+
+Pilihan lain, Vercel: `vercel.json` dan `.vercelignore` menyediakan laman untuk Vercel. Repo peribadi tidak menjadikan laman peribadi: tetapkan Settings > Deployment Protection > Vercel Authentication > **All Deployments** supaya alamat utama juga dikunci. Enjin carian ditolak dengan `X-Robots-Tag`; buang tajuk itu semasa pelancaran.
 
 ## Sebelum pelancaran
 
