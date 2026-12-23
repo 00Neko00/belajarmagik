@@ -22,7 +22,7 @@
     km: ['KimiaMagik', 'Kimia', 'Chemistry', 'Tingkatan 4–5 SPM', 'Form 4–5 SPM', 'm', 10, 11, 'ada'],
     bi: ['BioMagik', 'Biologi', 'Biology', 'Tingkatan 4–5 SPM', 'Form 4–5 SPM', 'm', 10, 11, 'ada'],
     ak: ['AkaunMagik', 'Prinsip Perakaunan', 'Principles of Accounting', 'Tingkatan 4–5 SPM', 'Form 4–5 SPM', 'm', 10, 11, 'ada'],
-    r2: ['', 'Reka Bentuk dan Teknologi', 'Design and Technology', 'Sekolah menengah', 'Secondary school', 'm', 7, 11, 'nanti'],
+    r2: ['RekaMagik Menengah', 'Reka Bentuk dan Teknologi', 'Design and Technology', 'Tingkatan 1–3', 'Form 1–3', 'm', 7, 9, 'ada'],
     p2: ['', 'Pendidikan Islam', 'Islamic Education', 'Tingkatan 1–5', 'Form 1–5', 'm', 7, 11, 'nanti'],
     z2: ['', 'Pendidikan Muzik', 'Music', 'Sekolah menengah', 'Secondary school', 'm', 7, 11, 'nanti'],
     ta: ['TamilMagik', 'Bahasa Tamil', 'Tamil', 'Untuk pemula', 'For beginners', 'b', 1, 11, 'ada'],
@@ -46,8 +46,10 @@
     return std(pre, 'current', false, (n, y) => ({ id: ID, name: n, dob: '', tahunAuto: false, tahun: T(y), createdAt: NOW(), updatedAt: NOW(), xp: 0, streak: strk(), units: {}, tests: [], games: {}, sound: true }), (p, y) => { p.tahun = T(y); p.tahunAuto = false; }); };
   const form = (y) => clamp(y - 6, 4, 5);
   const ratio = (n, c) => (n ? Math.round((c / Math.max(n, 10)) * 100) : 0); // app yang tidak simpan markah terbaik: perlu sekurang-kurangnya 10 soalan
+  const T3 = (y) => clamp(y - 6, 1, 3), rbt3 = std('rt_', 'current', false, (n, y) => ({ id: ID, name: n, dob: '', tahunAuto: false, tahun: T3(y), createdAt: NOW(), updatedAt: NOW(), xp: 0, streak: strk(), units: {}, tests: [], games: {}, sound: true }), (p, y) => { p.tahun = T3(y); p.tahunAuto = false; });
   const SIMPAN = {
     bm: sekolah('bm_', 1), en: sekolah('em_', 1), sj: sekolah('sj_', 4), rb: sekolah('rk_', 4),
+    r2: rbt3,
     // Kurikulum 2027 menukar Sains Tahun 1; app Sains menamakannya tahun 7
     sn: sekolah('sm_', 1, (t) => (t === 1 && new Date().getFullYear() >= 2027 ? 7 : t)),
     ta: std('tm_', 'current', false, (n) => ({ id: ID, name: n, lv: 1, createdAt: NOW(), xp: 0, streak: strk(), units: {}, words: {}, tests: [], games: {}, stickers: {}, showRo: true, showTr: true })),
