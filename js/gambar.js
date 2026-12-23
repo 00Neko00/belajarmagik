@@ -114,11 +114,10 @@
   const AVS_LOCK = [['🦖', 3], ['🚀', 4], ['🤖', 5], ['🧙', 6], ['🦸', 8], ['🥷', 10], ['🧚', 12], ['👑', 15]]; // dibuka mengikut tahap
   const AVBG = ['#ffd6e0', '#ffe8c2', '#fff3b0', '#d6f5d6', '#cdeffd', '#dcd6ff', '#f3d6ff', '#e8e8ef'];
   const mate = (uid, kid) => (BM.jget(`bmk.mate.${uid}.${kid}`, null) || {}).mm || {};
-  const jumlah = (r) => (r ? r.xp || Object.values(r.t).reduce((n, x) => n + (+x[0] || 0), 0) : 0); // app tanpa XP: bilangan soalan
   /** Mata daripada semua subjek: lv = tahap (watak), act = keaktifan (bingkai) */
   function mata(uid, kid) {
-    const m = BM.jget(`bmk.mate.${uid}.${kid}`, null) || {}, xp = BM.appsOf(uid, kid).reduce((n, a) => n + (A.SIMPAN[a] ? jumlah(A.read(a, BM.g(uid, kid, a))) : 0), 0) + (+(m.mm || {}).xp || 0) + (+(m.m2 || {}).xp || 0) + (window.BM_MAIN ? window.BM_MAIN.ringkas(uid, kid).b * 10 : 0);
-    return { xp, lv: Math.floor(Math.sqrt(xp / 50)) + 1, act: Math.round(xp + Object.keys(BM.days(uid, kid)).length * 25 + AL.collect(uid, kid).have * 15) };
+    const { xp, lv } = BM.total(uid, kid);
+    return { xp, lv, act: Math.round(xp + Object.keys(BM.days(uid, kid)).length * 25 + AL.collect(uid, kid).have * 15) };
   }
   /** Kira hari belajar setiap musim daripada kalendar murid dan buka wataknya. { own: {emoji:1}, n: hari musim ini, baru: [watak] } */
   function musim(uid, kid) {
