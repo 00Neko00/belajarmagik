@@ -49,7 +49,7 @@
   BM.load = (uid, kid, app, o) => { const b = base(uid, kid, app); return Object.entries(o).every(([k, v]) => set(b + k, v)); };
   BM.appsOf = (uid, kid) => { const b = `bmk.d.${uid}.${kid}.`; return [...new Set(keys(b).map((k) => k.slice(b.length).split('|')[0]))]; };
   BM.wipeKid = (uid, kid) => { [...keys(`bmk.d.${uid}.${kid}.`), ...keys(`bmk.m.${uid}.${kid}.`)].forEach(del); };
-  BM.wipeUser = (uid) => { [...keys(`bmk.d.${uid}.`), ...keys(`bmk.m.${uid}.`), 'bmk.murid.' + uid].forEach(del); };
+  BM.wipeUser = (uid) => { [...keys(`bmk.d.${uid}.`), ...keys(`bmk.m.${uid}.`), ...keys(`bmk.mate.${uid}.`), 'bmk.murid.' + uid].forEach(del); };
   /** Salin semua kemajuan tetamu kepada murid akaun (digabungkan, tidak menggantikan). */
   BM.move = (u1, k1, u2, k2) => { BM.appsOf(u1, k1).forEach((a) => { const x = BM.dump(u1, k1, a), y = BM.dump(u2, k2, a), o = { ...x }; Object.keys(y).forEach((k) => { o[k] = mergeRaw(y[k], x[k]); }); BM.load(u2, k2, a, o); BM.dirty(u2, k2, a); }); };
 
@@ -140,7 +140,7 @@
   // ---------- MateMagik (baca sahaja) ----------
   F.mate = async () => { const one = async (c) => { try { return (await F.u().collection(c).get()).docs.map((d) => d.data().profile).filter((p) => p && p.id && p.kind !== 'parent'); } catch (e) { return []; } }; const [r, m] = await Promise.all([one('profiles'), one('menengah')]); return { r, m }; };
   F.mateYear = (p) => (p.form ? +p.form + 6 : p.tahunAuto !== false && p.dob ? Math.min(11, Math.max(1, new Date().getFullYear() - +String(p.dob).slice(0, 4) - 6)) : +p.tahun || 1);
-  F.saveMate = (uid, kids, x) => { const top = (o) => Object.fromEntries(Object.entries(o || {}).map(([k, u]) => [k, [u.n || 0, u.c || 0, u.best || 0]])); kids.forEach((k) => { const o = {}, a = x.r.find((p) => p.id === k.mm), b = x.m.find((p) => p.id === k.m2); if (a) o.mm = { t: top(a.units) }; if (b) o.m2 = { t: top(b.ch) }; if (a || b) jset(`bmk.mate.${uid}.${k.id}`, o); }); };
+  F.saveMate = (uid, kids, x) => { const top = (o) => Object.fromEntries(Object.entries(o || {}).map(([k, u]) => [k, [u.n || 0, u.c || 0, u.best || 0]])); kids.forEach((k) => { const o = {}, a = x.r.find((p) => p.id === k.mm), b = x.m.find((p) => p.id === k.m2); if (a) o.mm = { t: top(a.units), s: a.stickers || {} }; if (b) o.m2 = { t: top(b.ch) }; if (a || b) jset(`bmk.mate.${uid}.${k.id}`, o); }); };
 
   // ---------- kelas guru dan kod keluarga ----------
   const G = (id) => F.db.collection('bmGroups').doc(id);
