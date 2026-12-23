@@ -13,8 +13,8 @@
     pi: ['NurIlmu', 'Pendidikan Islam', 'Islamic Education', 'Tahun 1–6', 'Year 1–6', 'r', 1, 6, 'semak'],
     mz: ['', 'Pendidikan Muzik', 'Music', 'Tahun 1–6', 'Year 1–6', 'r', 1, 6, 'nanti'],
     m2: ['MateMagik Menengah', 'Matematik', 'Mathematics', 'Tingkatan 1–5', 'Form 1–5', 'm', 7, 11, 'luar'],
-    b2: ['', 'Bahasa Melayu', 'Bahasa Melayu', 'Tingkatan 1–5', 'Form 1–5', 'm', 7, 11, 'nanti'],
-    e2: ['', 'Bahasa Inggeris', 'English', 'Tingkatan 1–5', 'Form 1–5', 'm', 7, 11, 'nanti'],
+    b2: ['BahasaMagik Menengah', 'Bahasa Melayu', 'Bahasa Melayu', 'Tingkatan 1–5', 'Form 1–5', 'm', 7, 11, 'ada'],
+    e2: ['EnglishMagik Menengah', 'Bahasa Inggeris', 'English', 'Tingkatan 1–5', 'Form 1–5', 'm', 7, 11, 'ada'],
     n2: ['', 'Sains', 'Science', 'Sekolah menengah', 'Secondary school', 'm', 7, 11, 'nanti'],
     s2: ['', 'Sejarah', 'History', 'Tingkatan 1–5', 'Form 1–5', 'm', 7, 11, 'nanti'],
     am: ['AddMathMagik', 'Matematik Tambahan', 'Additional Mathematics', 'Tingkatan 4–5 SPM', 'Form 4–5 SPM', 'm', 10, 11, 'ada'],
@@ -46,10 +46,11 @@
     return std(pre, 'current', false, (n, y) => ({ id: ID, name: n, dob: '', tahunAuto: false, tahun: T(y), createdAt: NOW(), updatedAt: NOW(), xp: 0, streak: strk(), units: {}, tests: [], games: {}, sound: true }), (p, y) => { p.tahun = T(y); p.tahunAuto = false; }); };
   const form = (y) => clamp(y - 6, 4, 5);
   const ratio = (n, c) => (n ? Math.round((c / Math.max(n, 10)) * 100) : 0); // app yang tidak simpan markah terbaik: perlu sekurang-kurangnya 10 soalan
-  const T3 = (y) => clamp(y - 6, 1, 3), rbt3 = std('rt_', 'current', false, (n, y) => ({ id: ID, name: n, dob: '', tahunAuto: false, tahun: T3(y), createdAt: NOW(), updatedAt: NOW(), xp: 0, streak: strk(), units: {}, tests: [], games: {}, sound: true }), (p, y) => { p.tahun = T3(y); p.tahunAuto = false; });
+  /* App menengah menyimpan Tingkatan 1–5 dalam `tahun` */
+  const menengah = (pre, max) => { const T = (y) => clamp(y - 6, 1, max); return std(pre, 'current', false, (n, y) => ({ id: ID, name: n, dob: '', tahunAuto: false, tahun: T(y), createdAt: NOW(), updatedAt: NOW(), xp: 0, streak: strk(), units: {}, tests: [], games: {}, sound: true }), (p, y) => { p.tahun = T(y); p.tahunAuto = false; }); };
   const SIMPAN = {
     bm: sekolah('bm_', 1), en: sekolah('em_', 1), sj: sekolah('sj_', 4), rb: sekolah('rk_', 4),
-    r2: rbt3,
+    b2: menengah('bmm_', 5), e2: menengah('emm_', 5), r2: menengah('rt_', 3),
     // Kurikulum 2027 menukar Sains Tahun 1; app Sains menamakannya tahun 7
     sn: sekolah('sm_', 1, (t) => (t === 1 && new Date().getFullYear() >= 2027 ? 7 : t)),
     ta: std('tm_', 'current', false, (n) => ({ id: ID, name: n, lv: 1, createdAt: NOW(), xp: 0, streak: strk(), units: {}, words: {}, tests: [], games: {}, stickers: {}, showRo: true, showTr: true })),
