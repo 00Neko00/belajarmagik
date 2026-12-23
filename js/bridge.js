@@ -13,7 +13,16 @@
   let start = count(), t1, t2, busy = false, leaving = false;
   const leave = () => { if (leaving) return; leaving = true; location.href = home('belajar'); };
   const changed = () => { BM.dirty(uid, kid.id, app); clearTimeout(t1); t1 = setTimeout(check, 800); if (!guest) { clearTimeout(t2); t2 = setTimeout(push, 5000); } };
-  const check = () => { const n = count(); if (n > start) { start = n; BM.markDay(uid, kid.id, app); } };
+  const check = () => { const n = count(); if (n <= start) return; start = n; const first = !(BM.days(uid, kid.id)[BM.day()] || {})[app]; BM.markDay(uid, kid.id, app); if (AL) gift(first); };
+
+  /* App tanpa album sendiri: pelekat dimenangi di sini dan masuk ke album bersama. Kad kecil di bucu, supaya soalan atau ujian tidak terganggu. */
+  let AL = null; const queue = [];
+  if (A.TANPA_ALBUM.includes(app)) { const s = document.createElement('script'); s.src = BM.root + 'js/album.js'; s.onload = () => { AL = window.BM_ALBUM; AL.begin(uid, kid.id, app, A.read(app, g) || { t: {} }); }; document.head.appendChild(s); }
+  const WHY = { hari: ['Hadiah belajar hari ini', 'Today’s learning gift'], topik: ['Satu topik mencapai 80%', 'A topic reached 80%'], betul: ['20 jawapan betul lagi', '20 more correct answers'] };
+  function gift(first) { const r = A.read(app, g); if (!r) return; AL.earned(uid, kid.id, app, r, first).forEach(([why, luck]) => { const x = AL.award(uid, kid.id, app, luck); if (x) queue.push({ ...x, why }); }); if (queue.length && !document.getElementById('bmgift')) show(); }
+  function show() { const x = queue.shift(); if (!x || !document.body) return; const s = x.s, st = AL.STAGE[AL.stageOf(s, x.n)], d = document.createElement('div'); d.id = 'bmgift'; d.setAttribute('role', 'status');
+    d.innerHTML = `<i aria-hidden="true">${AL.face(s, x.n)}</i><div><b>${x.n === 1 ? L('Pelekat baharu', 'New sticker') : x.grew ? L('Haiwan anda membesar', 'Your animal grew') : L('Dapat lagi', 'Got it again')}: ${L(s.ms, s.en)}</b><span>${x.grew ? L(st[0], st[1]) + ' · ' : ''}${L(...WHY[x.why])}</span></div><button type="button" aria-label="${L('Tutup', 'Close')}">×</button>`;
+    const off = () => { clearTimeout(t); d.remove(); setTimeout(show, 300); }, t = setTimeout(off, 6000); d.querySelector('button').onclick = off; document.body.append(d); }
   async function push() { if (busy || guest) return; busy = true; try { const F = BM.F; await F.init(); if (F.user && F.user.uid === uid) { await F.push(uid, kid.id, app, true); if (BM.appsOf(uid, kid.id).includes('_laman')) await F.push(uid, kid.id, '_laman', true); await F.share(uid, kid); } } catch (e) { /* cuba lagi pada simpanan seterusnya atau di laman utama */ } busy = false; }
 
   const P = Storage.prototype, R = BM.raw, mine = (o) => o === window.localStorage;
@@ -30,7 +39,7 @@
 
   // Bar kembali di atas setiap app, dan ayat "disimpan pada peranti ini" yang tidak lagi benar untuk akaun
   const css = document.createElement('style');
-  css.textContent = '#bmbar{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 max(12px,env(safe-area-inset-left));background:#1e1b4b;color:#fff;font:600 15px/1.2 Lexend,Nunito,Outfit,system-ui,sans-serif;position:relative;z-index:5}#bmbar a{color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700}#bmbar a:focus-visible{outline:3px solid #ffd84d;outline-offset:-3px}#bmbar span{margin-left:auto;color:#d9d5f7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media print{#bmbar{display:none}}';
+  css.textContent = '#bmbar{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 max(12px,env(safe-area-inset-left));background:#1e1b4b;color:#fff;font:600 15px/1.2 Lexend,Nunito,Outfit,system-ui,sans-serif;position:relative;z-index:5}#bmbar a{color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700}#bmbar a:focus-visible{outline:3px solid #ffd84d;outline-offset:-3px}#bmbar span{margin-left:auto;color:#d9d5f7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#bmgift{position:fixed;right:12px;bottom:max(84px,calc(env(safe-area-inset-bottom) + 72px));z-index:9999;display:flex;align-items:center;gap:12px;width:min(340px,calc(100vw - 24px));box-sizing:border-box;padding:10px 6px 10px 14px;border-radius:20px;border:3px solid #ffd84d;background:#1e1b4b;color:#fff;font:500 14px/1.35 Lexend,Nunito,Outfit,system-ui,sans-serif;text-align:left;box-shadow:0 10px 30px #0006;animation:bmgift .35s ease-out}#bmgift i{font:normal 42px/1 system-ui,sans-serif}#bmgift div{flex:1;min-width:0}#bmgift b{display:block;font-size:15px}#bmgift span{color:#d9d5f7}#bmgift button{width:44px;height:44px;border:0;background:none;color:#fff;font-size:24px;cursor:pointer}@keyframes bmgift{from{transform:translateY(24px);opacity:0}}@media(prefers-reduced-motion:reduce){#bmgift{animation:none}}@media print{#bmbar,#bmgift{display:none}}';
   document.head.appendChild(css);
   const OLD = /(?:👤 )?[^.!<>]*(?:peranti ini sahaja|this device only|this browser on this device|belum disambungkan|not connected yet|kekal pada peranti ini|stays on this device$)[^.!]*\.?/gi;
   const now = () => L('Kemajuan disimpan dalam akaun BelajarMagik anda.', 'Progress is saved in your BelajarMagik account.').replace('BelajarMagik', window.BM_CONFIG.name);
