@@ -5,19 +5,20 @@
   window.BMK = BM; delete window.BM; // sesetengah app guna nama window.BM untuk kandungannya sendiri
   const home = (h) => BM.root + 'index.html#' + h;
   if (!se || !kid) { location.replace(home('buka-' + app)); document.write('<plaintext hidden>'); return; }
-  const uid = se.uid, guest = uid === BM.GUEST, a = A.SIMPAN[app], pre = BM.base(uid, kid.id, app), g = BM.g(uid, kid.id, app), s = BM.s(uid, kid.id, app);
+  const uid = se.uid, guest = uid === BM.GUEST, a = A.SIMPAN[app] || A.MATE[app], mate = BM.mate && A.MATE[app] ? BM.mate : null, pre = BM.base(uid, kid.id, app), g = BM.g(uid, kid.id, app), s = BM.s(uid, kid.id, app);
   const year = BM.year(kid), en = se.lang === 'en', L = (m, e) => ((document.documentElement.lang || (en ? 'en' : 'ms')).startsWith('en') ? e : m);
+  if (A.MATE[app] && !(mate && mate.sedia(uid, kid, app, en ? 'en' : 'ms'))) { location.replace(home('buka-' + app)); document.write('<plaintext hidden>'); return; } // rekod MateMagik mesti diambil dahulu
   A.seed(app, g, s, kid, year, en ? 'en' : 'ms');
 
   /* Hari berturut-turut dikira daripada semua subjek, jadi app ini bermula dengan bilangan yang sama. */
-  (() => { const k = a.key, p = BM.jget(pre + k, null), o = p && p.streak; if (!o || typeof o !== 'object' || typeof o.count !== 'number' || typeof o.last !== 'string') return;
+  (() => { if (mate) return; const k = a.key, p = BM.jget(pre + k, null), o = p && p.streak; if (!o || typeof o !== 'object' || typeof o.count !== 'number' || typeof o.last !== 'string') return;
     const y = new Date(), t = BM.day(), d = { ...BM.hari(uid, kid.id) }; delete d[t]; y.setDate(y.getDate() - 1); const n = BM.streak(d), last = o.last, c = o.count;
     if (last === t) o.count = Math.max(c, n + 1); else if (n) { o.last = BM.day(y); o.count = n; } if (o.last !== last || o.count !== c) BM.set(pre + k, JSON.stringify(p)); })();
 
   const count = () => { const r = A.read(app, g); return r ? r.xp + Object.values(r.t).reduce((n, x) => n + x[0], 0) : 0; };
   let repaint = () => {}, start = count(), t1, t2, busy = false, leaving = false;
   const leave = () => { if (leaving) return; leaving = true; location.href = home('belajar'); };
-  const changed = () => { BM.dirty(uid, kid.id, app); clearTimeout(t1); t1 = setTimeout(() => { check(); repaint(); }, 800); if (!guest) { clearTimeout(t2); t2 = setTimeout(push, 5000); } };
+  const changed = () => { BM.dirty(uid, kid.id, app); clearTimeout(t1); t1 = setTimeout(() => { if (mate) { const p = mate.baca(uid, kid, app); if (p) mate.ringkas(uid, kid, app, p); } check(); repaint(); }, 800); if (!guest) { clearTimeout(t2); t2 = setTimeout(push, 5000); } };
   const check = () => { const n = count(); if (n <= start) return; start = n; const first = !(BM.days(uid, kid.id)[BM.day()] || {})[app]; BM.markDay(uid, kid.id, app); if (AL) gift(first); };
 
   /* App tanpa album sendiri: pelekat dimenangi di sini dan masuk ke album bersama. Kad kecil di bucu, supaya soalan atau ujian tidak terganggu. */
@@ -50,7 +51,7 @@
   const now = () => L('Kemajuan disimpan dalam akaun BelajarMagik anda.', 'Progress is saved in your BelajarMagik account.').replace('BelajarMagik', window.BM_CONFIG.name);
   const fix = (n) => { if (n.nodeType === 3) { if (/peranti ini|this device|belum disambungkan|not connected/i.test(n.data) && !/[Rr]akaman|[Rr]ecording|tidak dapat|cannot|can[’']t/.test(n.data)) { let once = false; const v = n.data.replace(OLD, () => { if (once) return ''; once = true; return ' ' + now() + ' '; }); if (v !== n.data) n.data = v; } } else if (n.nodeType === 1 && !/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.tagName)) { if (n.matches('.synccode.guest')) { const [x, y] = n.children; if (x) x.textContent = L('Murid', 'Pupil'); if (y) y.textContent = kid.name; } n.childNodes.forEach(fix); } };
   /* Bar atas (js/bar.js) sama dengan laman utama: subjek semasa, jumlah semua subjek, Album dan Permainan bersama. */
-  const DUNIA = ['de', 'ja', 'ta', 'zh'].includes(app); // pelekat app ini mengajar nama haiwan dalam bahasa itu, jadi halamannya kekal
+  const DUNIA = ['de', 'ja', 'ta', 'zh', 'm2'].includes(app); // pelekat app ini mengajar nama haiwan dalam bahasa itu, jadi halamannya kekal
   const ALB = /^#\/?album\b/, FRONT = /^#?\/?(utama|home|main|permainan)?$/;
   if (!DUNIA) { // album app lama membuka album bersama
     if (ALB.test(location.hash)) history.replaceState(null, '', location.pathname + '#/');
@@ -65,7 +66,7 @@
     const where = () => { q.hidden = !FRONT.test(location.hash); };
     // nombor bintang dan hari app sendiri disembunyikan: jumlah semua subjek sudah ada di bar. Tab album lama juga, kerana Album ada di bar.
     const tidy = () => { document.querySelectorAll('header *').forEach((e) => { if (e.children.length > 3) return; const x = e.textContent.trim(); if (/^\d+\s*XP$/.test(x) || /^(⭐|🔥)/u.test(x) || /^[\d,. ]+\s*(⭐|🔥)$/u.test(x)) e.classList.add('bmoff'); });
-      document.querySelectorAll('header a[href="#/album"], header a[href="#album"], nav a[href="#/album"], nav a[href="#album"]' + (DUNIA ? '' : ', .album-btn')).forEach((e) => { if (e.closest('#bmbar')) return; if (!DUNIA) e.classList.add('bmoff'); else [...e.childNodes, ...e.querySelectorAll('*')].forEach((n) => { const w = n.nodeType === 3 ? n : n.children.length ? null : n.firstChild; if (w && w.nodeType === 3 && /Album/.test(w.data)) w.data = w.data.replace('Album', L('Haiwan', 'Animals')); }); }); };
+      document.querySelectorAll('header a[href="#/album"], header a[href="#album"], nav a[href="#/album"], nav a[href="#album"]' + (DUNIA ? '' : ', .album-btn')).forEach((e) => { if (e.closest('#bmbar')) return; if (!DUNIA) e.classList.add('bmoff'); else [...e.childNodes, ...e.querySelectorAll('*')].forEach((n) => { const w = n.nodeType === 3 ? n : n.children.length ? null : n.firstChild; if (w && w.nodeType === 3 && /Album/.test(w.data)) w.data = w.data.replace('Album', app === 'm2' ? L('Kad', 'Cards') : L('Haiwan', 'Animals')); }); }); };
     let w; const later = () => { if (!w) w = requestAnimationFrame(() => { w = 0; tidy(); }); };
     const s = document.createElement('script'); s.src = BM.root + 'js/bar.js'; s.onload = paint; document.head.appendChild(s);
     q.addEventListener('click', () => sessionStorage.setItem('bmk.balik', app)); tidy(); where(); addEventListener('hashchange', where);

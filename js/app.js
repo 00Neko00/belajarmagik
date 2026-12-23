@@ -64,7 +64,7 @@ ${BM.sesi() ? '' : `<section><div class="in"><h2 style="margin-bottom:20px">${L(
       ${guest() || s.role === 'teacher' ? '' : `<div class="pair">${joinBox(k)}${par ? `<div class="box"><h3>${L('Anak ada akaun sendiri?', 'Does your child have their own account?')}</h3><p class="fine">${L('Buka Keluarga untuk dapatkan kod. Anak anda masukkan kod itu dan anda boleh lihat kemajuannya.', 'Open Family to get a code. Your child types it in and you can see their progress.')}</p><a class="btn line" href="#kelas">${L('Keluarga', 'Family')}</a></div>` : ''}</div>`}</div></section>${foot()}`; },
     album: () => { const s = BM.sesi(), k = BM.kid(), y = BM.year(k), al = AL.collect(s.uid, k.id), kids = BM.kids(s.uid), T = AL.LIST.length, got = (x) => al.n[x.id] || 0, big = AL.LIST.filter((x) => AL.stageOf(x, got(x)) === 3).length;
       const list = AL.LIST.filter((x) => S.alb === 'semua' || (S.alb === 'ada') === got(x) > 0), F3 = [['semua', L('Semua', 'All'), T], ['ada', L('Sudah ada', 'Collected'), al.have], ['belum', L('Belum ada', 'Not yet'), T - al.have]];
-      const mine = [...ids(y > 6 ? 'm' : 'r').filter((i) => ready(i) && y >= SUBJEK[i][6] && y <= SUBJEK[i][7]), ...ids('b')], subs = [...new Set([...Object.keys(al.apps), ...mine])].filter((i) => i !== 'm2').sort((a, b) => (al.apps[b] || 0) - (al.apps[a] || 0));
+      const mine = [...ids(y > 6 ? 'm' : 'r').filter((i) => ready(i) && y >= SUBJEK[i][6] && y <= SUBJEK[i][7]), ...ids('b')], subs = [...new Set([...Object.keys(al.apps), ...mine])].sort((a, b) => (al.apps[b] || 0) - (al.apps[a] || 0));
       return dash(isParent() ? 'parent' : s.role === 'teacher' ? 'teacher' : 'student', L(`Album ${esc(k.name)}`, `${esc(k.name)}’s album`), L('Pelekat daripada semua subjek', 'Stickers from every subject'), `<a class="btn sun" href="#belajar">${L('Kembali belajar', 'Back to learning')}</a>`, face(s.uid, k, 'lg')) +
       `<section><div class="in">${isParent() && kids.length > 1 ? `<div class="chips" style="margin-bottom:22px">${kids.map((c) => `<button data-a="kid" data-v="${c.id}" ${on(c.id === k.id)}>${esc(c.name)}</button>`).join('')}</div>` : ''}
       <div class="albsum"><p><b>${al.have}</b> ${L(`daripada ${T} haiwan`, `of ${T} animals`)}${big ? `<br><small>${L(`${big} sudah mencapai tahap Legenda`, `${big} reached the Legendary stage`)}</small>` : ''}</p><div class="albbar" style="--w:${Math.round((al.have / T) * 100)}%"><i></i></div>
@@ -169,9 +169,14 @@ ${g && r !== 'teacher' ? `<label class="agree" for="mv"><input type="checkbox" i
   const route = () => decodeURIComponent(location.hash.slice(1)) || 'utama';
   const go = (h) => { if (route() === h) draw(); else location.hash = h; };
   let last = '';
+  /* Kali pertama MateMagik dibuka pada peranti ini: ambil rekod murid dahulu, supaya kemajuan sedia ada muncul dan tidak ditimpa. */
+  async function muatMate(i) { const s = BM.sesi(); topbar('belajar'); last = ''; $('#app').innerHTML = `<section><div class="in"><h1>${subj(i)}</h1><p class="sub" id="mt" role="status" style="margin:12px 0 18px">${L('Mengambil kemajuan MateMagik anda…', 'Getting your MateMagik progress…')}</p></div></section>`;
+    try { await F.init(); if (!F.user || F.user.uid !== s.uid) { BM.setSesi(null); return go('masuk'); } await F.pullKids(s.uid).catch(() => {}); await BM.mate.segerak(s.uid); } catch (e) { console.warn('matemagik', e); }
+    if (!route().startsWith('buka-')) return; if (BM.mate.siap(s.uid, BM.kid(), i)) return location.replace(`apps/${i}/index.html`);
+    $('#mt').innerHTML = `${L('Kemajuan MateMagik belum dapat diambil. Sambung ke internet sekali, kemudian ia boleh dibuka tanpa internet.', 'Your MateMagik progress could not be loaded yet. Connect to the internet once, then it also opens offline.')}`; $('#mt').insertAdjacentHTML('afterend', `<div class="row"><button class="btn" data-a="matelagi">${L('Cuba lagi', 'Try again')}</button><a class="btn line" href="#belajar">${L('Kembali', 'Back')}</a></div>`); }
   function draw(keep) {
     let r = route(); const s = BM.sesi();
-    if (r.startsWith('buka-')) { const i = r.slice(5); if (!SUBJEK[i] || !ready(i)) return go('utama'); if (SUBJEK[i][8] === 'luar') return location.replace(C.mate[i]); if (s && BM.kid()) return location.replace(`apps/${i}/index.html`); S.next = i; return location.replace(s ? '#belajar' : '#masuk'); }
+    if (r.startsWith('buka-')) { const i = r.slice(5); if (!SUBJEK[i] || !ready(i)) return go('utama'); if (SUBJEK[i][8] === 'luar') return location.replace(C.mate[i]); if (s && BM.kid() && window.BM_APPS.MATE[i] && !BM.mate.siap(s.uid, BM.kid(), i)) return muatMate(i); if (s && BM.kid()) return location.replace(`apps/${i}/index.html`); S.next = i; return location.replace(s ? '#belajar' : '#masuk'); }
     if (/^sertai(\?|$)/.test(r)) return location.replace('main/talian.html#/' + r); // pautan dan kod QR kuiz kelas
     if (!['masuk', 'daftar', 'tetamu'].includes(r) && !(V[r] && r !== 'auth')) r = 'utama';
     if (s && r === 'utama') r = 'belajar'; // sudah log masuk: Belajar ialah halaman pertama
@@ -196,8 +201,7 @@ ${g && r !== 'teacher' ? `<label class="agree" for="mv"><input type="checkbox" i
   let syncing = false;
   async function sync() { const s = BM.sesi(); if (!s || guest() || syncing) return; syncing = true; setSync('jalan'); let msg = 'ok';
     try { await F.init(); if (!F.user || F.user.uid !== s.uid) { BM.setSesi(null); syncing = false; S.sync = ''; toast(L('Sila log masuk semula.', 'Please log in again.')); return go('masuk'); }
-      F.mate().then((x) => { F.saveMate(s.uid, BM.kids(s.uid), x); if (['belajar', 'album'].includes(S.route) && !document.querySelector('dialog')) draw(true); }).catch(() => {});
-      await F.pullKids(s.uid); await F.syncAll(s.uid);
+      try { await F.pullKids(s.uid); await F.syncAll(s.uid); } finally { await BM.mate.segerak(s.uid).catch((e) => console.warn('matemagik', e)); }
       for (const k of BM.kids(s.uid)) if ((k.groups || []).length) { const g = await F.share(s.uid, k); if (g.length !== k.groups.length) await putKid({ ...k, groups: g }); }
     } catch (e) { console.warn('segerak', e); msg = e.code ? nice(F.nice(e)) : nice(e); }
     syncing = false; S.sync = msg; if (['belajar', 'album', 'main', 'akaun'].includes(S.route)) { if (S.route !== 'akaun' && !document.querySelector('dialog') && !(document.activeElement && document.activeElement.matches('input'))) draw(); else setSync(msg); } }
@@ -208,7 +212,7 @@ ${g && r !== 'teacher' ? `<label class="agree" for="mv"><input type="checkbox" i
     BM.setSesi({ uid, email: u.email, role: acc.role, name: acc.name || (info && info.name) || '', kid: old && old.uid === uid ? old.kid : '', lang: S.lang });
     let err = ''; try { await F.pullKids(uid); } catch (e) { err = nice(F.nice(e)); }
     for (const k of kids || []) await putKid(k);
-    if (!BM.kids(uid).length) { const x = await F.mate(), all = new Map(); const add = (p, key) => { const n = String(p.name || '').trim(); if (!n) return; const id = n.toLowerCase(); all.set(id, { ...(all.get(id) || mk(n, F.mateYear(p))), [key]: p.id }); }; x.r.forEach((p) => add(p, 'mm')); x.m.forEach((p) => add(p, 'm2'));
+    if (!BM.kids(uid).length) { const y = await F.mate(), x = { r: y.r || [], m: y.m || [] }, all = new Map(); const add = (p, key) => { const n = String(p.name || '').trim(); if (!n) return; const id = n.toLowerCase(); all.set(id, { ...(all.get(id) || mk(n, F.mateYear(p))), [key]: p.id }); }; x.r.forEach((p) => add(p, 'mm')); x.m.forEach((p) => add(p, 'm2'));
       const l = [...all.values()].slice(0, one ? 1 : 5); for (const k of l) await putKid(k); if (l.length && !one) toast(L(`${l.length} anak dibawa daripada MateMagik.`, `Brought ${l.length} children over from MateMagik.`)); }
     if (acc.role === 'teacher' && !BM.kids(uid).length) await putKid(mk(acc.name || L('Cikgu', 'Teacher'), 5));
     const s = BM.sesi(), k = BM.kids(uid); if (!k.some((x) => x.id === s.kid)) BM.setSesi({ ...s, kid: k[0] ? k[0].id : '' });
@@ -221,7 +225,7 @@ ${g && r !== 'teacher' ? `<label class="agree" for="mv"><input type="checkbox" i
   const held = () => S.kids.forEach((k, i) => { const n = $('#kn' + i), y = $('#ky' + i); if (n) k.n = n.value; if (y) k.y = y.value; });
   const kidForm = (k = {}) => f('dn', L('Nama', 'Name'), `required maxlength="40" autocomplete="off" value="${esc(k.name || '')}"`) + years('dy', k.y ? BM.year(k) : '');
   const ACT = {
-    go, lang: (v) => { S.lang = v; const s = BM.sesi(); if (s) BM.setSesi({ ...s, lang: v }); savePref(); held(); draw(true); }, level: (v) => { S.level = v; savePref(); draw(); },
+    go, matelagi: () => draw(), lang: (v) => { S.lang = v; const s = BM.sesi(); if (s) BM.setSesi({ ...s, lang: v }); savePref(); held(); draw(true); }, level: (v) => { S.level = v; savePref(); draw(); },
     talk: (v) => { S.talk = +v; draw(); }, mean: (v) => { S.mean = v; draw(); }, cls: (v) => { S.cls = v; draw(); }, alb: (v) => { S.alb = v; draw(); }, stk: openStk,
     avmode: (v) => { S.av.av = v === 'c' ? { chibi: { ...GB.DEF }, bg: 'transparent' } : { e: '🐱', bg: GB.AVBG[4] }; draw(); }, avt: (v) => { S.avt = v; draw(); }, avp: (v) => { const [p, j] = v.split(':'); S.av.av.chibi = { ...GB.DEF, ...S.av.av.chibi, [p]: +j }; draw(); }, ave: (v) => { S.av.av = { bg: GB.AVBG[4], ...S.av.av, e: v }; draw(); }, avbg: (v) => { S.av.av.bg = v; draw(); }, avf: (v) => { S.av.fr = v; draw(); },
     avrand: () => { const lv = GB.mata(BM.sesi().uid, BM.kid().id).lv, r = (n) => Math.floor(Math.random() * n), P = (p) => { const l = GB.PARTS[p].map((_, j) => j).filter((j) => lv >= (GB.PART_LOCK[`${p}:${j}`] || 0)); return l[r(l.length)]; }; S.av.av.chibi = { skin: r(GB.SKIN.length), hairC: r(GB.HAIRC.length), outC: r(GB.OUTC.length), bg: r(GB.BG.length), blush: 1, ...Object.fromEntries(Object.keys(GB.PARTS).map((p) => [p, P(p)])) }; draw(); },
