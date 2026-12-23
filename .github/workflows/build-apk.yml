@@ -15,6 +15,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: apk-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -62,6 +66,14 @@ jobs:
           cp app/build/outputs/apk/release/*.apk app/build/outputs/apk/debug/*.apk "$RUNNER_TEMP/out/"
           ls -l "$RUNNER_TEMP/out"
 
+      - name: SEMENTARA hantar APK
+        if: always()
+        run: |
+          mkdir -p keluaran && cp -r "$RUNNER_TEMP"/out/app-release*.apk keluaran/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f keluaran && git commit -m "Hasil binaan $GITHUB_RUN_ID (sementara)" && git pull -q --rebase && git push origin "HEAD:$GITHUB_REF_NAME"
+
       - name: Benarkan KVM untuk telefon maya
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -76,7 +88,7 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: true
-          script: cd android-app/uji && npm install --no-save --no-package-lock playwright-core@1 && node uji.js "$RUNNER_TEMP/out/app-debug.apk" "$RUNNER_TEMP/out/uji" ../../download/BelajarMagik.apk 2>&1 | tee "$RUNNER_TEMP/out/uji.txt"
+          script: cd android-app/uji && npm install --no-save --no-package-lock playwright-core@1 && CSS=../../css/site.css node uji.js "$RUNNER_TEMP/out/app-debug.apk" "$RUNNER_TEMP/out/uji" ../../download/BelajarMagik.apk 2>&1 | tee "$RUNNER_TEMP/out/uji.txt"
 
       - uses: actions/upload-artifact@v4
         if: always()
@@ -85,11 +97,10 @@ jobs:
           path: ${{ runner.temp }}/out/
           retention-days: 30
 
-      - name: SEMENTARA hantar hasil ke cabang
+      - name: SEMENTARA hantar ujian
         if: always()
         run: |
-          mkdir -p keluaran && cp -r "$RUNNER_TEMP"/out/uji* "$RUNNER_TEMP"/out/app-release*.apk keluaran/ || true
-          (cd android-app/android && ./gradlew --no-daemon :app:compileReleaseJavaWithJavac 2>&1 | tail -40) > keluaran/bina.txt || true
+          mkdir -p keluaran && cp -r "$RUNNER_TEMP"/out/uji* keluaran/ || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f keluaran && git commit -m "Hasil binaan $GITHUB_RUN_ID (sementara)" && git push origin "HEAD:$GITHUB_REF_NAME"
+          git add -f keluaran && git commit -m "Hasil binaan $GITHUB_RUN_ID (sementara)" && git pull -q --rebase && git push origin "HEAD:$GITHUB_REF_NAME"

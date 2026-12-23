@@ -1,5 +1,6 @@
 package com.belajarmagik.app;
 
+import android.os.Build;
 import android.os.Bundle;
 import android.view.ViewGroup;
 import android.webkit.WebView;
@@ -30,6 +31,9 @@ public class MainActivity extends BridgeActivity {
         WindowInsetsControllerCompat bars = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
         bars.setAppearanceLightStatusBars(true);
         bars.setAppearanceLightNavigationBars(true);
+        getWindow().setStatusBarColor(0xFFFFFFFF);
+        // Sebelum Android 8 ikon navigasi sentiasa putih, jadi barnya dibiarkan gelap.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) getWindow().setNavigationBarColor(0xFFFFFFFF);
         ViewCompat.setOnApplyWindowInsetsListener(web, (v, insets) -> {
             Insets edge = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
             Insets keyboard = insets.getInsets(WindowInsetsCompat.Type.ime());

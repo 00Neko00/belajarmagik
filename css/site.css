@@ -145,3 +145,10 @@ dialog{border:0;border-radius:26px;padding:26px;max-width:440px;width:calc(100% 
 header .btn,.brand span{white-space:nowrap}
 @media(max-width:480px){header .in{gap:8px}header .brand{font-size:16px;gap:6px}header .brand svg{width:30px;height:30px}header .btn{font-size:14px;padding-inline:11px}header .lang button{min-width:0;padding-inline:8px;font-size:14px}}
 @media(max-width:400px){header .brand{font-size:14px;gap:5px}header .brand svg{width:26px;height:26px}header .in{gap:6px}header .btn{font-size:13px;padding-inline:9px}}
+/* Pelayar dan WebView sebelum Chrome 123 tidak mengenali light-dark(): guna warna cerah sahaja. */
+@supports not (color:light-dark(#fff,#000)){
+:root,:root[data-theme]{color-scheme:light}
+:root{--bg:#fff;--soft:#f0edfd;--card:#fff;--ink:#1e1b4b;--ink2:#57547d;--line:#dcd6f7;--link:#5136d6}
+.soft .bar i{background:#dcd6f7}
+.err{color:#b3142b}
+}

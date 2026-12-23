@@ -1,3 +1,4 @@
+/* CSS=<fail>: guna CSS cabang ini pada halaman pertama, sebelum ia sampai ke laman sebenar. */
 /* Uji app Android pada telefon atau emulator yang disambung dengan adb, terhadap laman sebenar.
    Guna: node uji.js <app-debug.apk> <folder gambar> [APK yang ditandatangani]   (perlu playwright-core)
    Hanya mod Tetamu digunakan. Satu log masuk yang sengaja salah menguji sambungan Firebase; tiada akaun dibuat. */
@@ -17,7 +18,7 @@ let failed = 0;
   await sh(`pm uninstall ${PKG}`); await d.installApk(fs.readFileSync(APK));
   await sh(`pm grant ${PKG} android.permission.RECORD_AUDIO`);
   let p;
-  await step('buka laman', async () => { p = await open(); await p.waitForSelector('#masuk'); await wait(1500); await shot('1-mula'); return [p.url(), await p.title(), await p.evaluate(() => navigator.userAgent.match(/Chrome\/[\d.]+/)[0])]; });
+  await step('buka laman', async () => { p = await open(); await p.waitForSelector('#masuk'); await wait(1500); if (process.env.CSS) await p.addStyleTag({ content: fs.readFileSync(process.env.CSS, 'utf8') }); await wait(300); await shot('1-mula'); const kad = await p.evaluate(() => getComputedStyle(document.querySelector('#masuk')).backgroundColor); must(kad === 'rgb(255, 255, 255)', 'kad log masuk ' + kad); return [p.url(), await p.title(), await p.evaluate(() => navigator.userAgent.match(/Chrome\/[\d.]+/)[0])]; });
   await step('log masuk sampai ke Firebase (kata laluan salah ditolak)', async () => { await p.fill('#em', 'uji-apk@example.com'); await p.fill('#pw', 'salah-sengaja'); await p.click('#masuk .btn.wide'); return until(() => p.textContent('#err'), 'tiada jawapan'); });
   await step('mod Tetamu', async () => { await p.goto(SITE + '#tetamu'); await p.fill('#n', 'Uji'); await p.selectOption('#y', '4'); await p.click('#tetamu .btn.wide'); await p.waitForSelector('.plan'); await wait(1000); await shot('2-belajar'); });
   await step('suara telefon', () => until(() => p.evaluate(() => { const l = [...new Set(speechSynthesis.getVoices().map((v) => v.lang))]; return l.length && l; }), 'tiada suara'));
