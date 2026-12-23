@@ -1,0 +1,21 @@
+/* Tambahan BelajarMagik untuk halaman main bersama (gaya permainan sendiri ada dalam talian.css) */
+.tl-page{max-width:860px;margin:0 auto;padding:16px}
+.tl-page>.btn{margin-bottom:14px}
+.tl-tunggu{min-height:70vh;display:grid;place-items:center;font-weight:700;margin:0}
+.tl-info h2{margin-top:0}.tl-info p{max-width:60ch}
+#app a:focus-visible,#app button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.88em;line-height:1.1;margin:0 2px}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 3px}.fr>span:last-child{padding:0 3px}
+.lv-ch b .fr>span,.lv-ch b span{background:none;font-size:inherit;width:auto;height:auto}
+.ov{border-top:2px solid currentColor;padding:0 2px}
+.bl{display:inline-block;min-width:2.4em;border-bottom:3px solid currentColor;text-align:center}
+[lang=ar]{font-size:1.3em;line-height:1.7}[lang=ta],[lang=ja],[lang=zh-Hans]{font-size:1.1em}
+math{font-size:1.08em}
+html,body{min-height:100%}body{margin:0;min-height:100vh;background-repeat:no-repeat;background-attachment:fixed}
+.center{text-align:center}
+.lv-stage .btn.primary{color:#fff}.lv-stage:not(.bg) .fine,.lv-stage.bg .fine{color:#fff;opacity:.85}.lv-phone.bg .fine,.lv-phone.dark .fine{color:#fff;opacity:.8}
+.lv-pin{white-space:nowrap;font-size:clamp(34px,4.6vw,58px)}
+.duelbtn b,.duelbtn small{display:block}
+.duelform .duelnames{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end}.duelform .duelnames label{min-width:0;width:auto;font-size:14px}.duelform .duelnames input{width:100%;max-width:none;box-sizing:border-box}.duelform .duelnames .vs{display:block;min-width:0;font-size:16px;padding:0 0 14px;width:auto;height:auto}
+.lv-ch b,.dch b{overflow-wrap:break-word;word-break:normal;min-width:0}
+@media(max-width:560px){.rd-q .dch{grid-template-columns:1fr}.rd-q .dch .lv-ch{font-size:17px}}

@@ -194,3 +194,4 @@ header .btn,.brand span{white-space:nowrap}
 .gcard:focus-visible{outline:4px solid #ffd84d;outline-offset:3px}
 @media(max-width:860px){.gcards.tiga{grid-template-columns:minmax(0,1fr)}.gcards.tiga .gcard{flex-direction:row;align-items:center}.gcards.tiga .gcard img{width:42%;align-self:stretch}.gcards.tiga .gcard>div{flex:1;min-width:0}}
 @media(max-width:560px){.gcards{gap:12px}.gcards:not(.tiga) .gcard>div{padding:12px 14px 16px}.gcard h3{font-size:17px}.gcards:not(.tiga) .gcard p{display:none}}
+.pinbox{grid-template-columns:minmax(0,1fr) auto;align-items:center;margin-top:24px}.pinbox h3{margin:0 0 6px}.pinbox p{margin:0}@media(max-width:560px){.pinbox{grid-template-columns:minmax(0,1fr)}}

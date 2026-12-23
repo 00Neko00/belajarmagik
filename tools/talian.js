@@ -1,0 +1,62 @@
+/* Salin permainan dalam talian MateMagik (Kuiz Langsung, Serigala, Blackgate, Duel, Battle Online) ke main/, dengan perubahan untuk semua subjek,
+   dan kumpulkan gaya yang diperlukan sahaja ke main/talian.css.
+   Guna: NODE_PATH=$(npm root -g) node tools/talian.js <folder matemagik>. Jangan ubah fail yang dijana dengan tangan. */
+const fs = require('fs'), path = require('path');
+const SRC = path.join(process.argv[2] || '', 'rendah'), OUT = path.join(__dirname, '../main');
+const TAHUN = "${[1, 2, 3, 4, 5, 6].map((y) => `<option value=\"${y}\" ${y === t ? 'selected' : ''}>${L('Tahun', 'Year')} ${y}</option>`).join('')}", TAHUN2 = '${M().tahunOpt(t)}';
+const ruj = [/admin perlu Publish peraturan Firestore terkini|admin perlu kemas kini Rules Firestore/g, 'cuba lagi nanti'], ruj2 = [/the admin must Publish the latest Firestore rules|the admin must update the Firestore Rules/g, 'please try again later'];
+const ubah = {
+  'live.js': [
+    [TAHUN, TAHUN2], [/localStorage/g, 'sessionStorage'], // nama panggilan tidak ditinggalkan pada peranti kongsi
+    [/\^\(b\|i\|u\|em\|/, '^(math|mrow|mi|mn|mo|mfrac|msup|msub|msubsup|msqrt|mtext|mstyle|munder|mspace|b|i|u|em|'], [/\^\(class\|viewbox\|/, '^(class|lang|dir|mathvariant|displaystyle|stretchy|viewbox|'],
+    ['const units = C[t].units;', "const subj = params.get('s') || '', units = M().topik(t, subj);"],
+    ["${kind === 'blackgate' ? '' : `<fieldset class=\"lv-topics\"><legend>${L('Topik', 'Topics')}</legend>", "${kind === 'blackgate' ? '' : `<label>${L('Subjek', 'Subject')}<select name=\"s\" onchange=\"location.hash='#/live?k=${kind}&t=${t}&s='+this.value\"><option value=\"\">${L('Campuran semua subjek', 'A mix of all subjects')}</option>${C[t].units.map((u) => `<option value=\"${u.id}\" ${u.id === subj ? 'selected' : ''}>${esc(u.title)}</option>`).join('')}</select></label><fieldset class=\"lv-topics\"><legend>${subj ? L('Topik', 'Topics') : L('Subjek dalam campuran', 'Subjects in the mix')}</legend>"],
+    ['name="u" value="${u.id}" checked> ${u.icon} ${esc(u.title)}', 'name="u" value="${u.id}" ${u.off ? \'\' : \'checked\'}> ${esc(u.title)}'],
+    ["'Pilih sekurang-kurangnya satu topik.', 'Pick at least one topic.'", "'Pilih sekurang-kurangnya satu.', 'Pick at least one.'"],
+    ["const joinUrl = () => ((window.MM_CONFIG && window.MM_CONFIG.siteUrl) || location.origin + location.pathname).replace(/index\\.html$/, '').replace(/\\/?$/, '/') + '#/sertai';", "const joinUrl = () => new URL('../', location.href.split('#')[0]).href + '#sertai';"],
+    ["const n = kind === 'quiz' ? +d.n : 0;\n    const qs = kind === 'quiz' ? makeQs(t, ids, n) : [];", "if (kind !== 'blackgate') await M().sedia(t);\n    const qs = kind === 'quiz' ? makeQs(t, ids, +d.n) : [], n = qs.length;\n    if (kind === 'quiz' && !n) throw new Error(L('Soalan tidak dapat dimuatkan. Semak internet dan cuba lagi.', 'The questions could not be loaded. Check the internet and try again.'));"],
+    ['ids[out.length % ids.length]', 'ids[g % ids.length]'],
+    ['const h = LV.h, g = h.g, r = g.round;', 'const h = LV.h, g = h.g, r = g.round; await M().sedia(g.tahun);'],
+    ["(g.form ? L('Tingkatan', 'Form') + ' ' + g.form : L('Tahun', 'Year') + ' ' + g.tahun)", "(g.form ? L('Tingkatan', 'Form') + ' ' + g.form : M().tahun(g.tahun))"],
+    ['Misteri matematik! Peranan', 'Misteri kampung! Peranan'], ['A maths mystery! Secret', 'A village mystery! Secret'], ['Permainan di bawah tiada unsur matematik dan', 'Permainan di bawah tiada soalan pelajaran dan'], ['The games below have no maths and', 'The games below have no lesson questions and'], ['Tanpa soalan matematik. 4', 'Tanpa soalan pelajaran. 4'], ['No maths questions. 4', 'No lesson questions. 4'],
+    // sijil ditulis pada peranti ini, tanpa AI dan tanpa had Premium tambahan
+    ["if (!(window.Sync.plan && window.Sync.plan.premium)) { location.hash = '#/premium?f=print'; return; }", ''], ["M().toast('🤖 ' + L('AI sedang menulis sijil…', 'AI is writing the certificates…'));", ''],
+    [/const topic = g\.unitNames[^\n]*\n/, '\n'], [/const prompt = `You write[^\n]*\n/, '\n'], ['const ai = (await window.Sync.aiText(prompt, true)) || [];', 'const ai = [];'],
+    ["'Juara Matematik', 'Maths Champion'", "'Juara Ilmu', 'Knowledge Champion'"], ["'Bintang Nombor', 'Number Star'", "'Bintang Kelas', 'Class Star'"], ["'Wira Kira-Kira', 'Counting Hero'", "'Wira Usaha', 'Effort Hero'"],
+    ["Sijil juara (AI)', 'Champion certificates (AI)", "Sijil juara', 'Champion certificates"], ["Sijil (AI)', 'Certificates (AI)", "Sijil', 'Certificates"], ["window.MM_CONFIG.schoolName", "''"], ["print('Sijil-MateMagik')", "print('Sijil-BelajarMagik')"],
+    [/MateMagik(?= <small>Live|<\/span>|<\/a>)/g, 'BelajarMagik'], ["location.href = 'menengah/index.html#/live?f=' + h.g.form; return;", "location.hash = '#/live'; return;"],
+    ['Tiada kebenaran: admin perlu tampal peraturan Firestore terkini (firestore-rules.txt) dan Publish. Pastikan juga akaun ini Guru Premium.', 'Akaun ini tidak dibenarkan mencipta permainan. Kuiz langsung memerlukan akaun Guru Premium.'], ['No permission: the admin must paste the latest Firestore rules (firestore-rules.txt) and Publish. Also make sure this is a Premium Teacher account.', 'This account may not create the game. Live quizzes need a Premium Teacher account.'],
+    ['const h = LV.h, R = h.key.roles || {}, aw = awakeIds();', "const h = LV.h; if (!h || !h.g || h.g.kind !== 'serigala' || !h.key) return; const R = h.key.roles || {}, aw = awakeIds();"], // cikgu sudah keluar sebelum kiraan ini
+    [/https:\/\/cdnjs[^']*qrcode\.min\.js/, '../lib/qrcode.min.js'], ruj, ruj2, ['window.LIVE_CORE = { LV,', 'window.LIVE_CORE = { clean, LV,'],
+    // kosongkan jawapan penyimpan lama supaya semua orang nampak soalan yang sama kemas pada projektor
+    [/<div class="lv-q( sm)?">\$\{g\.q\.html\}<\/div>/g, (m) => m.replace('g.q.html', 'clean(g.q.html)')],
+  ],
+  'blackgate.js': [[/localStorage/g, 'sessionStorage'], [/MateMagik(?=<\/a>|<\/span>)/g, 'BelajarMagik']],
+  'duel.js': [[TAHUN, TAHUN2], ["G.u ? [G.u] : C[t].units.filter((u) => u.id !== 'kbat')", 'G.u ? [G.u] : C[t].units.filter((u) => !u.off)'], ["C[t].units.filter((u) => u.id !== 'kbat').map((u) => `<option value=\"${u.id}\">${u.icon} ", 'C[t].units.map((u) => `<option value="${u.id}">'], ["'Topik', 'Topic'", "'Subjek', 'Subject'"], ["'Semua topik', 'All topics'", "'Semua subjek', 'All subjects'"]],
+  'rduel.js': [[TAHUN, TAHUN2], ['const sync = () => window.Sync;', 'const sync = () => window.SyncDuel;'], [/localStorage/g, 'sessionStorage'],
+    ["u ? [u] : C[t].units.filter((x) => x.id !== 'kbat')", 'u ? [u] : C[t].units.filter((x) => !x.off)'], ["C[t].units.filter((u) => u.id !== 'kbat').map((u) => `<option value=\"${u.id}\">${u.icon} ", 'C[t].units.map((u) => `<option value="${u.id}">'], ["'Topik', 'Topic'", "'Subjek', 'Subject'"], ["'Semua topik', 'All topics'", "'Semua subjek', 'All subjects'"], ['Tidak cukup soalan untuk topik ini. Pilih topik lain.', 'Tidak cukup soalan untuk subjek ini. Pilih subjek lain.'], ['Not enough questions for this topic.', 'Not enough questions for this subject.'],
+    // soalan datang daripada peranti lawan: bersihkan sebelum dipapar
+    ['<div class="dq">${q.h}</div>', '<div class="dq">${window.LIVE_CORE.clean(q.h)}</div>'], ['<b>${c}</b></button>', '<b>${window.LIVE_CORE.clean(c)}</b></button>'],
+    ['buka MateMagik → 🎮 Main → <b>🌐 Battle Online</b> → Sertai, dan taip kod ini:', 'buka BelajarMagik, tekan Permainan, pilih <b>Battle Online</b>, dan taip kod ini:'], ['open MateMagik → 🎮 Games → <b>🌐 Online Battle</b> → Join, and type this code:', 'open BelajarMagik, press Games, choose <b>Online Battle</b>, and type this code:'],
+    ['Jom battle Matematik dengan saya!', 'Jom battle ilmu dengan saya!'], ["Let's have a maths battle!", "Let's have a quiz battle!"], ["${L('Tahun', 'Year')} ${d.t} ·", '${M().tahun(d.t)} ·'], ruj, ruj2],
+};
+const js = {};
+for (const [f, l] of Object.entries(ubah)) {
+  let s = fs.readFileSync(path.join(SRC, 'js', f), 'utf8');
+  for (const [a, b] of l) { const n = typeof a === 'string' ? s.split(a).length - 1 : (s.match(a) || []).length; if ((!n && a !== ruj[0] && a !== ruj2[0] && f !== 'blackgate.js') || (typeof a === 'string' && n !== 1)) throw new Error(`${f}: jumpa ${n} kali: ${a}`); s = s.replace(a, typeof b === 'string' ? () => b : b); }
+  const sisa = s.replace(/^\/\*[\s\S]*?\*\//, '').match(/.{30}(matematik|maths|MateMagik).{30}/gi); if (sisa) console.log(f, 'masih menyebut:', sisa);
+  js[f] = s; fs.writeFileSync(path.join(OUT, f), s); console.log(f, Math.round(s.length / 1024) + ' KB');
+}
+// ---------- gaya: simpan peraturan yang semua kelasnya disebut dalam permainan ini ----------
+(async () => {
+  const b = await require('playwright').chromium.launch(), p = await b.newPage(), kod = Object.values(js).join(' ') + fs.readFileSync(path.join(OUT, 'langsung.js'), 'utf8');
+  await p.setContent(`<style>${['style', 'theme'].map((x) => fs.readFileSync(path.join(SRC, 'css', x + '.css'), 'utf8')).join('\n')}</style>`);
+  const css = await p.evaluate((kata) => {
+    const ada = new Set(kata), KF = {}, out = [], ok = (sel) => { if (/(^|[\s,>+~])(img|header|nav|footer|section|main|aside)\b/.test(sel) && !/\./.test(sel)) return false; return [...sel.matchAll(/[.#](-?[A-Za-z_][\w-]*)/g)].every((m) => ada.has(m[1])); };
+    const jalan = (rules) => { const o = []; for (const r of rules) {
+      if (r instanceof CSSKeyframesRule) KF[r.name] = r.cssText; else if (r instanceof CSSStyleRule) { const s = r.selectorText.split(/,(?![^(]*\))/).filter(ok); if (s.length) o.push(s.join(',') + '{' + r.style.cssText + '}'); }
+      else if (r.cssRules) { const x = jalan(r.cssRules); if (x.length) o.push(r.cssText.slice(0, r.cssText.indexOf('{')).trim() + '{' + x.join('\n') + '}'); } } return o; };
+    const all = jalan(document.styleSheets[0].cssRules).join('\n'); return Object.keys(KF).filter((k) => new RegExp(`\\b${k}\\b`).test(all)).map((k) => KF[k].replace(/\s+/g, ' ')).join('\n') + '\n' + all;
+  }, [...new Set(kod.match(/-?[A-Za-z_][\w-]*/g))]);
+  fs.writeFileSync(path.join(OUT, 'talian.css'), '/* Dijana oleh tools/talian.js daripada gaya MateMagik. Jangan ubah dengan tangan. */\n' + css + '\n'); console.log('talian.css', Math.round(css.length / 1024) + ' KB'); await b.close();
+})();
