@@ -2,6 +2,7 @@
 window.BM_CONFIG = {
   name: 'BelajarMagik',
   owner: 'Amirul',           // untuk baris hak cipta
+  guru: ['Wafiy', 'Hafizi', 'Huzaifah', 'Firdaus', 'Lukman'], // penghargaan guru di laman utama
   contactEmail: '',          // e-mel untuk soalan privasi (wajib diisi sebelum pelancaran)
   beta: true,                // papar "Versi percubaan"; tukar kepada false (dan buang meta robots dalam index.html) semasa pelancaran
   privacyDraft: true,        // tukar kepada false selepas notis privasi disahkan
