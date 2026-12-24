@@ -3,7 +3,8 @@
 const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..'), OUT = path.join(R, 'uji');
 const AMBIL = ['index.html', 'config.js', 'manifest.json', 'sw.js', 'apps', 'css', 'icons', 'js', 'lib', 'main', 'soalan'];
 // Rakaman suara ada di uji/suara sahaja sehingga pemilik laman mendengar dan meluluskannya. Folder itu dikekalkan setiap kali uji/ dibina.
-const PEK = [{ id: 'aisyah', nama: 'Aisyah', bahasa: 'ms', tahap: 'rendah', app: ['bm', 'sj', 'rb', 'mz'] }, { id: 'aisyah', nama: 'Aisyah', bahasa: 'en', tahap: 'rendah', app: ['en'] }];
+const PEK = [{ id: 'aisyah', nama: 'Aisyah', bahasa: 'ms', tahap: 'rendah', app: ['bm', 'sj', 'rb', 'mz', 'sn', 'mm', 'laman'] }, { id: 'aisyah', nama: 'Aisyah', bahasa: 'en', tahap: 'rendah', app: ['en', 'sn', 'mm', 'laman'] },
+  { id: 'shahrul', nama: 'Shahrul', bahasa: 'ms', tahap: 'menengah', app: ['b2'] }, { id: 'shahrul', nama: 'Shahrul', bahasa: 'en', tahap: 'menengah', app: ['e2'] }];
 // Narrator Blackgate (main/blackgate-suara.js). Untuk laman awam: salin uji/suara/blackgate ke suara/ dan letak baris yang sama dalam config.js.
 const NARATOR = { ms: 'Zain', en: 'Callum' };
 if (fs.existsSync(OUT)) for (const f of fs.readdirSync(OUT)) if (f !== 'suara') fs.rmSync(path.join(OUT, f), { recursive: true, force: true });
