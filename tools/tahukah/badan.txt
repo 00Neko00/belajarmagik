@@ -1,0 +1,15 @@
+@USGS|https://www.usgs.gov/special-topics/water-science-school/science/water-you-water-and-human-body
+s|Kira-kira 60% badan lelaki dewasa dan 55% badan wanita dewasa ialah air.|About 60% of an adult man's body and 55% of an adult woman's body is water.
+r|Bayi yang baru lahir ialah kira-kira 78% air.|A newborn baby is about 78% water.
+s|Tulang pun mengandungi air, kira-kira 31%.|Even bones contain water, about 31%.
+m|Otak dan jantung manusia mengandungi kira-kira 73% air, dan paru-paru kira-kira 83%.|The human brain and heart are about 73% water, and the lungs about 83%.
+@Wikipedia: Human skeleton|https://en.wikipedia.org/wiki/Human_skeleton
+s|Bayi lahir dengan kira-kira 270 tulang. Orang dewasa ada 206 sahaja kerana sesetengah tulang bercantum.|Babies are born with about 270 bones. Adults have only 206 because some bones join together.
+m|Tulang menyumbang kira-kira 14% daripada berat badan manusia.|Bones make up about 14% of a person's body weight.
+@Wikipedia: Heart|https://en.wikipedia.org/wiki/Human_heart
+r|Jantung anda lebih kurang sebesar penumbuk anda.|Your heart is about the size of your fist.
+s|Jantung orang dewasa berdegup kira-kira 72 kali seminit. Itu lebih 100,000 kali sehari!|An adult's heart beats about 72 times a minute. That is more than 100,000 times a day!
+m|Jantung orang dewasa mengepam kira-kira 5 liter darah setiap minit semasa rehat.|An adult's heart pumps about 5 litres of blood every minute at rest.
+@Wikipedia: DNA|https://en.wikipedia.org/wiki/DNA
+m|Jika DNA dalam satu sel manusia diregangkan, panjangnya kira-kira 2 meter.|If the DNA in one human cell were stretched out, it would be about 2 metres long.
+m|Genom manusia mengandungi kira-kira 3 bilion pasangan bes DNA.|The human genome has about 3 billion base pairs of DNA.
