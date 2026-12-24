@@ -1,6 +1,5 @@
 /* Senarai versi untuk halaman "Apa yang baharu". Yang terbaharu di atas. Tambah satu entri setiap kali laman dikemas kini. */
 window.BM_VERSI = [
-  { v: '1.16', d: '2026-12-24', ms: ['Halaman baharu untuk memuat turun app Android, dengan langkah memasang.'], en: ['A new page to download the Android app, with install steps.'] },
   { v: '1.15', d: '2026-12-24', ms: ['BelajarMagik percuma semasa tempoh percubaan. Anggaran harga akan datang kini ada di laman utama.'], en: ['BelajarMagik is free during the trial period. Estimated coming prices are now on the home page.'] },
   { v: '1.14', d: '2026-12-24', ms: ['Tahukah Anda? kini ada lebih 1,000 fakta, termasuk topik baharu Sukan.'], en: ['Did You Know? now has more than 1,000 facts, including a new Sports topic.'] },
   { v: '1.13', d: '2026-12-24', ms: ['Tahukah Anda? Hampir 300 fakta menarik dengan sumbernya, di bahagian bawah laman utama dan halaman depan setiap subjek.'], en: ['Did You Know? Almost 300 interesting facts with their sources, at the bottom of the main pages and the front page of every subject.'] },
