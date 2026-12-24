@@ -39,10 +39,7 @@ jobs:
         working-directory: android-app
         run: |
           npm ci
-          mkdir -p www
-          cp offline.html www/offline.html
-          cp offline.html www/index.html
-          npx cap sync android
+          npm run sedia
 
       - name: Kunci tandatangan (hanya jika rahsia repo diisi)
         env:
@@ -63,7 +60,7 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon assembleRelease assembleDebug
           mkdir -p "$RUNNER_TEMP/out"
-          cp app/build/outputs/apk/release/*.apk app/build/outputs/apk/debug/*.apk "$RUNNER_TEMP/out/"
+          cp app/build/outputs/apk/*/release/*.apk app/build/outputs/apk/*/debug/*.apk "$RUNNER_TEMP/out/"
           ls -l "$RUNNER_TEMP/out"
 
       - name: Benarkan KVM untuk telefon maya
@@ -88,7 +85,7 @@ jobs:
           # swiftshader_indirect (lalai) menghentikan seluruh telefon maya apabila Matematik Tambahan dilukis
           emulator-options: -no-window -gpu swangle_indirect -no-snapshot -noaudio -no-boot-anim
           disable-animations: true
-          script: cd android-app/uji && npm install --no-save --no-package-lock playwright-core@1 && CSS=../../css/site.css node uji.js "$RUNNER_TEMP/out/app-debug.apk" "$RUNNER_TEMP/out/uji" ../../download/BelajarMagik.apk
+          script: cd android-app/uji && npm install --no-save --no-package-lock playwright-core@1 && CSS=../../css/site.css node uji.js "$RUNNER_TEMP/out/app-awam-debug.apk" "$RUNNER_TEMP/out/uji" ../../download/BelajarMagik.apk "$RUNNER_TEMP/out/app-uji-debug.apk"
 
       - name: Punca kegagalan
         if: failure()

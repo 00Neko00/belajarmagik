@@ -74,8 +74,15 @@
   HTMLAnchorElement.prototype.click = function () { if (isFile(this)) save(this); else click.call(this); };
   addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[download]'); if (isFile(a) && !e.defaultPrevented) { e.preventDefault(); save(a); } });
 
-  // ---------- MateMagik ----------
-  // MateMagik mengenali app Android melalui AndroidBridge. appVersion kosong supaya ia tidak menawarkan APK MateMagik di sini.
-  if (location.pathname.startsWith('/matemagik/')) window.AndroidBridge = { appVersion: () => '', print: (t) => N.print(t || document.title), setLandscape: (x) => N.setLandscape(!!x) };
-  else N.setLandscape(false);
+  // ---------- AndroidBridge ----------
+  // Permainan dan app yang berasal daripada MateMagik mencari AndroidBridge untuk memutar skrin, mencetak dan menyimpan sandaran.
+  // appVersion kosong supaya MateMagik tidak menawarkan APK MateMagik di sini.
+  const base64 = (text) => { let b = ''; new TextEncoder().encode(text).forEach((x) => { b += String.fromCharCode(x); }); return btoa(b); };
+  window.AndroidBridge = {
+    appVersion: () => '',
+    print: (title) => N.print(title || document.title),
+    saveText: (name, text) => N.saveFile(name, 'application/json', base64(text)),
+    setLandscape: (x) => N.setLandscape(!!x),
+  };
+  N.setLandscape(false); // jika halaman sebelumnya ditinggalkan semasa skrin melintang
 })();

@@ -1,9 +1,9 @@
 /* CSS=<fail>: guna CSS cabang ini pada halaman pertama, sebelum ia sampai ke laman sebenar. */
 /* Uji app Android pada telefon atau emulator yang disambung dengan adb, terhadap laman sebenar.
-   Guna: node uji.js <app-debug.apk> <folder gambar> [APK yang ditandatangani]   (perlu playwright-core)
+   Guna: node uji.js <app-awam-debug.apk> <folder gambar> [APK yang ditandatangani] [app-uji-debug.apk]   (perlu playwright-core)
    Hanya mod Tetamu digunakan. Satu log masuk yang sengaja salah menguji sambungan Firebase; tiada akaun dibuat. */
 const { _android } = require('playwright-core'), fs = require('fs'), path = require('path');
-const [, , APK, OUT, SIGNED] = process.argv, PKG = 'com.belajarmagik.app', SITE = 'https://00neko00.github.io/belajarmagik/';
+const [, , APK, OUT, SIGNED, UJI] = process.argv, PKG = 'com.belajarmagik.app', SITE = 'https://00neko00.github.io/belajarmagik/';
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let failed = 0, at = '';
 (async () => {
@@ -28,10 +28,13 @@ let failed = 0, at = '';
   await step('butang kembali', async () => { await p.goto(SITE + '#belajar'); await p.goto(SITE + 'apps/bm/'); await p.waitForSelector('#bmbar'); await sh('input keyevent 4'); await until(async () => /#belajar$/.test(p.url()), 'kekal di ' + p.url()); });
   await step('simpan fail', async () => { await p.goto(SITE + '#akaun'); await p.click('[data-a=export]'); return until(async () => (await sh('ls /sdcard/Download')).match(/BelajarMagik.*json/)?.[0], 'fail tiada'); });
   await step('cetak', async () => { await p.evaluate(() => { print(); }); await until(async () => /printspooler/.test(await sh('dumpsys activity activities | grep -i ResumedActivity')), 'dialog cetak tidak dibuka'); await wait(2500); await shot('4-cetak'); await sh('input keyevent 4'); });
+  await step('permainan memutar skrin', async () => { await wait(1000); await p.goto(SITE + 'main/'); const lebar = () => p.evaluate(() => innerWidth > innerHeight); await p.evaluate(() => AndroidBridge.setLandscape(true)); await until(lebar, 'skrin tidak berputar'); await p.goto(SITE + '#akaun'); await until(async () => !(await lebar()), 'skrin kekal melintang selepas keluar'); });
+  await step('sandaran app', async () => { must(await p.evaluate(() => AndroidBridge.saveText('sandaran-uji.json', '{"nama":"Aïsyah ✓"}')), 'ditolak'); const t = await sh('cat /sdcard/Download/sandaran-uji.json'); must(t === '{"nama":"Aïsyah ✓"}', t); });
   await step('MateMagik dalam app', async () => { await wait(1000); await p.goto('https://00neko00.github.io/matemagik/rendah/'); await wait(4000); await shot('5-matemagik'); const r = await p.evaluate(() => [document.title, typeof AndroidBridge, !!document.querySelector('.install-c')]); must(r[1] === 'object' && !r[2], JSON.stringify(r)); return r[0]; });
   await step('luar talian: laman yang tersimpan dibuka', async () => { await p.goto(SITE + '#belajar'); await p.evaluate(() => navigator.serviceWorker.ready.then(() => 1)); await p.reload(); await p.waitForSelector('.plan'); await wait(3000); await sh('svc wifi disable; svc data disable'); await wait(3000); await sh(`am force-stop ${PKG}`); await wait(1000); p = await open(); await wait(3000); await shot('6-luar-talian'); await p.waitForSelector('.plan'); });
   await step('luar talian kali pertama: halaman Tiada sambungan', async () => { await sh(`pm clear ${PKG}`); p = await open(); await wait(2500); await shot('7-tiada-sambungan'); const t = await p.textContent('h1'); must(/Tiada sambungan/.test(t), t); });
   await sh('svc wifi enable; svc data enable');
   if (SIGNED && fs.existsSync(SIGNED)) await step('APK yang ditandatangani dipasang dan dibuka', async () => { await wait(8000); await sh(`pm uninstall ${PKG}`); await d.installApk(fs.readFileSync(SIGNED)); await sh(`am start -W -n ${PKG}/.MainActivity`); await wait(9000); await shot('8-ditandatangani'); must(await sh(`pidof ${PKG}`), 'app terhenti'); const f = await sh(`dumpsys package ${PKG} | grep -E "versionName|versionCode" | head -2`); return f; });
+  if (UJI) await step('app ujian dipasang di sebelah app awam', async () => { await d.installApk(fs.readFileSync(UJI)); const ada = await sh(`pm list packages ${PKG}`); must(ada.split('\n').length === 2, ada); await sh(`am start -W -n ${PKG}.uji/${PKG}.MainActivity`); const q = await (await d.webView({ pkg: PKG + '.uji' }, { timeout: 60000 })).page(); await until(async () => /belajarmagik\/uji\//.test(q.url()), 'alamat ' + q.url()); await wait(2000); await shot('9-app-ujian'); return [q.url(), await q.title()]; });
   await d.close(); console.log(failed ? `${failed} ujian gagal` : 'Semua ujian lulus'); process.exit(failed ? 1 : 0);
 })().catch((e) => { console.log('RALAT', e); process.exit(1); });
