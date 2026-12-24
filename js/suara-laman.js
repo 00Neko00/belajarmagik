@@ -94,6 +94,8 @@
   // ---------- panel ----------
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const CUBA = { ms: 'Hai, saya Snowy! Jom kita belajar bersama-sama.', en: 'Hi, I am Snowy! Let us learn together.' };
+  /** Ayat contoh. Jika ayat biasa tiada rakaman, guna ayat rakaman pertama supaya "Dengar" memperdengarkan suara yang dipilih. */
+  const contoh = (l, v) => { const j = v && v.bmPek && muatIndeks(v.bmPek).siap; if (!j || j[kunci(CUBA[l].split('!')[0])]) return CUBA[l]; const k = Object.keys(j)[0]; return k ? k[0].toUpperCase() + k.slice(1) + '.' : CUBA[l]; };
   const CSS = `#bmsuara{width:min(560px,calc(100vw - 24px));max-height:min(86vh,760px);padding:0;border:0;border-radius:20px;background:#fff;color:#1e1b4b;font:500 16px/1.45 Lexend,Nunito,Outfit,system-ui,sans-serif;text-align:left;letter-spacing:0}
 #bmsuara::backdrop{background:#0f0d2ccc}#bmsuara *{box-sizing:border-box}#bmsuara .i{padding:20px}#bmsuara h2{font-family:inherit;font-weight:800;font-size:22px;line-height:1.2;margin:0 0 4px;color:inherit}#bmsuara p{margin:0 0 12px;color:#4b4770}
 #bmsuara fieldset{border:0;margin:0 0 16px;padding:0;min-width:0}#bmsuara legend{font-weight:800;font-size:17px;margin:0 0 6px;padding:0;color:inherit}
@@ -114,8 +116,8 @@
     const k = kotak, muat = () => { if (!k.contains(document.activeElement) || document.activeElement === k.querySelector('[data-t]')) isi(); }; // suara peranti kadang-kadang lambat siap
     if (S && S.addEventListener) S.addEventListener('voiceschanged', muat);
     k.addEventListener('close', () => { henti(); if (S && S.removeEventListener) S.removeEventListener('voiceschanged', muat); k.remove(); if (kotak === k) kotak = null; });
-    k.addEventListener('click', (e) => { const b = e.target.closest('button'); if (e.target === k || (b && 't' in b.dataset)) return k.close(); if (b && b.dataset.c) sebut(CUBA[b.dataset.c], wajah.get(PEK.find((p) => p.bahasa === b.dataset.c && p.id === b.dataset.v))); });
-    k.addEventListener('change', (e) => { const x = e.target, l = x.name.slice(4); if (l === 'laju') pilih.laju = +x.value; else pilih[l] = x.value; berubah(); const c = l === 'laju' ? L('ms', 'en') : l; sebut(CUBA[c], suara(c)); });
+    k.addEventListener('click', (e) => { const b = e.target.closest('button'); if (e.target === k || (b && 't' in b.dataset)) return k.close(); if (b && b.dataset.c) { const v = wajah.get(PEK.find((p) => p.bahasa === b.dataset.c && p.id === b.dataset.v)); sebut(contoh(b.dataset.c, v), v); } });
+    k.addEventListener('change', (e) => { const x = e.target, l = x.name.slice(4); if (l === 'laju') pilih.laju = +x.value; else pilih[l] = x.value; berubah(); const c = l === 'laju' ? L('ms', 'en') : l; sebut(contoh(c, suara(c)), suara(c)); });
     k.showModal();
   }
   // butang "Suara" dalam nota app membuka panel yang sama
