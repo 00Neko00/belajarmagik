@@ -819,7 +819,7 @@ const SENARAI = {/*mula*/
 'js/privasi.js':'36bc95edd0',
 'js/snowy-ayat.js':'d733691c5c',
 'js/snowy-bual.js':'3c0aa41bde',
-'js/snowy-hidup.js':'1c58608f32',
+'js/snowy-hidup.js':'e61a01c266',
 'js/snowy-tahu-m.json':'71fe648e42',
 'js/snowy-tahu-r.json':'3de16b7746',
 'js/snowy.js':'702a1a5e2b',
