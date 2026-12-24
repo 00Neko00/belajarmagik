@@ -1,4 +1,5 @@
-/* Suara haiwan untuk album, dijana dengan Web Audio (daripada MateMagik js/sound.js). Dimuatkan di halaman album sahaja. */
+/* Suara haiwan untuk album, dijana dengan Web Audio (daripada MateMagik js/sound.js). Dimuatkan di halaman album sahaja.
+   Jika fail bunyi/haiwan-<id>.mp3 wujud, tambah id itu pada ADA dan fail itu dimainkan. Haiwan lain, dan fail yang gagal dimuat, kekal dengan suara Web Audio. */
 (function () {
   let ctx = null, sfxGain = null;
   function ac() {
@@ -79,5 +80,14 @@
         if (st === 3) [84, 88, 91, 96].forEach((n, i) => tone(NOTE(n), t + 0.75 + i * 0.07, 0.4, { type: 'triangle', vol: 0.1 }));
       });
   }
-  window.BM_BUNYI = animal;
+  const ADA = window.BM_BUNYI_ADA || []; // cth. ['kucing', 'p271_hamster']
+  const fail = {}; let main = null, giliran = 0;
+  function bunyi(kind, stage, id) {
+    const g = ++giliran; if (main) { main.pause(); main = null; }
+    if (!ADA.includes(id)) return animal(kind, stage);
+    const a = fail[id] = fail[id] || new Audio(`bunyi/haiwan-${id}.mp3`), ganti = () => { if (g === giliran && main === a) { main = null; delete fail[id]; animal(kind, stage); } };
+    main = a; a.currentTime = 0; a.onerror = ganti;
+    const p = a.play(); if (p) p.catch(ganti);
+  }
+  window.BM_BUNYI = bunyi;
 })();
