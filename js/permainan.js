@@ -26,11 +26,13 @@
     ['top', 'ktop', 'sel', 'ksel', 'seen', 'tried', 'trial'].forEach((k) => { if (o[k] != null) s[k] = o[k]; }); try { s.party = JSON.parse(o.party || '[]'); } catch (e) { s.party = []; } return s;
   }
   const simpan = (u, k) => BM.jget(base(u, k) + 'haiwan', null);
-  /** Kemajuan murid, digabungkan dengan kemajuan permainan yang sama dalam MateMagik (dibaca sahaja). */
-  const baca = (u, k, AN) => { const m = BM.jget(`bmk.mate.${u}.${k}`, null) || {}; return dec([(m.mm || {}).pk, (m.m2 || {}).pk].filter(Boolean).reduce((o, p) => BM.merge(o, enc(p, AN)), simpan(u, k)), AN); };
+  /** Kemajuan murid, digabungkan dengan kemajuan permainan yang sama dalam MateMagik. */
+  const baca = (u, k, AN) => { const m = BM.jget(`bmk.mate.${u}.${k}`, null) || {}; return dec([(m.mm || {}).pk, (m.m2 || {}).pk, ...BM.jget(`bmk.pkx.${u}.${k}`, [])].filter(Boolean).reduce((o, p) => BM.merge(o, enc(p, AN)), simpan(u, k)), AN); };
   const tulis = (u, k, s, AN) => { const key = base(u, k) + 'haiwan', n = JSON.stringify(BM.merge(enc(s, AN), simpan(u, k))); if (n === BM.get(key)) return false; BM.set(key, n); BM.dirty(u, k, '_laman'); return true; };
   /** { a: peringkat tertinggi Piksel, k: peringkat tertinggi Kancil, b: jumlah bintang } */
-  const ringkas = (u, k) => { const o = simpan(u, k) || {}, n = (x) => Object.values(obj(x)).reduce((a, b) => a + (+b || 0), 0), d = (x) => Object.keys(obj(x)).length; return { a: d(o.lv), k: d(o.kk), b: n(o.lv) + n(o.kk) }; };
+  const ringkas = (u, k) => { const h = simpan(u, k) || {}, m = BM.jget(`bmk.mate.${u}.${k}`, null) || {}, o = { lv: { ...obj(h.lv) }, kk: { ...obj(h.kk) } };
+    [(m.mm || {}).pk, (m.m2 || {}).pk, ...BM.jget(`bmk.pkx.${u}.${k}`, [])].forEach((p) => ['lv', 'kk'].forEach((f) => Object.entries(obj(p && p[f])).forEach(([i, r]) => { if (r && r.done) o[f][i] = Math.max(+o[f][i] || 0, +r.stars || 0); }))); // supaya kemajuan MateMagik kelihatan sebelum permainan dibuka
+    const n = (x) => Object.values(obj(x)).reduce((a, b) => a + (+b || 0), 0), d = (x) => Object.keys(obj(x)).length; return { a: d(o.lv), k: d(o.kk), b: n(o.lv) + n(o.kk) }; };
 
   // ---------- subjek ----------
   const boleh = (y) => Object.keys(SUBJEK).filter((i) => { const s = SUBJEK[i]; return ['ada', 'luar'].includes(s[8]) && (s[5] === 'b' || (s[5] === (y > 6 ? 'm' : 'r') && y >= s[6] && y <= s[7])); });

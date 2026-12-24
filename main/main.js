@@ -7,10 +7,10 @@
   const uid = se && se.uid, guest = !se || uid === BM.GUEST, year = kid ? BM.year(kid) : 1, dari = sessionStorage.getItem('bmk.balik'), balik = kid && dari && (A.SIMPAN[dari] || A.MATE[dari]) ? `../apps/${dari}/index.html` : '../index.html#main'; // dibuka dari app subjek: keluar ke app itu
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const bk = (x) => `<span>${x}</span>`; // satu bungkusan supaya pecahan dan tulisan lain tidak terpisah
-  const U = window.BM_ULANG; let bank = [], t1 = 0, kini = null, busy = false; const lepas = [];
+  const U = window.BM_ULANG; let bank = [], t1 = 0, kini = null, busy = false, tM = Date.now(); const lepas = [];
 
   // ---- simpan ke akaun, seperti bridge.js ----
-  async function push() { if (guest || !kid || busy) return; clearTimeout(t1); busy = true; try { await F.init(); if (F.user && F.user.uid === uid) await F.push(uid, kid.id, '_laman', true); } catch (e) { /* cuba lagi pada simpanan seterusnya atau di laman utama */ } busy = false; }
+  async function push() { if (guest || !kid || busy) return; clearTimeout(t1); busy = true; try { await F.init(); if (F.user && F.user.uid === uid) await F.push(uid, kid.id, '_laman', true); } catch (e) { /* cuba lagi pada simpanan seterusnya atau di laman utama */ } if (Date.now() - tM > 6e4 || document.visibilityState === 'hidden') { tM = Date.now(); await BM.mate.mainan(uid).catch(() => {}); } busy = false; }
   const nanti = () => { if (!guest) { clearTimeout(t1); t1 = setTimeout(push, 4000); } };
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') push(); });
 
@@ -26,7 +26,7 @@
     const AN = Object.fromEntries(window.PIKSEL.ANIMALS.map((a) => [a.id, a]));
     const HARGA = Object.fromEntries(window.PIKSEL.ANIMALS.map((a) => [a.id, { cost: a.cost || 0, skins: a.skins.map((x) => [x[0], 0, 0, x[3] || 0]) }])); // untuk membawa syiling kembali ke rekod MateMagik
     return { mode: 'bmk', pid: kid ? kid.id : 'tetamu', grade: year > 6 ? year - 6 : 1, name: kid ? kid.name : L('Tetamu', 'Guest'), back: '#/', shop: '#/piksel?shop=1', kancil: '#/kancil',
-      cloud: () => (kid ? M.baca(uid, kid.id, AN) : null), sync: (s) => { if (kid && M.tulis(uid, kid.id, s, AN)) { nanti(); if (!guest) BM.jset(`bmk.pk.${uid}.${kid.id}`, { AN: HARGA }); } },
+      cloud: () => (kid ? M.baca(uid, kid.id, AN) : null), sync: (s) => { if (!kid) return; if (!guest) BM.jset(`bmk.pk.${uid}.${kid.id}`, { AN: HARGA }); if (M.tulis(uid, kid.id, s, AN)) nanti(); },
       genQ: () => { const x = M.pilih(bank, lepas); kini = x; if (!x) return null; const t = (window.BM_TOPIK[x.app] || {})[x.kunci], s = A.SUBJEK[x.app]; return { q: `<small class="pk-subj">${esc(L(s[1], s[2]))}${t ? ' · ' + esc(L(t[0], t[1])) : ''}</small>${x.q}`, choices: x.pilihan.map(bk), answer: bk(x.betul), steps: x.sebab ? x.sebab.split('<br>') : [] }; },
       onRight: () => { if (kid) { BM.markDay(uid, kid.id, 'main'); if (kini) U.satu(uid, kid.id, kini.app, kini.kunci, true); kini = null; nanti(); } }, onWin: () => { if (kid) nanti(); } };
   }
@@ -39,7 +39,9 @@
     if (!kid && !room) return location.replace('../index.html#' + (se ? 'belajar' : 'masuk'));
     const y = year, apps = kid ? M.subjek(uid, kid) : M.boleh(1).filter((i) => A.SUBJEK[i][5] !== 'b');
     const muat = M.muat(apps, y, en ? 'en' : 'ms').then((b) => { bank = b; }).catch(() => {});
-    if (!guest) F.init().catch(() => {}); // supaya bilik lumba tahu siapa yang bermain
+    // ambil kemajuan terkini daripada rekod MateMagik dahulu; tanpa internet, permainan bermula dengan salinan pada peranti
+    const mate = guest || !kid ? null : F.init().then(() => F.user && F.user.uid === uid && BM.mate.mainan(uid)).catch(() => {}), had = BM.get(`bmk.pkx.${uid}.${kid && kid.id}`) ? 3000 : 9000; if (guest || !kid) F.init().catch(() => {});
+    if (mate) await Promise.race([mate, new Promise((ok) => setTimeout(ok, had))]);
     await Promise.race([muat, new Promise((ok) => setTimeout(ok, 6000))]); if (!guest && room) await F.init().catch(() => {});
     addEventListener('hashchange', () => setTimeout(buka, 0)); buka();
   };

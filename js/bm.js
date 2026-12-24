@@ -49,7 +49,7 @@
   BM.load = (uid, kid, app, o) => { const b = base(uid, kid, app); return Object.entries(o).every(([k, v]) => set(b + k, v)); };
   BM.appsOf = (uid, kid) => { const b = `bmk.d.${uid}.${kid}.`; return [...new Set(keys(b).map((k) => k.slice(b.length).split('|')[0]))]; };
   BM.wipeKid = (uid, kid) => { [...keys(`bmk.d.${uid}.${kid}.`), ...keys(`bmk.m.${uid}.${kid}.`)].forEach(del); };
-  BM.wipeUser = (uid) => { [...keys(`bmk.d.${uid}.`), ...keys(`bmk.m.${uid}.`), ...keys(`bmk.mate.${uid}.`), ...keys(`bmk.jumlah.${uid}.`), ...keys(`bmk.pk.${uid}.`), 'bmk.murid.' + uid].forEach(del); };
+  BM.wipeUser = (uid) => { [...keys(`bmk.d.${uid}.`), ...keys(`bmk.m.${uid}.`), ...keys(`bmk.mate.${uid}.`), ...keys(`bmk.jumlah.${uid}.`), ...keys(`bmk.pk.${uid}.`), ...keys(`bmk.pkx.${uid}.`), 'bmk.pkl.' + uid, 'bmk.murid.' + uid].forEach(del); };
   /** Salin semua kemajuan tetamu kepada murid akaun (digabungkan, tidak menggantikan). */
   BM.move = (u1, k1, u2, k2) => { BM.appsOf(u1, k1).forEach((a) => { const x = BM.dump(u1, k1, a), y = BM.dump(u2, k2, a), o = { ...x }; Object.keys(y).forEach((k) => { o[k] = BM.mergeRaw(y[k], x[k], k); }); BM.load(u2, k2, a, o); BM.dirty(u2, k2, a); }); };
 
@@ -163,7 +163,8 @@
     await F.signOut(); };
 
   // ---------- MateMagik: senarai profil dalam akaun ini (null = gagal dibaca). Penyegerakan ada dalam js/mate.js ----------
-  F.mate = async () => { const one = async (c) => { try { return (await F.u().collection(c).get()).docs.map((d) => d.data().profile).filter((p) => p && p.id && p.kind !== 'parent'); } catch (e) { return null; } }; const [r, m] = await Promise.all([one('profiles'), one('menengah')]); return { r, m }; };
+  F.mate = async () => { const one = async (c) => { try { return (await F.u().collection(c).get()).docs.map((d) => d.data().profile).filter((p) => p && p.id); } catch (e) { return null; } }, anak = (l) => l && l.filter((p) => p.kind !== 'parent'), dewasa = (l) => (l || []).filter((p) => p.kind === 'parent');
+    const [r, m] = await Promise.all([one('profiles'), one('menengah')]); return { r: anak(r), m: anak(m), ibR: dewasa(r), ibM: dewasa(m) }; }; // ib = profil Ayah dan Ibu: hanya untuk kemajuan permainan
   F.mateYear = (p) => (p.form ? +p.form + 6 : p.tahunAuto !== false && p.dob ? Math.min(11, Math.max(1, new Date().getFullYear() - +String(p.dob).slice(0, 4) - 6)) : +p.tahun || 1);
 
   // ---------- kelas guru dan kod keluarga ----------
