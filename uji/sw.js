@@ -5,7 +5,7 @@
 const V = 'bmuji-3', FON = 'bmuji-fon';
 const SENARAI = {/*mula*/
 'index.html':'16851d489b',
-'config.js':'d8f61422b0',
+'config.js':'537eb46dd6',
 'manifest.json':'4cb9ed84e1',
 'apps/ak/css/pelbagai.css':'b8bbc8f7e7',
 'apps/ak/css/style.css':'2ba7911c3b',
