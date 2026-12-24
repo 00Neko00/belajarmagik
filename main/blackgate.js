@@ -103,8 +103,8 @@
     const counts = {}; cards.forEach((r) => (counts[r] = (counts[r] || 0) + 1));
     b.update(bs, { state: 'role', round: 1, count: ids.length, deck: counts, news: null, only: null });
     await b.commit(); h.key = { ...(h.key || {}), roles, bg };
-    if (H().g.mature) K().say(L('Blackgate Penitentiary. Fail sulit telah dibuka. Malam ini lampu akan padam dan pintu besi akan terkunci. Baca fail rahsia kamu di telefon. Jangan percaya sesiapa.', 'Blackgate Penitentiary. The classified files are open. Tonight the lights go out and the iron doors lock. Read your secret file on your phone. Trust no one.'));
-    else K().say(L('Selamat datang ke Blackgate. Perintah berkurung hampir bermula… Setiap banduan, lihat kad peranan rahsia kamu di telefon. Jangan tunjuk kepada sesiapa!', 'Welcome to Blackgate. Curfew is about to begin… Every prisoner, look at your secret role card on your phone. Don\'t show anyone!'));
+    if (H().g.mature) K().say(L('Blackgate Penitentiary. Fail sulit telah dibuka. Malam ini lampu akan padam dan pintu besi akan terkunci. Baca fail rahsia kamu di telefon. Jangan percaya sesiapa.', 'Blackgate Penitentiary. The classified files are open. Tonight the lights go out and the iron doors lock. Read your secret file on your phone. Trust no one.'), ['mula']);
+    else K().say(L('Selamat datang ke Blackgate. Perintah berkurung hampir bermula… Setiap banduan, lihat kad peranan rahsia kamu di telefon. Jangan tunjuk kepada sesiapa!', 'Welcome to Blackgate. Curfew is about to begin… Every prisoner, look at your secret role card on your phone. Don\'t show anyone!'), ['mula']);
   }
 
   // ---------- phases ----------
@@ -113,13 +113,13 @@
     h.resolving = false;
     const i = (kind === 'night' ? 'n' : only ? 'r' : 'v') + r;
     await base().update({ state: kind, i, dur: durOf(g, kind), t0: firebase.firestore.FieldValue.serverTimestamp(), only: only || null, q: null });
-    K().beep('tick');
+    K().beep('tick'); const klip = kind === 'night' ? window.BGS.malam(r) : window.BGS.undi(r, alive().length, only);
     if (g.mature) K().say(kind === 'night'
       ? L(`Malam ${r}. Siren berbunyi. Lampu padam. Pintu besi dikunci. Yang ada kuasa, bertindak dalam diam. Yang lain, tekan tidur.`, `Night ${r}. The sirens wail. The lights die. The iron doors lock. If you hold a power, act in silence. Everyone else, tap sleep.`)
-      : only ? L('Undian semula. Hanya antara yang seri. Pilih dengan teliti.', 'Revote. Only between the tied. Choose carefully.') : L('Mahkamah Menara bersidang. Kemukakan bukti, buat tuduhan, kemudian undi.', 'The Tower court is in session. Present your evidence, make your accusation, then vote.'));
+      : only ? L('Undian semula. Hanya antara yang seri. Pilih dengan teliti.', 'Revote. Only between the tied. Choose carefully.') : L('Mahkamah Menara bersidang. Kemukakan bukti, buat tuduhan, kemudian undi.', 'The Tower court is in session. Present your evidence, make your accusation, then vote.'), klip);
     else K().say(kind === 'night'
       ? L(`Malam ${r}. Perintah berkurung bermula! Semua banduan, tutup mata dan gunakan telefon. Yang ada kuasa, gunakan sekarang. Yang tiada kuasa, tekan tidur.`, `Night ${r}. Curfew begins! Every prisoner, close your eyes and use your phone. If you have a power, use it now. If not, tap sleep.`)
-      : only ? L('Undian semula! Hanya antara pemain yang seri.', 'Revote! Only between the tied players.') : L('Masa mengundi! Siapa yang patut dikurung di Menara?', 'Time to vote! Who should be locked in the Tower?'));
+      : only ? L('Undian semula! Hanya antara pemain yang seri.', 'Revote! Only between the tied players.') : L('Masa mengundi! Siapa yang patut dikurung di Menara?', 'Time to vote! Who should be locked in the Tower?'), klip);
   }
 
   // demo players act on their own
@@ -216,7 +216,7 @@
     const news = { outs: outs.map(([id]) => nm(id)), saved, r };
     b.update(bs, { state: 'day', news, only: null });
     await b.commit();
-    K().say(news.outs.length ? L(`Pagi tiba di Blackgate. Sel ${news.outs.join(' dan ')} kosong… mereka telah dibawa ke Sel Gelap.`, `Morning comes to Blackgate. ${news.outs.join(' and ')}'s cell is empty… they were taken into the Dark Cell.`) : saved ? L('Pagi tiba! Pemburu datang malam tadi, tetapi pintu sel tetap bertahan. Semua selamat!', 'Morning! The Stalkers came last night, but the cell doors held. Everyone is safe!') : L('Pagi tiba! Malam yang sunyi — semua banduan masih ada.', 'Morning! A quiet night — every prisoner is still here.'));
+    K().say(news.outs.length ? L(`Pagi tiba di Blackgate. Sel ${news.outs.join(' dan ')} kosong… mereka telah dibawa ke Sel Gelap.`, `Morning comes to Blackgate. ${news.outs.join(' and ')}'s cell is empty… they were taken into the Dark Cell.`) : saved ? L('Pagi tiba! Pemburu datang malam tadi, tetapi pintu sel tetap bertahan. Semua selamat!', 'Morning! The Stalkers came last night, but the cell doors held. Everyone is safe!') : L('Pagi tiba! Malam yang sunyi — semua banduan masih ada.', 'Morning! A quiet night — every prisoner is still here.'), window.BGS.pagi(news));
     setTimeout(win, 300);
   }
 
@@ -267,7 +267,7 @@
     K().say(cancel ? L('Terowong runtuh! Debu memenuhi bilik — hukuman Menara hari ini dibatalkan.', 'A tunnel collapses! Dust fills the room — today\'s Tower lock is cancelled.')
       : tie ? (locked.length ? L(`${verdict.locked.join(' dan ')} dikurung di Menara. `, `${verdict.locked.join(' and ')} is locked in the Tower. `) : '') + L('Undian seri! Setiap pemain yang seri, ada 15 saat untuk membela diri.', 'A tie! Each tied player gets 15 seconds to defend themselves.')
         : locked.length ? L(`${verdict.locked.join(' dan ')} dikurung di Menara.`, `${verdict.locked.join(' and ')} ${locked.length > 1 ? 'are' : 'is'} locked in the Tower.`) + (smoke ? L(` Perangkap asap! ${verdict.smoke} turut terperangkap!`, ` A smoke trap! ${verdict.smoke} is caught too!`) : '')
-          : L('Tiada siapa dikurung hari ini.', 'Nobody is locked up today.'));
+          : L('Tiada siapa dikurung hari ini.', 'Nobody is locked up today.'), window.BGS.putusan(verdict));
     setTimeout(win, 300);
   }
 
@@ -288,7 +288,7 @@
     if (!w) return;
     const reveal = Object.entries(h.players).map(([id, p]) => ({ name: p.name, role: roleOf(id), team: teamOf(id), out: bg.outs[id] || null, won: winners.includes(id) }));
     await base().update({ state: 'end', i: '', win: w, winners, reveal });
-    K().say({ c: L('Semua Pemburu Bayang telah ditemui! Fajar menyinsing di Blackgate — Banduan menang!', 'Every Stalker has been found! Dawn breaks over Blackgate — the Condemned win!'), s: L('Bayang-bayang menguasai Blackgate… Pemburu menang!', 'The shadows rule Blackgate… the Stalkers win!'), preacher: L('Semua banduan bercahaya dengan rune! Pendakwah Rune menang seorang!', 'Every prisoner glows with the rune! The Rune-Preacher wins alone!'), ferry: L('Perahu belayar dengan dua tiketnya! Tukang Perahu menang!', 'The boat sails with both tickets! The Ferryman wins!'), tether: L('Dua jiwa terikat bertahan hingga akhir! Mereka menang bersama!', 'Two linked souls lasted to the end! They win together!'), leech: L('Lintah Sumpahan bertahan hingga akhir! Lintah menang!', 'The Leech lasted to the end! The Leech wins!') }[w]);
+    K().say({ c: L('Semua Pemburu Bayang telah ditemui! Fajar menyinsing di Blackgate — Banduan menang!', 'Every Stalker has been found! Dawn breaks over Blackgate — the Condemned win!'), s: L('Bayang-bayang menguasai Blackgate… Pemburu menang!', 'The shadows rule Blackgate… the Stalkers win!'), preacher: L('Semua banduan bercahaya dengan rune! Pendakwah Rune menang seorang!', 'Every prisoner glows with the rune! The Rune-Preacher wins alone!'), ferry: L('Perahu belayar dengan dua tiketnya! Tukang Perahu menang!', 'The boat sails with both tickets! The Ferryman wins!'), tether: L('Dua jiwa terikat bertahan hingga akhir! Mereka menang bersama!', 'Two linked souls lasted to the end! They win together!'), leech: L('Lintah Sumpahan bertahan hingga akhir! Lintah menang!', 'The Leech lasted to the end! The Leech wins!') }[w], [window.BGS.MENANG[w], 'main-lagi'], { sambung: true });
   }
 
   // ---------- host screens ----------
@@ -427,9 +427,10 @@
   function cue(g) {
     try { navigator.vibrate && navigator.vibrate(g.state === 'night' ? [120, 80, 120] : g.state === 'end' ? [200, 100, 200, 100, 300] : [90]); } catch (e) { /* */ }
     K().beep(g.state === 'end' ? 'win' : 'tick'); AMB.mat = !!g.mature; ambSet(g.state);
-    if (!voiceOn()) return;
+    const V = K().LV; if (!voiceOn() || (V.h && V.p && V.h.pin === V.p.pin)) return;
+    const baki = Object.values((V.p && V.p.all) || {}).filter((x) => (x.status || 'awake') !== 'out').length;
     const line = { role: L('Lihat kad peranan rahsia kamu. Jangan tunjuk kepada sesiapa.', 'Look at your secret role card. Don\'t show anyone.'), night: L('Malam tiba. Tutup mata dan gunakan kuasa kamu secara rahsia.', 'Night falls. Close your eyes and use your power in secret.'), day: L('Pagi tiba. Lihat skrin cikgu untuk berita.', 'Morning comes. Look at the teacher\'s screen for the news.'), vote: L('Masa mengundi. Siapa patut dikurung di Menara?', 'Time to vote. Who should be locked in the Tower?'), verdict: L('Keputusan undian ada di skrin.', 'The vote result is on the screen.'), end: L('Permainan tamat!', 'The game is over!') }[g.state];
-    if (line) setTimeout(() => speak(line), 250);
+    if (line) setTimeout(() => K().say(plain(line), window.BGS.babak(g, baki), { sambung: g.state === 'end' }), 250);
   }
   const phoneBtns = (p) => `<div class="bg-pbtns"><button class="btn sm" data-lv="bggal" data-all="0">📖 ${L('Semua kad', 'All cards')}</button>${p.role ? `<button class="btn sm" data-lv="bgread">🔊 ${L('Dengar kad saya', 'Read my card')}</button>` : ''}<button class="btn sm ${ambOn() ? 'primary' : ''}" data-lv="bgamb">${ambOn() ? '🎵 ' + L('Latar: buka', 'Music: on') : '🔇 ' + L('Latar: tutup', 'Music: off')}</button><button class="btn sm ${voiceOn() ? 'primary' : ''}" data-lv="bgvoice">${voiceOn() ? '🔊 ' + L('Suara: buka', 'Voice: on') : '🔈 ' + L('Suara: tutup', 'Voice: off')}</button></div><p class="fine center">🎧 ${L('Guna fon telinga supaya rahsia kad kamu tidak didengar orang lain.', 'Use earphones so nobody else hears your secret card.')}</p>`;
   function playerBody(g, p, me) { MAT = !!g.mature; return (MAT ? FX(g) : '') + playerBody0(g, p, me); }
@@ -493,15 +494,15 @@
     if (a === 'bgnight') return phase('night');
     if (a === 'bgvote') return phase('vote');
     if (a === 'bgrevote') { const v = h.g.verdict || {}; return phase('vote', (v.tie || []).map((x) => x.id)); }
-    if (a === 'bgnext') { await base().update({ round: h.g.round + 1 }); h.g.round++; return phase('night'); }
+    if (a === 'bgnext') { const r = h.g.round + 1; await base().update({ round: r }); h.g.round = r; return phase('night'); }
     if (a === 'bgprint') return printDeck();
     if (a === 'bggal') { const v = b.dataset.all === '1' ? 2 : 1; if (h && !(p && hostPlaying())) { h.bgGal = v; h.bgShow = null; } else if (p) p.gal = v; K().draw(); return; }
     if (a === 'bggalx') { if (e && e.target.closest('.bg-galc') && !e.target.closest('[data-lv="bggalx"].btn')) return; if (h && !(p && hostPlaying())) { h.bgGal = 0; h.bgShow = null; } else if (p) p.gal = 0; K().draw(); return; }
     if (a === 'bgshow') { if (h) { h.bgShow = b.dataset.r; h.bgGal = 0; K().draw(); } return; }
-    if (a === 'bgread') { const Rr = p && p.role, d = Rr && R[Rr.role]; if (d) speak(`${L(d.ms, d.en)}. ${L(...d.d)}${Rr.mates && Rr.mates.length ? '. ' + (Rr.role === 'tether' ? L('Pasangan jiwa', 'Soul partner') : L('Rakan Pemburu', 'Fellow Stalkers')) + ': ' + Rr.mates.join(', ') : ''}`); return; }
+    if (a === 'bgread') { const Rr = p && p.role, d = Rr && R[Rr.role]; if (d) { const rakan = Rr.mates && Rr.mates.length ? (Rr.role === 'tether' ? L('Pasangan jiwa', 'Soul partner') : L('Rakan Pemburu', 'Fellow Stalkers')) + ': ' + Rr.mates.join(', ') : ''; K().say(plain(`${L(d.ms, d.en)}. ${L(...d.d)}${rakan && '. ' + rakan}`), ['kad-' + Rr.role], { lepas: () => rakan && speak(rakan) }); } return; }
     if (a === 'bgamb') { try { sessionStorage.setItem('mm_bg_amb', ambOn() ? '0' : '1'); } catch (x) { /* */ } ambUnlock(); if (ambOn()) { AMB.mode = ''; ambSet(p && p.g ? p.g.state : 'role'); } else ambStop(); K().draw(); return; }
     if (a === 'bgvoice') { try { sessionStorage.setItem('mm_bg_voice', voiceOn() ? '0' : '1'); } catch (x) { /* */ } if (voiceOn()) speak(L('Suara dibuka.', 'Voice on.')); else try { speechSynthesis.cancel(); } catch (x) { /* */ } K().draw(); return; }
-    if (a === 'bgclock') { const el = document.getElementById('bgClock'); if (!el) return; if (h.clock) { clearInterval(h.clock); h.clock = null; return; } let s = +el.dataset.s; h.clock = setInterval(() => { const x = document.getElementById('bgClock'); if (!x || s <= 0) { clearInterval(h.clock); h.clock = null; if (x) x.classList.add('low'); K().beep('tick'); return; } s--; x.dataset.s = s; x.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; x.classList.toggle('low', s <= 15); }, 1000); return; }
+    if (a === 'bgclock') { const el = document.getElementById('bgClock'); if (!el) return; if (h.clock) { clearInterval(h.clock); h.clock = null; return; } let s = +el.dataset.s; h.clock = setInterval(() => { const x = document.getElementById('bgClock'); if (!x || s <= 0) { clearInterval(h.clock); h.clock = null; if (x) { x.classList.add('low'); K().say('', ['bincang-tamat']); } K().beep('tick'); return; } s--; x.dataset.s = s; x.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; x.classList.toggle('low', s <= 15); }, 1000); return; }
     if (a === 'bgpick') { p.bg = p.bg || {}; p.bg[b.dataset.f] = b.dataset.id; K().draw(); return; }
     if (a === 'bgc') { p.bg = p.bg || {}; p.bg.c = b.checked ? 1 : 0; if (!p.bg.c) { delete p.bg.a; delete p.bg.b; } K().draw(); return; }
     if (a === 'bgsend') {

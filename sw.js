@@ -909,26 +909,27 @@ const SENARAI = {/*mula*/
 'js/topik.js':'8a547fbc51',
 'js/tugasan.js':'ce55777873',
 'js/ulang.js':'cc5f903782',
-'js/versi.js':'3420597c4d',
+'js/versi.js':'d77e9ceb0f',
 'js/zum.js':'2ff8448782',
 'lib/firebase-app-compat.js':'24a1fd90a9',
 'lib/firebase-auth-compat.js':'277f6ef705',
 'lib/firebase-firestore-compat.js':'25133ac64b',
 'lib/qrcode.min.js':'c541ef0632',
-'main/blackgate.js':'f12fafd2eb',
+'main/blackgate-suara.js':'30d1fe744c',
+'main/blackgate.js':'f338713bff',
 'main/index.html':'9ed8da3bed',
 'main/kancil.js':'e59430248e',
 'main/keluarga.js':'3c96087b2c',
 'main/landscape.js':'8a56e4f0d9',
 'main/langsung.css':'a512d28ade',
 'main/langsung.js':'0582d4177e',
-'main/live.js':'bf4775cbc2',
+'main/live.js':'30180efa06',
 'main/main.css':'69f0a880db',
 'main/main.js':'a9dcc66200',
 'main/piksel.js':'c113830537',
 'main/rduel.js':'77526d8db0',
 'main/talian.css':'ec33b93c7c',
-'main/talian.html':'d4c22f3738',
+'main/talian.html':'dbc3b9f50f',
 'main/terus.js':'91d0f13dfa',
 'soalan/ak-4-en.json':'2d5751e69d',
 'soalan/ak-4-ms.json':'184e84f1dc',
@@ -1059,7 +1060,7 @@ const SENARAI = {/*mula*/
 'soalan/zh-0-ms.json':'865d5394bd'
 }/*tamat*/;
 const ROOT = new URL('./', location.href).pathname;
-const F = ['index.html', 'config.js', 'css/site.css', 'css/bingkai.css', 'css/snowy.css', 'manifest.json', 'icons/icon.svg', 'icons/main-piksel.webp', 'icons/main-kancil.webp', 'icons/main-kedai.webp', ...['battle', 'duel', 'blackgate'].map((x) => `icons/main-${x}.webp`), 'soalan/senarai.json', ...['index.html', 'main.css', 'main.js', 'terus.js', 'piksel.js', 'kancil.js', 'landscape.js', 'talian.html', 'talian.css', 'langsung.css', 'langsung.js', 'live.js', 'blackgate.js', 'keluarga.js', 'rduel.js'].map((x) => `main/${x}`), ...Object.keys(SENARAI).filter((x) => /^js\/[^/]+\.js$/.test(x)), ...['app', 'auth', 'firestore'].map((x) => `lib/firebase-${x}-compat.js`)];
+const F = ['index.html', 'config.js', 'css/site.css', 'css/bingkai.css', 'css/snowy.css', 'manifest.json', 'icons/icon.svg', 'icons/main-piksel.webp', 'icons/main-kancil.webp', 'icons/main-kedai.webp', ...['battle', 'duel', 'blackgate'].map((x) => `icons/main-${x}.webp`), 'soalan/senarai.json', ...['index.html', 'main.css', 'main.js', 'terus.js', 'piksel.js', 'kancil.js', 'landscape.js', 'talian.html', 'talian.css', 'langsung.css', 'langsung.js', 'live.js', 'blackgate.js', 'blackgate-suara.js', 'keluarga.js', 'rduel.js'].map((x) => `main/${x}`), ...Object.keys(SENARAI).filter((x) => /^js\/[^/]+\.js$/.test(x)), ...['app', 'auth', 'firestore'].map((x) => `lib/firebase-${x}-compat.js`)];
 const kunci = (f) => `${ROOT}${f}?v=${SENARAI[f]}`;
 const cap = async (r) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', await r.arrayBuffer()))].slice(0, 5).map((x) => x.toString(16).padStart(2, '0')).join('');
 const tarikh = (r) => Date.parse(r.headers.get('last-modified') || '') || 0;
