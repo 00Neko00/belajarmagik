@@ -1,7 +1,7 @@
 const {B,start,ctx,ok}=require('./lib');(async()=>{const b=await start();const p=await ctx(b);const S='/tmp/shots/';require('fs').mkdirSync(S,{recursive:true});
 p.setDefaultTimeout(8000);
 const step=async(n,f)=>{try{await f()}catch(e){ok(0,n+': '+e.message.split('\n')[0]);await p.screenshot({path:S+'fail-'+n+'.png'})}};
-await step('home',async()=>{await p.goto(B);await p.waitForSelector('.hero');await p.screenshot({path:S+'home.png',fullPage:true});ok(1,'home');await p.click('.seg [data-v=m]');await p.screenshot({path:S+'home-m.png',fullPage:true})});
+await step('home',async()=>{await p.goto(B);await p.waitForSelector('.hero');await p.screenshot({path:S+'home.png',fullPage:true});ok(1,'home');await p.click('.seg [data-v=m1]');await p.screenshot({path:S+'home-m.png',fullPage:true})});
 // guest
 await step('guest',async()=>{await p.goto(B+'#buka-bm');await p.waitForSelector('#masuk');await p.click('[data-a=go][data-v=tetamu]');await p.fill('#n','Tamu <b>');await p.selectOption('#y','4');await p.click('#tetamu .btn.wide');await p.waitForURL(/apps\/bm/);await p.waitForSelector('#bmbar');ok(1,'guest opens bm: '+await p.title());await p.waitForTimeout(500);await p.screenshot({path:S+'bm.png'});await p.click('#bmbar a');await p.waitForSelector('.plan');await p.screenshot({path:S+'guest-belajar.png',fullPage:true})});
 await step('sim',async()=>{ // fake progress in guest app through the app's own key

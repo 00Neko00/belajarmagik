@@ -32,13 +32,26 @@ const ubah = {
     [/<div class="lv-q( sm)?">\$\{g\.q\.html\}<\/div>/g, (m) => m.replace('g.q.html', 'clean(g.q.html)')],
   ],
   'blackgate.js': [[/localStorage/g, 'sessionStorage'], [/MateMagik(?=<\/a>|<\/span>)/g, 'BelajarMagik']],
-  'duel.js': [[TAHUN, TAHUN2], ["G.u ? [G.u] : C[t].units.filter((u) => u.id !== 'kbat')", 'G.u ? [G.u] : C[t].units.filter((u) => !u.off)'], ["C[t].units.filter((u) => u.id !== 'kbat').map((u) => `<option value=\"${u.id}\">${u.icon} ", 'C[t].units.map((u) => `<option value="${u.id}">'], ["'Topik', 'Topic'", "'Subjek', 'Subject'"], ["'Semua topik', 'All topics'", "'Semua subjek', 'All subjects'"]],
   'rduel.js': [[TAHUN, TAHUN2], ['const sync = () => window.Sync;', 'const sync = () => window.SyncDuel;'], [/localStorage/g, 'sessionStorage'],
     ["u ? [u] : C[t].units.filter((x) => x.id !== 'kbat')", 'u ? [u] : C[t].units.filter((x) => !x.off)'], ["C[t].units.filter((u) => u.id !== 'kbat').map((u) => `<option value=\"${u.id}\">${u.icon} ", 'C[t].units.map((u) => `<option value="${u.id}">'], ["'Topik', 'Topic'", "'Subjek', 'Subject'"], ["'Semua topik', 'All topics'", "'Semua subjek', 'All subjects'"], ['Tidak cukup soalan untuk topik ini. Pilih topik lain.', 'Tidak cukup soalan untuk subjek ini. Pilih subjek lain.'], ['Not enough questions for this topic.', 'Not enough questions for this subject.'],
     // soalan datang daripada peranti lawan: bersihkan sebelum dipapar
     ['<div class="dq">${q.h}</div>', '<div class="dq">${window.LIVE_CORE.clean(q.h)}</div>'], ['<b>${c}</b></button>', '<b>${window.LIVE_CORE.clean(c)}</b></button>'],
     ['buka MateMagik → 🎮 Main → <b>🌐 Battle Online</b> → Sertai, dan taip kod ini:', 'buka BelajarMagik, tekan Permainan, pilih <b>Battle Online</b>, dan taip kod ini:'], ['open MateMagik → 🎮 Games → <b>🌐 Online Battle</b> → Join, and type this code:', 'open BelajarMagik, press Games, choose <b>Online Battle</b>, and type this code:'],
-    ['Jom battle Matematik dengan saya!', 'Jom battle ilmu dengan saya!'], ["Let's have a maths battle!", "Let's have a quiz battle!"], ["${L('Tahun', 'Year')} ${d.t} ·", '${M().tahun(d.t)} ·'], ruj, ruj2],
+    ['Jom battle Matematik dengan saya!', 'Jom battle ilmu dengan saya!'], ["Let's have a maths battle!", "Let's have a quiz battle!"], ["${L('Tahun', 'Year')} ${d.t} ·", '${M().tahun(d.t)} ·'], ruj, ruj2,
+    // Duel Keluarga (main/keluarga.js) memakai bilik yang sama pada laluan #/keluarga, dengan jemputan dan mula sendiri
+    ["const redraw = () => { if (/^#\\/duel2/.test(location.hash)) M().render(); };", "const KL = () => /^#\\/keluarga/.test(location.hash), redraw = () => { if (/^#\\/(duel2|keluarga)/.test(location.hash)) M().render(); };"],
+    ["R.lobbyRound = d.round; R.ready = false;", "R.lobbyRound = d.round; R.ready = !!R.auto && d.round === 1;"],
+    ["R = { code, host: true, cfg };", "R = { code, host: true, cfg, auto: cfg.auto };"], ["async function join(code) {", "async function join(code, auto) {"], ["R = { code, host: false };", "R = { code, host: false, auto };"],
+    ["<b>🌐 ${L('Battle Online', 'Online Battle')}</b></div>${inner}", "<b>${KL() ? L('Duel Keluarga', 'Family Duel') : `🌐 ${L('Battle Online', 'Online Battle')}`}</b></div>${inner}"],
+    ["return page(`<div class=\"card rd-lobby\">\n", "if (KL() && !d.guest) return page(window.KELUARGA.lobi(R));\n    return page(`<div class=\"card rd-lobby\">\n"],
+    [/href="#\/duel2">/g, 'href="${KL() ? \'#/keluarga\' : \'#/duel2\'}">'],
+    ["if (R && !/^#\\/duel2/.test(location.hash)) leave();", "if (R && !/^#\\/(duel2|keluarga)/.test(location.hash)) leave();"],
+    ['q.choices.indexOf(q.answer) >= 0) out.push(', 'q.choices.indexOf(q.answer) >= 0 && !out.some((x) => x.h === String(q.q))) out.push('], // tiada soalan berulang
+    // keputusan kekal pada skrin walaupun pemain lain sudah keluar
+    ['if (!s.exists) { R.gone = true;', 'if (!s.exists) { if (R.akhir && R.d && R.akhir.r === R.d.round) return; R.gone = true;'],
+    ["const d = R.d || {}, ps = R.ps || {}, round = d.round || 1;", "const d = R.d || {}, ps = R.ps || {}, round = d.round || 1; if (R.akhir && R.akhir.r === round) return R.akhir.pl;"],
+    ['R.celebrated = R.d.round; const w = winner(pl);', 'R.celebrated = R.d.round; R.akhir = { r: R.d.round, pl }; const w = winner(pl);'],
+    ['window.RDUEL = { view };', 'window.RDUEL = { view, page, buat: create, sertai: join, keluar: leave, bilik: () => R };']],
 };
 const js = {};
 for (const [f, l] of Object.entries(ubah)) {
