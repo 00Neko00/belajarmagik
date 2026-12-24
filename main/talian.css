@@ -73,7 +73,6 @@ label.check input{width: 20px; height: 20px; accent-color: var(--pri);}
 .actions-row{display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0px;}
 .actions-row.center{justify-content: center;}
 .actions-row.between{justify-content: space-between;}
-.page-t{font-size: 30px;}
 .lead{color: var(--ink2); max-width: 760px;}
 .sec{margin-top: 30px;}
 .login{min-height: 100vh; display: grid; place-items: center; padding: 24px;}
@@ -342,35 +341,20 @@ html, body{overflow-x: clip;}
 .kid small{font-size: 11px; color: var(--ink2);}
 .board{margin: 12px 0px 16px; text-align: left;}
 .board > summary{font-weight: 800; font-size: 1.05em; cursor: pointer; margin-bottom: 10px;}
-.duelbtn{display: flex; flex-direction: column; gap: 2px; padding: 14px 18px; border-radius: 20px; text-decoration: none; color: rgb(255, 255, 255); background: linear-gradient(135deg, rgb(79, 124, 255), rgb(124, 92, 255)); font-size: 1.05em;}
-.duelbtn.live{background: linear-gradient(135deg, rgb(255, 107, 107), rgb(255, 184, 77));}
-.duelbtn small{opacity: 0.92; font-size: 0.8em;}
-.duelnames{display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: end;}
 .vs{font-weight: 900; font-size: 1.4em; color: rgb(124, 92, 255); padding-bottom: 12px;}
-.duelform label{display: block; margin: 8px 0px;}
 .duel{position: fixed; inset: 0px; display: flex; flex-direction: column; background: rgb(21, 26, 58); z-index: 50;}
-.dhalf{flex: 1 1 0%; display: flex; flex-direction: column; padding: 10px 12px; gap: 8px; overflow: auto; color: rgb(255, 255, 255); min-height: 0px;}
-.dhalf.a{background: linear-gradient(160deg, rgb(31, 79, 214), rgb(79, 124, 255)); transform: rotate(180deg);}
-.dhalf.b{background: linear-gradient(160deg, rgb(255, 122, 61), rgb(255, 184, 77));}
-.dhead{display: flex; justify-content: space-between; align-items: center; font-weight: 800;}
-.dscore{font-size: 1.8em; background: rgba(255, 255, 255, 0.25); border-radius: 14px; padding: 0px 14px;}
 .dq{background: rgb(255, 255, 255); color: var(--ink); border-radius: 16px; padding: 10px; text-align: center; font-weight: 700; font-size: clamp(15px, 2.2vh, 22px);}
 .dq svg{max-height: 18vh; max-width: 100%; height: auto;}
 .dch{display: grid; grid-template-columns: 1fr 1fr; gap: 8px;}
 .dch .lv-ch{min-height: clamp(52px, 9vh, 90px); font-size: clamp(15px, 2.2vh, 22px); padding: 8px 12px;}
 .dch .lv-ch:disabled{opacity: 0.45;}
-.dlock{text-align: center; font-weight: 800; margin: 0px;}
 .dmsg{flex: 1 1 0%; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: clamp(40px, 8vh, 80px); text-align: center; gap: 4px;}
 .dmsg b{font-size: clamp(18px, 3vh, 30px);}
 .dmsg small{font-size: clamp(14px, 2.2vh, 22px);}
-.dmid{display: flex; justify-content: center; align-items: center; gap: 10px; padding: 6px; background: rgb(21, 26, 58); color: rgb(255, 255, 255); font-size: 1.3em;}
 @media (min-width: 900px) and (orientation: landscape){.duel{flex-direction: row;}
-.dhalf.a{transform: none;}
-.dmid{flex-direction: column; width: auto; padding: 10px;}
 .dq{font-size: clamp(18px, 2.4vw, 28px);}
 .dq svg{max-height: 28vh;}
 .dch .lv-ch{min-height: 90px; font-size: 22px;}}
-.duelbtn.two{background: linear-gradient(135deg, rgb(18, 184, 134), rgb(79, 124, 255));}
 .rduel-page{max-width: 760px; margin: 0px auto; padding: 14px 14px 40px;}
 .rduel-top{display: flex; align-items: center; gap: 12px; margin-bottom: 10px; font-size: 1.1em;}
 .rdcode-in{font-size: 28px; letter-spacing: 6px; text-align: center; text-transform: uppercase; font-family: ui-monospace, Consolas, monospace;}

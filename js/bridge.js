@@ -30,6 +30,7 @@
   const check = () => { const n = count(); if (n <= start) return; start = n; if (UL) UL.semak(); const first = !(BM.days(uid, kid.id)[BM.day()] || {})[app]; BM.markDay(uid, kid.id, app); if (AL) gift(first); };
 
   let UL = null; { const s = document.createElement('script'); s.src = BM.root + 'js/ulang.js'; s.onload = () => { UL = window.BM_ULANG; UL.mula(uid, kid.id, app); }; document.head.appendChild(s); } // kesilapan dan masa belajar
+  if (!guest) setTimeout(() => { const s = document.createElement('script'); s.src = BM.root + 'js/jemputan.js'; document.head.appendChild(s); }, 2500); // jemputan Duel Keluarga
 
   /* App tanpa album sendiri: pelekat dimenangi di sini dan masuk ke album bersama. Kad kecil di bucu, supaya soalan atau ujian tidak terganggu. */
   let AL = null; const queue = [];
