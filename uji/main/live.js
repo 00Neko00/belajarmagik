@@ -47,8 +47,10 @@
       if (!on && hum) { const h = hum; hum = null; h.g.gain.setTargetAtTime(0, h.c.currentTime, 0.7); setTimeout(() => { try { h.os.forEach((o) => o.stop()); h.c.close(); } catch (e) { /* */ } }, 2500); }
     } catch (e) { /* */ }
   }
-  function say(txt) {
+  function say(txt, klip, x) {
     try {
+      const g0 = (LV.h && LV.h.g) || (LV.p && LV.p.g) || {}, hos = !(LV.p && !LV.h);
+      if (window.BGS.main(klip, { ...x, matang: !!g0.mature, senyap: LV.mute, dengung: hos ? humOn : null, ganti: txt ? () => say(txt) : null }) || !txt) return;
       if (!('speechSynthesis' in window) || LV.mute) return;
       const en = window.LANG() === 'en', v = pickVoice(en), g = (LV.h && LV.h.g) || (LV.p && LV.p.g) || {}, dark = g.kind === 'blackgate', mat = dark && g.mature;
       const plain = String(txt).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -200,7 +202,7 @@
     if (LV.h && LV.h.pin === pin) return;
     stopAll(LV.h);
     const db = live(), h = (LV.h = { pin, db, g: null, players: {}, answers: {}, key: null, unsub: [], roles: {} });
-    h.unsub.push(gref(db, pin).onSnapshot((s) => { if (!s.exists) { h.g = { gone: true }; draw(); return; } h.g = s.data(); draw(); hostTick(); }, (e) => { h.err = e.message; draw(); }));
+    h.unsub.push(gref(db, pin).onSnapshot((s) => { if (!s.exists) { h.g = { gone: true }; draw(); return; } const baru = !h.g; h.g = s.data(); draw(); hostTick(); if (baru && h.g.kind === 'blackgate' && h.g.state === 'lobby') say('', ['lobi']); }, (e) => { h.err = e.message; draw(); }));
     h.seen = {};
     h.unsub.push(gref(db, pin).collection('players').onSnapshot((s) => { h.players = {}; s.forEach((d) => (h.players[d.id] = window.Sync.clean(d.data()))); const now = Date.now(); s.docChanges().forEach((c) => { if (c.type !== 'removed') h.seen[c.doc.id] = now; }); updLobby(); }));
     const hb = setInterval(() => { if (LV.h === h) updLobby(); }, 5000); h.unsub.push(() => clearInterval(hb)); // re-check who went offline
@@ -660,7 +662,7 @@
       if (a === 'again') { stopAll(LV.h); LV.h = null; if (h.g.form) { location.hash = '#/live'; return; } location.hash = `#/live?k=${h.g.kind}&t=${h.g.tahun}`; return; }
       if (a === 'leave') { if (LV.p && h && LV.p.pin === h.pin) { stopAll(LV.p); LV.p = null; } stopAll(LV.h); LV.h = null; return; }
       if (a === 'hostjoin') { b.disabled = true; try { await hostJoin(); } finally { b.disabled = false; } return; }
-      if (a === 'mute') { LV.mute = !LV.mute; try { speechSynthesis.cancel(); } catch (x) { /* */ } draw(); return; }
+      if (a === 'mute') { LV.mute = !LV.mute; window.BGS.henti(); try { speechSynthesis.cancel(); } catch (x) { /* */ } draw(); return; }
       if (a === 'fs') { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (x) { /* */ } return; }
       if (a === 'ans') return await send(+b.dataset.c, '');
       if (a === 'pick') { p.pick = +b.dataset.c; draw(); return; }
