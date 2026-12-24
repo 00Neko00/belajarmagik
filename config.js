@@ -9,10 +9,6 @@ window.BM_CONFIG = {
   // Alamat laman MateMagik (langganan, kelas dan pantauan masih di sana)
   mate: { mm: 'https://00neko00.github.io/matemagik/rendah/', m2: 'https://00neko00.github.io/matemagik/menengah/' },
   pentadbir: '1fbb68910b4fa5db70061419668ee5e04f53c63f276ffa3d896f84009ab03daf', // cap SHA-256 e-mel pentadbir MateMagik (pelan penuh dalam app Matematik)
-  // Harga akan datang: anggaran sahaja, belum ditetapkan [BM, Inggeris, keterangan BM, keterangan Inggeris, sebulan, setahun]. Kosongkan senarai untuk menyembunyikannya.
-  harga: [['Murid', 'Pupil', '1 anak', '1 child', '14.90', '149'], ['Keluarga', 'Family', 'hingga 4 anak', 'up to 4 children', '24.90', '249'], ['Guru', 'Teacher', '', '', '44.90', '449']],
-  // App Android (halaman #muatturun). Kemas kini v dan mb setiap kali fail APK diganti.
-  apk: { url: 'https://00neko00.github.io/belajarmagik/download/BelajarMagik.apk', v: '1.0.1', mb: '3', android: '6.0' },
   // Projek Firebase yang sama dengan MateMagik, jadi satu akaun untuk kedua-duanya.
   // apiKey Firebase bukan rahsia; data dilindungi oleh firestore.rules.
   firebase: {
