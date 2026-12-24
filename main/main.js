@@ -2,7 +2,7 @@
 (function () {
   const BM = window.BM, M = window.BM_MAIN, A = window.BM_APPS, F = BM.F, se = BM.sesi(), kid = BM.kid(), en = !!se && se.lang === 'en';
   document.documentElement.lang = en ? 'en' : 'ms'; window.L = (m, e) => (en ? e : m); const L = window.L;
-  const uid = se && se.uid, guest = !se || uid === BM.GUEST, year = kid ? BM.year(kid) : 1, dari = sessionStorage.getItem('bmk.balik'), balik = kid && dari && (A.SIMPAN[dari] || A.MATE[dari]) ? `../apps/${dari}/index.html` : '../index.html#main'; // dibuka dari app subjek: keluar ke app itu
+  const uid = se && se.uid, guest = !se || uid === BM.GUEST, year = kid ? BM.year(kid) : 1, dari = sessionStorage.getItem('bmk.balik'), balik = kid && dari && window.BM_APPS.SIMPAN[dari] ? `../apps/${dari}/index.html` : '../index.html#main'; // dibuka dari app subjek: keluar ke app itu
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const bk = (x) => `<span>${x}</span>`; // satu bungkusan supaya pecahan dan tulisan lain tidak terpisah
   let bank = [], t1 = 0, busy = false; const lepas = [];
@@ -22,9 +22,8 @@
 
   function cfg() {
     const AN = Object.fromEntries(window.PIKSEL.ANIMALS.map((a) => [a.id, a]));
-    const HARGA = Object.fromEntries(window.PIKSEL.ANIMALS.map((a) => [a.id, { cost: a.cost || 0, skins: a.skins.map((x) => [x[0], 0, 0, x[3] || 0]) }])); // untuk membawa syiling kembali ke rekod MateMagik
     return { mode: 'bmk', pid: kid ? kid.id : 'tetamu', grade: year > 6 ? year - 6 : 1, name: kid ? kid.name : L('Tetamu', 'Guest'), back: '#/', shop: '#/piksel?shop=1', kancil: '#/kancil',
-      cloud: () => (kid ? M.baca(uid, kid.id, AN) : null), sync: (s) => { if (kid && M.tulis(uid, kid.id, s, AN)) { nanti(); if (!guest) BM.jset(`bmk.pk.${uid}.${kid.id}`, { AN: HARGA }); } },
+      cloud: () => (kid ? M.baca(uid, kid.id, AN) : null), sync: (s) => { if (kid && M.tulis(uid, kid.id, s, AN)) nanti(); },
       genQ: () => { const x = M.pilih(bank, lepas); if (!x) return null; const t = (window.BM_TOPIK[x.app] || {})[x.kunci], s = A.SUBJEK[x.app]; return { q: `<small class="pk-subj">${esc(L(s[1], s[2]))}${t ? ' · ' + esc(L(t[0], t[1])) : ''}</small>${x.q}`, choices: x.pilihan.map(bk), answer: bk(x.betul), steps: x.sebab ? x.sebab.split('<br>') : [] }; },
       onRight: () => { if (kid) { BM.markDay(uid, kid.id, 'main'); nanti(); } }, onWin: () => { if (kid) nanti(); } };
   }

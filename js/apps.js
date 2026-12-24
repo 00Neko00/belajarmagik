@@ -73,9 +73,6 @@
       top: (p) => { const o = {}; for (const k in p.st || {}) { const [n, c] = p.st[k]; o[k] = [n, c, ratio(n, c)]; } return o; } },
   };
 
-  /* MateMagik (js/mate.js): kunci profil mengikut id rekod MateMagik murid itu. Tidak disenaraikan dalam SIMPAN kerana ringkasannya dibaca daripada bmk.mate. */
-  const MATE = { mm: { cur: 'mm_current', pre: 'mm_p_', langKey: 'mm_lang', top: unitTop }, m2: { cur: 'mmm_cur', pre: 'mmm_p_', langKey: 'mm_lang', top: (p) => unitTop({ units: p.ch }) } };
-  const kunci = (app, g) => (SIMPAN[app] ? SIMPAN[app].key : MATE[app] ? MATE[app].pre + (app === 'mm' ? String(g(MATE[app].cur)).toLowerCase() : g(MATE[app].cur)) : '');
   /** Pastikan app ada profil murid ini (nama + Tahun) sebelum ia dibuka. g/s = baca/tulis storan app itu. */
   function seed(app, g, s, kid, year, lang) {
     const a = SIMPAN[app]; if (!a) return;
@@ -92,10 +89,10 @@
   }
   /** Ringkasan satu app: { xp, t: { topik: [soalan, betul, terbaik%] } } */
   function read(app, g) {
-    const a = SIMPAN[app] || MATE[app], p = a && J(g, kunci(app, g), null); if (!p) return null;
+    const a = SIMPAN[app], p = a && J(g, a.key, null); if (!p) return null;
     let t = {}; try { t = a.top(p, (window.BM_TOPIK || {})[app] || {}); } catch (e) { /* profil rosak: anggap kosong */ }
     return { xp: p.xp || 0, t };
   }
-  const TANPA_ALBUM = ['am', 'fz', 'km', 'bi', 'ak', 'n2', 'ar', 'm2']; // app yang tiada album pelekat sendiri: bridge.js memberi pelekat untuknya
-  window.BM_APPS = { SUBJEK, IKON, WARNA, SIMPAN, MATE, kunci, TANPA_ALBUM, seed, read };
+  const TANPA_ALBUM = ['am', 'fz', 'km', 'bi', 'ak', 'n2', 'ar']; // app yang tiada album pelekat sendiri: bridge.js memberi pelekat untuknya
+  window.BM_APPS = { SUBJEK, IKON, WARNA, SIMPAN, TANPA_ALBUM, seed, read };
 })();
