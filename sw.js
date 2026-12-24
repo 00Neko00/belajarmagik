@@ -859,7 +859,7 @@ const SENARAI = {/*mula*/
 'js/snowy-tahu-m.json':'71fe648e42',
 'js/snowy-tahu-r.json':'3de16b7746',
 'js/snowy.js':'702a1a5e2b',
-'js/suara-laman.js':'3a9a127589',
+'js/suara-laman.js':'557f9b1ce0',
 'js/tahukah/akaun.json':'202cce68c5',
 'js/tahukah/alam.json':'ac58d5403f',
 'js/tahukah/angkasa.json':'6bc5aa7206',
