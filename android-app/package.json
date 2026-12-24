@@ -1,1 +1,13 @@
-{"name":"belajarmagik-android","version":"1.0.0","private":true,"dependencies":{"@capacitor/android":"^7.6.11","@capacitor/cli":"^7.6.11","@capacitor/core":"^7.6.11"}}
+{
+  "name": "belajarmagik-android",
+  "version": "1.0.1",
+  "private": true,
+  "scripts": {
+    "sedia": "node sedia.js && cap sync android && node sedia.js uji"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/cli": "^7.6.11",
+    "@capacitor/core": "^7.6.11"
+  }
+}
