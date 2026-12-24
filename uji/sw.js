@@ -5,7 +5,7 @@
 const V = 'bmuji-3', FON = 'bmuji-fon';
 const SENARAI = {/*mula*/
 'index.html':'16851d489b',
-'config.js':'f3d8a3f9ec',
+'config.js':'97c7515e18',
 'manifest.json':'4cb9ed84e1',
 'apps/ak/css/pelbagai.css':'b8bbc8f7e7',
 'apps/ak/css/style.css':'2ba7911c3b',
@@ -859,7 +859,7 @@ const SENARAI = {/*mula*/
 'js/snowy-tahu-m.json':'71fe648e42',
 'js/snowy-tahu-r.json':'3de16b7746',
 'js/snowy.js':'702a1a5e2b',
-'js/suara-laman.js':'d8c8bb5786',
+'js/suara-laman.js':'663aa83a51',
 'js/tahukah/akaun.json':'202cce68c5',
 'js/tahukah/alam.json':'ac58d5403f',
 'js/tahukah/angkasa.json':'6bc5aa7206',
@@ -881,7 +881,7 @@ const SENARAI = {/*mula*/
 'js/topik.js':'8a547fbc51',
 'js/tugasan.js':'ce55777873',
 'js/ulang.js':'652192a2d0',
-'js/versi.js':'bb4205feca',
+'js/versi.js':'18d90a515d',
 'js/zum.js':'2ff8448782',
 'lib/firebase-app-compat.js':'24a1fd90a9',
 'lib/firebase-auth-compat.js':'277f6ef705',
