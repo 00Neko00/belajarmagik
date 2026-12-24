@@ -16,7 +16,11 @@ const ubah = { 'piksel.js': [
 ], 'kancil.js': [
   ['Jawab soalan matematik untuk buka', 'Jawab soalan untuk buka'], [/[Aa]nswer a maths question/g, (m) => m.replace(' maths', '')],
   [/Belum boleh — admin perlu Publish peraturan Firestore terkini\./g, 'Main dalam talian belum dibuka. Cuba lagi nanti.'], [/Not yet — the admin must Publish the latest Firestore rules\./g, 'Online play is not open yet. Please try again later.'],
-], 'landscape.js': [] };
+], 'landscape.js': [
+  // telefon dipegang tegak: permainan diputar, tetapi tinggi skrin masih > 600px. Susunan padat mesti dipakai juga, dan 'vh' dikira daripada sisi pendek.
+  ['@media (max-height:600px){', '@media (max-height:600px),(orientation:portrait) and (max-width:600px){'],
+  [/([\d.]+)vh(?=[,) ;}])/g, (m, n) => (n === '100' ? m : `${n}vmin`)],
+] };
 for (const [f, l] of Object.entries(ubah)) {
   let s = fs.readFileSync(path.join(SRC, f), 'utf8');
   for (const [a, b] of l) { const n = typeof a === 'string' ? s.split(a).length - 1 : (s.match(a) || []).length; if (!n || (typeof a === 'string' && n !== 1)) throw new Error(`${f}: jumpa ${n} kali: ${a}`); s = s.replace(a, typeof b === 'string' ? () => b : b); }
