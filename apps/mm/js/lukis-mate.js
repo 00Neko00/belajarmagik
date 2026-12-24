@@ -9,21 +9,18 @@
   /** nombor dengan jarak ribu; julat panjang kekal satu perkataan */
   const rb = (n) => { const [a, b] = String(n).split('.'); return a.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + (b === undefined ? '' : `.${b}`); };
   /** jarak ribu dalam teks; '#1545' ialah waktu 24 jam dan tidak dijarakkan */
-  const bil = (s) => String(s).replace(/#?\d+(?:\.\d+)?[₂₈]?/g, (x) => (x[0] === '#' ? x.slice(1) : /[₂₈]$/.test(x) ? x : rb(x))); // nombor asas 2 dan 8 juga tidak dijarakkan
+  const bil = (s) => String(s).replace(/#?\d{4,}/g, (x) => (x[0] === '#' ? x.slice(1) : rb(x)));
   const muat = (s, w, z) => Math.min(z, Math.max(13.5, w / (0.58 * [...String(s)].length))); // saiz teks yang muat dalam lebar w
   const t = (x, y, s, z = 16, f = G, a = 'middle') => T(x, y, L(s), z, f, a);
   const tt = (x, y, s, w, z = 14, f = G, a = 'middle') => TT(x, y, L(s), w, z, f, a);
   const kaki = (s, a = 0.8) => (s ? g(a, L(s).length > 44 ? tt(200, 208, bil(L(s)), 384, 16, HJ) : baris(200, 214, s, 21, HJ)) : '');
-  /** anggaran lebar teks pada saiz z */
-  const lebar = (q, z) => [...String(q)].reduce((n, c) => n + (/[iljI.,:;'()°′|]/.test(c) ? 0.33 : /[mwMW%]/.test(c) ? 0.9 : c > '\u25ff' ? 1.25 : c === '\u00a0' || c === ' ' ? 0.3 : c === '\u2003' ? 1 : 0.61), 0) * z;
   /** pecahan bertindan */
-  const pec = (x, y, a, b, z = 24, f = G) => { const w = Math.max(lebar(a, z), lebar(b, z)) / 2 + z * 0.14; return T(x, y - z * 0.22, a, z, f) + P(`M${n1(x - w)} ${y}H${n1(x + w)}`, 'none', f, 2.4) + T(x, y + z * 0.92, b, z, f); };
-  /** baris campuran teks dan pecahan: '3/4', atau 'jarak⁄masa' untuk pecahan bukan nombor (_ ialah jarak); dipusatkan pada x */
+  const pec = (x, y, a, b, z = 24, f = G) => T(x, y - z * 0.22, a, z, f) + P(`M${n1(x - z * 0.62 * Math.max(1, String(b).length * 0.62))} ${y}H${n1(x + z * 0.62 * Math.max(1, String(b).length * 0.62))}`, 'none', f, 2.4) + T(x, y + z * 0.92, b, z, f);
+  /** baris campuran teks dan pecahan 'a/b'; dipusatkan pada x */
   const baris = (x, y, s, z = 26, f = G, w = 384) => {
-    const ip = (q) => /^\d+\/\d+$/.test(q) || q.includes('⁄'), dua = (q) => q.split(/[/⁄]/).map((d) => d.replace(/_/g, ' '));
-    const k = bil(L(s)).replace(/ {3,}/g, ' \u2003 ').split(' ').filter(Boolean).reduce((o, q) => { const u = o[o.length - 1]; if (u && !ip(q) && !ip(u)) o[o.length - 1] += ` ${q}`; else o.push(q); return o; }, []), lb = (q, z) => (ip(q) ? Math.max(...dua(q).map((d) => lebar(d, z * 0.86))) + z * 0.3 : lebar(q, z)), j = (z) => k.reduce((n, q) => n + lb(q, z), 0) + (k.length - 1) * z * 0.32;
+    const k = bil(L(s)).split(' ').filter(Boolean).reduce((o, q) => { const u = o[o.length - 1]; if (u && !/^\d+\/\d+$/.test(q) && !/^\d+\/\d+$/.test(u)) o[o.length - 1] += ` ${q}`; else o.push(q); return o; }, []), lb = (q, z) => (/^\d+\/\d+$/.test(q) ? Math.max(...q.split('/').map((d) => d.length)) * z * 0.6 + z * 0.35 : [...q].reduce((n, c) => n + (/[iljI.,:;'()°]/.test(c) ? 0.33 : /[mwMW%]/.test(c) ? 0.9 : c > '\u25ff' ? 1.25 : c === '\u00a0' || c === ' ' ? 0.3 : 0.61), 0) * z), j = (z) => k.reduce((n, q) => n + lb(q, z), 0) + (k.length - 1) * z * 0.32;
     if (j(z) > w) z = Math.max(13.5, (z * w) / j(z)); let p = x - j(z) / 2;
-    return k.map((q) => { const l = lb(q, z), m = p + l / 2; p += l + z * 0.32; if (ip(q)) { const [a, b] = dua(q); return pec(m, y - z * 0.33, a, b, z * 0.86, f); } return T(m, y, q.replace(/(^| )(=|→)(?= |$)/g, '$1<tspan fill="#7b8496">$2</tspan>'), z, f); }).join('');
+    return k.map((q) => { const l = lb(q, z), m = p + l / 2; p += l + z * 0.32; if (/^\d+\/\d+$/.test(q)) { const [a, b] = q.split('/'); return pec(m, y - z * 0.33, a, b, z * 0.86, f); } return T(m, y, q.replace(/(^| )(=|→)(?= |$)/g, '$1<tspan fill="#7b8496">$2</tspan>'), z, f); }).join('');
   };
   const nom = (s) => s.split(',').map(Number);
 
@@ -148,6 +145,6 @@ langkah: (...l) => { const m = /^\d$/.test(l[0]) ? +l.shift() : 1, n = l.length,
   /** lukisan tambahan boleh didaftar oleh fail lain: LUKIS.tambah({ nama: (…hujah) => isi svg }, lebar?) */
   const LUKIS = (s) => { const i = s.indexOf(' '), n = i < 0 ? s : s.slice(0, i), h = i < 0 ? [] : s.slice(i + 1).split(';').map((x) => x.trim()); const f = F[n]; if (!f) { if (window.console) console.warn('LUKIS', s); return ''; } const o = f(...h); return /^\s*<svg/.test(o) ? o : S(o); };
   LUKIS.tambah = (o) => Object.assign(F, o);
-  LUKIS.alat = { F, lebar, L, t, tt, kaki, pec, baris, rb, bil, muat, n1, M, BR, HJ, en, nama: () => Object.keys(F) };
+  LUKIS.alat = { L, t, tt, kaki, pec, baris, rb, bil, muat, n1, M, BR, HJ, en, nama: () => Object.keys(F) };
   window.LUKIS = LUKIS;
 })();

@@ -2,8 +2,7 @@
    Dipanggil oleh tools/build.js sebelum tools/video-soalan.js. Boleh dijalankan sendiri: node tools/video-mate.js [folder sumber] [id,id] */
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
 // "RM2." di hujung ayat: titik ialah noktah, bukan sebahagian daripada nombor
-const BETUL = (s) => s.split('\\bRM\\s?(\\d[\\d.]*)').join('\\bRM\\s?(\\d+(?:\\.\\d+)?)')
-  .replace(".replace(/°/g,", ".replace(/(^|[^\\d.\\/])1 (metre|centimetre|kilometre|gram|kilogram|litre|millilitre)s\\b/g, '$11 $2').replace(/°/g,"); // "1 metre", bukan "1 metres"
+const BETUL = (s) => s.split('\\bRM\\s?(\\d[\\d.]*)').join('\\bRM\\s?(\\d+(?:\\.\\d+)?)');
 const JS = { mm: ['rajah', 'pelbagai', 'mm/lukis-mate', 'mm/lukis-rendah', 'mm/isi-snowy', 'mm/isi-baharu', 'mm/pelbagai-app'] };
 const CSS = { mm: ['pelbagai', 'rajah', 'mm/video-mate'] };
 module.exports = function (src, ids) {
