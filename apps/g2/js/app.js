@@ -324,6 +324,7 @@
       ${(() => { const l = window.ANIM.list(t, id); return l.length ? `<div class="animlist unit-anims">${l.map(animCard).join('')}</div>` : ''; })()}
       ${window.MOMO ? MOMO.view(t, id) : ''}
       ${window.ANEKA ? ANEKA.atas(`${t}-${id}`) : ''}
+      ${window.RAJAH ? RAJAH.nota(`${t}/${id}`) : ''}
       <article class="notes">${math(u.notes())}</article>`, '#/');
   }
 

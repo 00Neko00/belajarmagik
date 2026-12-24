@@ -15,7 +15,7 @@
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') push(); });
 
   // ---- lumba dalam talian: guna log masuk sedia ada, atau log masuk tanpa nama pada app Firebase yang berasingan ----
-  window.Sync = { get user() { return F.user; }, get db() { return F.db; }, async liveApp() { await F.init(); if (this._l) return this._l;
+  window.Sync = { clean: BM.clean, tidy: BM.tidy, get user() { return F.user; }, get db() { return F.db; }, async liveApp() { await F.init(); if (this._l) return this._l;
     const app = firebase.apps.find((a) => a.name === 'bmk-lumba') || firebase.initializeApp(window.BM_CONFIG.firebase, 'bmk-lumba'), auth = app.auth(), db = app.firestore();
     if (window.BM_EMU) { auth.useEmulator('http://127.0.0.1:9099', { disableWarnings: true }); db.useEmulator('127.0.0.1', 8089); }
     await new Promise((ok) => { const off = auth.onAuthStateChanged(() => { off(); ok(); }); });

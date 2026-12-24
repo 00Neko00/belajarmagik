@@ -10,6 +10,11 @@ const ubah = { 'piksel.js': [
   ['clearTimeout(syncT); syncT = setTimeout(() => { try { CFG.sync(JSON.parse(JSON.stringify(SAVE))); } catch (e) { /* */ } }, 1500);', 'try { CFG.sync(JSON.parse(JSON.stringify(SAVE))); } catch (e) { /* */ }'],
   ['  let syncT = 0;\n', ''],
   ['if (i === q.ans) { onUnlock && onUnlock();', 'if (i === q.ans) { try { CFG.onRight && CFG.onRight(); } catch (x) { /* */ } onUnlock && onUnlock();'],
+  // butang sentuh: jari yang terkeluar dari halaman (contohnya ke bar pelayar) tetap dikira apabila diangkat, supaya watak tidak terus berlari
+  ["try { e.target.releasePointerCapture && e.target.releasePointerCapture(e.pointerId); } catch (x) { /* */ }", 'try { root.setPointerCapture(e.pointerId); } catch (x) { /* */ }'],
+  ["if (e.pointerType === 'mouse' && e.button) return; const b = near(", "if (e.pointerType === 'mouse' && e.button) return; const lain = e.target.closest && e.target.closest('button'); if (lain && !lain.closest('.pk-touch')) return; const b = near("],
+  ["    window.addEventListener('blur', () => { ptr.clear(); Object.keys(sticky)", "    const habis = (e) => { if (!e.touches.length && ptr.size) { ptr.clear(); sync(); setTimeout(sync, 100); } }; window.addEventListener('touchend', habis, true); window.addEventListener('touchcancel', habis, true);\n    document.addEventListener('visibilitychange', () => { if (document.hidden) { ptr.clear(); sync(); } });\n    window.addEventListener('blur', () => { ptr.clear(); Object.keys(sticky)"],
+  ['.pk-touch{display:flex;justify-content:space-between;', '.pk-game,.pk-game .pk-stage,.pk-game canvas{touch-action:none}.pk-touch{display:flex;justify-content:space-between;'],
   ['jawab satu soalan matematik untuk membuka', 'jawab satu soalan untuk membuka'], ['answer one maths question to unlock', 'answer one question to unlock'],
   ['Jawab soalan matematik untuk buka', 'Jawab soalan untuk buka'], [/Answer a maths question/g, 'Answer a question'],
   [/Belum boleh — admin perlu Publish peraturan Firestore terkini\./g, 'Main dalam talian belum dibuka. Cuba lagi nanti.'], [/Not yet — the admin must Publish the latest Firestore rules\./g, 'Online play is not open yet. Please try again later.'],

@@ -3,12 +3,12 @@
 const { B, start, ctx, ok } = require('./lib');
 (async () => { const b = await start(), fb = require('firebase/compat/app').default || require('firebase/compat/app'); require('firebase/compat/auth'); fb.initializeApp({ apiKey: 'x', projectId: 'matemagic-45e80' }); fb.auth().useEmulator('http://127.0.0.1:9099');
   const e = await require('@firebase/rules-unit-testing').initializeTestEnvironment({ projectId: 'matemagic-45e80', firestore: { host: '127.0.0.1', port: 8089 } }), T = Date.now(), akaun = {}, H = B + 'main/talian.html';
-  const reg = async (k, d) => { const em = `${k}${T}@test.com`; akaun[k] = { em, uid: (await fb.auth().createUserWithEmailAndPassword(em, 'rahsia1')).user.uid }; await e.withSecurityRulesDisabled((c) => c.firestore().doc('users/' + akaun[k].uid).set({ email: em, name: 'Cikgu Aina', plan: 'free', profiles: [], ...d })); };
+  const reg = async (k, d) => { const em = `${k}${T}@test.com`; akaun[k] = { em, uid: (await fb.auth().createUserWithEmailAndPassword(em, 'bolabiru77')).user.uid }; await e.withSecurityRulesDisabled((c) => c.firestore().doc('users/' + akaun[k].uid).set({ email: em, name: 'Cikgu Aina', plan: 'free', profiles: [], ...d })); };
   await Promise.all([reg('guru', { role: 'teacher', plan: 'premium', planUntil: null }), reg('biasa', { role: 'teacher' }), reg('murid', { role: 'parent', plan: 'premium' })]);
   await e.withSecurityRulesDisabled((c) => c.firestore().doc('families/' + 'x' + T).set({ parent: 'x' + T, students: [akaun.murid.uid], noBlackgate: true }));
   const semua = [], phone = { viewport: { width: 390, height: 844 }, hasTouch: true }; let step = '';
   const buka = async (o) => { const p = await ctx(b, o); p.setDefaultTimeout(12000); semua.push(p); return p; };
-  const masuk = async (k) => { const p = await buka(); await p.goto(B + '#masuk'); await p.fill('#em', akaun[k].em); await p.fill('#pw', 'rahsia1'); await p.click('#masuk .btn.wide'); await p.waitForFunction((u) => (BM.sesi() || {}).uid === u, akaun[k].uid); return p; };
+  const masuk = async (k) => { const p = await buka(); await p.goto(B + '#masuk'); await p.fill('#em', akaun[k].em); await p.fill('#pw', 'bolabiru77'); await p.click('#masuk .btn.wide'); await p.waitForFunction((u) => (BM.sesi() || {}).uid === u, akaun[k].uid); return p; };
   const sertai = async (pin, n) => { const p = await buka(phone); await p.goto(`${B}#sertai?pin=${pin}`); await p.waitForSelector('#lvJoin'); await p.fill('#lvJoin [name=name]', n); await p.click('#lvJoin [type=submit]'); await p.click('[data-lv=ready]'); return p; };
   const cipta = async (p, h, n) => { await p.goto(H + h); await p.waitForSelector('#lvSetup'); if (n) await n(p); await p.click('#lvSetup [type=submit]'); await p.waitForSelector('.lv-pin'); return (await p.textContent('.lv-pin')).replace(/\D/g, ''); };
   const foto = (p, n) => p.screenshot({ path: `/tmp/shots/talian-${n}.png` });

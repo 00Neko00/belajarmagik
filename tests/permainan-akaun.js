@@ -2,12 +2,12 @@
    ayat simpanan betul, dan lumba dalam talian antara murid dengan tetamu jemputan. Guna: node tests/permainan-akaun.js */
 const { B, start, ctx, ok } = require('./lib');
 (async () => { const b = await start(), em = `main${Date.now()}@test.com`, fb = require('firebase/compat/app').default || require('firebase/compat/app'); require('firebase/compat/auth'); fb.initializeApp({ apiKey: 'x', projectId: 'matemagic-45e80' }); fb.auth().useEmulator('http://127.0.0.1:9099');
-  const e = await require('@firebase/rules-unit-testing').initializeTestEnvironment({ projectId: 'matemagic-45e80', firestore: { host: '127.0.0.1', port: 8089 } }), u = (await fb.auth().createUserWithEmailAndPassword(em, 'rahsia1')).user.uid;
+  const e = await require('@firebase/rules-unit-testing').initializeTestEnvironment({ projectId: 'matemagic-45e80', firestore: { host: '127.0.0.1', port: 8089 } }), u = (await fb.auth().createUserWithEmailAndPassword(em, 'bolabiru77')).user.uid;
   const pk = { r: { coins: 1000, own: { kucing: ['oren'], arnab: ['putih'] }, sel: { a: 'arnab', k: 'putih' }, lv: { 1: { done: true, stars: 3 }, 2: { done: true, stars: 2 } }, top: 3, ktop: 1, t: 5 } };
   const prof = { profile: { id: 'a', name: 'Hana', dob: `${new Date().getFullYear() - 11}-05-01`, units: {}, xp: 5, pk } };
   await e.withSecurityRulesDisabled(async (c) => { const d = c.firestore(); await d.doc('users/' + u).set({ email: em, role: 'parent', name: 'A', plan: 'free', profiles: ['a'] }); await d.doc(`users/${u}/profiles/a`).set(prof); });
   let step = 'masuk'; try {
-    const login = async () => { const p = await ctx(b); p.setDefaultTimeout(9000); await p.goto(B + '#masuk'); await p.fill('#em', em); await p.fill('#pw', 'rahsia1'); await p.click('#masuk .btn.wide'); await p.waitForSelector('.plan'); await synced(p); await p.waitForFunction(() => { const m = BM.jget(`bmk.mate.${BM.sesi().uid}.${BM.kid().id}`, null); return m && m.mm && m.mm.pk; }); return p; };
+    const login = async () => { const p = await ctx(b); p.setDefaultTimeout(9000); await p.goto(B + '#masuk'); await p.fill('#em', em); await p.fill('#pw', 'bolabiru77'); await p.click('#masuk .btn.wide'); await p.waitForSelector('.plan'); await synced(p); await p.waitForFunction(() => { const m = BM.jget(`bmk.mate.${BM.sesi().uid}.${BM.kid().id}`, null); return m && m.mm && m.mm.pk; }); return p; };
     const synced = (p) => p.waitForFunction(() => /disimpan dalam akaun/.test((document.querySelector('#sync') || {}).textContent || ''));
     const main = async (p, h) => { await p.goto(B + 'main/index.html#/' + h); await p.waitForSelector('.pk-root'); }, sv = (p) => p.evaluate(() => { const s = PIXCORE.SAVE; return { c: s.coins, top: s.top, own: Object.keys(s.own).sort().join(), lv: Object.keys(s.lv).length }; });
     const P = await login(), Q = await login();

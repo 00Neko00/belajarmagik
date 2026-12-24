@@ -22,7 +22,7 @@
 
   // ---------- akaun ----------
   const mati = (e) => new Error(/network|unavailable|offline/.test((e && e.code) || '') ? L('Tiada sambungan internet.', 'No internet connection.') : L('Main dalam talian belum dibuka. Cuba lagi nanti.', 'Online play is not open yet. Please try again later.'));
-  const Sync = (window.Sync = { user: null, acct: null, plan: { premium: false }, admin: false, classes: [], families: [], get db() { return F.db; }, init: () => F.init(), isAdmin() { return this.admin; },
+  const Sync = (window.Sync = { clean: BM.clean, tidy: BM.tidy, user: null, acct: null, plan: { premium: false }, admin: false, classes: [], families: [], get db() { return F.db; }, init: () => F.init(), isAdmin() { return this.admin; },
     // pemain masuk tanpa akaun melalui app Firebase yang berasingan, jadi akaun utama tidak terusik
     liveApp() { return (this._l = this._l || (async () => { await F.init(); const app = firebase.apps.find((a) => a.name === 'bmk-lumba') || firebase.initializeApp(window.BM_CONFIG.firebase, 'bmk-lumba'), auth = app.auth(), db = app.firestore();
       if (window.BM_EMU) { auth.useEmulator('http://127.0.0.1:9099', { disableWarnings: true }); db.useEmulator('127.0.0.1', 8089); }
@@ -32,9 +32,9 @@
     bgHostBlock() { const u = this.user && this.user.uid, x = (l) => l.some((g) => (g.noBgHost || []).includes(u)); return this.admin || !u ? '' : x(this.families) ? 'parent' : x(this.classes) ? 'teacher' : ''; },
     bgVia() { if (!this.user) return null; const u = this.user.uid, ok = (x) => x.premium && (x.students || []).includes(u) && !x.noBlackgate && !(x.noBgHost || []).includes(u), c = this.classes.find(ok), f = this.families.find(ok); return c ? { viaClass: c.id } : f ? { viaFam: f.id } : null; } });
   const tetamu = `${L('Pemain', 'Player')} ${10 + Math.floor(Math.random() * 90)}`;
-  window.SyncDuel = { user: null, db: null, get acct() { return { name: this.nama || (Sync.acct && Sync.acct.name) || tetamu }; }, async init() { const l = await Sync.liveApp(); this.user = { uid: l.uid }; this.db = l.db; } };
+  window.SyncDuel = { clean: BM.clean, tidy: BM.tidy, user: null, db: null, get acct() { return { name: this.nama || (Sync.acct && Sync.acct.name) || tetamu }; }, async init() { const l = await Sync.liveApp(); this.user = { uid: l.uid }; this.db = l.db; } };
   let akaunP = null; const akaun = () => (akaunP = akaunP || (async () => { if (guest) return; await F.init(); if (!F.user || F.user.uid !== se.uid) return; const u = F.user.uid, d = await F.u().get(), a = d.exists ? d.data() : {}, kini = Date.now();
-    const q = (c) => F.db.collection(c).where('students', 'array-contains', u).get().then((r) => r.docs.map((x) => ({ id: x.id, ...x.data() }))).catch(() => []); [Sync.classes, Sync.families] = await Promise.all([q('classes'), q('families')]);
+    const q = (c) => F.db.collection(c).where('students', 'array-contains', u).get().then((r) => r.docs.map((x) => ({ id: x.id, ...BM.clean(x.data()) }))).catch(() => []); [Sync.classes, Sync.families] = await Promise.all([q('classes'), q('families')]);
     const premium = a.pilot === true || (a.tempUntil || 0) > kini || (a.plan === 'premium' && (a.planUntil == null || a.planUntil > kini)); // sama seperti premiumOf dalam firestore.rules
     if (!(premium && a.role === 'teacher')) Sync.admin = await F.db.collection('users').doc('bmk-semak-admin').get().then(() => true, () => false); // hanya admin boleh membaca dokumen akaun lain
     Sync.acct = a; Sync.plan = { premium: premium || Sync.admin }; Sync.user = F.user; })().catch((e) => { akaunP = null; throw mati(e); }));
