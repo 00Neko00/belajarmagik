@@ -1,5 +1,5 @@
-/* Halaman main bersama: #/live (cikgu cipta), #/sertai (murid masuk dengan PIN), #/keluarga (ibu bapa lawan anak, dua telefon), #/duel2 (Battle Online).
-   Memberi live.js, blackgate.js, rduel.js dan keluarga.js perkara yang dahulu datang daripada MateMagik: MM, CURRICULUM, Sync dan SFX.
+/* Halaman main bersama: #/live (cikgu cipta), #/sertai (murid masuk dengan PIN), #/duel (satu peranti), #/duel2 (Battle Online).
+   Memberi live.js, blackgate.js, duel.js dan rduel.js perkara yang dahulu datang daripada MateMagik: MM, CURRICULUM, Sync dan SFX.
    "Unit" di sini ialah subjek ("sn") atau satu topik dalam subjek ("sn|haba"). Tahun 1 hingga 6, kemudian 7 hingga 11 untuk Tingkatan 1 hingga 5. */
 (function () {
   const BM = window.BM, G = window.BM_MAIN, A = window.BM_APPS, F = BM.F, se = BM.sesi(), kid = BM.kid(), en = !!se && se.lang === 'en', guest = !se || se.uid === BM.GUEST;
@@ -32,7 +32,7 @@
     bgHostBlock() { const u = this.user && this.user.uid, x = (l) => l.some((g) => (g.noBgHost || []).includes(u)); return this.admin || !u ? '' : x(this.families) ? 'parent' : x(this.classes) ? 'teacher' : ''; },
     bgVia() { if (!this.user) return null; const u = this.user.uid, ok = (x) => x.premium && (x.students || []).includes(u) && !x.noBlackgate && !(x.noBgHost || []).includes(u), c = this.classes.find(ok), f = this.families.find(ok); return c ? { viaClass: c.id } : f ? { viaFam: f.id } : null; } });
   const tetamu = `${L('Pemain', 'Player')} ${10 + Math.floor(Math.random() * 90)}`;
-  window.SyncDuel = { user: null, db: null, get acct() { return { name: this.nama || (Sync.acct && Sync.acct.name) || tetamu }; }, async init() { const l = await Sync.liveApp(); this.user = { uid: l.uid }; this.db = l.db; } };
+  window.SyncDuel = { user: null, db: null, get acct() { return { name: (Sync.acct && Sync.acct.name) || tetamu }; }, async init() { const l = await Sync.liveApp(); this.user = { uid: l.uid }; this.db = l.db; } };
   let akaunP = null; const akaun = () => (akaunP = akaunP || (async () => { if (guest) return; await F.init(); if (!F.user || F.user.uid !== se.uid) return; const u = F.user.uid, d = await F.u().get(), a = d.exists ? d.data() : {}, kini = Date.now();
     const q = (c) => F.db.collection(c).where('students', 'array-contains', u).get().then((r) => r.docs.map((x) => ({ id: x.id, ...x.data() }))).catch(() => []); [Sync.classes, Sync.families] = await Promise.all([q('classes'), q('families')]);
     const premium = a.pilot === true || (a.tempUntil || 0) > kini || (a.plan === 'premium' && (a.planUntil == null || a.planUntil > kini)); // sama seperti premiumOf dalam firestore.rules
@@ -52,8 +52,7 @@
   function html(parts, q) {
     const r = parts[0], y = Math.min(11, Math.max(1, +(q.get('t') || (r === 'live' && S.lvT) || (r === 'duel2' && S.rdT) || (S.p && S.p.tahun) || 4)));
     if (r === 'sertai') { if (!guest && !dulu('akaun', akaun)) return tunggu(); return window.LIVE.playerView(q); }
-    if (r === 'duel') { location.replace('#/keluarga'); return tunggu(); } // pautan lama
-    if (r === 'keluarga') return dulu('duel', () => window.SyncDuel.init()) ? window.KELUARGA.view(parts, q) : tunggu();
+    if (r === 'duel') return soalan(y) ? window.DUEL.view(parts, q) : tunggu();
     if (r === 'duel2') return soalan(y) && dulu('duel', () => window.SyncDuel.init()) ? window.RDUEL.view(parts, q) : tunggu();
     if (r === 'live') {
       if (guest) return kotak(L('Log masuk dahulu', 'Log in first'), L('Cikgu perlu log masuk untuk mencipta permainan. Murid boleh terus masuk dengan PIN.', 'Teachers need to log in to create a game. Pupils can join with a PIN.'), `<div class="actions-row"><a class="btn primary" href="../index.html#masuk">${L('Log masuk', 'Log in')}</a><a class="btn" href="#/sertai">${L('Masuk dengan PIN', 'Join with a PIN')}</a></div>`);
@@ -69,10 +68,10 @@
     if (x == null) { $('#app').innerHTML = tunggu(); clearTimeout(perlu); perlu = setTimeout(() => location.replace(balik), 700); return; } // beri masa untuk menutup bilik
     clearTimeout(perlu); $('#app').innerHTML = ralat && x === tunggu() ? kotak(L('Belum dapat dibuka', 'Could not open'), esc(ralat), `<button class="btn primary" onclick="location.reload()">${L('Cuba lagi', 'Try again')}</button>`) : x;
   }
-  window.MM = { S, esc, toast, shell, confetti, render, tunggu, genOne, unitOf, topik, sedia, tahun, math: (x) => x, tahunOpt: (t) => TAHUN.map((y) => `<option value="${y}" ${y === t ? 'selected' : ''}>${tahun(y)}</option>`).join(''), save: () => { if (kid) { BM.markDay(se.uid, kid.id, 'main'); if (!guest) F.init().then(() => F.user && F.user.uid === se.uid && F.push(se.uid, kid.id, '_laman', true)).catch(() => {}); } } };
+  window.MM = { S, esc, toast, shell, confetti, render, genOne, unitOf, topik, sedia, tahun, math: (x) => x, tahunOpt: (t) => TAHUN.map((y) => `<option value="${y}" ${y === t ? 'selected' : ''}>${tahun(y)}</option>`).join(''), save: () => { if (kid) { BM.markDay(se.uid, kid.id, 'main'); if (!guest) F.init().then(() => F.user && F.user.uid === se.uid && F.push(se.uid, kid.id, '_laman', true)).catch(() => {}); } } };
 
   // ---------- bunyi ----------
-  let ac = null; const nada = (l) => { if (kid && !BM.tetapan(se.uid, kid).b) return; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); l.forEach(([f, at, d, v = 0.12]) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + at; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d); }); } catch (e) { /* tiada bunyi */ } };
+  let ac = null; const nada = (l) => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); l.forEach(([f, at, d, v = 0.12]) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + at; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d); }); } catch (e) { /* tiada bunyi */ } };
   window.SFX = { correct: () => nada([[660, 0, 0.12], [880, 0.1, 0.2]]), wrong: () => nada([[220, 0, 0.18], [165, 0.14, 0.25]]), win: () => nada([[523, 0, 0.15], [659, 0.13, 0.15], [784, 0.26, 0.15], [1047, 0.39, 0.35]]), tick: () => nada([[740, 0, 0.08, 0.08]]), pop: () => nada([[520, 0, 0.09]]) };
 
   window.BM_LANGSUNG = () => { document.title = `${L('Main bersama', 'Play together')} · ${window.BM_CONFIG.name}`; addEventListener('hashchange', () => { ralat = null; for (const k in sudah) if (sudah[k] === 3) delete sudah[k]; render(); }); render(); };

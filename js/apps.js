@@ -4,7 +4,7 @@
   // id: [nama app, subjek BM, subjek EN, tahap ms, tahap en, peringkat (r|m|b), tahun minimum, tahun maksimum, status]
   // Tahun 1–6 = 1–6, Tingkatan 1–5 = 7–11. Status: 'ada' | 'luar' (dibuka di laman MateMagik) | 'nanti' | 'semak' (menunggu ustaz/ustazah)
   const SUBJEK = {
-    mm: ['MateMagik', 'Matematik', 'Mathematics', 'Tahun 1–6', 'Year 1–6', 'r', 1, 6, 'ada'],
+    mm: ['MateMagik', 'Matematik', 'Mathematics', 'Tahun 1–6', 'Year 1–6', 'r', 1, 6, 'luar'],
     bm: ['BahasaMagik', 'Bahasa Melayu', 'Bahasa Melayu', 'Tahun 1–6', 'Year 1–6', 'r', 1, 6, 'ada'],
     en: ['EnglishMagik', 'Bahasa Inggeris', 'English', 'Tahun 1–6', 'Year 1–6', 'r', 1, 6, 'ada'],
     sn: ['SainsMagik', 'Sains', 'Science', 'Tahun 1–6', 'Year 1–6', 'r', 1, 6, 'ada'],
@@ -12,7 +12,7 @@
     rb: ['RekaMagik', 'Reka Bentuk dan Teknologi', 'Design and Technology', 'Tahun 4–6', 'Year 4–6', 'r', 4, 6, 'ada'],
     pi: ['NurIlmu', 'Pendidikan Islam', 'Islamic Education', 'Tahun 1–6', 'Year 1–6', 'r', 1, 6, 'semak'],
     mz: ['MuzikMagik', 'Pendidikan Muzik', 'Music', 'Tahun 1–6', 'Year 1–6', 'r', 1, 6, 'ada'],
-    m2: ['MateMagik Menengah', 'Matematik', 'Mathematics', 'Tingkatan 1–5', 'Form 1–5', 'm', 7, 11, 'ada'],
+    m2: ['MateMagik Menengah', 'Matematik', 'Mathematics', 'Tingkatan 1–5', 'Form 1–5', 'm', 7, 11, 'luar'],
     b2: ['BahasaMagik Menengah', 'Bahasa Melayu', 'Bahasa Melayu', 'Tingkatan 1–5', 'Form 1–5', 'm', 7, 11, 'ada'],
     e2: ['EnglishMagik Menengah', 'Bahasa Inggeris', 'English', 'Tingkatan 1–5', 'Form 1–5', 'm', 7, 11, 'ada'],
     n2: ['SainsMagik Menengah', 'Sains', 'Science', 'Tingkatan 1–5', 'Form 1–5', 'm', 7, 11, 'ada'],
@@ -73,9 +73,6 @@
       top: (p) => { const o = {}; for (const k in p.st || {}) { const [n, c] = p.st[k]; o[k] = [n, c, ratio(n, c)]; } return o; } },
   };
 
-  /* MateMagik (js/mate.js): kunci profil mengikut id rekod MateMagik murid itu. Tidak disenaraikan dalam SIMPAN kerana ringkasannya dibaca daripada bmk.mate. */
-  const MATE = { mm: { cur: 'mm_current', pre: 'mm_p_', langKey: 'mm_lang', top: unitTop }, m2: { cur: 'mmm_cur', pre: 'mmm_p_', langKey: 'mm_lang', top: (p) => unitTop({ units: p.ch }) } };
-  const kunci = (app, g) => (SIMPAN[app] ? SIMPAN[app].key : MATE[app] ? MATE[app].pre + (app === 'mm' ? String(g(MATE[app].cur)).toLowerCase() : g(MATE[app].cur)) : '');
   /** Pastikan app ada profil murid ini (nama + Tahun) sebelum ia dibuka. g/s = baca/tulis storan app itu. */
   function seed(app, g, s, kid, year, lang) {
     const a = SIMPAN[app]; if (!a) return;
@@ -92,15 +89,10 @@
   }
   /** Ringkasan satu app: { xp, t: { topik: [soalan, betul, terbaik%] } } */
   function read(app, g) {
-    const a = SIMPAN[app] || MATE[app], p = a && J(g, kunci(app, g), null); if (!p) return null;
+    const a = SIMPAN[app], p = a && J(g, a.key, null); if (!p) return null;
     let t = {}; try { t = a.top(p, (window.BM_TOPIK || {})[app] || {}); } catch (e) { /* profil rosak: anggap kosong */ }
     return { xp: p.xp || 0, t };
   }
-  const TANPA_ALBUM = ['am', 'fz', 'km', 'bi', 'ak', 'n2', 'ar', 'm2']; // app yang tiada album pelekat sendiri: bridge.js memberi pelekat untuknya
-  /* Profil dan Tetapan dikongsi (index.html#profil). `hala` = laluan profil lama setiap app: dibuka di halaman bersama.
-     KEKAL = app yang halaman profilnya mengandungi kemajuan atau panduan subjek: halaman itu kekal dengan nama baharu, tanpa tetapan. */
-  const KEKAL = { am: ['📈', 'Kemajuan', 'Progress'], km: ['📈', 'Kemajuan', 'Progress'], ar: ['📈', 'Kemajuan', 'Progress'], de: ['📈', 'Kemajuan', 'Progress'], zh: ['📈', 'Kemajuan', 'Progress'], ja: ['📈', 'Kemajuan', 'Progress'], ta: ['📖', 'Panduan', 'Guide'], ak: ['ℹ️', 'Sumber', 'Sources'] };
-  const LAGI = { m2: [['#/kad', 'Kad Pemain', 'Player Card'], ['#/sijil', 'Sijil saya', 'My certificates']], bi: [['#laporan', 'Laporan', 'Report']], n2: [['#laporan', 'Laporan', 'Report']] }; // pautan yang dahulu hanya ada pada halaman profil app itu
-  const bunyi = (app) => (MATE[app] ? 'mm_sound' : ['am', 'km', 'ak'].includes(app) || !SIMPAN[app] ? '' : SIMPAN[app].pre + 'sound');
-  window.BM_APPS = { KEKAL, LAGI, bunyi, SUBJEK, IKON, WARNA, SIMPAN, MATE, kunci, TANPA_ALBUM, seed, read };
+  const TANPA_ALBUM = ['am', 'fz', 'km', 'bi', 'ak', 'n2', 'ar']; // app yang tiada album pelekat sendiri: bridge.js memberi pelekat untuknya
+  window.BM_APPS = { SUBJEK, IKON, WARNA, SIMPAN, TANPA_ALBUM, seed, read };
 })();

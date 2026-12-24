@@ -70,7 +70,7 @@
   const siap = (uid, k, app) => uid === BM.GUEST || !!BM.get(`bmu.m.${uid}.${k.id}.${app}.siap`);
   /** Segerak dua hala bagi semua murid akaun ini. Dipanggil oleh laman utama. */
   async function segerak(uid) { const x = await F.mate(), gagal = new Set(), role = (BM.sesi() || {}).role;
-    if (window.BM_APPS.SUBJEK.mm[8] !== 'ada') { [['mm', x.r], ['m2', x.m]].forEach(([app, l]) => BM.kids(uid).forEach((k) => { const p = (l || []).find((z) => (k[app] ? z.id === k[app] : nama(z.name) === nama(k.name))); if (p) ringkas(uid, k, app, p); })); return; } // app MateMagik belum dibuka di sini: baca sahaja
+    if (window.BM_APPS.SUBJEK.mm[8] !== 'ada') { [['mm', x.r], ['m2', x.m]].forEach(([app, l]) => BM.kids(uid).forEach((k) => { const p = (l || []).find((z) => (k[app] ? z.id === k[app] : nama(z.name) === nama(k.name))); if (p) ringkas(uid, k, app, p); })); await mainan(uid, x); return; } // app MateMagik belum dibuka di sini: baca sahaja
     for (const [app, list] of [['mm', x.r], ['m2', x.m]]) { if (!list) { BM.kids(uid).forEach((k) => gagal.add(k.id)); continue; } // gagal dibaca: jangan sentuh apa-apa
       const kids = BM.kids(uid), dipakai = new Set(kids.map((k) => k[app]).filter(Boolean));
       for (const k of kids) {
@@ -80,13 +80,27 @@
         else if (l && !k[app] && ada(app, l)) { try { await cipta(uid, k, app, { ...l, owner: uid }); } catch (e) { console.warn('matemagik', e); } }
         if (l && !r && k.tunda) { l = kenakan(app, l, k.tunda); simpan(uid, k, app, l); } if (l) ringkas(uid, k, app, l); BM.set(`bmu.m.${uid}.${k.id}.${app}.siap`, '1');
       } }
+    await mainan(uid, x);
     BM.kids(uid).forEach((k) => { if (k.tunda && !gagal.has(k.id)) BM.ubahKid(uid, k.id, { tunda: undefined }); }); }
   /** Kemajuan Piksel dan Kancil yang dimainkan di BelajarMagik dibawa ke rekod MateMagik. Syiling dikira daripada jumlah yang pernah dikumpul, jadi tiada yang hilang atau berganda. */
   function permainan(uid, k, app, p) { const c = BM.jget(`bmu.pk.${uid}.${k.id}`, null), M = window.BM_MAIN; if (!c || !M) return p; const key = X[app].pk, old = (p.pk || {})[key], a = old ? M.enc(old, c.AN) : null, h = BM.jget(BM.base(uid, k.id, '_laman') + 'haiwan', null), o = BM.merge(h, a); if (!o) return p;
     const inti = (z) => JSON.stringify(susun([z && z.e, z && z.own, z && z.lv, z && z.kk, z && z.kb, z && z.top, z && z.ktop])); if (a && inti(a) === inti(o)) return p; return { ...p, pk: { ...(p.pk || {}), [key]: { ...(old || {}), ...M.dec(o, c.AN), t: Date.now() } } }; }
 
+  /** Geng Haiwan Piksel dan Kancil Kilat: cari semua rekod MateMagik milik murid ini, baca kemajuannya, dan hantar balik kemajuan daripada BelajarMagik.
+      Sumber murid = rekod yang dipautkan (mm, m2), rekod yang dipilih sendiri (murid.pkr), dan bagi akaun bukan ibu bapa, semua rekod dalam akaun itu.
+      Rekod lain yang ada kemajuan (contoh profil Ayah atau Ibu) disenaraikan dalam bmk.pkl.<uid> supaya pengguna boleh memilihnya. */
+  async function mainan(uid, x) { x = x || await F.mate(); const kids = BM.kids(uid), role = (BM.sesi() || {}).role, tulisBoleh = window.BM_APPS.SUBJEK.mm[8] === 'ada', milik = new Set();
+    const semua = [...(x.r || []), ...(x.ibR || [])].map((p) => ({ app: 'mm', p })).concat([...(x.m || []), ...(x.ibM || [])].map((p) => ({ app: 'm2', p })));
+    // app MateMagik di pelayar yang sama menyimpan permainan pada peranti dahulu: salinan itu mungkin lebih baharu daripada akaun
+    semua.forEach((s) => { const h = X[s.app].pk; s.awan = (s.p.pk || {})[h] || null; s.pk = pkSatu(s.awan, J(BM.get(`mm_piksel_${h}_${s.p.id}`))) || null; });
+    for (const k of kids) { const punya = semua.filter((s) => k[s.app] === s.p.id || (k.pkr || []).includes(s.p.id) || (role !== 'parent' && kids.length === 1)); punya.forEach((s) => milik.add(s.p.id));
+      if (x.r && x.m) BM.jset(`bmu.pkx.${uid}.${k.id}`, punya.map((s) => s.pk).filter(Boolean)); if (!tulisBoleh) continue;
+      for (const s of punya) { const h = X[s.app].pk, q = permainan(uid, k, s.app, s.pk ? { ...s.p, pk: { ...(s.p.pk || {}), [h]: s.pk } } : s.p); if (JSON.stringify(susun((q.pk || {})[h] || null)) !== JSON.stringify(susun(s.awan))) try { await tulis(s.app, { ...q, owner: s.p.owner || uid }); } catch (e) { console.warn('permainan', e); } } }
+    const n = (o) => Object.values(o || {}).filter((r) => r && r.done).length;
+    if (x.r && x.m) BM.jset('bmu.pkl.' + uid, semua.filter((s) => !milik.has(s.p.id) && s.pk && (n(s.pk.lv) || n(s.pk.kk) || +s.pk.coins)).map((s) => ({ id: s.p.id, app: s.app, n: String(s.p.name || '').slice(0, 40), a: n(s.pk.lv), k: n(s.pk.kk), c: Math.round(+s.pk.coins || 0) }))); }
+
   /** Dipanggil oleh bridge.js sebelum app dibuka. false = rekod belum pernah diambil pada peranti ini. */
   function sedia(uid, k, app, lang) { if (!siap(uid, k, app)) return false; let p = kenakan(app, baca(uid, k, app) || baru(k, app), k.tunda); if (uid !== BM.GUEST) p = { ...p, owner: uid }; else { p = { ...p }; delete p.owner; } simpan(uid, k, app, p); return true; }
   const mergeLama = BM.mergeRaw; BM.mergeRaw = (a, b, key) => { const app = /^mmm_p_/.test(key || '') ? 'm2' : /^mm_p_/.test(key || '') ? 'mm' : ''; if (!app || a == null || b == null || a === b) return mergeLama(a, b); const x = J(a), y = J(b); return x && y ? JSON.stringify(gabung(app, x, y)) : a; };
-  BM.mate = { X, kunci, gabung, sama, baca, simpan, ringkas, tulis, cipta, segerak, sedia, siap, idOf, ada };
+  BM.mate = { X, kunci, gabung, sama, baca, simpan, ringkas, tulis, cipta, segerak, mainan, sedia, siap, idOf, ada };
 })();
