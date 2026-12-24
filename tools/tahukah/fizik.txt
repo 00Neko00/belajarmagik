@@ -39,6 +39,19 @@ s|Jika sebiji epal dibesarkan sebesar Bumi, atom di dalamnya akan menjadi kira-k
 @Wikipedia: Ultrasound|https://en.wikipedia.org/wiki/Ultrasound
 s|Kanak-kanak boleh mendengar bunyi nyaring yang tidak dapat didengar oleh orang tua.|Children can hear some high-pitched sounds that older adults cannot.
 s|Wisel anjing mengeluarkan bunyi yang terlalu nyaring untuk telinga manusia.|A dog whistle makes a sound too high for human ears.
-m|Kucing boleh mendengar bunyi sehingga 64 kHz, lebih tinggi daripada anjing yang mendengar hingga kira-kira 45 kHz.|Cats can hear sounds up to 64 kHz, higher than dogs, which hear up to about 45 kHz.
 @Wikipedia: Maglev|https://en.wikipedia.org/wiki/Maglev
 s|Kereta api magnet Jepun mencapai kelajuan 603 km sejam pada tahun 2015.|A Japanese magnetic train reached 603 km/h in 2015.
+@Wikipedia: Laser|https://en.wikipedia.org/wiki/Laser
+m|Laser yang pertama berfungsi pada 16 Mei 1960.|The first working laser was switched on on 16 May 1960.
+@Wikipedia: Color|https://en.wikipedia.org/wiki/Color
+s|Manusia dianggarkan boleh membezakan kira-kira 10 juta warna.|People are estimated to be able to tell apart about 10 million colours.
+m|Kebanyakan manusia mempunyai tiga jenis sel kon untuk melihat warna. Kebanyakan mamalia lain hanya ada dua.|Most people have three kinds of cone cells for seeing colour. Most other mammals have only two.
+@Wikipedia: Echo|https://en.wikipedia.org/wiki/Echo
+s|Untuk mendengar gema suara sendiri, dinding mestilah sekurang-kurangnya kira-kira 17 meter jauhnya.|To hear your own echo, the wall must be at least about 17 metres away.
+m|Jika gema mengambil masa dua saat untuk kembali, dinding itu 343 meter jauhnya.|If an echo takes two seconds to return, the wall is 343 metres away.
+@Wikipedia: Battery|https://en.wikipedia.org/wiki/Battery_(electricity)
+s|Lemon atau kentang boleh menjadi bateri kecil jika dicucuk dengan dua logam yang berlainan.|A lemon or a potato can become a tiny battery if you push two different metals into it.
+m|Alessandro Volta membina bateri elektrokimia yang pertama pada tahun 1800.|Alessandro Volta built the first electrochemical battery in 1800.
+s|Sebuah loceng di Oxford hampir tidak berhenti berbunyi sejak 1840 dengan bateri asalnya.|A bell in Oxford has been ringing almost non-stop since 1840 on its original batteries.
+@Wikipedia: Static electricity|https://en.wikipedia.org/wiki/Static_electricity
+m|Manusia biasanya tidak dapat merasai renjatan elektrik statik di bawah 3,000 volt.|People usually cannot feel a static shock below 3,000 volts.

@@ -80,3 +80,57 @@ m|Kurang 0.1% emping salji mempunyai bentuk enam segi yang sempurna.|Fewer than 
 m|Awan paling tinggi, awan noktilusen, terapung kira-kira 80 hingga 85 km di atas Bumi.|The highest clouds, noctilucent clouds, float about 80 to 85 km above Earth.
 @Wikipedia: Fossil|https://en.wikipedia.org/wiki/Fossil
 s|Najis haiwan purba pun boleh menjadi fosil. Namanya koprolit.|Even ancient animal droppings can become fossils. They are called coprolites.
+@Wikipedia: Tea|https://en.wikipedia.org/wiki/Tea
+s|Selepas air kosong, teh ialah minuman paling banyak diminum di dunia.|After plain water, tea is the most widely drunk beverage in the world.
+m|Orang di Asia Timur purba makan daun teh selama berabad-abad sebelum meminumnya.|People in ancient East Asia ate tea leaves for centuries before they drank tea.
+@Wikipedia: Chocolate|https://en.wikipedia.org/wiki/Chocolate
+s|Biji koko pernah digunakan sebagai wang.|Cocoa beans were once used as money.
+s|Pokok koko telah menjadi sumber makanan sejak sekurang-kurangnya 5,300 tahun dahulu.|The cacao tree has been a source of food for at least 5,300 years.
+@Wikipedia: Banana|https://en.wikipedia.org/wiki/Banana
+m|Pokok pisang ialah tumbuhan herba berbunga yang terbesar.|The banana plant is the largest flowering plant without a woody stem.
+@Wikipedia: Rice|https://en.wikipedia.org/wiki/Rice
+s|Nasi ialah makanan ruji lebih separuh penduduk dunia.|Rice feeds more than half of the world's people.
+m|Bank gen padi antarabangsa menyimpan lebih 100,000 jenis padi.|An international gene bank keeps more than 100,000 varieties of rice.
+@Wikipedia: Pineapple|https://en.wikipedia.org/wiki/Pineapple
+s|Sebiji nanas sebenarnya terbentuk daripada banyak buah kecil yang bercantum.|One pineapple is really many small fruits joined together.
+m|Bilangan lingkaran pada kulit nanas selalunya 8 dan 13, iaitu nombor Fibonacci.|The spirals on a pineapple often number 8 and 13, which are Fibonacci numbers.
+@Wikipedia: Coconut|https://en.wikipedia.org/wiki/Coconut
+s|Kelapa mendapat nama Inggerisnya kerana tiga lekuk pada tempurungnya kelihatan seperti muka.|The coconut got its name because the three dents on its shell look like a face.
+s|Kelapa terapung, jadi laut boleh membawanya ke pantai lain.|Coconuts float, so the sea can carry them to other beaches.
+m|Kelapa bukan kacang sebenar. Dari segi botani, ia ialah sejenis buah drup.|A coconut is not a true nut. In botany, it is a kind of fruit called a drupe.
+@Wikipedia: Strawberry|https://en.wikipedia.org/wiki/Strawberry
+s|Setiap "biji" kecil di luar strawberi sebenarnya ialah buah yang mengandungi biji di dalamnya.|Each tiny "seed" on the outside of a strawberry is really a fruit with a seed inside it.
+m|Dari segi botani, strawberi bukan beri.|In botany, a strawberry is not a berry.
+@Wikipedia: Potato|https://en.wikipedia.org/wiki/Potato
+s|Terdapat lebih 5,000 jenis kentang di dunia.|There are more than 5,000 varieties of potato in the world.
+m|Manusia mula menanam kentang di Amerika Selatan kira-kira 7,000 hingga 10,000 tahun dahulu.|People in South America first farmed potatoes about 7,000 to 10,000 years ago.
+@Wikipedia: Carrot|https://en.wikipedia.org/wiki/Carrot
+s|Pada abad ke-10, lobak merah biasanya berwarna ungu.|In the 10th century, carrots were usually purple.
+s|Lobak merah tidak membuat kita nampak dalam gelap, kecuali jika badan kekurangan vitamin A.|Carrots do not help you see in the dark, unless your body is short of vitamin A.
+@Wikipedia: Hibiscus|https://en.wikipedia.org/wiki/Hibiscus_%C3%97_rosa-sinensis
+s|Bunga raya diisytiharkan sebagai bunga kebangsaan pada 28 Julai 1960.|The hibiscus was declared Malaysia's national flower on 28 July 1960.
+s|Di sesetengah tempat di India, bunga raya digunakan untuk mengilatkan kasut.|In some parts of India, hibiscus flowers are used to shine shoes.
+@Wikipedia: Mimosa pudica|https://en.wikipedia.org/wiki/Mimosa_pudica
+s|Daun semalu menutup apabila disentuh, kemudian membuka semula beberapa minit kemudian.|The leaves of the semalu plant fold when touched, then open again a few minutes later.
+m|Dalam satu kajian, semalu yang dijatuhkan berulang kali berhenti menutup daunnya, seolah-olah ia belajar.|In one study, semalu plants that were dropped again and again stopped folding their leaves, as if they had learned.
+@Wikipedia: Lotus effect|https://en.wikipedia.org/wiki/Lotus_effect
+s|Daun teratai membersihkan dirinya sendiri. Titisan air bergolek dan membawa kotoran pergi.|Lotus leaves clean themselves. Water drops roll off and carry the dirt away.
+@Wikipedia: Photosynthesis|https://en.wikipedia.org/wiki/Photosynthesis
+m|Tenaga yang diserap oleh fotosintesis di Bumi kira-kira lapan kali ganda penggunaan kuasa semua manusia.|Photosynthesis on Earth captures about eight times the power used by all of humanity.
+m|Satu milimeter persegi daun boleh mengandungi 450,000 hingga 800,000 kloroplas.|One square millimetre of leaf can hold 450,000 to 800,000 chloroplasts.
+@Wikipedia: Seed|https://en.wikipedia.org/wiki/Seed
+s|Biji benih terbesar di dunia ialah coco de mer, seberat hingga 25 kg.|The largest seed in the world is the coco de mer, weighing up to 25 kg.
+s|Biji benih kurma berusia kira-kira 2,000 tahun berjaya bercambah pada tahun 2005.|A date palm seed about 2,000 years old was successfully sprouted in 2005.
+m|Satu gram benih orkid boleh mengandungi kira-kira sejuta biji.|One gram of orchid seeds can contain about one million seeds.
+@Wikipedia: Mushroom|https://en.wikipedia.org/wiki/Mushroom
+m|Cendawan kelihatan tumbuh dalam satu malam kerana ia mengembang cepat dengan menyerap air.|Mushrooms seem to pop up overnight because they swell quickly by taking in water.
+@Wikipedia: Giant sequoia|https://en.wikipedia.org/wiki/Giant_sequoia
+s|Pokok sequoia gergasi tertua yang diketahui berusia lebih 3,200 tahun.|The oldest known giant sequoia tree is more than 3,200 years old.
+m|Kulit pokok sequoia gergasi boleh setebal 90 cm.|The bark of a giant sequoia can be 90 cm thick.
+@Wikipedia: Water cycle|https://en.wikipedia.org/wiki/Water_cycle
+s|Air berada di udara kira-kira 9 hari sahaja sebelum turun semula ke Bumi.|Water stays in the air for only about 9 days before it falls back to Earth.
+m|Kira-kira 86% penyejatan air di dunia berlaku di atas lautan.|About 86% of the world's evaporation happens over the ocean.
+m|Air bawah tanah boleh berada di dalam tanah lebih 10,000 tahun.|Groundwater can stay underground for more than 10,000 years.
+@Wikipedia: Lightning|https://en.wikipedia.org/wiki/Lightning
+s|Kilat berlaku kira-kira 44 kali setiap saat di seluruh dunia.|Lightning flashes about 44 times every second around the world.
+m|Satu kilat di Amerika Selatan pada tahun 2020 berlangsung selama 17.1 saat.|One lightning flash in South America in 2020 lasted 17.1 seconds.

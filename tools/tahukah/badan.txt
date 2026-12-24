@@ -57,3 +57,30 @@ r|Bayi boleh tersedu walaupun masih di dalam perut ibunya.|Babies can hiccup eve
 @Wikipedia: Middle ear|https://en.wikipedia.org/wiki/Middle_ear
 m|Tiga tulang di telinga tengah dinamakan mengikut bentuknya: tukul, andas dan rakap.|The three bones of the middle ear are named after their shapes: hammer, anvil and stirrup.
 m|Otot rangka terkecil dalam badan ialah stapedius, di dalam telinga.|The smallest skeletal muscle in the body is the stapedius, inside the ear.
+@Wikipedia: Heart|https://en.wikipedia.org/wiki/Heart
+m|Semasa bersenam, jantung boleh berdegup 150 kali seminit.|During exercise, your heart can beat 150 times a minute.
+r|Jantung orang dewasa seberat hanya 250 hingga 350 gram.|An adult's heart weighs only 250 to 350 grams.
+@Wikipedia: Tongue|https://en.wikipedia.org/wiki/Tongue
+s|Semua bahagian lidah boleh mengesan semua rasa. Peta rasa lidah yang lama itu tidak tepat.|Every part of your tongue can sense every taste. The old "tongue map" is wrong.
+r|Lidah manusia mempunyai lapan otot.|The human tongue has eight muscles.
+@Wikipedia: Liver|https://en.wikipedia.org/wiki/Liver
+s|Hati boleh tumbuh semula. Sebanyak 25% daripada hati sahaja boleh menjadi hati yang lengkap semula.|The liver can regrow. As little as 25% of a liver can become a whole liver again.
+m|Hati dipercayai menjalankan sehingga 500 tugas yang berlainan.|The liver is thought to do up to 500 different jobs.
+@Wikipedia: Kidney|https://en.wikipedia.org/wiki/Kidney
+s|Buah pinggang orang dewasa menapis kira-kira 180 liter cecair sehari. Kebanyakannya diserap semula.|An adult's kidneys filter about 180 litres of fluid a day. Most of it is taken back by the body.
+m|Setiap buah pinggang mengandungi kira-kira sejuta penapis kecil yang dipanggil nefron.|Each kidney has about one million tiny filters called nephrons.
+@Wikipedia: Yawn|https://en.wikipedia.org/wiki/Yawn
+s|Menguap boleh berjangkit daripada manusia kepada anjing. Dalam satu kajian, 21 daripada 29 anjing turut menguap.|Dogs can catch yawns from people. In one study, 21 of 29 dogs yawned when a stranger yawned.
+r|Hampir semua haiwan bertulang belakang menguap, malah ikan juga.|Almost all animals with backbones yawn, even fish.
+@Wikipedia: Sneeze|https://en.wikipedia.org/wiki/Sneeze
+s|Satu bersin boleh menghasilkan 40,000 titisan kecil. Tutup mulut dan hidung anda!|One sneeze can make 40,000 tiny droplets. Cover your mouth and nose!
+m|Sesetengah orang bersin apabila terkena cahaya terang. Sifat ini boleh diwarisi.|Some people sneeze when they step into bright light. This trait can be inherited.
+@Wikipedia: Hand washing|https://en.wikipedia.org/wiki/Hand_washing
+s|Gosok tangan dengan sabun sekurang-kurangnya 20 saat untuk membuang kebanyakan kuman.|Scrub your hands with soap for at least 20 seconds to remove most germs.
+s|Galakan membasuh tangan boleh mengurangkan kes cirit-birit kira-kira satu pertiga.|Encouraging people to wash their hands can cut cases of diarrhoea by about a third.
+@Wikipedia: Vaccine|https://en.wikipedia.org/wiki/Vaccine
+s|Vaksin telah menghapuskan penyakit cacar (smallpox) dari dunia.|Vaccines wiped out the disease smallpox from the world.
+m|Perkataan "vaksin" berasal daripada nama Latin bagi cacar lembu.|The word "vaccine" comes from the Latin name for cowpox.
+@Wikipedia: Blood type|https://en.wikipedia.org/wiki/Blood_type
+m|Karl Landsteiner memenangi Hadiah Nobel pada tahun 1930 kerana menemui kumpulan darah.|Karl Landsteiner won the Nobel Prize in 1930 for discovering blood groups.
+m|Setakat Jun 2025, saintis mengiktiraf 48 sistem kumpulan darah manusia. ABO hanyalah salah satu daripadanya.|As of June 2025, scientists recognised 48 human blood group systems. ABO is only one of them.

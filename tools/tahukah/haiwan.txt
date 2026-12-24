@@ -188,3 +188,12 @@ m|Satu kajian mendapati pepatung menangkap hingga 95% mangsa yang dikejarnya.|On
 @Wikipedia: Snail|https://en.wikipedia.org/wiki/Snail
 s|Siput darat terkecil di dunia hanya berdiameter 0.6 mm.|The smallest land snail in the world is only 0.6 mm across.
 r|Kalau siput makan kertas berwarna, najisnya pun berwarna!|If a snail eats coloured paper, its poo is coloured too!
+@Wikipedia: Dinosaur|https://en.wikipedia.org/wiki/Dinosaur
+s|Saintis telah mengenal pasti lebih 1,000 spesies dinosaur, tidak termasuk burung.|Scientists have identified more than 1,000 species of dinosaur, not counting birds.
+s|Kebanyakan dinosaur pupus kira-kira 66 juta tahun dahulu.|Most dinosaurs died out about 66 million years ago.
+@Wikipedia: Tyrannosaurus|https://en.wikipedia.org/wiki/Tyrannosaurus
+s|T. rex sepanjang kira-kira 12 meter, tetapi lengannya hanya kira-kira 1 meter.|T. rex was about 12 metres long, but its arms were only about 1 metre.
+m|Gigi T. rex terpanjang yang ditemui kira-kira 30 cm termasuk akarnya, sepanjang pembaris sekolah.|The longest T. rex tooth found is about 30 cm including its root, as long as a school ruler.
+@Wikipedia: Megalodon|https://en.wikipedia.org/wiki/Megalodon
+s|Gigi jerung purba megalodon boleh melebihi 18 cm.|Teeth of the ancient shark megalodon could be more than 18 cm long.
+m|Rahang megalodon yang besar mungkin selebar kira-kira 2 meter.|A large megalodon's jaws may have been about 2 metres wide.

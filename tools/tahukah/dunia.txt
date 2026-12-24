@@ -20,3 +20,44 @@ s|Bahasa Jepun menggunakan tiga jenis tulisan serentak: hiragana, katakana dan k
 s|Katakana digunakan terutamanya untuk perkataan daripada bahasa asing.|Katakana is used mainly for words from other languages.
 m|Senarai kanji yang lazim digunakan di Jepun mengandungi 2,136 aksara.|Japan's list of commonly used kanji has 2,136 characters.
 s|Tulisan Jepun tradisional dibaca dari atas ke bawah, dan barisnya dari kanan ke kiri.|Traditional Japanese writing is read from top to bottom, with columns from right to left.
+@Wikipedia: Shinkansen|https://en.wikipedia.org/wiki/Shinkansen
+s|Kereta api laju Shinkansen di Jepun lewat secara purata hanya 24 saat, menurut satu laporan syarikatnya.|Japan's Shinkansen bullet trains ran an average of only 24 seconds late, according to one company report.
+@Wikipedia: Chopsticks|https://en.wikipedia.org/wiki/Chopsticks
+s|Penyepit pertama digunakan untuk memasak, bukan untuk makan.|The first chopsticks were used for cooking, not for eating.
+m|Dianggarkan 45 bilion pasang penyepit pakai buang dibuat di China setiap tahun.|An estimated 45 billion pairs of disposable chopsticks are made in China every year.
+@Wikipedia: French language|https://en.wikipedia.org/wiki/French_language
+s|Bahasa Perancis ialah bahasa rasmi di 26 buah negara.|French is an official language in 26 countries.
+m|Kira-kira 167 juta orang di Afrika boleh bertutur dalam bahasa Perancis.|About 167 million people in Africa can speak French.
+@Wikipedia: Papua New Guinea|https://en.wikipedia.org/wiki/Papua_New_Guinea
+s|Papua New Guinea mempunyai kira-kira 840 bahasa, paling banyak di dunia.|Papua New Guinea has about 840 languages, more than any other country.
+@Wikipedia: Indonesia|https://en.wikipedia.org/wiki/Indonesia
+s|Lebih 700 bahasa dituturkan di Indonesia.|More than 700 languages are spoken in Indonesia.
+@Wikipedia: Braille|https://en.wikipedia.org/wiki/Braille
+s|Louis Braille mencipta tulisan Braille semasa berumur 15 tahun.|Louis Braille invented the braille code when he was 15 years old.
+s|Setiap huruf Braille dibuat daripada paling banyak enam titik timbul.|Each braille letter is made from up to six raised dots.
+m|Enam titik Braille boleh menghasilkan 64 gabungan, termasuk ruang kosong.|Braille's six dots can make 64 combinations, including the blank space.
+@Wikipedia: Sign language|https://en.wikipedia.org/wiki/Sign_language
+s|Bahasa isyarat tidak sama di seluruh dunia. Terdapat lebih 100 bahasa isyarat yang berlainan.|Sign language is not the same everywhere. There are more than 100 different sign languages.
+m|Bahasa isyarat ialah bahasa lengkap yang mempunyai tatabahasa sendiri.|Sign languages are complete languages with their own grammar.
+@Wikipedia: Spanish language|https://en.wikipedia.org/wiki/Spanish_language
+s|Dalam bahasa Sepanyol, soalan bermula dengan tanda soal terbalik: ¿|In Spanish, a question begins with an upside-down question mark: ¿
+m|Kira-kira 8% daripada perbendaharaan kata bahasa Sepanyol berasal daripada bahasa Arab.|About 8% of Spanish vocabulary has Arabic roots.
+@Wikipedia: Silbo Gomero|https://en.wikipedia.org/wiki/Silbo_Gomero
+s|Di pulau La Gomera, orang boleh "bercakap" dengan bersiul. Siulannya boleh sampai sejauh 5 km.|On the island of La Gomera, people can "talk" by whistling. The whistles can carry up to 5 km.
+@Wikipedia: Swahili language|https://en.wikipedia.org/wiki/Swahili_language
+m|Kira-kira 40% perbendaharaan kata bahasa Swahili dipinjam daripada bahasa Arab.|About 40% of Swahili vocabulary is borrowed from Arabic.
+m|Nama "Swahili" berasal daripada perkataan Arab yang bermaksud pantai.|The name "Swahili" comes from an Arabic word meaning coasts.
+@Wikipedia: Esperanto|https://en.wikipedia.org/wiki/Esperanto
+s|Esperanto ialah bahasa ciptaan. Buku tatabahasanya yang pertama diterbitkan pada tahun 1887.|Esperanto is an invented language. Its first grammar book was published in 1887.
+s|"Esperanto" bermaksud "orang yang berharap".|"Esperanto" means "one who hopes".
+@Wikipedia: Greek alphabet|https://en.wikipedia.org/wiki/Greek_alphabet
+s|Abjad Yunani mempunyai 24 huruf, bermula dengan alfa dan berakhir dengan omega.|The Greek alphabet has 24 letters, starting with alpha and ending with omega.
+m|Abjad Yunani ialah abjad pertama yang diketahui menulis vokal dan konsonan secara teratur.|The Greek alphabet is the earliest known to write both vowels and consonants regularly.
+@Wikipedia: Thai script|https://en.wikipedia.org/wiki/Thai_script
+s|Tulisan Thai biasanya tidak mempunyai ruang antara perkataan.|Thai writing usually has no spaces between words.
+m|Tulisan Thai mempunyai 44 huruf konsonan, tetapi hanya 21 bunyi konsonan.|Thai script has 44 consonant letters but only 21 consonant sounds.
+@Wikipedia: Language|https://en.wikipedia.org/wiki/Language
+s|Terdapat kira-kira 7,500 bahasa di dunia hari ini.|There are about 7,500 languages in the world today.
+m|Kira-kira separuh daripada bahasa di dunia terancam pupus.|About half of the world's languages are endangered.
+@Wikipedia: Hawaiian language|https://en.wikipedia.org/wiki/Hawaiian_language
+m|Bahasa Hawaii hanya mempunyai lapan bunyi konsonan.|The Hawaiian language has only eight consonant sounds.

@@ -57,3 +57,16 @@ s|Bunga api dicipta di China.|Fireworks were invented in China.
 @Wikipedia: Properties of water|https://en.wikipedia.org/wiki/Properties_of_water
 s|Ais terapung kerana ia kurang tumpat daripada air. Kebanyakan bahan lain menjadi lebih tumpat apabila membeku.|Ice floats because it is less dense than water. Most other materials get denser when they freeze.
 m|Air paling tumpat pada suhu kira-kira 4 °C, bukan pada takat beku.|Water is densest at about 4 °C, not at its freezing point.
+@Wikipedia: Iron|https://en.wikipedia.org/wiki/Iron
+s|Dari segi jisim, besi ialah unsur paling banyak di Bumi.|By mass, iron is the most common element on Earth.
+m|Simbol besi, Fe, berasal daripada perkataan Latin "ferrum".|Iron's symbol, Fe, comes from the Latin word "ferrum".
+@Wikipedia: Copper|https://en.wikipedia.org/wiki/Copper
+s|Patung Liberty di New York dibuat menggunakan kuprum.|The Statue of Liberty in New York was made using copper.
+s|Manusia sudah menggunakan kuprum sekurang-kurangnya 10,000 tahun.|People have used copper for at least 10,000 years.
+m|Kira-kira 80% kuprum yang pernah dilombong masih digunakan hari ini.|About 80% of all the copper ever mined is still in use today.
+m|Sesetengah aloi kuprum boleh membunuh lebih 99.9% bakteria penyakit dalam masa dua jam.|Some copper alloys can kill more than 99.9% of disease-causing bacteria within two hours.
+@Wikipedia: Soap bubble|https://en.wikipedia.org/wiki/Soap_bubble
+s|Buih sabun berbentuk bulat kerana sfera mempunyai luas permukaan paling kecil bagi udara di dalamnya.|Soap bubbles are round because a sphere has the smallest surface for the air inside it.
+s|Buih sabun boleh membeku di udara pada suhu di bawah kira-kira −25 °C.|Soap bubbles can freeze in the air when it is colder than about −25 °C.
+@Wikipedia: Dry ice|https://en.wikipedia.org/wiki/Dry_ice
+s|Ais kering tidak menjadi cecair. Pada −78.5 °C, ia terus berubah menjadi gas karbon dioksida. Jangan sentuh!|Dry ice does not melt into a liquid. At −78.5 °C it turns straight into carbon dioxide gas. Never touch it!

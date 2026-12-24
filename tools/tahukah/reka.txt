@@ -57,3 +57,35 @@ s|Mona Lisa dilukis di atas papan kayu, bukan kanvas. Saiznya hanya 77 cm × 53 
 @Wikipedia: Wau bulan|https://en.wikipedia.org/wiki/Wau_bulan
 s|Wau bulan Kelantan mendapat namanya daripada bahagian bawahnya yang berbentuk bulan sabit.|Kelantan's wau bulan (moon kite) gets its name from its crescent-shaped lower part.
 m|Wau bulan biasanya selebar 2.5 meter dan sepanjang 3.5 meter, lebih besar daripada orang dewasa.|A wau bulan is usually 2.5 metres wide and 3.5 metres long, bigger than an adult.
+@Wikipedia: Ice cream|https://en.wikipedia.org/wiki/Ice_cream
+m|Kon aiskrim menjadi popular selepas satu pesta besar di Amerika Syarikat pada tahun 1904.|The ice cream cone became popular after a world's fair in the United States in 1904.
+@Wikipedia: Robot|https://en.wikipedia.org/wiki/Robot
+m|Robot industri digital pertama, Unimate, dibina oleh George Devol pada tahun 1954.|The first digital industrial robot, the Unimate, was built by George Devol in 1954.
+@Wikipedia: Sandwich|https://en.wikipedia.org/wiki/Sandwich
+s|Sandwic dinamakan sempena seorang bangsawan Inggeris, Lord Sandwich.|The sandwich is named after an English nobleman, Lord Sandwich.
+@Wikipedia: Helicopter|https://en.wikipedia.org/wiki/Helicopter
+s|Kanak-kanak di China sudah bermain dengan mainan buluh yang terbang sejak kira-kira 400 SM.|Children in China have played with flying bamboo toys since about 400 BC.
+s|Pada tahun 2005, sebuah helikopter berjaya mendarat di puncak Gunung Everest.|In 2005, a helicopter landed on the top of Mount Everest.
+m|Leonardo da Vinci melukis reka bentuk mesin seperti helikopter pada tahun 1480-an.|Leonardo da Vinci drew a design for a helicopter-like machine in the 1480s.
+@Wikipedia: Microwave oven|https://en.wikipedia.org/wiki/Microwave_oven
+s|Idea ketuhar gelombang mikro bermula apabila radar mencairkan gula-gula di dalam poket Percy Spencer.|The microwave oven began when a radar set melted a candy bar in Percy Spencer's pocket.
+s|Ketuhar gelombang mikro yang pertama hampir 1.8 meter tinggi dan seberat 340 kg.|The first microwave oven was almost 1.8 metres tall and weighed 340 kg.
+s|Jangan masak telur bersama kulitnya dalam ketuhar gelombang mikro. Ia boleh meletup!|Never cook an egg in its shell in a microwave. It can explode!
+@Wikipedia: Telephone|https://en.wikipedia.org/wiki/Telephone
+s|Kata-kata jelas pertama Alexander Graham Bell melalui telefon ialah "Encik Watson, datang ke sini, saya mahu berjumpa anda."|The first clear words Alexander Graham Bell sent by telephone were "Mr. Watson, come here, I want to see you."
+@Wikipedia: Mobile phone|https://en.wikipedia.org/wiki/Mobile_phone
+s|Telefon bimbit yang ditunjukkan pada tahun 1973 seberat kira-kira 2 kg.|The handheld mobile phone shown in 1973 weighed about 2 kg.
+m|Mesej SMS yang pertama dihantar pada tahun 1992.|The first SMS text message was sent in 1992.
+@Wikipedia: Zipper|https://en.wikipedia.org/wiki/Zipper
+m|Zip mendapat nama Inggerisnya daripada sejenis kasut but getah pada tahun 1923.|The zipper got its name from a brand of rubber boots in 1923.
+@Wikipedia: Paper clip|https://en.wikipedia.org/wiki/Paper_clip
+r|Klip kertas logam biasa seberat kira-kira satu gram.|A regular metal paper clip weighs about one gram.
+@Wikipedia: Post-it note|https://en.wikipedia.org/wiki/Post-it_note
+s|Gam pada nota lekat tercipta secara tidak sengaja. Penciptanya mahu membuat gam yang sangat kuat.|The glue on sticky notes was made by accident. Its inventor was trying to make a very strong glue.
+s|Warna kuning nota lekat dipilih secara kebetulan.|The yellow colour of the first sticky notes was chosen by chance.
+@Wikipedia: Traffic light|https://en.wikipedia.org/wiki/Traffic_light
+s|Lampu isyarat pertama di London pada tahun 1868 dikendalikan oleh seorang anggota polis.|London's first traffic light, in 1868, was worked by a police officer.
+@Wikipedia: Mirror|https://en.wikipedia.org/wiki/Mirror
+m|Cermin daripada kaca gunung berapi sudah digunakan di Turki sekitar 6000 SM.|Mirrors made of volcanic glass were used in what is now Turkey around 6000 BC.
+@Wikipedia: Laser|https://en.wikipedia.org/wiki/Laser
+m|Pengimbas kod bar di pasar raya ialah penggunaan laser pertama yang dikenali ramai, pada tahun 1974.|The supermarket barcode scanner was the first widely noticed use of lasers, in 1974.

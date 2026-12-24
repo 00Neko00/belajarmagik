@@ -32,3 +32,30 @@ s|Perkataan "typewriter" boleh ditaip dengan hanya baris atas huruf pada papan k
 s|"Listen" dan "silent" menggunakan huruf yang sama, cuma susunannya berbeza.|"Listen" and "silent" use exactly the same letters in a different order.
 r|Perkataan "bookkeeper" mempunyai tiga pasang huruf berganda berturut-turut: oo, kk dan ee.|"Bookkeeper" has three double letters in a row: oo, kk and ee.
 r|"Queue" disebut sama seperti huruf pertamanya sahaja, Q.|"Queue" sounds just like its first letter, Q.
+@Wikipedia: English alphabet|https://en.wikipedia.org/wiki/English_alphabet
+s|Huruf W disebut "double-u" dalam bahasa Inggeris, bermaksud "dua U".|The letter W is called "double-u", which means "two Us".
+m|Bahasa Inggeris dahulu mempunyai huruf bernama "thorn", yang kemudian diganti dengan "th".|English once had a letter called "thorn". It was later replaced by "th".
+m|Huruf J dan U mula dibezakan daripada I dan V hanya pada abad ke-16.|The letters J and U were only separated from I and V in the 16th century.
+@Wikipedia: OK|https://en.wikipedia.org/wiki/OK
+s|Perkataan "O.K." pertama kali muncul dalam cetakan pada tahun 1839.|The word "O.K." first appeared in print in 1839.
+@Wikipedia: Robot|https://en.wikipedia.org/wiki/Robot
+s|Perkataan "robot" diperkenalkan dalam sebuah drama Czech pada tahun 1920.|The word "robot" was introduced in a Czech play in 1920.
+@Wikipedia: Umbrella|https://en.wikipedia.org/wiki/Umbrella
+s|Perkataan "umbrella" berasal daripada perkataan Latin "umbra", yang bermaksud bayang.|The word "umbrella" comes from the Latin word "umbra", meaning shadow.
+@Kira sendiri; Work it out|
+s|Eja "stressed" dari belakang dan anda dapat "desserts".|Spell "stressed" backwards and you get "desserts".
+s|Huruf dalam "almost" tersusun mengikut abjad: a, l, m, o, s, t.|The letters in "almost" are in alphabetical order: a, l, m, o, s, t.
+s|"Forty" ialah nombor yang hurufnya tersusun mengikut abjad: f, o, r, t, y.|"Forty" is a number whose letters are in alphabetical order: f, o, r, t, y.
+s|Perkataan "education" mengandungi semua lima vokal: a, e, i, o dan u.|The word "education" contains all five vowels: a, e, i, o and u.
+m|"Facetiously" mengandungi a, e, i, o, u dan y mengikut urutan.|"Facetiously" contains a, e, i, o, u and y in that order.
+s|"Four" ialah nombor Inggeris yang bilangan hurufnya sama dengan nilainya.|"Four" is the number whose letter count equals its value.
+s|"Eleven plus two" dan "twelve plus one" menggunakan huruf yang sama, dan jawapannya juga sama: 13!|"Eleven plus two" and "twelve plus one" use the same letters and have the same answer: 13!
+m|Susun semula huruf "dormitory" dan anda dapat "dirty room".|Rearrange the letters of "dormitory" and you get "dirty room".
+s|Eja one, two, three hingga ninety-nine. Huruf "a" tidak muncul langsung!|Spell one, two, three all the way to ninety-nine. The letter "a" never appears!
+r|"The five boxing wizards jump quickly" menggunakan semua 26 huruf.|"The five boxing wizards jump quickly" uses all 26 letters of the alphabet.
+s|Perkataan "lollipop" boleh ditaip dengan tangan kanan sahaja.|The word "lollipop" can be typed with the right hand only.
+r|SWIMS dalam huruf besar masih dibaca SWIMS apabila dipusing terbalik.|SWIMS in capital letters still reads SWIMS when turned upside down.
+@Kira sendiri; Work it out|
+s|Tiada satu pun perkataan daripada "one" hingga "ten" yang mengandungi huruf "a", "b", "c" atau "d".|None of the words from "one" to "ten" contains the letters "a", "b", "c" or "d".
+s|"Live" dieja dari belakang menjadi "evil".|"Live" spelled backwards is "evil".
+r|"Was it a car or a cat I saw?" dibaca sama dari depan dan belakang.|"Was it a car or a cat I saw?" reads the same forwards and backwards.
