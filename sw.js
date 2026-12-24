@@ -5,7 +5,7 @@
 const V = 'belajarmagik-3', FON = 'belajarmagik-fon';
 const SENARAI = {/*mula*/
 'index.html':'16851d489b',
-'config.js':'709583d99d',
+'config.js':'ee82f25887',
 'manifest.json':'929d612bdd',
 'apps/ak/css/pelbagai.css':'389038e55c',
 'apps/ak/css/style.css':'2ba7911c3b',
@@ -887,7 +887,7 @@ const SENARAI = {/*mula*/
 'js/soalan-video/rb.js':'9a9355bf1c',
 'js/soalan-video/sj.js':'de83232809',
 'js/soalan-video/sn.js':'a378564ac0',
-'js/suara-laman.js':'557f9b1ce0',
+'js/suara-laman.js':'2c266d1846',
 'js/tahukah/akaun.json':'202cce68c5',
 'js/tahukah/alam.json':'ac58d5403f',
 'js/tahukah/angkasa.json':'6bc5aa7206',
@@ -909,7 +909,7 @@ const SENARAI = {/*mula*/
 'js/topik.js':'8a547fbc51',
 'js/tugasan.js':'ce55777873',
 'js/ulang.js':'cc5f903782',
-'js/versi.js':'d77e9ceb0f',
+'js/versi.js':'a11c533040',
 'js/zum.js':'2ff8448782',
 'lib/firebase-app-compat.js':'24a1fd90a9',
 'lib/firebase-auth-compat.js':'277f6ef705',
