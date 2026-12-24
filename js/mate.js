@@ -46,6 +46,10 @@
     return app === 'mm' ? { ...p, tahunAuto: false, tahun: Math.min(6, y), units: {} } : { ...p, form: Math.min(5, Math.max(1, y - 6)), ch: {}, papers: [], badges: {} }; };
   const ada = (app, p) => !!p && (Object.values(p[X[app].topik] || {}).some((u) => u && u.n) || !!(p.tests || []).length || !!(p.papers || []).length);
 
+  /** Nama, Tahun dan gambar yang ditukar pada halaman Profil bersama (murid.tunda = { name, y, av }) dibawa ke rekod MateMagik. */
+  const kenakan = (app, p, t) => { if (!t) return p; const o = { ...p }; if (t.name) o.name = t.name; if (t.av) o.avatar = t.av; if (t.y && app === 'mm' && t.y < 7) { o.tahun = t.y; o.tahunAuto = false; } if (t.y && app === 'm2' && t.y > 6) o.form = t.y - 6; return o; };
+  const naik = (uid, k, app, p) => { const key = `bmk.m.${uid}.${k.id}.${app}.thn`, y = BM.year(k), was = +BM.get(key) || y; BM.set(key, y); return y > was && !(app === 'mm' && p.tahunAuto !== false && p.dob) ? { y } : null; }; // tahun persekolahan baharu
+
   /** Ringkasan yang dibaca oleh seluruh BelajarMagik (topik, pelekat, mata, hari): bmk.mate.<uid>.<murid> */
   function ringkas(uid, k, app, p) { const key = `bmk.mate.${uid}.${k.id}`, o = BM.jget(key, {}), top = Object.fromEntries(Object.entries(p[X[app].topik] || {}).map(([i, u]) => [i, [u.n || 0, u.c || 0, u.best || 0]])), st = p.streak && p.streak.last ? { last: String(p.streak.last), count: +p.streak.count || 0 } : null, pk = (p.pk || {})[X[app].pk] || null;
     o[app] = app === 'mm' ? { t: top, s: p.stickers || {}, av: p.avatar || null, sea: p.seasonOwn || [], xp: p.xp || 0, st, pk } : { t: top, xp: p.xp || 0, st, pk }; BM.jset(key, o); }
@@ -65,23 +69,24 @@
 
   const siap = (uid, k, app) => uid === BM.GUEST || !!BM.get(`bmk.m.${uid}.${k.id}.${app}.siap`);
   /** Segerak dua hala bagi semua murid akaun ini. Dipanggil oleh laman utama. */
-  async function segerak(uid) { const x = await F.mate(), role = (BM.sesi() || {}).role;
+  async function segerak(uid) { const x = await F.mate(), gagal = new Set(), role = (BM.sesi() || {}).role;
     if (window.BM_APPS.SUBJEK.mm[8] !== 'ada') { [['mm', x.r], ['m2', x.m]].forEach(([app, l]) => BM.kids(uid).forEach((k) => { const p = (l || []).find((z) => (k[app] ? z.id === k[app] : nama(z.name) === nama(k.name))); if (p) ringkas(uid, k, app, p); })); return; } // app MateMagik belum dibuka di sini: baca sahaja
-    for (const [app, list] of [['mm', x.r], ['m2', x.m]]) { if (!list) continue; // gagal dibaca: jangan sentuh apa-apa
+    for (const [app, list] of [['mm', x.r], ['m2', x.m]]) { if (!list) { BM.kids(uid).forEach((k) => gagal.add(k.id)); continue; } // gagal dibaca: jangan sentuh apa-apa
       const kids = BM.kids(uid), dipakai = new Set(kids.map((k) => k[app]).filter(Boolean));
       for (const k of kids) {
         if (!k[app]) { const bebas = list.filter((p) => !dipakai.has(p.id)), c = bebas.filter((p) => nama(p.name) === nama(k.name)), q = c.length === 1 ? c[0] : role !== 'parent' && kids.length === 1 && bebas.length === 1 ? bebas[0] : null; if (q) { const l = baca(uid, k, app); dipakai.add(q.id); await pautkan(uid, k, app, q.id); if (l) simpan(uid, k, app, { ...gabung(app, { ...l, updatedAt: 0, streak: null }, q), id: q.id }); } }
         const r = k[app] && list.find((p) => p.id === k[app]); let l = baca(uid, k, app);
-        if (r) { let m = l ? gabung(app, l, r) : r; m = permainan(uid, k, app, m); if (!l || !sama(l, m)) simpan(uid, k, app, m); if (!sama(m, r)) { try { await tulis(app, { ...m, owner: r.owner || uid }); } catch (e) { console.warn('matemagik', e); } } l = m; }
+        if (r) { let m = l ? gabung(app, l, r) : r; m = permainan(uid, k, app, m); const t = { ...naik(uid, k, app, m), ...k.tunda }; if (Object.keys(t).length) m = { ...kenakan(app, m, t), updatedAt: Date.now() }; if (!l || !sama(l, m)) simpan(uid, k, app, m); if (!sama(m, r)) { try { await tulis(app, { ...m, owner: r.owner || uid }); } catch (e) { if (k.tunda) gagal.add(k.id); console.warn('matemagik', e); } } l = m; }
         else if (l && !k[app] && ada(app, l)) { try { await cipta(uid, k, app, { ...l, owner: uid }); } catch (e) { console.warn('matemagik', e); } }
-        if (l) ringkas(uid, k, app, l); BM.set(`bmk.m.${uid}.${k.id}.${app}.siap`, '1');
-      } } }
+        if (l && !r && k.tunda) { l = kenakan(app, l, k.tunda); simpan(uid, k, app, l); } if (l) ringkas(uid, k, app, l); BM.set(`bmk.m.${uid}.${k.id}.${app}.siap`, '1');
+      } }
+    BM.kids(uid).forEach((k) => { if (k.tunda && !gagal.has(k.id)) BM.ubahKid(uid, k.id, { tunda: undefined }); }); }
   /** Kemajuan Piksel dan Kancil yang dimainkan di BelajarMagik dibawa ke rekod MateMagik. Syiling dikira daripada jumlah yang pernah dikumpul, jadi tiada yang hilang atau berganda. */
   function permainan(uid, k, app, p) { const c = BM.jget(`bmk.pk.${uid}.${k.id}`, null), M = window.BM_MAIN; if (!c || !M) return p; const key = X[app].pk, old = (p.pk || {})[key], a = old ? M.enc(old, c.AN) : null, h = BM.jget(BM.base(uid, k.id, '_laman') + 'haiwan', null), o = BM.merge(h, a); if (!o) return p;
     const inti = (z) => JSON.stringify(susun([z && z.e, z && z.own, z && z.lv, z && z.kk, z && z.kb, z && z.top, z && z.ktop])); if (a && inti(a) === inti(o)) return p; return { ...p, pk: { ...(p.pk || {}), [key]: { ...(old || {}), ...M.dec(o, c.AN), t: Date.now() } } }; }
 
   /** Dipanggil oleh bridge.js sebelum app dibuka. false = rekod belum pernah diambil pada peranti ini. */
-  function sedia(uid, k, app, lang) { if (!siap(uid, k, app)) return false; let p = baca(uid, k, app) || baru(k, app); if (uid !== BM.GUEST) p = { ...p, owner: uid }; else { p = { ...p }; delete p.owner; } simpan(uid, k, app, p); const b = B(uid, k, app); if (BM.get(b + 'mm_lang') == null) BM.set(b + 'mm_lang', lang); return true; }
+  function sedia(uid, k, app, lang) { if (!siap(uid, k, app)) return false; let p = kenakan(app, baca(uid, k, app) || baru(k, app), k.tunda); if (uid !== BM.GUEST) p = { ...p, owner: uid }; else { p = { ...p }; delete p.owner; } simpan(uid, k, app, p); return true; }
   const mergeLama = BM.mergeRaw; BM.mergeRaw = (a, b, key) => { const app = /^mmm_p_/.test(key || '') ? 'm2' : /^mm_p_/.test(key || '') ? 'mm' : ''; if (!app || a == null || b == null || a === b) return mergeLama(a, b); const x = J(a), y = J(b); return x && y ? JSON.stringify(gabung(app, x, y)) : a; };
   BM.mate = { X, kunci, gabung, sama, baca, simpan, ringkas, tulis, cipta, segerak, sedia, siap, idOf, ada };
 })();

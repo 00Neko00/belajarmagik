@@ -97,5 +97,10 @@
     return { xp: p.xp || 0, t };
   }
   const TANPA_ALBUM = ['am', 'fz', 'km', 'bi', 'ak', 'n2', 'ar', 'm2']; // app yang tiada album pelekat sendiri: bridge.js memberi pelekat untuknya
-  window.BM_APPS = { SUBJEK, IKON, WARNA, SIMPAN, MATE, kunci, TANPA_ALBUM, seed, read };
+  /* Profil dan Tetapan dikongsi (index.html#profil). `hala` = laluan profil lama setiap app: dibuka di halaman bersama.
+     KEKAL = app yang halaman profilnya mengandungi kemajuan atau panduan subjek: halaman itu kekal dengan nama baharu, tanpa tetapan. */
+  const KEKAL = { am: ['📈', 'Kemajuan', 'Progress'], km: ['📈', 'Kemajuan', 'Progress'], ar: ['📈', 'Kemajuan', 'Progress'], de: ['📈', 'Kemajuan', 'Progress'], zh: ['📈', 'Kemajuan', 'Progress'], ja: ['📈', 'Kemajuan', 'Progress'], ta: ['📖', 'Panduan', 'Guide'], ak: ['ℹ️', 'Sumber', 'Sources'] };
+  const LAGI = { m2: [['#/kad', 'Kad Pemain', 'Player Card'], ['#/sijil', 'Sijil saya', 'My certificates']], bi: [['#laporan', 'Laporan', 'Report']], n2: [['#laporan', 'Laporan', 'Report']] }; // pautan yang dahulu hanya ada pada halaman profil app itu
+  const bunyi = (app) => (MATE[app] ? 'mm_sound' : ['am', 'km', 'ak'].includes(app) || !SIMPAN[app] ? '' : SIMPAN[app].pre + 'sound');
+  window.BM_APPS = { KEKAL, LAGI, bunyi, SUBJEK, IKON, WARNA, SIMPAN, MATE, kunci, TANPA_ALBUM, seed, read };
 })();

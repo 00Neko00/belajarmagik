@@ -1,5 +1,5 @@
 /* Bar atas yang sama di laman utama, dalam setiap app subjek dan dalam MateMagik. Fail ini berdiri sendiri: ia tidak bergantung pada fail lain.
-   BM_BAR(el, o): o = { root, lang, tema (r rendah, m menengah, l laman), name (nama produk), kid, here (tab semasa), tabs: [[laluan, label]], sub: { icon, name, go }, t: { xp, n }, extra (html dipercayai) }
+   BM_BAR(el, o): o = { root, lang, tema (r rendah, m menengah, l laman), name (nama produk), kid, here (tab semasa), tabs: [[laluan, label]], sub: { id, icon, name, go }, profil (gambar murid), t: { xp, n }, extra (html dipercayai) }
      Dengan o.sub (dalam app): butang kembali dan nama subjek sahaja, kerana app itu ada menunya sendiri. Tanpa o.sub: menu laman utama.
    BM_BAR.quick(el, o): Geng Haiwan Piksel, Kancil Kilat dan Album sebagai tiga butang. */
 (function () {
@@ -17,6 +17,7 @@
 #bmbar .bmsub{min-width:0;font-weight:800;font-size:18px;padding:0;margin-left:6px}#bmbar .bmsub img{width:34px;height:34px;border-radius:9px;display:block;flex:none}#bmbar .bmsub b{overflow:hidden;text-overflow:ellipsis;font-weight:800}
 #bmbar .bmgap{flex:1}#bmbar .bmkid{color:#d9d5f7;max-width:18ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #bmbar .bmt{display:flex;gap:12px;flex:none;font-variant-numeric:tabular-nums;font-weight:700}#bmbar .bmt span{white-space:nowrap}
+#bmbar .bmp{flex-direction:column;justify-content:center;gap:1px;min-width:48px;height:var(--bmh);font-size:11px;font-weight:700;flex:none}#bmbar .bmp .av,#bmbar .bmp i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;overflow:hidden;font:normal 21px/1 system-ui,sans-serif;background:#fff3}#bmbar .bmp .av svg{width:100%;height:100%;display:block}#bmbar .bmp .av b{font-weight:400}#bmbar .bmp:hover span{text-decoration:underline}
 #bmbar .bmx{border:2px solid #ffffff66;border-radius:12px;min-height:40px;min-width:44px;justify-content:center;padding:0 9px;font-size:14px}
 #bmbar nav{display:flex;gap:4px;background:#fff;border-bottom:1px solid #dcd6f7;padding:6px max(16px,calc(50% - var(--bmw)/2));position:static;inset:auto;margin:0;overflow:visible}
 #bmbar nav a{padding:0 14px;min-height:44px;border-radius:14px;color:#4b4770;font-weight:700}#bmbar nav a i{font:normal 18px/1 system-ui,sans-serif}
@@ -37,14 +38,14 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt() + ';');
   const style = () => { if (document.getElementById('bmbarcss')) return; const s = document.createElement('style'); s.id = 'bmbarcss'; s.textContent = CSS; document.head.append(s); };
   const num = (n) => Math.round(n || 0).toLocaleString('en-US').replace(/,/g, ' ');
-  const ICO = { utama: '🏠', belajar: '📚', album: '🐾', main: '🎮', kelas: '👥', akaun: '👤' };
+  const ICO = { utama: '🏠', belajar: '📚', album: '🐾', main: '🎮', kelas: '👥', akaun: '🔑', profil: '👤' };
   function bar(el, o) {
     style(); const L = (m, e) => (o.lang === 'en' ? e : m), url = (h) => esc(o.root + (o.root ? 'index.html' : '') + '#' + h);
     const tot = o.t ? `<span class="bmt"><span title="${L('Mata daripada semua subjek', 'Points from every subject')}" aria-label="${L(`${o.t.xp} mata daripada semua subjek`, `${o.t.xp} points from every subject`)}">⭐ ${num(o.t.xp)}</span><span title="${L('Hari belajar berturut-turut', 'Learning days in a row')}" aria-label="${L(`${o.t.n} hari berturut-turut`, `${o.t.n} days in a row`)}">🔥 ${o.t.n}</span></span>` : '', kid = o.kid ? `<span class="bmkid">${esc(o.kid)}</span>` : '';
     document.body.classList.toggle('bmnav', !o.sub); el.dataset.tema = o.tema || 'r';
     if (o.sub) {
-      el.innerHTML = `<div class="bmr bmin"><a class="bmback lk" href="${url('belajar')}" aria-label="${L('Kembali ke semua subjek', 'Back to all subjects')}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>${L('Semua subjek', 'All subjects')}</b></a><a class="bmsub" href="#" aria-label="${esc(o.sub.name)}: ${L('halaman depan subjek', 'subject home')}"><img src="${esc(o.sub.icon)}" alt=""><b>${esc(o.sub.name)}</b></a><span class="bmgap"></span>${kid}${tot}</div>`;
-      el.querySelector('.bmsub').onclick = (e) => { e.preventDefault(); o.sub.go(); };
+      el.innerHTML = `<div class="bmr bmin"><a class="bmback lk" href="${url('belajar')}" aria-label="${L('Kembali ke semua subjek', 'Back to all subjects')}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>${L('Semua subjek', 'All subjects')}</b></a><a class="bmsub" href="#" aria-label="${esc(o.sub.name)}: ${L('halaman depan subjek', 'subject home')}"><img src="${esc(o.sub.icon)}" alt=""><b>${esc(o.sub.name)}</b></a><span class="bmgap"></span>${kid}${tot}<a class="bmp lk" href="${url('profil')}" aria-label="${L('Profil dan Tetapan', 'Profile and Settings')}">${o.profil || '<i aria-hidden="true">👤</i>'}<span>${L('Profil', 'Profile')}</span></a></div>`;
+      el.querySelector('.bmp').onclick = () => { try { sessionStorage.setItem('bmk.balik', o.sub.id || ''); } catch (e) { /* */ } }; el.querySelector('.bmsub').onclick = (e) => { e.preventDefault(); o.sub.go(); };
     } else el.innerHTML = `<div class="bmr"><a class="bmhome" href="${url('belajar')}">${LOGO}<b>${esc(o.name)}</b></a><span class="bmgap"></span>${kid}${tot}${o.extra || ''}</div><nav aria-label="${L('Menu utama', 'Main menu')}">${(o.tabs || []).map(([h, l]) => `<a class="lk" href="${url(h)}" ${o.here === h ? 'aria-current="page"' : ''}><i aria-hidden="true">${ICO[h] || ''}</i>${esc(l)}</a>`).join('')}</nav>`;
   }
   bar.quick = (el, o) => { style(); const L = (m, e) => (o.lang === 'en' ? e : m);

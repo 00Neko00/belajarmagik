@@ -53,6 +53,20 @@
   /** Salin semua kemajuan tetamu kepada murid akaun (digabungkan, tidak menggantikan). */
   BM.move = (u1, k1, u2, k2) => { BM.appsOf(u1, k1).forEach((a) => { const x = BM.dump(u1, k1, a), y = BM.dump(u2, k2, a), o = { ...x }; Object.keys(y).forEach((k) => { o[k] = BM.mergeRaw(y[k], x[k], k); }); BM.load(u2, k2, a, o); BM.dirty(u2, k2, a); }); };
 
+  // ---------- tetapan bersama (halaman Profil dan Tetapan) ----------
+  /* Disimpan pada rekod murid: set = { b: bunyi kesan, m: muzik permainan, s: mod senyap Muzik }. Bahasa dan Mod Lancar mengikut peranti (bmk.sesi.lang, bmk.ringan). */
+  BM.ubahKid = (uid, id, f) => { const l = BM.kids(uid), i = l.findIndex((k) => k.id === id); if (i < 0) return null; l[i] = { ...l[i], ...f, at: Date.now() }; BM.setKids(uid, l); if (uid !== BM.GUEST) F.init().then(() => F.user && F.user.uid === uid && F.saveKid(l[i])).catch(() => {}); return l[i]; };
+  BM.tetapan = (uid, k) => { if (k.set) return { b: true, m: true, s: false, ...k.set }; // belum pernah disimpan: ambil daripada app lama. Bunyi dimatikan hanya jika semua app yang ada pilihan memilih "mati"
+    const all = BM.appsOf(uid, k.id).map((a) => A.bunyi(a) && jget(base(uid, k.id, a) + A.bunyi(a), null)).filter(Boolean), off = (f) => all.length > 0 && all.every((x) => x[f] === false);
+    return { b: !off('enabled'), m: !off('music'), s: ['mz', 'z2'].some((a) => (jget(base(uid, k.id, a) + A.SIMPAN[a].key, null) || {}).senyap === true) }; };
+  BM.ringan = () => { const v = get('bmk.ringan'), k = v == null && BM.kid(); return v != null ? v === '1' : k ? get(base(BM.sesi().uid, k.id, 'mm') + 'mm_lite') === '1' : false; };
+  BM.bahasa = (l) => { const s = BM.sesi(); l = l === 'en' ? 'en' : 'ms'; if (s && s.lang !== l) BM.setSesi({ ...s, lang: l }); const p = jget('bmk.laman', {}); if (p.lang !== l) jset('bmk.laman', { ...p, lang: l }); };
+  /** Tulis tetapan bersama ke storan satu app sebelum app itu dibuka. */
+  BM.guna = (uid, k, app, lang) => { const b = base(uid, k.id, app), t = BM.tetapan(uid, k), a = A.SIMPAN[app] || A.MATE[app], s = A.bunyi(app); if (s) jset(b + s, { enabled: t.b, music: t.m }); if (a.langKey) set(b + a.langKey, lang);
+    if (app === 'mm' && get('bmk.ringan') != null) set(b + 'mm_lite', get('bmk.ringan')); const ubah = app === 'am' ? { lang } : app === 'mz' || app === 'z2' ? { senyap: t.s } : null, p = ubah && jget(b + a.key, null); if (p) jset(b + a.key, { ...p, ...ubah }); };
+  /** Padam kemajuan satu subjek. Album, haiwan dan syiling (_laman) tidak disentuh. */
+  BM.padamApp = (uid, kid, app) => { keys(base(uid, kid, app)).forEach(del); BM.dirty(uid, kid, app); };
+
   // ---------- kemajuan ----------
   const T = () => window.BM_TOPIK || {};
   const inYear = (app, k, y) => { const t = (T()[app] || {})[k], lv = t && t[2]; if (!t) return false; if (!lv) return true; const s = A.SUBJEK[app], v = Math.min(s[7], Math.max(s[6], y)); return lv === (v > 6 ? v - 6 : v); };
@@ -137,7 +151,7 @@
   /** Segerak semua murid akaun ini (laman utama). */
   F.syncAll = async (uid) => { const q = await F.col().where('jenis', '==', 'data').get(), kids = BM.kids(uid), seen = {};
     for (const d of q.docs) { const c = d.data(); if (!kids.some((k) => k.id === c.murid)) continue; seen[c.murid + '|' + c.app] = 1; const mk = mkey(uid, c.murid, c.app), m = jget(mk, {});
-      if (m.dirty) await F.push(uid, c.murid, c.app); else if (c.at !== m.rat) { if (BM.load(uid, c.murid, c.app, JSON.parse(c.data))) jset(mk, { rat: c.at }); } }
+      if (m.dirty) await F.push(uid, c.murid, c.app); else if (c.at !== m.rat) { if (c.data === '{}') keys(base(uid, c.murid, c.app)).forEach(del); /* kemajuan subjek ini dipadam pada peranti lain */ if (BM.load(uid, c.murid, c.app, JSON.parse(c.data))) jset(mk, { rat: c.at }); } }
     for (const k of kids) for (const a of BM.appsOf(uid, k.id)) if (!seen[k.id + '|' + a]) await F.push(uid, k.id, a); };
 
   /** Padam semua data laman ini. Log masuk itu sendiri dipadam hanya jika ia tidak pernah digunakan untuk MateMagik. */
@@ -178,5 +192,6 @@
   F.tugas = async (k) => { const out = []; for (const g of k.groups || []) { try { const d = await mdoc(g.gid, k.id).get(), x = d.exists ? d.data() : {}; if (x.ok) (x.tugas || []).forEach((t) => out.push({ ...t, gid: g.gid, dari: g.by, r: (x.hasil || {})[t.id] })); } catch (e) { /* luar talian */ } } return out; };
   /** Simpan markah satu cubaan. Markah terbaik dikekalkan; hasil tugasan yang sudah dipadam dibuang. */
   F.hantar = async (gid, kid, id, m) => { try { const ref = mdoc(gid, kid), d = (await ref.get()).data() || {}, h = {}; (d.tugas || []).forEach((t) => { const r = (d.hasil || {})[t.id]; if (r) h[t.id] = r; }); const o = h[id] || {}, r = (h[id] = { b: Math.max(+o.b || 0, m), k: (+o.k || 0) + 1, at: Date.now() }); await ref.update({ hasil: h }); return r; } catch (e) { throw nice(e); } };
+  if (BM.ringan()) { document.documentElement.classList.add('bm-ringan', 'lite'); const s = document.createElement('style'); s.textContent = 'html.bm-ringan *,html.bm-ringan *::before,html.bm-ringan *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;backdrop-filter:none!important}'; document.head.appendChild(s); }
   BM.F = F; window.BM = BM;
 })();
