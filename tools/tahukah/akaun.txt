@@ -11,3 +11,46 @@ m|Wang kertas polimer pertama Bank Negara ialah RM50 edisi khas pada tahun 1998.
 s|Dahulu, cangkerang siput digunakan sebagai wang di China, India dan Afrika.|Long ago, cowrie shells were used as money in China, India and Africa.
 s|Wang kertas mula digunakan di China pada abad ke-11.|Paper money was first used in China in the 11th century.
 m|Antara syiling terawal di dunia datang dari kerajaan Lydia, di Turki sekarang, kira-kira abad ke-7 SM.|Some of the world's first coins came from the kingdom of Lydia, in today's Turkey, around the 7th century BC.
+@Wikipedia: Automated teller machine|https://en.wikipedia.org/wiki/Automated_teller_machine
+s|Mesin tunai Barclays Bank di Enfield, London, mula digunakan pada 27 Jun 1967.|Barclays Bank's cash machine in Enfield, London, was installed on 27 June 1967.
+m|Mesin ATM tertinggi di dunia berada di Laluan Khunjerab, Pakistan.|The world's highest ATM is at the Khunjerab Pass in Pakistan.
+@Wikipedia: Barcode|https://en.wikipedia.org/wiki/Barcode
+s|Barang pertama yang diimbas dengan kod bar UPC di kedai ialah sepeket gula-gula getah, pada tahun 1974.|The first shop item scanned with a UPC barcode was a pack of chewing gum, in 1974.
+m|Pencipta kod bar mendapat idea daripada kod Morse semasa melukis garisan di pasir pantai.|The barcode's inventor got the idea from Morse code while drawing lines in beach sand.
+@Wikipedia: Piggy bank|https://en.wikipedia.org/wiki/Piggy_bank
+s|Tabung berbentuk babi yang paling awal diketahui dibuat di Pulau Jawa pada abad ke-12.|The earliest known pig-shaped money boxes were made on the island of Java in the 12th century.
+@Wikipedia: Hyperinflation|https://en.wikipedia.org/wiki/Hyperinflation
+m|Pada tahun 1946, harga barang di Hungary naik dua kali ganda setiap 15.6 jam.|In 1946, prices in Hungary doubled every 15.6 hours.
+m|Zimbabwe pernah mengeluarkan wang kertas bernilai 100 trilion dolar.|Zimbabwe once issued a banknote worth 100 trillion dollars.
+@Wikipedia: Bank|https://en.wikipedia.org/wiki/Bank
+s|Perkataan "bank" berasal daripada perkataan Itali lama "banco", yang bermaksud meja.|The word "bank" comes from the old Italian word "banco", meaning table.
+m|Bank tertua yang masih beroperasi, di Siena, Itali, ditubuhkan pada tahun 1472.|The oldest bank still in business, in Siena, Italy, was founded in 1472.
+@Wikipedia: Banknote|https://en.wikipedia.org/wiki/Banknote
+s|Australia mengeluarkan wang kertas polimer (plastik) yang pertama.|Australia made the first plastic (polymer) banknote.
+@Wikipedia: Credit card|https://en.wikipedia.org/wiki/Credit_card
+m|Kebanyakan kad kredit bersaiz sama di seluruh dunia: 85.60 mm × 53.98 mm.|Most credit cards are the same size all over the world: 85.60 mm × 53.98 mm.
+@Wikipedia: Rai stones|https://en.wikipedia.org/wiki/Rai_stones
+s|Penduduk Pulau Yap pernah menggunakan batu gergasi sebagai wang. Yang terbesar seberat 4,000 kg.|People on the island of Yap used giant stones as money. The largest weighs 4,000 kg.
+@Wikipedia: Malaysian ringgit|https://en.wikipedia.org/wiki/Malaysian_ringgit
+s|Syiling 10 sen siri kedua Malaysia memaparkan papan congkak.|Malaysia's second-series 10 sen coin showed a congkak board.
+s|Syiling 50 sen siri kedua Malaysia memaparkan wau bulan.|Malaysia's second-series 50 sen coin showed a wau bulan kite.
+m|Malaysia pernah mempunyai wang kertas RM500 dan RM1,000. Kedua-duanya dihentikan pada tahun 1999.|Malaysia once had RM500 and RM1,000 notes. Both were discontinued in 1999.
+m|Simbol "RM" mula digunakan pada tahun 1993 untuk menggantikan tanda dolar.|The symbol "RM" was adopted in 1993 to replace the dollar sign.
+@Wikipedia: Tax|https://en.wikipedia.org/wiki/Tax
+s|Sistem cukai pertama yang diketahui wujud di Mesir purba kira-kira 5,000 tahun dahulu.|The first known tax system was in ancient Egypt, about 5,000 years ago.
+@Wikipedia: Window tax|https://en.wikipedia.org/wiki/Window_tax
+s|Di Perancis, orang pernah membayar cukai untuk tingkap rumah mereka, dari 1798 hingga 1926.|In France, people once paid tax on the windows of their homes, from 1798 to 1926.
+@Wikipedia: Vending machine|https://en.wikipedia.org/wiki/Vending_machine
+s|Di Jepun terdapat kira-kira satu mesin layan diri bagi setiap 23 orang.|Japan has about one vending machine for every 23 people.
+m|Mesin yang mengeluarkan barang selepas dimasukkan syiling sudah dicipta oleh Hero dari Iskandariah pada zaman purba.|A machine that gave out goods for a coin was already made in ancient times by Hero of Alexandria.
+@Wikipedia: Cash register|https://en.wikipedia.org/wiki/Cash_register
+m|Loceng pada mesin daftar tunai lama memberitahu bahawa jualan telah direkodkan dengan betul.|The bell on old cash registers told everyone that a sale had been properly recorded.
+@Wikipedia: Shopping cart|https://en.wikipedia.org/wiki/Shopping_cart
+s|Pencipta troli pasar raya mengupah model untuk menolaknya di kedai supaya pelanggan mahu mencubanya.|The inventor of the shopping trolley hired models to push it around his shop so customers would try it.
+@Kira sendiri; Work it out|
+s|Jika anda menyimpan RM1 setiap hari, anda ada RM365 selepas setahun.|If you save RM1 every day, you will have RM365 after a year.
+s|"Beli 2 percuma 1" sama seperti diskaun kira-kira 33% bagi tiga barang.|"Buy 2, get 1 free" is the same as about 33% off three items.
+m|Diskaun 50% diikuti diskaun 20% bukan 70%. Jumlahnya 60% sahaja.|A 50% discount followed by 20% off is not 70% off. It is only 60%.
+m|Jika harga naik 10% dan kemudian turun 10%, harga akhir lebih rendah daripada harga asal: 99%.|If a price goes up 10% and then down 10%, it ends up lower than it started: 99%.
+m|Dengan keuntungan 6% setahun yang dilaburkan semula, wang menjadi dua kali ganda dalam kira-kira 12 tahun.|With a 6% gain each year that is reinvested, money doubles in about 12 years.
+s|Syiling 5, 10, 20 dan 50 sen, sekeping setiap satu, berjumlah 85 sen.|One each of the 5, 10, 20 and 50 sen coins adds up to 85 sen.

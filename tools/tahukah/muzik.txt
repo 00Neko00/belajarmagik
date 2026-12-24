@@ -18,3 +18,42 @@ m|Pada tahun 2023, 15,110 orang bermain angklung bersama-sama di Jakarta dan men
 s|Sape ialah alat muzik Orang Ulu di Borneo yang diukir daripada sebatang kayu.|The sapeh is an instrument of the Orang Ulu of Borneo, carved from a single block of wood.
 @Wikipedia: Gong|https://en.wikipedia.org/wiki/List_of_English_words_of_Malay_origin
 r|Perkataan "gong" meniru bunyi alat muzik itu: "gonggg!"|The word "gong" copies the sound the instrument makes: "gonggg!"
+@Wikipedia: Violin|https://en.wikipedia.org/wiki/Violin
+m|Rambut penggesek biola secara tradisinya diambil daripada ekor kuda.|The hair on a violin bow traditionally comes from a horse's tail.
+m|Biola dalam bentuk sekarang muncul di utara Itali pada awal abad ke-16.|The violin in its present form appeared in northern Italy in the early 16th century.
+@Wikipedia: Happy Birthday to You|https://en.wikipedia.org/wiki/Happy_Birthday_to_You
+s|Lagu "Happy Birthday to You" ialah lagu paling dikenali dalam bahasa Inggeris, menurut Guinness World Records 1998.|"Happy Birthday to You" is the most recognised song in English, according to Guinness World Records in 1998.
+s|Melodi "Happy Birthday to You" datang daripada lagu "Good Morning to All".|The tune of "Happy Birthday to You" comes from a song called "Good Morning to All".
+@Wikipedia: Gamelan|https://en.wikipedia.org/wiki/Gamelan
+s|"Gamelan" berasal daripada perkataan Jawa "gamel", yang bermaksud memukul alat muzik dengan pemukul.|"Gamelan" comes from the Javanese word "gamel", meaning to strike an instrument with a mallet.
+s|Muzik gamelan dibawa ke angkasa pada cakera emas kapal angkasa Voyager.|Gamelan music travelled into space on the golden records of the Voyager spacecraft.
+@Wikipedia: Guitar|https://en.wikipedia.org/wiki/Guitar
+m|Gitar elektrik pertama kali dipatenkan pada tahun 1937.|The electric guitar was first patented in 1937.
+m|Gitar klasik dahulu menggunakan tali daripada usus haiwan.|Classical guitars used to have strings made from animal gut.
+@Wikipedia: Mek Mulung|https://en.wikipedia.org/wiki/Mek_Mulung
+m|Mek Mulung ialah teater tradisional Melayu yang hanya terdapat di Kedah.|Mek Mulung is a traditional Malay theatre found only in Kedah.
+@Wikipedia: Drum|https://en.wikipedia.org/wiki/Drum
+m|Dram purba yang dibuat daripada kulit aligator pernah ditemui di China.|Ancient drums made with alligator skin have been found in China.
+s|"Dram bercakap" di Afrika meniru nada percakapan manusia.|Africa's "talking drums" copy the tones of human speech.
+@Wikipedia: Flute|https://en.wikipedia.org/wiki/Flute
+s|Seruling tulang berusia kira-kira 9,000 tahun yang ditemui di China masih boleh dimainkan.|A bone flute found in China is about 9,000 years old and can still be played.
+m|Seruling purba dari China itu dibuat daripada tulang sayap burung jenjang.|Those ancient Chinese flutes were made from the wing bones of cranes.
+@Wikipedia: Harmonica|https://en.wikipedia.org/wiki/Harmonica
+m|Presiden Amerika Syarikat Abraham Lincoln pernah membawa harmonika di dalam poketnya.|US President Abraham Lincoln carried a harmonica in his pocket.
+@Wikipedia: Pipe organ|https://en.wikipedia.org/wiki/Pipe_organ
+s|Organ paip terbesar mempunyai lebih 33,000 paip.|The largest pipe organs have more than 33,000 pipes.
+m|Organ dicipta oleh jurutera Yunani, Ctesibius, pada abad ke-3 SM.|The organ was invented by the Greek engineer Ctesibius in the 3rd century BC.
+@Wikipedia: Johann Sebastian Bach|https://en.wikipedia.org/wiki/Johann_Sebastian_Bach
+m|Bach dikatakan berjalan kaki 450 km untuk mendengar seorang pemain organ terkenal.|Bach is said to have walked 450 km to hear a famous organist play.
+s|Komposer Bach mempunyai 20 orang anak. Empat daripadanya menjadi komposer.|The composer Bach had 20 children. Four of them became composers.
+@Wikipedia: P. Ramlee|https://en.wikipedia.org/wiki/P._Ramlee
+s|P. Ramlee berlakon dalam 62 filem dan mengarah 33 filem.|P. Ramlee acted in 62 films and directed 33.
+s|P. Ramlee mencipta lebih 500 buah lagu.|P. Ramlee composed more than 500 songs.
+@Wikipedia: Musical notation|https://en.wikipedia.org/wiki/Musical_notation
+m|Notasi muzik terawal ditulis pada tablet tanah liat di Babylon kira-kira 3,400 tahun dahulu.|The earliest written music was on a clay tablet in Babylonia about 3,400 years ago.
+s|Not "Do" dahulunya dipanggil "Ut". Ia ditukar supaya lebih mudah dinyanyikan.|The note "Do" used to be called "Ut". It was changed to be easier to sing.
+@Wikipedia: Saxophone|https://en.wikipedia.org/wiki/Saxophone
+s|Saksofon mendapat nama daripada penciptanya, Adolphe Sax dari Belgium.|The saxophone is named after its inventor, Adolphe Sax of Belgium.
+m|Saksofon dipatenkan pada 28 Jun 1846.|The saxophone was patented on 28 June 1846.
+@Wikipedia: Rebab|https://en.wikipedia.org/wiki/Rebab
+m|Rebab ialah alat muzik bertali yang mempunyai satu, dua atau tiga tali sahaja.|The rebab is a string instrument with only one, two or three strings.
