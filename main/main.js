@@ -2,7 +2,7 @@
 (function () {
   const BM = window.BM, M = window.BM_MAIN, A = window.BM_APPS, F = BM.F, se = BM.sesi(), kid = BM.kid(), en = !!se && se.lang === 'en';
   document.documentElement.lang = en ? 'en' : 'ms'; window.L = (m, e) => (en ? e : m); const L = window.L;
-  const uid = se && se.uid, guest = !se || uid === BM.GUEST, year = kid ? BM.year(kid) : 1, balik = '../index.html#main';
+  const uid = se && se.uid, guest = !se || uid === BM.GUEST, year = kid ? BM.year(kid) : 1, dari = sessionStorage.getItem('bmk.balik'), balik = kid && dari && window.BM_APPS.SIMPAN[dari] ? `../apps/${dari}/index.html` : '../index.html#main'; // dibuka dari app subjek: keluar ke app itu
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const bk = (x) => `<span>${x}</span>`; // satu bungkusan supaya pecahan dan tulisan lain tidak terpisah
   let bank = [], t1 = 0, busy = false; const lepas = [];

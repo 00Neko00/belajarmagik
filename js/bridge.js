@@ -9,10 +9,15 @@
   const year = BM.year(kid), en = se.lang === 'en', L = (m, e) => ((document.documentElement.lang || (en ? 'en' : 'ms')).startsWith('en') ? e : m);
   A.seed(app, g, s, kid, year, en ? 'en' : 'ms');
 
+  /* Hari berturut-turut dikira daripada semua subjek, jadi app ini bermula dengan bilangan yang sama. */
+  (() => { const k = a.key, p = BM.jget(pre + k, null), o = p && p.streak; if (!o || typeof o !== 'object' || typeof o.count !== 'number' || typeof o.last !== 'string') return;
+    const y = new Date(), t = BM.day(), d = { ...BM.hari(uid, kid.id) }; delete d[t]; y.setDate(y.getDate() - 1); const n = BM.streak(d), last = o.last, c = o.count;
+    if (last === t) o.count = Math.max(c, n + 1); else if (n) { o.last = BM.day(y); o.count = n; } if (o.last !== last || o.count !== c) BM.set(pre + k, JSON.stringify(p)); })();
+
   const count = () => { const r = A.read(app, g); return r ? r.xp + Object.values(r.t).reduce((n, x) => n + x[0], 0) : 0; };
-  let start = count(), t1, t2, busy = false, leaving = false;
+  let repaint = () => {}, start = count(), t1, t2, busy = false, leaving = false;
   const leave = () => { if (leaving) return; leaving = true; location.href = home('belajar'); };
-  const changed = () => { BM.dirty(uid, kid.id, app); clearTimeout(t1); t1 = setTimeout(check, 800); if (!guest) { clearTimeout(t2); t2 = setTimeout(push, 5000); } };
+  const changed = () => { BM.dirty(uid, kid.id, app); clearTimeout(t1); t1 = setTimeout(() => { check(); repaint(); }, 800); if (!guest) { clearTimeout(t2); t2 = setTimeout(push, 5000); } };
   const check = () => { const n = count(); if (n <= start) return; start = n; const first = !(BM.days(uid, kid.id)[BM.day()] || {})[app]; BM.markDay(uid, kid.id, app); if (AL) gift(first); };
 
   /* App tanpa album sendiri: pelekat dimenangi di sini dan masuk ke album bersama. Kad kecil di bucu, supaya soalan atau ujian tidak terganggu. */
@@ -39,14 +44,36 @@
 
   // Bar kembali di atas setiap app, dan ayat "disimpan pada peranti ini" yang tidak lagi benar untuk akaun
   const css = document.createElement('style');
-  css.textContent = '#bmbar{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 max(12px,env(safe-area-inset-left));background:#1e1b4b;color:#fff;font:600 15px/1.2 Lexend,Nunito,Outfit,system-ui,sans-serif;position:relative;z-index:5}#bmbar a{color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700}#bmbar a:focus-visible{outline:3px solid #ffd84d;outline-offset:-3px}#bmbar span{margin-left:auto;color:#d9d5f7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#bmbar .lk{padding:0 12px;border-radius:99px;min-height:34px;background:rgba(255,255,255,.16);font-size:14px;flex:none}@media(max-width:420px){#bmbar{gap:6px}#bmbar span{display:none}#bmbar .lk{padding:0 10px}#bmbar a:first-child{margin-right:auto}}#bmgift{position:fixed;right:12px;bottom:max(84px,calc(env(safe-area-inset-bottom) + 72px));z-index:9999;display:flex;align-items:center;gap:12px;width:min(340px,calc(100vw - 24px));box-sizing:border-box;padding:10px 6px 10px 14px;border-radius:20px;border:3px solid #ffd84d;background:#1e1b4b;color:#fff;font:500 14px/1.35 Lexend,Nunito,Outfit,system-ui,sans-serif;text-align:left;box-shadow:0 10px 30px #0006;animation:bmgift .35s ease-out}#bmgift i{font:normal 42px/1 system-ui,sans-serif}#bmgift div{flex:1;min-width:0}#bmgift b{display:block;font-size:15px}#bmgift span{color:#d9d5f7}#bmgift button{width:44px;height:44px;border:0;background:none;color:#fff;font-size:24px;cursor:pointer}@keyframes bmgift{from{transform:translateY(24px);opacity:0}}@media(prefers-reduced-motion:reduce){#bmgift{animation:none}}@media print{#bmbar,#bmgift{display:none}}';
+  css.textContent = '#bmbar{min-height:52px;background:#1e1b4b}header.top,header#top{top:var(--bmh,52px)!important}html{scroll-padding-top:120px}.bmoff,body header a.brand{display:none!important}#bmgift{position:fixed;right:12px;bottom:max(84px,calc(env(safe-area-inset-bottom) + 72px));z-index:9999;display:flex;align-items:center;gap:12px;width:min(340px,calc(100vw - 24px));box-sizing:border-box;padding:10px 6px 10px 14px;border-radius:20px;border:3px solid #ffd84d;background:#1e1b4b;color:#fff;font:500 14px/1.35 Lexend,Nunito,Outfit,system-ui,sans-serif;text-align:left;box-shadow:0 10px 30px #0006;animation:bmgift .35s ease-out}#bmgift i{font:normal 42px/1 system-ui,sans-serif}#bmgift div{flex:1;min-width:0}#bmgift b{display:block;font-size:15px}#bmgift span{color:#d9d5f7}#bmgift button{width:44px;height:44px;border:0;background:none;color:#fff;font-size:24px;cursor:pointer}@keyframes bmgift{from{transform:translateY(24px);opacity:0}}@media(prefers-reduced-motion:reduce){#bmgift{animation:none}}@media print{#bmgift{display:none}}';
   document.head.appendChild(css);
   const OLD = /(?:👤 )?[^.!<>]*(?:peranti ini sahaja|this device only|this browser on this device|belum disambungkan|not connected yet|kekal pada peranti ini|disimpan (?:dalam|pada) peranti ini|stays on this device$|(?:kept|saved|stored) (?:on|in) this device)[^.!]*\.?(?:\s*(?:Guna sandaran untuk pindah ke peranti lain|Use a backup to move to another device|Daftar atau log masuk untuk menyimpan[^.]*|Sign up or log in to keep[^.]*)\.)?/gi;
   const now = () => L('Kemajuan disimpan dalam akaun BelajarMagik anda.', 'Progress is saved in your BelajarMagik account.').replace('BelajarMagik', window.BM_CONFIG.name);
   const fix = (n) => { if (n.nodeType === 3) { if (/peranti ini|this device|belum disambungkan|not connected/i.test(n.data) && !/[Rr]akaman|[Rr]ecording|tidak dapat|cannot|can[’']t/.test(n.data)) { let once = false; const v = n.data.replace(OLD, () => { if (once) return ''; once = true; return ' ' + now() + ' '; }); if (v !== n.data) n.data = v; } } else if (n.nodeType === 1 && !/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.tagName)) { if (n.matches('.synccode.guest')) { const [x, y] = n.children; if (x) x.textContent = L('Murid', 'Pupil'); if (y) y.textContent = kid.name; } n.childNodes.forEach(fix); } };
+  /* Bar atas (js/bar.js) sama dengan laman utama: subjek semasa, jumlah semua subjek, Album dan Permainan bersama. */
+  const DUNIA = ['de', 'ja', 'ta', 'zh'].includes(app); // pelekat app ini mengajar nama haiwan dalam bahasa itu, jadi halamannya kekal
+  const ALB = /^#\/?album\b/, FRONT = /^#?\/?(utama|home|main|permainan)?$/;
+  if (!DUNIA) { // album app lama membuka album bersama
+    if (ALB.test(location.hash)) history.replaceState(null, '', location.pathname + '#/');
+    addEventListener('hashchange', (e) => { if (ALB.test(location.hash)) { e.stopImmediatePropagation(); location.replace(home('album')); } }, true);
+  }
+  const lang = () => ((document.documentElement.lang || (en ? 'en' : 'ms')).startsWith('en') ? 'en' : 'ms');
+  function bar(b, q) {
+    const S = A.SUBJEK[app]; let t0 = '';
+    const front = () => { const x = document.querySelector('a.brand'); if (x) x.click(); else location.hash = '#/'; scrollTo(0, 0); };
+    const paint = () => { if (!window.BM_BAR) return; const t = BM.total(uid, kid.id), l = lang(), v = l + t.xp + '|' + t.n; if (v === t0) return; t0 = v; const o = { root: BM.root, lang: l };
+      window.BM_BAR(b, { ...o, name: window.BM_CONFIG.name, kid: kid.name, sub: { icon: BM.root + 'icons/subjek/' + app + '.svg', name: L(S[1], S[2]), go: front }, tabs: [['belajar', L('Belajar', 'Learn')], ['album', 'Album'], ['main', L('Permainan', 'Games')]], t: se.role === 'teacher' ? null : t }); window.BM_BAR.quick(q, o); };
+    const where = () => { q.hidden = !FRONT.test(location.hash); };
+    // nombor bintang dan hari app sendiri disembunyikan: jumlah semua subjek sudah ada di bar. Tab album lama juga, kerana Album ada di bar.
+    const tidy = () => { document.querySelectorAll('header *').forEach((e) => { if (e.children.length > 3) return; const x = e.textContent.trim(); if (/^\d+\s*XP$/.test(x) || /^(⭐|🔥)/u.test(x) || /^[\d,. ]+\s*(⭐|🔥)$/u.test(x)) e.classList.add('bmoff'); });
+      document.querySelectorAll('header a[href="#/album"], header a[href="#album"], nav a[href="#/album"], nav a[href="#album"]' + (DUNIA ? '' : ', .album-btn')).forEach((e) => { if (e.closest('#bmbar')) return; if (!DUNIA) e.classList.add('bmoff'); else [...e.childNodes, ...e.querySelectorAll('*')].forEach((n) => { const w = n.nodeType === 3 ? n : n.children.length ? null : n.firstChild; if (w && w.nodeType === 3 && /Album/.test(w.data)) w.data = w.data.replace('Album', L('Haiwan', 'Animals')); }); }); };
+    let w; const later = () => { if (!w) w = requestAnimationFrame(() => { w = 0; tidy(); }); };
+    const s = document.createElement('script'); s.src = BM.root + 'js/bar.js'; s.onload = paint; document.head.appendChild(s);
+    q.addEventListener('click', () => sessionStorage.setItem('bmk.balik', app)); tidy(); where(); addEventListener('hashchange', where);
+    new MutationObserver(later).observe(document.body, { childList: true, subtree: true, characterData: true }); new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    repaint = paint;
+  }
   document.addEventListener('DOMContentLoaded', () => {
-    const b = document.createElement('div'); b.id = 'bmbar'; const h = document.createElement('a'); h.href = home('belajar'); h.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'; h.append(window.BM_CONFIG.name);
-    const w = document.createElement('span'); w.textContent = kid.name; const link = (r, t) => { const x = document.createElement('a'); x.href = home(r); x.className = 'lk'; x.textContent = t; return x; }; b.append(h, w, link('album', 'Album'), link('main', L('Permainan', 'Games'))); document.body.prepend(b);
+    const b = document.createElement('div'), q = document.createElement('div'); b.id = 'bmbar'; q.id = 'bmquick'; document.body.prepend(b, q); bar(b, q);
     if (!guest) { fix(document.body); new MutationObserver((l) => l.forEach((m) => m.addedNodes.forEach(fix))).observe(document.body, { childList: true, subtree: true }); }
   });
 })();

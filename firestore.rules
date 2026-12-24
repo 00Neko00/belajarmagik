@@ -325,7 +325,8 @@ service cloud.firestore {
     // a teacher's class or a parent's family (document id = owner's uid). Pupils join with the code, the owner accepts.
     match /bmGroups/{gid} {
       function gOk(d) {
-        return d.owner == gid && d.keys().hasOnly(['owner', 'kind', 'name', 'by', 'code', 'at'])
+        return d.owner == gid && d.keys().hasOnly(['owner', 'kind', 'name', 'by', 'code', 'at', 'tugas'])
+          && d.get('tugas', []) is list && d.get('tugas', []).size() <= 20
           && ((d.kind == 'kelas' && userOf(gid).role == 'teacher') || (d.kind == 'keluarga' && userOf(gid).role == 'parent'))
           && d.name is string && d.name.size() <= 40 && d.by is string && d.by.size() <= 40 && d.code.matches('^[A-Z0-9]{6}$');
       }
@@ -333,16 +334,21 @@ service cloud.firestore {
       allow create, update: if signedIn() && me() == gid && gOk(request.resource.data);
       match /members/{mid} {
         function mOk(d) {
-          return d.keys().hasOnly(['uid', 'cid', 'code', 'ok', 'name', 'y', 'apps', 'streak', 'at'])
+          return d.keys().hasOnly(['uid', 'cid', 'code', 'ok', 'name', 'y', 'apps', 'streak', 'at', 'tugas', 'hasil'])
+            && d.get('hasil', {}) is map && d.get('hasil', {}).size() <= 20
             && d.uid == me() && mid == d.uid + '_' + d.cid && d.name is string && d.name.size() <= 40 && d.apps is map;
         }
         allow read, delete: if signedIn() && (me() == gid || resource.data.uid == me());
         // a pupil asks to join (needs the right code) and can never accept themselves
         allow create: if signedIn() && mOk(request.resource.data) && request.resource.data.ok == false
+          && !('tugas' in request.resource.data)
           && request.resource.data.code == get(/databases/$(db)/documents/bmGroups/$(gid)).data.code;
         allow update: if signedIn() && ((resource.data.uid == me() && mOk(request.resource.data)
-            && request.resource.data.ok == resource.data.ok && request.resource.data.code == resource.data.code)
-          || (me() == gid && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ok'])));
+            && request.resource.data.ok == resource.data.ok && request.resource.data.code == resource.data.code
+            // homework is set by the teacher or parent only; the pupil may only add their own result
+            && request.resource.data.get('tugas', []) == resource.data.get('tugas', []))
+          || (me() == gid && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ok', 'tugas'])
+            && request.resource.data.get('tugas', []) is list && request.resource.data.get('tugas', []).size() <= 20));
       }
     }
     match /bmCodes/{code} {

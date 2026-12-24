@@ -49,7 +49,7 @@
   BM.load = (uid, kid, app, o) => { const b = base(uid, kid, app); return Object.entries(o).every(([k, v]) => set(b + k, v)); };
   BM.appsOf = (uid, kid) => { const b = `bmk.d.${uid}.${kid}.`; return [...new Set(keys(b).map((k) => k.slice(b.length).split('|')[0]))]; };
   BM.wipeKid = (uid, kid) => { [...keys(`bmk.d.${uid}.${kid}.`), ...keys(`bmk.m.${uid}.${kid}.`)].forEach(del); };
-  BM.wipeUser = (uid) => { [...keys(`bmk.d.${uid}.`), ...keys(`bmk.m.${uid}.`), ...keys(`bmk.mate.${uid}.`), 'bmk.murid.' + uid].forEach(del); };
+  BM.wipeUser = (uid) => { [...keys(`bmk.d.${uid}.`), ...keys(`bmk.m.${uid}.`), ...keys(`bmk.mate.${uid}.`), ...keys(`bmk.jumlah.${uid}.`), 'bmk.murid.' + uid].forEach(del); };
   /** Salin semua kemajuan tetamu kepada murid akaun (digabungkan, tidak menggantikan). */
   BM.move = (u1, k1, u2, k2) => { BM.appsOf(u1, k1).forEach((a) => { const x = BM.dump(u1, k1, a), y = BM.dump(u2, k2, a), o = { ...x }; Object.keys(y).forEach((k) => { o[k] = mergeRaw(y[k], x[k]); }); BM.load(u2, k2, a, o); BM.dirty(u2, k2, a); }); };
 
@@ -65,8 +65,19 @@
   BM.weak = (pr, n = 3) => Object.entries(pr).flatMap(([a, x]) => Object.entries(x.t).filter(([k, s]) => s < 70 && (T()[a] || {})[k]).map(([k, s]) => ({ a, k, s }))).sort((x, y) => x.s - y.s).slice(0, n);
   /** Hari belajar: { '2026-12-23': { bm: 1 } }, disimpan sebagai app '_laman'. */
   BM.days = (uid, kid) => jget(base(uid, kid, '_laman') + 'hari', {});
-  BM.markDay = (uid, kid, app) => { const d = BM.days(uid, kid), t = day(); if (d[t] && d[t][app]) return; d[t] = { ...d[t], [app]: 1 }; Object.keys(d).sort().slice(0, -120).forEach((k) => delete d[k]); jset(base(uid, kid, '_laman') + 'hari', d); BM.dirty(uid, kid, '_laman'); };
+  BM.markDay = (uid, kid, app) => { const d = BM.days(uid, kid), t = day(); if (d[t] && d[t][app]) return; d[t] = { ...d[t], [app]: 1 }; Object.keys(d).sort().slice(0, -120).forEach((k) => delete d[k]); jset(base(uid, kid, '_laman') + 'hari', d); if (BM.beza(d) >= BM.BEZA) { const b = base(uid, kid, '_laman') + 'bonus'; jset(b, { ...jget(b, {}), [t]: 1 }); } BM.dirty(uid, kid, '_laman'); };
+  /** Bonus pelbagai subjek: 20 mata bagi setiap hari murid belajar sekurang-kurangnya 3 subjek berbeza. Tarikhnya disimpan dalam '_laman' (bonus). */
+  BM.BEZA = 3; BM.beza = (d) => Object.keys(d[day()] || {}).filter((a) => A.SUBJEK[a]).length;
   BM.streak = (d) => { const x = new Date(); let n = 0; if (!d[day(x)]) x.setDate(x.getDate() - 1); while (d[day(x)]) { n++; x.setDate(x.getDate() - 1); } return n; };
+
+  /** Hari belajar bersama hari berturut-turut MateMagik (dibaca sahaja, tidak disimpan semula). */
+  BM.hari = (uid, kid) => { const d = { ...BM.days(uid, kid) }, m = jget(`bmk.mate.${uid}.${kid}`, null) || {};
+    ['mm', 'm2'].forEach((a) => { const s = (m[a] || {}).st, p = s && /^(\d{4})-(\d\d?)-(\d\d?)$/.exec(s.last); if (p) for (let i = 0; i < Math.min(+s.count || 0, 1000); i++) { const t = day(new Date(+p[1], +p[2] - 1, +p[3] - i)); d[t] = { ...d[t], [a]: 1 }; } }); return d; };
+  /** Jumlah yang sama di semua tempat: xp = mata semua subjek, MateMagik dan permainan; lv = tahap; n = hari berturut-turut.
+      Salinan kecil (bmk.jumlah) dibaca oleh bar atas dalam MateMagik. */
+  BM.total = (uid, kid) => { const m = jget(`bmk.mate.${uid}.${kid}`, null) || {}, h = jget(base(uid, kid, '_laman') + 'haiwan', null) || {}, sum = (x) => Object.values(x || {}).reduce((a, b) => a + (+b || 0), 0), mx = (+(m.mm || {}).xp || 0) + (+(m.m2 || {}).xp || 0);
+    const xp = BM.appsOf(uid, kid).reduce((n, a) => { const r = A.SIMPAN[a] && A.read(a, BM.g(uid, kid, a)); return n + (r ? +r.xp || Object.values(r.t).reduce((p, x) => p + (+x[0] || 0), 0) : 0); }, 0) + mx + (sum(h.lv) + sum(h.kk)) * 10 + Object.keys(jget(base(uid, kid, '_laman') + 'bonus', {})).length * 20; // app tanpa XP: bilangan soalan
+    const o = { xp, lv: Math.floor(Math.sqrt(xp / 50)) + 1, n: BM.streak(BM.hari(uid, kid)) }, k = `bmk.jumlah.${uid}.${kid}`, v = JSON.stringify({ xp: o.xp, n: o.n }); if (get(k) !== v) BM.set(k, v); return o; };
 
   // ---------- Firebase ----------
   const L = (a, b) => (document.documentElement.lang === 'en' ? b : a);
@@ -140,7 +151,7 @@
   // ---------- MateMagik (baca sahaja) ----------
   F.mate = async () => { const one = async (c) => { try { return (await F.u().collection(c).get()).docs.map((d) => d.data().profile).filter((p) => p && p.id && p.kind !== 'parent'); } catch (e) { return []; } }; const [r, m] = await Promise.all([one('profiles'), one('menengah')]); return { r, m }; };
   F.mateYear = (p) => (p.form ? +p.form + 6 : p.tahunAuto !== false && p.dob ? Math.min(11, Math.max(1, new Date().getFullYear() - +String(p.dob).slice(0, 4) - 6)) : +p.tahun || 1);
-  F.saveMate = (uid, kids, x) => { const top = (o) => Object.fromEntries(Object.entries(o || {}).map(([k, u]) => [k, [u.n || 0, u.c || 0, u.best || 0]])); kids.forEach((k) => { const o = {}, a = x.r.find((p) => p.id === k.mm), b = x.m.find((p) => p.id === k.m2); if (a) o.mm = { t: top(a.units), s: a.stickers || {}, av: a.avatar || null, sea: a.seasonOwn || [], xp: a.xp || 0, pk: (a.pk || {}).r || null }; if (b) o.m2 = { t: top(b.ch), xp: b.xp || 0, pk: (b.pk || {}).m || null }; if (a || b) jset(`bmk.mate.${uid}.${k.id}`, o); }); };
+  F.saveMate = (uid, kids, x) => { const st = (p) => (p.streak && p.streak.last ? { last: String(p.streak.last), count: +p.streak.count || 0 } : null), top = (o) => Object.fromEntries(Object.entries(o || {}).map(([k, u]) => [k, [u.n || 0, u.c || 0, u.best || 0]])); kids.forEach((k) => { const o = {}, a = x.r.find((p) => p.id === k.mm), b = x.m.find((p) => p.id === k.m2); if (a) o.mm = { t: top(a.units), s: a.stickers || {}, av: a.avatar || null, sea: a.seasonOwn || [], xp: a.xp || 0, st: st(a), pk: (a.pk || {}).r || null }; if (b) o.m2 = { t: top(b.ch), xp: b.xp || 0, st: st(b), pk: (b.pk || {}).m || null }; if (a || b) jset(`bmk.mate.${uid}.${k.id}`, o); }); };
 
   // ---------- kelas guru dan kod keluarga ----------
   const G = (id) => F.db.collection('bmGroups').doc(id);
@@ -149,14 +160,19 @@
   F.makeGroup = async (kind, name, by) => { const code = Array.from(crypto.getRandomValues(new Uint8Array(6)), (n) => ABC[n % ABC.length]).join(''), g = { owner: F.user.uid, kind, name, by, code, at: Date.now() };
     try { const b = F.db.batch(); b.set(G(g.owner), g); b.set(F.db.collection('bmCodes').doc(code), { gid: g.owner, kind, name, by }); await b.commit(); return g; } catch (e) { throw nice(e); } };
   F.members = async () => { try { return (await G(F.user.uid).collection('members').get()).docs.map((d) => ({ ...d.data(), mid: d.id })); } catch (e) { throw nice(e); } };
-  F.approve = (mid) => G(F.user.uid).collection('members').doc(mid).update({ ok: true }).catch((e) => { throw nice(e); });
+  F.approve = (mid, tugas) => G(F.user.uid).collection('members').doc(mid).update({ ok: true, ...((tugas || []).length ? { tugas } : {}) }).catch((e) => { throw nice(e); });
   F.kick = (mid) => G(F.user.uid).collection('members').doc(mid).delete().catch((e) => { throw nice(e); });
   F.findCode = async (code) => { code = code.trim().toUpperCase(); if (!/^[A-Z0-9]{6}$/.test(code)) return null; try { const d = await F.db.collection('bmCodes').doc(code).get(); return d.exists ? { ...d.data(), code } : null; } catch (e) { throw nice(e); } };
   const mdoc = (gid, kid) => G(gid).collection('members').doc(F.user.uid + '_' + kid);
-  const card = (uid, k) => { const pr = BM.progress(uid, k), apps = {}; Object.entries(pr).forEach(([a, x]) => { if (x.n) apps[a] = x; }); return { name: k.name, y: BM.year(k), apps, streak: BM.streak(BM.days(uid, k.id)), at: Date.now() }; };
+  const card = (uid, k) => { const pr = BM.progress(uid, k), apps = {}; Object.entries(pr).forEach(([a, x]) => { if (x.n) apps[a] = x; }); return { name: k.name, y: BM.year(k), apps, streak: BM.streak(BM.hari(uid, k.id)), at: Date.now() }; };
   F.join = async (uid, k, g) => { try { await mdoc(g.gid, k.id).set({ uid: F.user.uid, cid: k.id, code: g.code, ok: false, ...card(uid, k) }); } catch (e) { throw nice(e); } };
   F.leave = (gid, kid) => mdoc(gid, kid).delete().catch(() => {});
   /** Hantar ringkasan kepada kelas/keluarga yang murid ini sertai. Pulangkan kumpulan yang masih ada. */
   F.share = async (uid, k) => { const keep = []; for (const g of k.groups || []) { try { await mdoc(g.gid, k.id).update(card(uid, k)); keep.push(g); } catch (e) { if (e.code !== 'not-found') keep.push(g); } } return keep; };
+  /* Tugasan: senarai disimpan pada kumpulan dan disalin ke rekod setiap murid yang diterima. Murid hanya membaca rekod sendiri dan menulis `hasil`. */
+  F.setTugas = async (list, mids) => { try { const b = F.db.batch(), g = G(F.user.uid); b.update(g, { tugas: list }); mids.forEach((m) => b.update(g.collection('members').doc(m), { tugas: list })); await b.commit(); } catch (e) { throw nice(e); } };
+  F.tugas = async (k) => { const out = []; for (const g of k.groups || []) { try { const d = await mdoc(g.gid, k.id).get(), x = d.exists ? d.data() : {}; if (x.ok) (x.tugas || []).forEach((t) => out.push({ ...t, gid: g.gid, dari: g.by, r: (x.hasil || {})[t.id] })); } catch (e) { /* luar talian */ } } return out; };
+  /** Simpan markah satu cubaan. Markah terbaik dikekalkan; hasil tugasan yang sudah dipadam dibuang. */
+  F.hantar = async (gid, kid, id, m) => { try { const ref = mdoc(gid, kid), d = (await ref.get()).data() || {}, h = {}; (d.tugas || []).forEach((t) => { const r = (d.hasil || {})[t.id]; if (r) h[t.id] = r; }); const o = h[id] || {}, r = (h[id] = { b: Math.max(+o.b || 0, m), k: (+o.k || 0) + 1, at: Date.now() }); await ref.update({ hasil: h }); return r; } catch (e) { throw nice(e); } };
   BM.F = F; window.BM = BM;
 })();
