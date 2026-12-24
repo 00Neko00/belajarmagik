@@ -37,7 +37,7 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt() + ';');
   const style = () => { if (document.getElementById('bmbarcss')) return; const s = document.createElement('style'); s.id = 'bmbarcss'; s.textContent = CSS; document.head.append(s); };
   const num = (n) => Math.round(n || 0).toLocaleString('en-US').replace(/,/g, ' ');
-  const ICO = { belajar: '📚', album: '🐾', main: '🎮', kelas: '👥', akaun: '👤' };
+  const ICO = { utama: '🏠', belajar: '📚', album: '🐾', main: '🎮', kelas: '👥', akaun: '👤' };
   function bar(el, o) {
     style(); const L = (m, e) => (o.lang === 'en' ? e : m), url = (h) => esc(o.root + (o.root ? 'index.html' : '') + '#' + h);
     const tot = o.t ? `<span class="bmt"><span title="${L('Mata daripada semua subjek', 'Points from every subject')}" aria-label="${L(`${o.t.xp} mata daripada semua subjek`, `${o.t.xp} points from every subject`)}">⭐ ${num(o.t.xp)}</span><span title="${L('Hari belajar berturut-turut', 'Learning days in a row')}" aria-label="${L(`${o.t.n} hari berturut-turut`, `${o.t.n} days in a row`)}">🔥 ${o.t.n}</span></span>` : '', kid = o.kid ? `<span class="bmkid">${esc(o.kid)}</span>` : '';

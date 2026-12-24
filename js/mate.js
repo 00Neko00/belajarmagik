@@ -66,6 +66,7 @@
   const siap = (uid, k, app) => uid === BM.GUEST || !!BM.get(`bmk.m.${uid}.${k.id}.${app}.siap`);
   /** Segerak dua hala bagi semua murid akaun ini. Dipanggil oleh laman utama. */
   async function segerak(uid) { const x = await F.mate(), role = (BM.sesi() || {}).role;
+    if (window.BM_APPS.SUBJEK.mm[8] !== 'ada') { [['mm', x.r], ['m2', x.m]].forEach(([app, l]) => BM.kids(uid).forEach((k) => { const p = (l || []).find((z) => (k[app] ? z.id === k[app] : nama(z.name) === nama(k.name))); if (p) ringkas(uid, k, app, p); })); return; } // app MateMagik belum dibuka di sini: baca sahaja
     for (const [app, list] of [['mm', x.r], ['m2', x.m]]) { if (!list) continue; // gagal dibaca: jangan sentuh apa-apa
       const kids = BM.kids(uid), dipakai = new Set(kids.map((k) => k[app]).filter(Boolean));
       for (const k of kids) {

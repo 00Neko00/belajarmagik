@@ -159,7 +159,7 @@
   F.makeGroup = async (kind, name, by) => { const code = Array.from(crypto.getRandomValues(new Uint8Array(6)), (n) => ABC[n % ABC.length]).join(''), g = { owner: F.user.uid, kind, name, by, code, at: Date.now() };
     try { const b = F.db.batch(); b.set(G(g.owner), g); b.set(F.db.collection('bmCodes').doc(code), { gid: g.owner, kind, name, by }); await b.commit(); return g; } catch (e) { throw nice(e); } };
   F.members = async () => { try { return (await G(F.user.uid).collection('members').get()).docs.map((d) => ({ ...d.data(), mid: d.id })); } catch (e) { throw nice(e); } };
-  F.approve = (mid) => G(F.user.uid).collection('members').doc(mid).update({ ok: true }).catch((e) => { throw nice(e); });
+  F.approve = (mid, tugas) => G(F.user.uid).collection('members').doc(mid).update({ ok: true, ...((tugas || []).length ? { tugas } : {}) }).catch((e) => { throw nice(e); });
   F.kick = (mid) => G(F.user.uid).collection('members').doc(mid).delete().catch((e) => { throw nice(e); });
   F.findCode = async (code) => { code = code.trim().toUpperCase(); if (!/^[A-Z0-9]{6}$/.test(code)) return null; try { const d = await F.db.collection('bmCodes').doc(code).get(); return d.exists ? { ...d.data(), code } : null; } catch (e) { throw nice(e); } };
   const mdoc = (gid, kid) => G(gid).collection('members').doc(F.user.uid + '_' + kid);
@@ -168,5 +168,10 @@
   F.leave = (gid, kid) => mdoc(gid, kid).delete().catch(() => {});
   /** Hantar ringkasan kepada kelas/keluarga yang murid ini sertai. Pulangkan kumpulan yang masih ada. */
   F.share = async (uid, k) => { const keep = []; for (const g of k.groups || []) { try { await mdoc(g.gid, k.id).update(card(uid, k)); keep.push(g); } catch (e) { if (e.code !== 'not-found') keep.push(g); } } return keep; };
+  /* Tugasan: senarai disimpan pada kumpulan dan disalin ke rekod setiap murid yang diterima. Murid hanya membaca rekod sendiri dan menulis `hasil`. */
+  F.setTugas = async (list, mids) => { try { const b = F.db.batch(), g = G(F.user.uid); b.update(g, { tugas: list }); mids.forEach((m) => b.update(g.collection('members').doc(m), { tugas: list })); await b.commit(); } catch (e) { throw nice(e); } };
+  F.tugas = async (k) => { const out = []; for (const g of k.groups || []) { try { const d = await mdoc(g.gid, k.id).get(), x = d.exists ? d.data() : {}; if (x.ok) (x.tugas || []).forEach((t) => out.push({ ...t, gid: g.gid, dari: g.by, r: (x.hasil || {})[t.id] })); } catch (e) { /* luar talian */ } } return out; };
+  /** Simpan markah satu cubaan. Markah terbaik dikekalkan; hasil tugasan yang sudah dipadam dibuang. */
+  F.hantar = async (gid, kid, id, m) => { try { const ref = mdoc(gid, kid), d = (await ref.get()).data() || {}, h = {}; (d.tugas || []).forEach((t) => { const r = (d.hasil || {})[t.id]; if (r) h[t.id] = r; }); const o = h[id] || {}, r = (h[id] = { b: Math.max(+o.b || 0, m), k: (+o.k || 0) + 1, at: Date.now() }); await ref.update({ hasil: h }); return r; } catch (e) { throw nice(e); } };
   BM.F = F; window.BM = BM;
 })();
