@@ -4,7 +4,7 @@
    (nama murid, soalan rawak, sembang bebas) atau apabila rakaman tidak dapat dimuatkan. Selagi PEK kosong, semuanya dibaca oleh suara peranti.
 
    Menambah rakaman, selepas lesennya disahkan:
-     1. PEK: { id: 'aisyah', nama: 'Aisyah', bahasa: 'ms' }   (satu baris bagi setiap suara dan bahasa)
+     1. window.BM_SUARA_PEK dalam config.js: { id: 'aisyah', nama: 'Aisyah', bahasa: 'ms', app: ['bm'] }   (satu baris bagi setiap suara dan bahasa; app = app yang ada rakaman)
      2. suara/<id>/<app>.json: { '<ayat, melalui kunci()>': '<fail>.mp3' }, dengan <app> = laman bagi halaman utama dan main bagi permainan
      3. suara/<id>/<fail>.mp3
    Kunci API ElevenLabs tidak pernah diletakkan di sini: laman hanya memainkan fail siap.
@@ -17,8 +17,8 @@
    BM_SUARA.baca(teks, 'ms')  janji: true apabila habis dibaca, false jika tidak
    BM_SUARA.henti() */
 (function () {
-  const PEK = window.BM_SUARA_PEK || [];
   const ROOT = document.currentScript.src.replace(/js\/suara-laman\.js.*$/, ''), APP = (location.pathname.match(/\/apps\/(\w+)\//) || [])[1] || (/\/main\/[^/]*$/.test(location.pathname) ? 'main' : 'laman');
+  const PEK = (window.BM_SUARA_PEK || []).filter((p) => !p.app || p.app.includes(APP)); // app tanpa rakaman terus guna suara peranti
   if (PEK.length && !window.speechSynthesis) { const X = class extends EventTarget { getVoices() { return []; } speak(u) { setTimeout(() => u.onerror && u.onerror({ error: 'voice-unavailable' })); } cancel() {} pause() {} resume() {} }; Object.defineProperty(window, 'speechSynthesis', { value: new X(), configurable: true }); window.SpeechSynthesisUtterance = window.SpeechSynthesisUtterance || class { constructor(t) { this.text = t; } }; }
   const S = window.speechSynthesis, KUNCI = 'bmk.suara', G = Storage.prototype.getItem, T = Storage.prototype.setItem; // sebelum bridge menukarnya
   const simpanan = () => { try { return JSON.parse(G.call(localStorage, KUNCI)) || {}; } catch (e) { return {}; } };
