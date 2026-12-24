@@ -1,0 +1,8 @@
+/* Matematik (rendah dan menengah): di telefon, kad video mengisi lebar skrin supaya tulisan dalam lukisan sekurang-kurangnya kira-kira 10 px. Muat selepas pelbagai.css. */
+.nv-g svg text { font-family: inherit; }
+@media (max-width: 480px) {
+  .nv { margin-inline: calc(50% - 50vw + 3px); padding: 14px 7px; }
+  .nv > .np-h { padding-inline: 8px; }
+  .nv-d.rajah { padding: 2px; }
+  .nv-w { padding-inline: 8px; }
+}

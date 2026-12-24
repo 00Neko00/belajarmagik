@@ -2,7 +2,7 @@
    Guna: node tests/pelbagai.js [fz,km,bi,ak,r2,n2,s2,e2,b2,g2,am,bm,en,mz,z2,ta,zh,ar,de,ja] */
 const { B, start, ctx, ok } = require('./lib');
 const JALAN = { r2: (id) => `#/unit/${id}`, s2: (id) => `#/unit/${id}`, e2: (id) => `#/unit/${id}`, b2: (id) => `#/unit/${id}`, g2: (id) => `#/unit/${id}`, am: (id) => `#${id}`, bm: (id) => `#/unit/${id}`, en: (id) => `#/unit/${id}`, mz: (id) => `#/unit/${id}`, z2: (id) => `#/unit/${id}`, ta: (id) => `#unit-${id}`, ar: (id) => `#unit-${id}`, ja: (id) => `#unit-${id}`, zh: (id) => `#p-${id}`, de: (id) => `#u-${id}` }; // laluan bab; lazimnya #bab-<id>
-const SATU = { e2: 'en', b2: 'ms', g2: 'ms', bm: 'ms', en: 'en' }; // app satu bahasa
+const SATU = { e2: 'en', b2: 'ms', g2: 'ms', bm: 'ms', en: 'en', s2: 'ms', r2: 'ms', mz: 'ms', z2: 'ms' }; // app satu bahasa
 const IDS = (process.argv[2] || 'fz,km,bi,ak,r2,n2,s2,e2,b2,g2,am,bm,en,mz,z2,ta,zh,ar,de,ja').split(',');
 /** dijalankan di dalam app: pulangkan senarai masalah dalam data */
 const semakData = (satu) => {
@@ -30,7 +30,7 @@ const semakBabak = () => {
       await p.goto(B + 'config.js');
       await p.evaluate((lang) => { localStorage.setItem('bmk.sesi', JSON.stringify({ uid: 'tetamu', role: 'student', name: 'Zara', kid: 'k1', lang })); localStorage.setItem('bmk.murid.tetamu', JSON.stringify([{ id: 'k1', name: 'Zara', y: 10, ys: new Date().getFullYear(), groups: [] }])); }, lg);
       await p.goto(`${B}apps/${app}/#${lg}`); await p.waitForFunction(() => window.PELBAGAI); await p.waitForTimeout(600); ok((await p.evaluate(() => document.documentElement.lang)) === (SATU[app] || lg), `${app} bahasa ${lg}`);
-      if (lg === 'ms') { const d = await p.evaluate(semakData, !!SATU[app]); ok(!d.E.length, `${app} data ${d.n} bab, ${d.kad} kad ${d.E.slice(0, 8).join(' ; ')}`); }
+      if (lg === 'ms') { const d = await p.evaluate(semakData, ['e2', 'b2', 'g2', 'bm', 'en'].includes(app)); ok(!d.E.length, `${app} data ${d.n} bab, ${d.kad} kad ${d.E.slice(0, 8).join(' ; ')}`); }
       const bab = await p.evaluate(() => Object.keys(PELBAGAI.isi)), E = [];
       for (const id of bab) { await p.evaluate((h) => { location.hash = h; }, (JALAN[app] || ((x) => `#bab-${x}`))(id)); await p.waitForTimeout(120); (await p.evaluate(semakBabak)).forEach((x) => E.push(`${id} ${x}`)); }
       ok(!E.length, `${app} ${lg} babak ${E.slice(0, 12).join(' ; ')}`);

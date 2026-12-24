@@ -1,0 +1,56 @@
+/* Nota rawak dan video pendek (js/pelbagai.js). Warna bab datang daripada --nv. */
+.np, .nv { margin: 0 0 20px; padding: 18px; background: #fff; border: 1px solid rgba(20, 26, 58, .16); border-radius: 18px; max-width: 820px; scroll-margin-top: 84px; color: #1b2140; }
+.np [hidden], .nv [hidden] { display: none !important; }
+.np-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin: 0 0 10px; }
+.np-h h2, .np-h h3 { margin: 0; font-size: 21px; } .np-h h3 { font-size: 18px; }
+.np-f { margin: 0 0 12px; font-size: 15px; color: #535a75; } .nv .np-h .np-f { margin: 0; }
+.np-b { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 8px 14px; border: 2px solid #1b2140; border-radius: 12px; background: #fff; color: #1b2140; font-weight: 700; font-size: 16px; text-decoration: none; cursor: pointer; }
+.np-b:hover { background: #eef1fb; } .np-b.u { background: #1b2140; color: #fff; } .np-b.u:hover { background: #343c66; }
+.np-b[aria-pressed=true][data-nx=lambat] { background: #1b2140; color: #fff; }
+.np-ks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); }
+.np-k { margin: 0; padding: 14px; border-radius: 14px; background: #f1f4fc; } .np-k p { margin: 6px 0 0; }
+.np-j { display: block; font-size: 15px; }
+.jk-h { background: #e6f6ec; } .jk-p { background: #fff5d9; } .jk-b { background: #e6f1ff; } .jk-k { background: #f1ecfd; } .jk-j { background: #ffecea; }
+.np-k summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; text-decoration: underline; }
+.np-c { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(20, 26, 58, .16); } .np-q { font-weight: 600; } .np-c ol { margin: 0; padding-left: 1.4em; } .np-c li { margin: 6px 0; }
+.np-c [data-contoh] { overflow-x: auto; }
+
+.nv-p { position: relative; container-type: inline-size; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #fff; border: 2px solid #1b2140; }
+.nv-d { position: absolute; inset: 0; padding: 4cqw; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 4cqw; line-height: 1.25; background: linear-gradient(color-mix(in srgb, var(--nv) 10%, #fff), color-mix(in srgb, var(--nv) 24%, #fff)); border-bottom: 2cqw solid var(--nv); }
+.nv-f { width: 100%; flex: none; display: flex; flex-direction: column; align-items: center; gap: 3cqw; } .nv-d.rajah .nv-f { height: 100%; }
+.nv-d.rajah { padding: 1.5cqw; background: #fff; }
+.nv-i { transform-origin: 50% 50%; } .nv-i.besar { font-size: 15cqw; line-height: 1; } .nv-i.tajuk { font-weight: 700; font-size: 6.4cqw; line-height: 1.15; text-wrap: balance; }
+.nv-i.rumus { font-weight: 700; font-size: 8cqw; padding: 3cqw 5cqw; background: #fff; border-radius: 3cqw; border: .5cqw solid #1b2140; }
+.nv-i.rumus.panjang { font-size: 5.6cqw; }
+.nv-kk { display: flex; flex-wrap: wrap; gap: 1.8cqw; justify-content: center; } .nv-i.pil { background: #fff; border: .4cqw solid #1b2140; border-radius: 5cqw; padding: 1cqw 2.8cqw; font-weight: 700; font-size: 3.7cqw; }
+.nv-i.pil::first-letter { text-transform: uppercase; }
+.nv-r { display: flex; align-items: center; justify-content: center; gap: 1.4cqw; max-width: 100%; } .nv-r.e { gap: 5cqw; }
+.nv-e { display: block; font-size: 13cqw; line-height: 1.1; } .nv-r.e .nv-e { font-size: 16cqw; } .nv-r.e.n4 .nv-e, .nv-r.e.n5 .nv-e { font-size: 12cqw; }
+.nv-l { display: block; font-weight: 700; font-size: 3.5cqw; line-height: 1.2; } .nv-l.t { background: #fff; border: .4cqw solid #1b2140; border-radius: 2.4cqw; padding: 2cqw 2.4cqw; font-size: 4cqw; }
+.nv-i.simpul { flex: 0 1 auto; min-width: min-content; } .nv-i.anak { font-weight: 700; font-size: 6cqw; color: #1b2140; }
+.nv-r.n4 .nv-e { font-size: 10cqw; } .nv-r.n5 .nv-e, .nv-r.n6 .nv-e { font-size: 8.5cqw; } .nv-r.n4 .nv-l { font-size: 3.1cqw; } .nv-r.n5 .nv-l, .nv-r.n6 .nv-l { font-size: 2.7cqw; } .nv-r.n4 .nv-l.t { font-size: 3.3cqw; padding: 1.6cqw; } .nv-r.n5 .nv-l.t, .nv-r.n6 .nv-l.t { font-size: 2.8cqw; padding: 1.4cqw; } .nv-r.n5 .anak, .nv-r.n6 .anak { font-size: 4cqw; }
+.nv-r.padat { gap: .9cqw; } .nv-r.padat .nv-l.t { font-size: 3.2cqw; padding: 1.5cqw; } .nv-r.padat .anak { font-size: 4.4cqw; } .nv-r.p2 { gap: .6cqw; } .nv-r.p2 .nv-l.t { font-size: 2.8cqw; padding: 1.3cqw 1cqw; } .nv-r.p2 .anak { font-size: 3.4cqw; }
+.nv-b { display: grid; grid-template-columns: 1fr 1fr; gap: 3cqw; width: 100%; } .nv-i.kotak { background: #fff; border: .4cqw solid #1b2140; border-radius: 2.6cqw; padding: 3cqw 2.4cqw; display: flex; flex-direction: column; gap: 1.4cqw; } .nv-i.kotak b { font-size: 4.8cqw; } .nv-i.kotak > span:not(.nv-e) { font-size: 3.7cqw; }
+.nv-s { display: grid; gap: 1.6cqw; width: 88%; } .nv-s .nv-i { display: flex; align-items: center; gap: 2.4cqw; text-align: left; background: #fff; border-radius: 2cqw; padding: 1.4cqw 2.6cqw; } .nv-s .nv-e { font-size: 6cqw; } .nv-s .nv-l, .nv-s .nv-l.t { font-size: 3.8cqw; border: 0; padding: 0; }
+.nv-g { width: 100%; height: 100%; display: grid; place-items: center; min-height: 0; } .nv-g .nv-i { width: 100%; height: 100%; display: grid; place-items: center; min-height: 0; } .nv-g svg, .nv-g canvas { width: 100% !important; height: 100% !important; max-width: none; max-height: 100%; object-fit: contain; display: block; margin: 0; }
+.nv-t { width: 88%; background: #fff; border: .4cqw solid #1b2140; border-radius: 2cqw; padding: 2cqw 3cqw; } .nv-tt { display: flex; justify-content: space-between; align-items: baseline; border-bottom: .5cqw solid #1b2140; padding-bottom: 1cqw; } .nv-tt b { font-size: 4.4cqw; } .nv-tt small { font-size: 3.2cqw; }
+.nv-tb { display: grid; grid-template-columns: 1fr 1fr; min-height: 18cqw; } .nv-tb > div { padding: 1.4cqw 2cqw; } .nv-tb > div + div { border-left: .5cqw solid #1b2140; } .nv-i.baris { display: flex; justify-content: space-between; gap: 1cqw; font-size: 3.6cqw; text-align: left; } .nv-i.baris b { white-space: nowrap; }
+.nv-ct { font-weight: 700; font-size: 3.4cqw; background: #1b2140; color: #fff; padding: .8cqw 2.6cqw; border-radius: 4cqw; } .nv-cq { font-weight: 600; font-size: 3.7cqw; max-width: 92%; } .nv-cs { display: grid; gap: 1.2cqw; width: 92%; } .nv-cs .nv-i { background: #fff; border-radius: 1.8cqw; padding: 1.2cqw 2.4cqw; font-size: 3.6cqw; text-align: left; } .nv-cs .lama { opacity: .72; }
+.nv-sq { font-weight: 700; font-size: 4cqw; max-width: 94%; } .nv-so { display: grid; gap: 1.2cqw; width: 88%; } .nv-i.pilihan { display: flex; align-items: center; gap: 2.4cqw; text-align: left; background: #fff; border: .4cqw solid #b7bfd6; border-radius: 2cqw; padding: 1.1cqw 2.4cqw; font-size: 3.5cqw; } .nv-i.ya { border-color: #0b7d54; background: #dcf5e8; } .nv-i.ya i { margin-left: auto; font-style: normal; font-weight: 700; color: #0b7d54; } .nv-i.pudar2 { opacity: .5; }
+.nv-f.dua { gap: 2cqw; } .nv-f.dua .nv-so { grid-template-columns: 1fr 1fr; width: 94%; } .nv-f.sisi { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4cqw; padding: 0 2.4cqw; box-sizing: border-box; } .nv-f.sisi .nv-so { width: 100%; } .nv-f.sisi .nv-sq, .nv-f.sisi .nv-cq { max-width: none; min-width: 0; } .nv-f.sisi .nv-ct { grid-column: 1 / -1; justify-self: center; } .nv-f.sisi .nv-cs { width: 100%; min-width: 0; } .nv-f.sisi .nv-masa { grid-column: 1 / -1; width: 100%; } .nv-f.ringkas .nv-i.lama:not(:nth-last-child(2)) { display: none; }
+.nv-masa { width: 88%; height: 1.4cqw; background: #d8ddec; border-radius: 1cqw; overflow: hidden; } .nv-masa i { display: block; height: 100%; background: #1b2140; transform-origin: 0 50%; }
+.nv-m { position: absolute; inset: auto 3cqw 5cqw auto; width: 76px; height: 76px; border-radius: 50%; border: 4px solid #fff; background: #1b2140; color: #fff; font-size: 28px; padding: 0 0 0 6px; cursor: pointer; } .nv-m:hover { background: #343c66; }
+.nv-c { margin: 12px 0 4px; min-height: 4.6em; font-size: 18px; line-height: 1.5; } .nv-w input { width: 100%; height: 32px; margin: 0 0 8px; accent-color: #1b2140; cursor: pointer; } .nv-bt { display: flex; flex-wrap: wrap; gap: 8px; } .nv-bt .u { min-width: 104px; } .nv-n { margin: 12px 0 0; } .nv-l8 { margin-top: 12px; }
+.nv:fullscreen { max-width: none; margin: 0; border-radius: 0; overflow: auto; display: flex; flex-direction: column; justify-content: center; } .nv:fullscreen > .np-h { display: none; } .nv:fullscreen .nv-p { width: min(100%, calc((100vh - 240px) * 16 / 9)); margin: 0 auto; } .nv:fullscreen .nv-w { width: min(100%, 1000px); margin: 0 auto; }
+@media print { .nv, .np-b { display: none !important; } }
+/* formula KaTeX: sebaris, dan langkah kiraan cukup besar pada telefon */
+.nv .katex { font-size: 1.08em; } .nv-i.rumus .katex { white-space: nowrap; } .nv-i.rumus:has(.katex) { font-size: 5.2cqw; padding: 3cqw; } .nv-cs .katex { font-size: 1.3em; }
+/* tulisan Tamil, Arab, Cina dan Jepun: lebih besar daripada teks di sekelilingnya */
+.nv-as { font-size: 1.3em; line-height: 1.35; } .nv-f .nv-as { font-size: 1.5em; } .nv-r.n3 .nv-as { font-size: 1.25em; } .nv-r.padat .nv-as { font-size: 1.1em; }
+/* unsur soalan app sendiri (gambar, kotak ayat) dipadatkan di dalam video supaya pilihan jawapan kekal boleh dibaca */
+.nv .nv-sq :is(.gambar, .bigpic) { font-size: 9cqw; line-height: 1.15; margin: 1cqw 0; } .nv .nv-sq :is(.bigword, .suku, .bignum) { font-size: 6cqw; line-height: 1.25; margin: 1cqw 0; } .nv .nv-sq .petunjuk { font-size: 4.4cqw; line-height: 1.3; margin: 1cqw 0; }
+.nv .nv-sq :is(.ayat, .defn) { margin: 1.2cqw 0; padding: 1.2cqw 2.4cqw; line-height: 1.4; } .nv .nv-sq :is(.kepingan, .visbox) { margin: 1.2cqw 0; gap: 1.2cqw; } .nv .nv-sq .kepingan > span { padding: .6cqw 2cqw; } .nv .nv-sq .qi { margin: 0; } .nv .nv-sq .visbox { zoom: .7; flex-wrap: wrap; justify-content: center; }
+
+/* soalan yang boleh ditekan dalam video (tools/video-soalan.js) */
+.nv-i.pilihan[data-jw] { cursor: pointer; } .nv-i.pilihan[data-jw]:hover, .nv-i.pilihan[data-jw]:focus-visible { border-color: #3b3bff; background: #eef0ff; outline: none; } .nv-i.pilihan.dibaca { border-color: #1b2140; background: #fff3c4; }
+.nv-i.pilihan.salah { opacity: 1 !important; border-color: #c0392b; background: #ffe1dc; } .nv-i.pilihan.salah i { margin-left: auto; font-style: normal; font-weight: 700; color: #c0392b; } .nv-ya { color: #116b46; } .nv-tak { color: #a93226; }

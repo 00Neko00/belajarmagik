@@ -69,6 +69,8 @@
 
   // ---------- kemajuan ----------
   const T = () => window.BM_TOPIK || {};
+  /* Tajuk topik subjek satu bahasa sama dalam kedua-dua bahasa laman. Tajuk asal disimpan dalam `cari` supaya carian Snowy masih menjumpainya. */
+  for (const a in A.SATU_BAHASA) for (const t of Object.values(T()[a] || {})) if (t[0] !== t[1]) { t.cari = `${t[0]} ${t[1]}`; if (A.SATU_BAHASA[a] === 'en') t[0] = t[1]; else t[1] = t[0]; }
   const inYear = (app, k, y) => { const t = (T()[app] || {})[k], lv = t && t[2]; if (!t) return false; if (!lv) return true; const s = A.SUBJEK[app], v = Math.min(s[7], Math.max(s[6], y)); return lv === (v > 6 ? v - 6 : v); };
   /** { p: % tahun ini, n: soalan dijawab, t: { topik: skor% } } */
   BM.sum = (app, r, y) => { const all = Object.keys(T()[app] || {}).filter((k) => inYear(app, k, y)); let n = 0; const t = {};
