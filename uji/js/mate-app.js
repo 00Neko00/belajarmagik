@@ -31,7 +31,7 @@
     if (['piksel', 'kancil', 'kubus'].includes(r)) return `${BM.root}main/index.html#/${r === 'kubus' ? 'piksel' : r}${sisa}`;
     if (['duel', 'duel2', 'sertai'].includes(r) || (r === 'live' && app === 'mm')) return `${BM.root}main/talian.html#/${r}${sisa}`;
     if (RUMAH[r]) return home(RUMAH[r]); return LUAR.includes(r) ? C.mate[app] + h : ''; };
-  const buka = (u) => { sessionStorage.setItem('bmk.balik', app); location.replace(u); };
+  const buka = (u) => { sessionStorage.setItem('bmu.balik', app); location.replace(u); };
   const mula = arah(location.hash); if (mula) { history.replaceState(null, '', location.pathname + '#/'); buka(mula); }
   addEventListener('hashchange', (e) => { const u = arah(location.hash); if (!u) return; e.stopImmediatePropagation(); if (/^https?:/.test(u) && new URL(u).pathname.startsWith(new URL(C.mate[app]).pathname)) { history.replaceState(null, '', '#/'); location.href = u; } else buka(u); }, true);
 

@@ -14,7 +14,7 @@
   const minit = () => Math.floor(Date.now() / 6e4), hariKe = (m) => { const d = new Date(m * 6e4); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
   const teks = (h) => String(h == null ? '' : h).replace(/<[^>]*>/g, '').replace(/&[a-z#0-9]+;/gi, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
   const cap = (q) => { const s = teks(q[0]) + '|' + teks(q[1][0]); let h = 5381; for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); };
-  const peranti = () => { let p = BM.get('bmk.peranti'); if (!p) { p = Math.random().toString(36).slice(2, 7); BM.set('bmk.peranti', p); } return p; };
+  const peranti = () => { let p = BM.get('bmu.peranti'); if (!p) { p = Math.random().toString(36).slice(2, 7); BM.set('bmu.peranti', p); } return p; };
   const kocok = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
   // ---------- fail soalan ----------

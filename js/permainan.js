@@ -44,12 +44,12 @@
   async function muat(apps, y, lang) {
     const S = await ambil('senarai'), out = [];
     await Promise.all(apps.map(async (app) => { const s = SUBJEK[app], v = Math.min(s[7], Math.max(s[6], y)), lv = s[5] === 'b' ? 0 : v > 6 ? v - 6 : v, n = (S[app] || {})[lv]; if (!n) return;
-      const l = n === 2 && lang === 'en' ? 'en' : 'ms'; try { const d = await ambil(`${app}-${lv}-${l}`); out.push({ app, topik: d, lv, l }); } catch (e) { /* subjek ini belum disimpan pada peranti */ } }));
+      try { const d = await ambil(`${app}-${lv}-${n === 2 && lang === 'en' ? 'en' : 'ms'}`); out.push({ app, topik: d, lv }); } catch (e) { /* subjek ini belum disimpan pada peranti */ } }));
     return out;
   }
   const rnd = (a) => a[Math.floor(Math.random() * a.length)];
   /** Pilih satu soalan rawak: subjek dahulu, kemudian topik, supaya subjek kecil juga kerap keluar. `lepas` = soalan yang baru keluar. */
-  function pilih(bank, lepas) { let x = null; for (let i = 0; i < 30 && bank.length; i++) { const b = rnd(bank), t = rnd(Object.keys(b.topik)), q = rnd(b.topik[t]); x = { app: b.app, lv: b.lv, l: b.l, asal: q, topik: t, kunci: ((window.BM_TOPIK || {})[b.app] || {})[t] ? t : `${b.lv}-${t}`, q: q[0], betul: q[1][0], pilihan: q[1], sebab: q[2] }; if (!lepas.includes(q[0])) break; } if (x) { lepas.push(x.q); if (lepas.length > 60) lepas.shift(); } return x; }
+  function pilih(bank, lepas) { let x = null; for (let i = 0; i < 30 && bank.length; i++) { const b = rnd(bank), t = rnd(Object.keys(b.topik)), q = rnd(b.topik[t]); x = { app: b.app, topik: t, kunci: ((window.BM_TOPIK || {})[b.app] || {})[t] ? t : `${b.lv}-${t}`, q: q[0], betul: q[1][0], pilihan: q[1], sebab: q[2] }; if (!lepas.includes(q[0])) break; } if (x) { lepas.push(x.q); if (lepas.length > 60) lepas.shift(); } return x; }
 
   window.BM_MAIN = { enc, dec, baca, tulis, ringkas, boleh, subjek, setSubjek, muat, pilih };
 })();
