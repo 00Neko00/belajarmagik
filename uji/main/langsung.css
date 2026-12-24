@@ -24,3 +24,4 @@ html,body{min-height:100%}body{margin:0;min-height:100vh;background-repeat:no-re
 .kl-dua{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;margin-bottom:14px}.kl-dua label{min-width:0}.kl-dua select{width:100%;box-sizing:border-box}#klNew .btn.big{width:100%}
 .kl-kod{margin-top:16px}.kl-kod summary{cursor:pointer;font-weight:700;padding:10px 4px}.kl-qr{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;margin:10px 0}.kl-qr img{border-radius:12px;border:8px solid #fff;box-sizing:border-box}
 #klJoin .rdcode-in{width:100%;box-sizing:border-box;border:2px solid #dcd6f7;border-radius:16px;padding:12px;margin:6px 0 12px;background:#fff;color:#1e1b4b}
+.kl-cara{margin-top:14px}.kl-cara label small{line-height:1.3}.kl-dua[hidden]{display:none}

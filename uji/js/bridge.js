@@ -23,6 +23,7 @@
     const y = new Date(), t = BM.day(), d = { ...BM.hari(uid, kid.id) }; delete d[t]; y.setDate(y.getDate() - 1); const n = BM.streak(d), last = o.last, c = o.count;
     if (last === t) o.count = Math.max(c, n + 1); else if (n) { o.last = BM.day(y); o.count = n; } if (o.last !== last || o.count !== c) BM.set(pre + k, JSON.stringify(p)); })();
 
+  BM.set('bmu.akhir.' + kid.id, app); // untuk butang Sambung di laman utama
   const count = () => { const r = A.read(app, g); return r ? r.xp + Object.values(r.t).reduce((n, x) => n + x[0], 0) : 0; };
   let repaint = () => {}, start = count(), t1, t2, laju = false, busy = false, leaving = false;
   const leave = () => { if (leaving) return; leaving = true; location.href = home('belajar'); };
@@ -81,8 +82,10 @@
   function bar(b, q) {
     const S = A.SUBJEK[app]; let t0 = '';
     const front = () => { const x = document.querySelector('a.brand'); if (x) x.click(); else location.hash = '#/'; scrollTo(0, 0); };
+    /* Tukar subjek terus dari sini, tanpa kembali ke laman utama. */
+    const senarai = () => Object.keys(A.SUBJEK).filter((i) => { const x = A.SUBJEK[i]; return x[8] === 'ada' && (x[5] === 'b' ? !!(BM.appsOf(uid, kid.id).includes(i)) : year >= x[6] && year <= x[7]); }).map((i) => ({ id: i, href: `${BM.root}apps/${i}/index.html`, icon: `${BM.root}icons/subjek/${i}.svg`, name: L(A.SUBJEK[i][1], A.SUBJEK[i][2]) }));
     const paint = () => { if (!window.BM_BAR) return; const t = BM.total(uid, kid.id), l = lang(), v = l + t.xp + '|' + t.n; if (v === t0) return; t0 = v; const o = { root: BM.root, lang: l };
-      window.BM_BAR(b, { ...o, tema: year > 6 ? 'm' : 'r', name: window.BM_CONFIG.name, kid: kid.name, profil: BM.get('bmu.muka.' + kid.id) || '', sub: { id: app, icon: BM.root + 'icons/subjek/' + app + '.svg', name: L(S[1], S[2]), go: front }, t: se.role === 'teacher' ? null : t }); window.BM_BAR.quick(q, o); };
+      window.BM_BAR(b, { ...o, tema: year > 6 ? 'm' : 'r', name: window.BM_CONFIG.name, kid: kid.name, profil: BM.get('bmu.muka.' + kid.id) || '', sub: { id: app, icon: BM.root + 'icons/subjek/' + app + '.svg', name: L(S[1], S[2]), go: front, senarai }, t: se.role === 'teacher' ? null : t }); window.BM_BAR.quick(q, o); };
     /* Permainan bersama diletakkan di atas halaman Main app. App tanpa halaman Main menunjukkannya di hujung halaman depan. */
     const ADA_MAIN = 'nav a[href="#/main"],nav a[href="#main"],nav a[href="#/permainan"],nav a[href="#permainan"]';
     const where = () => { const m = document.querySelector('main'), top = MAINP.test(location.hash), end = !top && FRONT.test(location.hash) && !document.querySelector(ADA_MAIN); q.hidden = !m || !(top || end); if (q.hidden) return; q.className = end ? 'bawah' : ''; if (top && m.previousElementSibling !== q) m.before(q); if (end && m.nextElementSibling !== q) m.after(q); };
