@@ -22,4 +22,11 @@ window.BM_CONFIG = {
     appId: '1:274829090403:web:5a3eb205b4c817857a2256',
   },
 };
+
+/* Rakaman suara (fail dalam suara/<id>/). app = app yang ada rakaman; subjek lain guna suara peranti. Cara menambah: js/suara-laman.js.
+   Diluluskan untuk laman awam pada 24 Disember 2026. Rakaman baharu masuk ke uji/suara dan PEK dalam tools/uji.js dahulu. */
+window.BM_SUARA_PEK = [
+  { id: 'aisyah', nama: 'Aisyah', bahasa: 'ms', tahap: 'rendah', app: ['bm', 'sj', 'rb', 'mz'] },
+  { id: 'aisyah', nama: 'Aisyah', bahasa: 'en', tahap: 'rendah', app: ['en'] },
+];
 window.BM_SUARA_PEK = [{"id":"aisyah","nama":"Aisyah","bahasa":"ms","tahap":"rendah","app":["bm","sj","rb","mz"]},{"id":"aisyah","nama":"Aisyah","bahasa":"en","tahap":"rendah","app":["en"]}];

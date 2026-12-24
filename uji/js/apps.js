@@ -32,6 +32,10 @@
     de: ['DeutschMagik', 'Bahasa Jerman', 'German', 'Untuk pemula', 'For beginners', 'b', 1, 11, 'ada'],
     ja: ['JepunMagik', 'Bahasa Jepun', 'Japanese', 'Untuk pemula', 'For beginners', 'b', 1, 11, 'ada'],
   };
+  /* Bahasa kandungan. Subjek dalam senarai ini satu bahasa sahaja, walaupun laman dalam bahasa lain; subjek lain dwibahasa.
+     Senarai ini ditetapkan oleh pemilik laman (24 Disember 2026). */
+  const SATU_BAHASA = { bm: 'ms', b2: 'ms', sj: 'ms', s2: 'ms', rb: 'ms', r2: 'ms', mz: 'ms', z2: 'ms', g2: 'ms', pi: 'ms', p2: 'ms', en: 'en', e2: 'en' };
+  const bahasa = (app, lang) => SATU_BAHASA[app] || (lang === 'en' ? 'en' : 'ms');
   const IKON = { b2: 'bm', e2: 'en', n2: 'sn', r2: 'rb', p2: 'pi', z2: 'mz' }; // subjek menengah guna ikon rendah
   const WARNA = { ta: '#c2185b,#ff8f00', zh: '#c8102e,#ffc53d', ar: '#7a3fc4,#d65db1', de: '#d7263d,#ffc21a', ja: '#d93a5e,#ff8f6b' };
 
@@ -102,5 +106,5 @@
   const KEKAL = { am: ['📈', 'Kemajuan', 'Progress'], km: ['📈', 'Kemajuan', 'Progress'], ar: ['📈', 'Kemajuan', 'Progress'], de: ['📈', 'Kemajuan', 'Progress'], zh: ['📈', 'Kemajuan', 'Progress'], ja: ['📈', 'Kemajuan', 'Progress'], ta: ['📖', 'Panduan', 'Guide'], ak: ['ℹ️', 'Sumber', 'Sources'] };
   const LAGI = { m2: [['#/kad', 'Kad Pemain', 'Player Card'], ['#/sijil', 'Sijil saya', 'My certificates']], bi: [['#laporan', 'Laporan', 'Report']], n2: [['#laporan', 'Laporan', 'Report']] }; // pautan yang dahulu hanya ada pada halaman profil app itu
   const bunyi = (app) => (MATE[app] ? 'mm_sound' : ['am', 'km', 'ak'].includes(app) || !SIMPAN[app] ? '' : SIMPAN[app].pre + 'sound');
-  window.BM_APPS = { KEKAL, LAGI, bunyi, SUBJEK, IKON, WARNA, SIMPAN, MATE, kunci, TANPA_ALBUM, seed, read };
+  window.BM_APPS = { SATU_BAHASA, bahasa, KEKAL, LAGI, bunyi, SUBJEK, IKON, WARNA, SIMPAN, MATE, kunci, TANPA_ALBUM, seed, read };
 })();
