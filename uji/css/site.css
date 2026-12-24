@@ -242,3 +242,5 @@ section.bawah{padding-top:34px}
 /* --- tunjuk kata laluan --- */
 .pw{position:relative}.pw input{padding-right:58px!important}.pw button{position:absolute;right:4px;bottom:4px;width:48px;height:44px;display:grid;place-items:center;border:0;border-radius:12px;background:none;color:var(--link)}.pw button[aria-pressed=false] .palang{display:none}
 @supports not (color:light-dark(#fff,#000)){[data-gaya=m]{--soft:#eef2f8;--line:#d5ddea;--link:#1b55bd}}
+/* ringkasan mingguan */
+#alat{display:grid;gap:18px}#alat .tgp{margin:0}.rk3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.rk3>div{background:var(--soft);border-radius:20px;padding:16px 10px;text-align:center;display:grid;gap:4px;align-content:center}.rk3 b{font-size:clamp(20px,5.5vw,30px);line-height:1.15}.rk3 span{font-size:14px;color:var(--ink2);line-height:1.3}

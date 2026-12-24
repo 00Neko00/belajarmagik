@@ -4,7 +4,7 @@
   // id: [nama app, subjek BM, subjek EN, tahap ms, tahap en, peringkat (r|m|b), tahun minimum, tahun maksimum, status]
   // Tahun 1–6 = 1–6, Tingkatan 1–5 = 7–11. Status: 'ada' | 'luar' (dibuka di laman MateMagik) | 'nanti' | 'semak' (menunggu ustaz/ustazah)
   const SUBJEK = {
-    mm: ['MateMagik', 'Matematik', 'Mathematics', 'Tahun 1–6', 'Year 1–6', 'r', 1, 6, 'luar'],
+    mm: ['MateMagik', 'Matematik', 'Mathematics', 'Tahun 1–6', 'Year 1–6', 'r', 1, 6, 'ada'],
     bm: ['BahasaMagik', 'Bahasa Melayu', 'Bahasa Melayu', 'Tahun 1–6', 'Year 1–6', 'r', 1, 6, 'ada'],
     en: ['EnglishMagik', 'Bahasa Inggeris', 'English', 'Tahun 1–6', 'Year 1–6', 'r', 1, 6, 'ada'],
     sn: ['SainsMagik', 'Sains', 'Science', 'Tahun 1–6', 'Year 1–6', 'r', 1, 6, 'ada'],
@@ -12,7 +12,7 @@
     rb: ['RekaMagik', 'Reka Bentuk dan Teknologi', 'Design and Technology', 'Tahun 4–6', 'Year 4–6', 'r', 4, 6, 'ada'],
     pi: ['NurIlmu', 'Pendidikan Islam', 'Islamic Education', 'Tahun 1–6', 'Year 1–6', 'r', 1, 6, 'semak'],
     mz: ['MuzikMagik', 'Pendidikan Muzik', 'Music', 'Tahun 1–6', 'Year 1–6', 'r', 1, 6, 'ada'],
-    m2: ['MateMagik Menengah', 'Matematik', 'Mathematics', 'Tingkatan 1–5', 'Form 1–5', 'm', 7, 11, 'luar'],
+    m2: ['MateMagik Menengah', 'Matematik', 'Mathematics', 'Tingkatan 1–5', 'Form 1–5', 'm', 7, 11, 'ada'],
     b2: ['BahasaMagik Menengah', 'Bahasa Melayu', 'Bahasa Melayu', 'Tingkatan 1–5', 'Form 1–5', 'm', 7, 11, 'ada'],
     e2: ['EnglishMagik Menengah', 'Bahasa Inggeris', 'English', 'Tingkatan 1–5', 'Form 1–5', 'm', 7, 11, 'ada'],
     n2: ['SainsMagik Menengah', 'Sains', 'Science', 'Tingkatan 1–5', 'Form 1–5', 'm', 7, 11, 'ada'],
