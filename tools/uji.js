@@ -2,14 +2,9 @@
    Versi awam di akar repo tidak berubah. Akaun Firebase sama, tetapi kemajuan pada peranti, log masuk dan cache diasingkan. */
 const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..'), OUT = path.join(R, 'uji');
 const AMBIL = ['index.html', 'config.js', 'manifest.json', 'sw.js', 'apps', 'css', 'icons', 'js', 'lib', 'main', 'soalan'];
-// Rakaman suara ada di uji/suara sahaja sehingga pemilik laman mendengar dan meluluskannya. Folder itu dikekalkan setiap kali uji/ dibina.
-const PEK = [{ id: 'aisyah', nama: 'Aisyah', bahasa: 'ms', tahap: 'rendah', app: ['bm', 'sj', 'rb', 'mz'] }, { id: 'aisyah', nama: 'Aisyah', bahasa: 'en', tahap: 'rendah', app: ['en'] }];
-if (fs.existsSync(OUT)) for (const f of fs.readdirSync(OUT)) if (f !== 'suara') fs.rmSync(path.join(OUT, f), { recursive: true, force: true });
-AMBIL.forEach((f) => fs.cpSync(path.join(R, f), path.join(OUT, f), { recursive: true }));
+fs.rmSync(OUT, { recursive: true, force: true }); AMBIL.forEach((f) => fs.cpSync(path.join(R, f), path.join(OUT, f), { recursive: true }));
 const ubah = (f, l) => { const p = path.join(OUT, f); let s = fs.readFileSync(p, 'utf8'); l.forEach(([a, b]) => { if (!s.includes(a)) throw new Error(`${f}: tiada "${a}"`); s = s.split(a).join(b); }); fs.writeFileSync(p, s); };
 ubah('config.js', [["name: 'BelajarMagik'", "name: 'BelajarMagik Uji'"]]);
-for (const p of PEK) for (const a of p.app) if (!fs.existsSync(path.join(OUT, 'suara', p.id, a + '.json'))) throw new Error(`tiada uji/suara/${p.id}/${a}.json`);
-fs.appendFileSync(path.join(OUT, 'config.js'), `window.BM_SUARA_PEK = ${JSON.stringify(PEK)};\n`);
 ubah('manifest.json', [['"name": "BelajarMagik"', '"name": "BelajarMagik Uji"'], ['"short_name": "BelajarMagik"', '"short_name": "BM Uji"']]);
 ubah('sw.js', [["'belajarmagik-", "'bmuji-"]]);
 ubah('js/album.js', [["buka: '2027-01-04'", "buka: '2026-12-24'"]]); // halaman penggal pertama boleh dicuba sebelum penggal bermula; buang baris ini selepas 4 Januari 2027
