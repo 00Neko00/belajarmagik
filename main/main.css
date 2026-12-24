@@ -18,3 +18,5 @@ math{font-size:1.08em}
 @media (max-height:600px),(orientation:portrait) and (max-width:600px){html.mm-land .kk-menu .kk-run{width:50px;height:50px;bottom:8px}html.mm-land .pk-game .pk-stage .pk-coach{top:48px}}
 /* telefon melintang dengan bar alamat pelayar: tinggal kira-kira 300px, jadi menu Kancil dipadatkan lagi */
 @media (max-height:345px){html.mm-land .kk-menu.pk-menu .kk-runway{height:38px}html.mm-land .kk-menu.pk-menu .kk-run{width:34px;height:34px;bottom:5px}html.mm-land .kk-menu.pk-menu .pk-hero{padding-block:2px}html.mm-land .kk-menu.pk-menu .kk-ch .pk-spr{width:36px;height:36px}}
+#ajakNota{margin:8px auto;max-width:520px;padding:10px 14px;border-radius:14px;background:#ffd84d;color:#1e1b4b;font:600 16px/1.4 Lexend,system-ui,sans-serif;text-align:center}
+.pk-online .pk-link,.pk-online select,.pk-online .pk-code{color:#2b2140!important;background:#fff!important}

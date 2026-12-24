@@ -29,7 +29,7 @@ tf: [['Graf garisan sesuai untuk menunjukkan perubahan mengikut masa.', 1, 'Gari
 k: [['Suhu sebuah stesen hampir sama sepanjang tahun dan hujannya melebihi 150 mm setiap bulan. Di manakah stesen itu?', 'Kawasan Khatulistiwa', ['Kawasan gurun', 'Kawasan tundra', 'Kawasan hawa sederhana'], 'Panas dan lembap sepanjang tahun ialah ciri iklim Khatulistiwa.'],
  ['Sebuah syarikat melukis graf dengan paksi Y bermula dari 90, bukan 0. Apakah kesannya?', 'Perbezaan kecil kelihatan sangat besar', ['Data menjadi lebih tepat', 'Semua bar menjadi sama tinggi', 'Purata data berubah'], 'Pembaca perlu menyemak skala sebelum membuat kesimpulan.'],
  ['Kamu mempunyai data pelancong bagi lima negeri untuk satu tahun. Mengapakah graf bar lebih sesuai daripada graf garisan?', 'Negeri ialah kategori, bukan urutan masa', ['Graf bar lebih berwarna', 'Graf garisan tidak boleh ada nombor', 'Graf bar tidak memerlukan skala'], 'Garisan memberi gambaran perubahan yang bersambung.']],
-m: [['Hai, saya Momo! Nombor banyak buat saya pening. Jom jadikan graf!', '🔢 ; 😵 ; 📊'], ['<b>Bar</b> untuk membanding. <b>Garisan</b> untuk perubahan masa.', '📊 ; 📈'], ['<b>Julat</b> = tertinggi tolak terendah. <b>Purata</b> = jumlah bahagi bilangan.', '=⬆️ − ⬇️']] },
+m: [['Hai, saya Snowy! Nombor banyak buat saya pening. Jom jadikan graf!', '🔢 ; 😵 ; 📊'], ['<b>Bar</b> untuk membanding. <b>Garisan</b> untuk perubahan masa.', '📊 ; 📈'], ['<b>Julat</b> = tertinggi tolak terendah. <b>Purata</b> = jumlah bahagi bilangan.', '=⬆️ − ⬇️']] },
 
 { id: 'cartapai', icon: '🥧', title: 'Carta Pai',
 n: `
@@ -58,7 +58,7 @@ tf: [['Jumlah sudut semua sektor ialah 360°.', 1, 'Satu bulatan penuh ialah 360
 k: [['Dalam carta pai guna tanah, hutan 60%, pertanian 25% dan bandar 15%. Selepas 10 tahun, hutan 45% dan bandar 30%. Apakah kesimpulan terbaik?', 'Sebahagian hutan ditukar menjadi kawasan bandar', ['Pertanian bertambah dua kali ganda', 'Kawasan bandar berkurang', 'Jumlah tanah bertambah 15%'], 'Hutan turun 15% dan bandar naik 15%. Pertanian kekal 25%.'],
  ['Kedai A menjual 200 barang dan kedai B 2 000 barang. Kedua-duanya mencatat 50% makanan. Mengapakah carta pai sahaja boleh mengelirukan?', 'Peratus sama tetapi jumlah sebenar berbeza', ['Carta pai tidak boleh menunjukkan 50%', 'Kedai A menjual lebih banyak makanan', 'Kedua-dua kedai menjual jumlah yang sama'], 'Makanan kedai A 100 unit, kedai B 1 000 unit.'],
  ['Murid mendapat jumlah sudut 380° selepas mengira semua sektor. Apakah yang perlu dibuat?', 'Menyemak semula pengiraan', ['Melukis bulatan yang lebih besar', 'Membuang satu sektor', 'Menukar warna sektor'], 'Jumlah sudut mesti tepat 360°.']],
-m: [['Hai, saya Momo! Pai! Boleh makan? Oh, ini <b>carta pai</b>.', '🥧 ; 😋'], ['Satu bulatan <b>360°</b> untuk <b>100%</b>. Jadi 1% ialah 3.6°.', '=100% ➜ 360°'], ['Separuh pai 180°. Suku pai 90°.', '🌓 ; ◔']] },
+m: [['Hai, saya Snowy! Pai! Boleh makan? Oh, ini <b>carta pai</b>.', '🥧 ; 😋'], ['Satu bulatan <b>360°</b> untuk <b>100%</b>. Jadi 1% ialah 3.6°.', '=100% ➜ 360°'], ['Separuh pai 180°. Suku pai 90°.', '🌓 ; ◔']] },
 
 { id: 'faktorhidupan', icon: '🌱', title: 'Pengaruh Persekitaran Fizikal terhadap Hidupan',
 n: `
@@ -85,7 +85,7 @@ tf: [['Suhu mempengaruhi jenis tumbuhan.', 1, 'Tumbuhan tropika tidak tahan beku
 k: [['Jika hutan bakau ditimbus, apakah yang berlaku kepada monyet belanda di situ?', 'Bilangannya merosot kerana kehilangan habitat', ['Haiwan itu berpindah ke gurun', 'Haiwan itu menjadi lebih besar', 'Bilangannya bertambah'], 'Haiwan ini bergantung pada daun dan pokok di kawasan bakau dan tepi sungai.'],
  ['Suhu dunia meningkat. Apakah yang mungkin berlaku kepada tumbuhan gunung?', 'Ruang hidupnya semakin mengecil di puncak', ['Tumbuhan itu turun ke pantai', 'Tumbuhan itu menjadi kaktus', 'Tiada perubahan langsung'], 'Tumbuhan sejuk perlu naik lebih tinggi, tetapi puncak ada hadnya.'],
  ['Seorang petani mahu menanam teh. Mengapakah Cameron Highlands lebih sesuai daripada Alor Setar?', 'Suhunya lebih rendah dan cerunnya bersaliran baik', ['Tanahnya lebih rata', 'Hujannya tidak turun', 'Tempatnya lebih dekat dengan laut'], 'Teh tumbuh baik di tanah tinggi yang sejuk dan tidak bertakung air.']],
-m: [['Hai, saya Momo! Kenapa tiada kaktus dalam hutan hujan?', '🌵 ; ❓ ; 🌴'], ['Empat faktor: <b>bentuk muka bumi, saliran, tanih, iklim</b>.', '⛰️ ; 💧 ; 🟤 ; ☀️'], ['Semakin tinggi gunung, semakin <b>rendah</b> pokoknya.', '🌳 ; 🌲 ; 🌿']] },
+m: [['Hai, saya Snowy! Kenapa tiada kaktus dalam hutan hujan?', '🌵 ; ❓ ; 🌴'], ['Empat faktor: <b>bentuk muka bumi, saliran, tanih, iklim</b>.', '⛰️ ; 💧 ; 🟤 ; ☀️'], ['Semakin tinggi gunung, semakin <b>rendah</b> pokoknya.', '🌳 ; 🌲 ; 🌿']] },
 
 { id: 'tumbuhan', icon: '🌳', title: 'Tumbuh-tumbuhan Semula Jadi di Malaysia',
 n: `
@@ -115,7 +115,7 @@ tf: [['Hutan hujan tropika sentiasa hijau.', 1, 'Daunnya tidak gugur serentak.']
 k: [['Selepas tsunami 2004, kampung yang mempunyai hutan bakau kurang rosak. Apakah pengajarannya?', 'Hutan bakau patut dipelihara dan ditanam semula', ['Bakau patut ditebang untuk pemandangan', 'Rumah patut dibina lebih dekat dengan laut', 'Tembok batu tidak berguna'], 'Bakau ialah benteng semula jadi.'],
  ['Hutan ditukar menjadi ladang kelapa sawit. Mengapakah kepelbagaian haiwan merosot walaupun masih ada pokok?', 'Satu jenis pokok tidak menyediakan pelbagai makanan', ['Kelapa sawit tidak mempunyai daun', 'Haiwan takut kepada warna hijau', 'Ladang tidak menerima hujan'], 'Hutan mempunyai banyak spesies, ladang hanya satu.'],
  ['Syarikat balak mahu kekal beroperasi untuk 50 tahun. Apakah amalan yang terbaik?', 'Tebangan terpilih dan menanam semula', ['Menebang semua pokok sekaligus', 'Menebang pokok muda sahaja', 'Membakar hutan selepas menebang'], 'Pokok matang diambil dan hutan diberi masa untuk pulih.']],
-m: [['Hai, saya Momo! Hutan kita sudah berusia kira-kira 130 juta tahun!', '🌳 ; 🦖'], ['Tiga lapisan: <b>renjong, kanopi, bawah</b>. Macam rumah tiga tingkat!', '🏢 ; 🌳 ; 🌿'], ['<b>Bakau</b> ialah wira pantai: akarnya menahan ombak!', '🌊 ; ✋ ; 🌱']] },
+m: [['Hai, saya Snowy! Hutan kita sudah berusia kira-kira 130 juta tahun!', '🌳 ; 🦖'], ['Tiga lapisan: <b>renjong, kanopi, bawah</b>. Macam rumah tiga tingkat!', '🏢 ; 🌳 ; 🌿'], ['<b>Bakau</b> ialah wira pantai: akarnya menahan ombak!', '🌊 ; ✋ ; 🌱']] },
 
 { id: 'hidupanliar', icon: '🐅', title: 'Hidupan Liar di Malaysia',
 n: `
@@ -152,7 +152,7 @@ tf: [['Malaysia ialah negara megadiversiti.', 1, 'Malaysia mempunyai banyak spes
 k: [['Gajah kerap masuk ke kebun penduduk kampung. Apakah punca yang paling mungkin?', 'Habitat gajah telah mengecil', ['Gajah suka bermain dengan manusia', 'Gajah tidak makan di hutan', 'Hujan terlalu lebat'], 'Apabila hutan ditebang, gajah mencari makanan di kebun.'],
  ['Kamu melihat orang menjual anak tupai liar dalam talian. Apakah tindakan yang bertanggungjawab?', 'Melaporkan kepada PERHILITAN', ['Membeli untuk menyelamatkannya', 'Berkongsi iklan itu', 'Mengabaikannya'], 'Membeli menggalakkan lagi pemburuan haram.'],
  ['Mengapakah lintasan di bawah lebuh raya dibina di kawasan hutan?', 'Untuk menghubungkan semula habitat haiwan', ['Untuk mengurangkan harga tol', 'Untuk laluan kereta api', 'Untuk menakung air hujan'], 'Haiwan perlu bergerak untuk mencari makanan dan pasangan.']],
-m: [['Hai, saya Momo! Sepupu besar saya ialah <b>Harimau Malaya</b>. Aum!', '🐱 ; 🐯'], ['<b>Pemeliharaan</b>: kekalkan asal. <b>Pemuliharaan</b>: pulihkan semula.', '🛡️ ; 🩹'], ['Jangan beli haiwan liar. <b>Laporkan!</b>', '🚫 ; 📞']] },
+m: [['Hai, saya Snowy! Sepupu besar saya ialah <b>Harimau Malaya</b>. Aum!', '🐱 ; 🐯'], ['<b>Pemeliharaan</b>: kekalkan asal. <b>Pemuliharaan</b>: pulihkan semula.', '🛡️ ; 🩹'], ['Jangan beli haiwan liar. <b>Laporkan!</b>', '🚫 ; 📞']] },
 
 { id: 'sumber', icon: '⛏️', title: 'Sumber Semula Jadi di Malaysia',
 n: `
@@ -186,7 +186,7 @@ tf: [['Petroleum ialah sumber tidak boleh baharu.', 1, 'Petroleum terbentuk sela
 k: [['Perlombongan bauksit yang tidak terkawal berlaku di sebuah daerah. Apakah kesan yang paling jelas kepada penduduk?', 'Debu merah dan sungai yang tercemar', ['Suhu turun mendadak', 'Harga aluminium di rumah menjadi percuma', 'Hujan salji'], 'Tanah merah mencemarkan udara, jalan raya dan air.'],
  ['Harga minyak dunia jatuh separuh. Mengapakah kerajaan Malaysia perlu berhati-hati?', 'Hasil negara daripada petroleum berkurang', ['Malaysia tidak menjual petroleum', 'Rakyat tidak lagi memerlukan petrol', 'Gas asli bertukar menjadi emas'], 'Sebab itu ekonomi perlu dipelbagaikan.'],
  ['Bekas lombong ditinggalkan di sebuah bandar. Apakah penggunaan semula yang paling kreatif dan selamat?', 'Taman rekreasi air dengan pagar dan pengawal', ['Tapak pembuangan bahan kimia', 'Kawasan mandi tanpa pengawal', 'Dibiarkan tanpa papan tanda'], 'Contohnya bekas lombong yang menjadi tempat rekreasi dan pelancongan.']],
-m: [['Hai, saya Momo! Pokok boleh tumbuh lagi. Minyak? <b>Habis, habislah!</b>', '🌳♻️ ; 🛢️❌'], ['<b>Lembah Kinta</b>: bijih timah. <b>Terengganu</b>: petroleum. <b>Raub</b>: emas.', '⛏️ ; 🛢️ ; 🥇'], ['Telaga minyak pertama di <b>Miri</b>, tahun 1910.', '🛢️ ; 1️⃣9️⃣1️⃣0️⃣']] },
+m: [['Hai, saya Snowy! Pokok boleh tumbuh lagi. Minyak? <b>Habis, habislah!</b>', '🌳♻️ ; 🛢️❌'], ['<b>Lembah Kinta</b>: bijih timah. <b>Terengganu</b>: petroleum. <b>Raub</b>: emas.', '⛏️ ; 🛢️ ; 🥇'], ['Telaga minyak pertama di <b>Miri</b>, tahun 1910.', '🛢️ ; 1️⃣9️⃣1️⃣0️⃣']] },
 
 { id: 'ekonomi', icon: '🏭', title: 'Kegiatan Ekonomi di Malaysia',
 n: `
@@ -219,7 +219,7 @@ tf: [['Pelancongan ialah kegiatan ekonomi tertier.', 1, 'Pelancongan memberi per
 k: [['Petani durian mahu mendapat keuntungan lebih tinggi daripada buah yang sama. Apakah cadangan terbaik?', 'Memproses durian menjadi aiskrim dan pes', ['Menjual semua buah kepada orang tengah', 'Mengurangkan bilangan pokok', 'Menyimpan buah sehingga rosak'], 'Pemprosesan menambah nilai dan memanjangkan tempoh simpanan.'],
  ['Wabak menyebabkan pelancong berhenti datang ke sebuah pulau. Apakah pengajarannya?', 'Penduduk perlu mempelbagaikan sumber pendapatan', ['Pulau tidak sesuai untuk manusia', 'Pelancongan perlu diharamkan', 'Harga hotel perlu dinaikkan'], 'Bergantung pada satu kegiatan sangat berisiko.'],
  ['Kilang mahu berpindah dari Lembah Klang ke Kulim. Apakah sebab yang paling munasabah?', 'Harga tanah dan kos buruh lebih rendah', ['Kulim ialah ibu negara', 'Kulim tidak mempunyai jalan raya', 'Kulim menerima salji'], 'Kos yang rendah dan kawasan industri tersusun menarik pelabur.']],
-m: [['Hai, saya Momo! Ikan ➜ sardin ➜ kedai. Yum!', '🐟 ; 🥫 ; 🏪'], ['<b>Primer</b> ambil. <b>Sekunder</b> proses. <b>Tertier</b> khidmat.', '⛏️ ; 🏭 ; 🏦'], ['Beras kita datang dari <b>Dataran Kedah-Perlis</b>.', '🌾 ; 🍚']] },
+m: [['Hai, saya Snowy! Ikan ➜ sardin ➜ kedai. Yum!', '🐟 ; 🥫 ; 🏪'], ['<b>Primer</b> ambil. <b>Sekunder</b> proses. <b>Tertier</b> khidmat.', '⛏️ ; 🏭 ; 🏦'], ['Beras kita datang dari <b>Dataran Kedah-Perlis</b>.', '🌾 ; 🍚']] },
 
 { id: 'tumbuhandunia', icon: '🌲', title: 'Tumbuh-tumbuhan dan Hidupan Liar di Dunia',
 n: `
@@ -249,7 +249,7 @@ tf: [['Daun jarum konifer menjimatkan air.', 1, 'Permukaan daunnya kecil.'], ['P
 k: [['Seorang pelancong mahu melihat daun bertukar menjadi merah dan jingga. Ke manakah dan bilakah pelancong itu patut pergi?', 'Eropah Barat pada bulan Oktober', ['Malaysia pada bulan Oktober', 'Gurun Sahara pada bulan Oktober', 'Eropah Barat pada bulan Mei'], 'Musim luruh di hemisfera utara berlaku sekitar September hingga November.'],
  ['Jika hutan taiga ditebang secara besar-besaran, apakah kesan globalnya?', 'Lebih banyak karbon berada di atmosfera', ['Gurun akan bertukar menjadi laut', 'Bumi berputar lebih laju', 'Kertas menjadi lebih banyak selama-lamanya'], 'Taiga ialah penyimpan karbon yang sangat besar.'],
  ['Pokok ciptaan baharu perlu hidup di kawasan yang sangat kering. Ciri manakah yang perlu ada?', 'Akar panjang dan daun kecil', ['Daun lebar dan nipis', 'Akar pendek dan daun banyak', 'Batang nipis tanpa kulit'], 'Akar panjang mencari air dan daun kecil mengurangkan kehilangan air.']],
-m: [['Hai, saya Momo! Ada pokok bentuk aiskrim kon. Namanya <b>konifer</b>!', '🍦 ; 🌲'], ['<b>Kaktus</b> menyimpan air. Duri itu sebenarnya daunnya!', '🌵 ; 💧'], ['Kertas buku kamu datang daripada kayu lembut <b>konifer</b>.', '🌲 ; 📄']] },
+m: [['Hai, saya Snowy! Ada pokok bentuk aiskrim kon. Namanya <b>konifer</b>!', '🍦 ; 🌲'], ['<b>Kaktus</b> menyimpan air. Duri itu sebenarnya daunnya!', '🌵 ; 💧'], ['Kertas buku kamu datang daripada kayu lembut <b>konifer</b>.', '🌲 ; 📄']] },
 
 { id: 'sumberdunia', icon: '🌐', title: 'Sumber Dunia dan Kerjasama Ekonomi',
 n: `
@@ -286,7 +286,7 @@ tf: [['ASEAN ditubuhkan pada tahun 1967.', 1, 'Deklarasi Bangkok ditandatangani 
 k: [['Negara X kaya dengan minyak tetapi kekurangan makanan. Negara Y sebaliknya. Apakah tindakan terbaik?', 'Berdagang antara satu sama lain', ['Berperang untuk mendapatkan sumber', 'Menutup sempadan', 'Menghentikan pengeluaran'], 'Perdagangan membolehkan kedua-dua negara mendapat keperluan masing-masing.'],
  ['Mengapakah negara pengguna minyak mula melabur dalam tenaga boleh baharu?', 'Untuk mengurangkan kebergantungan pada import', ['Kerana minyak sudah percuma', 'Kerana minyak tidak boleh dibakar', 'Untuk menambah pencemaran'], 'Harga minyak tidak stabil dan bekalannya terhad.'],
  ['Sebuah negara ASEAN mengenakan cukai tinggi terhadap beras negara jiran. Apakah kesan yang mungkin berlaku?', 'Harga beras naik dan hubungan dagang terjejas', ['Beras menjadi lebih murah', 'Perdagangan meningkat', 'Petani jiran mendapat lebih untung'], 'Tarif menaikkan harga dan mengurangkan perdagangan.']],
-m: [['Hai, saya Momo! Kalau kawan ada nasi dan saya ada ikan, kita <b>kongsi</b>!', '🍚 ; 🤝 ; 🐟'], ['<b>ASEAN</b>: Asia Tenggara. <b>OPEC</b>: petroleum. <b>WTO</b>: perdagangan dunia.', '🌏 ; 🛢️ ; 🌐'], ['Sumber dunia tidak sama rata. Sebab itu negara <b>berdagang</b>.', '⚖️ ; 🚢']] },
+m: [['Hai, saya Snowy! Kalau kawan ada nasi dan saya ada ikan, kita <b>kongsi</b>!', '🍚 ; 🤝 ; 🐟'], ['<b>ASEAN</b>: Asia Tenggara. <b>OPEC</b>: petroleum. <b>WTO</b>: perdagangan dunia.', '🌏 ; 🛢️ ; 🌐'], ['Sumber dunia tidak sama rata. Sebab itu negara <b>berdagang</b>.', '⚖️ ; 🚢']] },
 
 { id: 'hutan', icon: '🪵', title: 'Pengurusan Sumber Hutan',
 n: `
@@ -321,7 +321,7 @@ tf: [['Rotan ialah hasil hutan bukan kayu.', 1, 'Rotan dijadikan perabot dan bak
 k: [['Penduduk kampung bergantung pada hutan simpan untuk pendapatan. Apakah cara yang tidak merosakkan hutan?', 'Menjadi pemandu ekopelancongan', ['Menebang pokok pada waktu malam', 'Membakar hutan untuk berkebun', 'Menjual haiwan liar'], 'Ekopelancongan memberi pendapatan apabila hutan kekal terpelihara.'],
  ['Kedai menjual dua meja. Satu murah tanpa label, satu lagi mempunyai sijil kayu lestari. Mengapakah pilihan pembeli penting?', 'Permintaan pembeli menggalakkan pengurusan hutan yang baik', ['Meja bersijil tidak menggunakan kayu', 'Label menjadikan meja kalis api', 'Meja murah sentiasa lebih kuat'], 'Pengilang akan mengikut kehendak pembeli.'],
  ['Kerajaan negeri memperoleh hasil besar daripada pembalakan. Apakah insentif yang boleh mengurangkan penebangan?', 'Bayaran kepada negeri yang mengekalkan hutan', ['Lesen balak percuma', 'Cukai yang lebih rendah untuk balak', 'Denda kepada negeri yang menanam pokok'], 'Bantuan ekologi menggantikan hasil yang hilang.']],
-m: [['Hai, saya Momo! Hutan beri kita <b>kayu, rotan, madu</b> dan udara segar!', '🪵 ; 🍯 ; 💨'], ['Tebang satu, <b>tanam semula</b>!', '🪓 ; ➡️ ; 🌱🌱'], ['<b>FRIM</b> menyelidik. <b>Jabatan Perhutanan</b> mengurus.', '🔬 ; 🌳']] },
+m: [['Hai, saya Snowy! Hutan beri kita <b>kayu, rotan, madu</b> dan udara segar!', '🪵 ; 🍯 ; 💨'], ['Tebang satu, <b>tanam semula</b>!', '🪓 ; ➡️ ; 🌱🌱'], ['<b>FRIM</b> menyelidik. <b>Jabatan Perhutanan</b> mengurus.', '🔬 ; 🌳']] },
 
 { id: 'kitarsemula', icon: '🔄', title: 'Kitar Semula',
 n: `
@@ -355,7 +355,7 @@ tf: [['Mengurangkan penggunaan ialah langkah terbaik dalam 3R.', 1, 'Tiada sisa 
 k: [['Kadar kitar semula di taman kamu rendah walaupun ada tong tiga warna. Apakah cadangan yang paling berkesan?', 'Memberi ganjaran bagi sisa yang diasingkan', ['Mengalihkan semua tong', 'Mengecat tong dengan satu warna', 'Mengurangkan kutipan sisa'], 'Ganjaran seperti deposit botol di Jerman menggalakkan penyertaan.'],
  ['Kelas kamu mahu membuat jualan tanpa sisa. Apakah pilihan terbaik?', 'Meminta pembeli membawa bekas sendiri', ['Menggunakan polistirena', 'Memberi beg plastik percuma', 'Menggunakan straw plastik'], 'Tiada bekas pakai buang dihasilkan.'],
  ['Apakah kelebihan utama mengitar semula aluminium?', 'Tenaga yang digunakan jauh lebih sedikit', ['Aluminium menjadi emas', 'Bauksit bertambah di dalam tanah', 'Tin menjadi lebih berat'], 'Kira-kira 95% tenaga dapat dijimatkan berbanding dengan membuatnya daripada bauksit.']],
-m: [['Hai, saya Momo! Kotak kosong? Jangan buang, itu <b>istana saya</b>!', '📦 ; 🐱 ; 👑'], ['<b>3R</b>: kurangkan, guna semula, kitar semula.', '⬇️ ; 🔁 ; ♻️'], ['Di <b>Jerman</b>, pulangkan botol dan dapat duit!', '🍾 ; ➡️ ; 💶']] },
+m: [['Hai, saya Snowy! Kotak kosong? Jangan buang, itu <b>istana saya</b>!', '📦 ; 🐱 ; 👑'], ['<b>3R</b>: kurangkan, guna semula, kitar semula.', '⬇️ ; 🔁 ; ♻️'], ['Di <b>Jerman</b>, pulangkan botol dan dapat duit!', '🍾 ; ➡️ ; 💶']] },
 
 { id: 'kerjalapangan3', icon: '📋', title: 'Panduan Kerja Lapangan',
 n: `
@@ -387,5 +387,5 @@ tf: [['Objektif ditentukan sebelum data dikumpul.', 1, 'Objektif menentukan data
 k: [['Objektif kajian ialah "mengenal pasti punca kesesakan di hadapan sekolah". Kaedah manakah yang paling sesuai?', 'Mengira kenderaan pada waktu pagi dan menemu bual ibu bapa', ['Membaca sejarah sekolah', 'Mengukur suhu padang', 'Mengira bilangan buku di perpustakaan'], 'Kaedah mesti menjawab objektif.'],
  ['Kumpulan kamu menemu bual tiga orang sahaja daripada 2 000 penduduk. Apakah kelemahannya?', 'Pendapat mereka mungkin tidak mewakili semua', ['Data menjadi terlalu banyak', 'Data itu data sekunder', 'Objektif berubah'], 'Sampel yang kecil kurang dipercayai.'],
  ['Dapatan kajian menunjukkan sungai tercemar oleh sampah pasar. Apakah cadangan terbaik dalam laporan?', 'Menyediakan tong dan perangkap sampah di pasar', ['Menutup sungai', 'Memindahkan penduduk', 'Mengecat jambatan'], 'Cadangan mesti menyelesaikan punca yang ditemui.']],
-m: [['Hai, saya Momo! Hari ini kita jadi <b>penyiasat geografi</b>!', '🕵️ ; 🗺️'], ['Pilih tajuk ➜ objektif ➜ kaedah ➜ data ➜ laporan.', '=1 ➜ 2 ➜ 3 ➜ 4 ➜ 5'], ['Data sendiri = <b>primer</b>. Data orang lain = <b>sekunder</b>.', '✍️ ; 📚']] },
+m: [['Hai, saya Snowy! Hari ini kita jadi <b>penyiasat geografi</b>!', '🕵️ ; 🗺️'], ['Pilih tajuk ➜ objektif ➜ kaedah ➜ data ➜ laporan.', '=1 ➜ 2 ➜ 3 ➜ 4 ➜ 5'], ['Data sendiri = <b>primer</b>. Data orang lain = <b>sekunder</b>.', '✍️ ; 📚']] },
 ];

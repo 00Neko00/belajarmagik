@@ -1,9 +1,9 @@
 /* ANEKA untuk app yang ada bank soalan (Sains, Sejarah, Reka Bentuk, Muzik). Rupa dan butang sama seperti app bahasa (css/cuba.css, css/aneka.css, css/momo.css).
    Fakta dan penerangan nota tetap sama. Yang bertukar setiap kali topik dibuka, atau apabila "Contoh lain" ditekan:
-     contoh KBAT, kotak "Cuba sendiri", kad contoh Momo dan soalan Momo.
+     contoh KBAT, kotak "Cuba sendiri", kad contoh Snowy dan soalan Snowy.
    Semua soalan datang daripada bank soalan app, jadi jawapannya ialah jawapan bank itu. Soalan yang baru dilihat tidak diulang sehingga yang lain habis.
    Isi kekal semasa membaca, mendengar dan mencetak.
-   Muat selepas engine.js dan data, sebelum momo.js dan app.js. Isi kad Momo: js/data/momo.js -> window.MOMO_ISI[tahun][topik] = [[ayat, gambar], …] ("BM|English"). */
+   Muat selepas engine.js dan data, sebelum momo.js dan app.js. Isi kad Snowy: js/data/momo.js -> window.MOMO_ISI[tahun][topik] = [[ayat, gambar], …] ("BM|English"). */
 (function () {
   const L = (a, b) => (window.L ? window.L(a, b) : a), E = window.ENGINE, R = E.R, H = 'ABCD';
   const tx = (s) => (E.tx ? E.tx(s) : String(s).split('|')[0]), cap = (s) => String(s).replace(/^((?:<[^>]+>|[^\p{L}<&])*)(\p{Ll})/u, (m, a, b) => a + b.toUpperCase()), polos = (h) => String(h).replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, '');
@@ -61,9 +61,9 @@
     const a = raw.filter((u) => u.b && u.b.length), p = KB[t] || (KB[t] = a.map((u, i) => [i, Math.floor(Math.random() * u.b.length)]).sort(() => Math.random() - 0.5).slice(0, 4));
     return `<div data-kotak="cabaran">${p.map(([i, j]) => `<div class="nbox kbatbox"><div class="nbox-t">${a[i].i} ${tx(a[i].n)}</div>${isiKbat(a[i].b[j])}</div>`).join('')}${butang(t + '-kbat', 'cabaran', L('Contoh lain', 'New examples'))}</div>`;
   }
-  const atas = (k) => { const u = cari(k); return u && bank2(u) ? `<div class="an-atas"><button type="button" class="an-lain" data-aneka="${k}"><span aria-hidden="true">🎲</span> ${L('Contoh lain', 'New examples')}</button><span>${L('Tukar contoh, soalan dan kad Momo. Faktanya tetap sama.', 'Changes the examples, questions and Momo cards. The facts stay the same.')}</span></div>` : ''; };
+  const atas = (k) => { const u = cari(k); return u && bank2(u) ? `<div class="an-atas"><button type="button" class="an-lain" data-aneka="${k}"><span aria-hidden="true">🎲</span> ${L('Contoh lain', 'New examples')}</button><span>${L('Tukar contoh, soalan dan kad Snowy. Faktanya tetap sama.', 'Changes the examples, questions and Snowy cards. The facts stay the same.')}</span></div>` : ''; };
 
-  // ---------- kad Momo ----------
+  // ---------- kad Snowy ----------
   function contoh(u) { // semua contoh daripada nota topik ini
     if (u._contoh) return u._contoh; const o = [];
     if (u.data) { u.data.p.forEach((g) => g.i.forEach((x) => o.push(() => ({ say: g.q.replace('{c}', x[0]), pic: `<div class="k-big">${String(x[1]).split('|')[0]}</div>` })))); return (u._contoh = o); }
@@ -73,7 +73,7 @@
     (r.O || []).forEach((O) => o.push(() => ({ say: `${h(O.h)}${L('Lihat urutannya.', 'Look at the order.')}`, pic: `<div class="k-big">${O.seq.map(tx).join(' ➜ ')}</div>` })));
     return (u._contoh = o);
   }
-  const gambar = (p) => { p = tx(p || ''); return !p ? '' : p[0] === '<' ? p : p[0] === '=' ? `<div class="k-big">${p.slice(1)}</div>` : `<div class="k-pic"><div class="k-eq">${p.split(' ; ').map((x) => `<span>${x}</span>`).join('')}</div></div>`; };
+  const gambar = (p) => { p = tx(p || ''); return !p ? '' : p[0] === '<' ? p : p[0] === '=' ? `<div class="k-big">${p.slice(1)}</div>` : `<div class="k-pic"><div class="k-eq">${p.split(' ; ').map((x) => `<span>${x.replace(/🐱/g, SNOWY.kepala('hai'))}</span>`).join('')}</div></div>`; };
   window.KIDS = (t, id) => {
     const k = `${t}-${id}`, isi = ((window.MOMO_ISI || {})[t] || {})[id], u = isi && cari(k); if (!u) return []; const c = lihat(k), s = isi.map(([a, b]) => ({ say: tx(a), pic: gambar(b) })); if (!c) return s;
     const e = contoh(u); if (e.length) s.push({ ...(e[c.kad] || e[0])(), lain: 'kad' });
