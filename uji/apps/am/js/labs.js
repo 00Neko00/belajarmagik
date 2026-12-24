@@ -1,0 +1,39 @@
+/* Makmal interaktif: gerakkan peluncur, graf dikira semula serta-merta */
+'use strict';
+const LABS = [
+  { id: 'kuadratik', ch: 't4b2', t: ['Bentuk verteks', 'Vertex form'], d: ['Lihat kesan a, h dan k pada parabola y = a(x − h)² + k.', 'See how a, h and k change the parabola y = a(x − h)² + k.'],
+    c: [['a', -3, 3, 0.5, 1], ['h', -4, 4, 1, 1], ['k', -6, 6, 1, -4]], draw({ a, h, k }) {
+      const f = (x) => a * (x - h) ** 2 + k, d = -4 * a * k, rt = a && -k / a >= 0 ? [h - Math.sqrt(-k / a), h + Math.sqrt(-k / a)] : [];
+      return [G.plot({ x: [-8, 8], y: [-10, 10], h: 320, w: 380, fns: [{ f }], seg: [[h, -10, h, 10, 'c3', 1]], pts: [{ x: h, y: k, l: `(${nf(h)}, ${nf(k)})`, p: a >= 0 ? 's' : 'n' }, ...rt.map((x) => ({ x, y: 0, c: 'c2' }))] }),
+        [[L('fungsi', 'function'), `f(x)=${co(a, h ? `(x${sg(-h)})^2` : 'x^2')}${sg(k)}`], [L('bentuk am', 'general form'), poly([a, -2 * a * h, a * h * h + k])], ['b^2-4ac', nf(d) + r`\ \Rightarrow\ \text{${a === 0 ? L('bukan kuadratik', 'not quadratic') : d > 0 ? L('dua punca nyata', 'two real roots') : d === 0 ? L('dua punca sama', 'equal roots') : L('tiada punca nyata', 'no real roots')}}`], [a > 0 ? L('nilai minimum', 'minimum value') : L('nilai maksimum', 'maximum value'), a ? nf(k) : '-']]]; } },
+  { id: 'tangen', ch: 't5b2', t: ['Tangen dan terbitan', 'Tangent and derivative'], d: ['Gerakkan titik pada lengkung. Kecerunan tangen ialah nilai dy/dx.', 'Move the point along the curve. The tangent gradient is the value of dy/dx.'],
+    c: [['x', -2, 4, 0.1, 0.4], [r`\delta x`, 0, 2, 0.1, 1, 'e']], draw({ x, e }) {
+      const f = (t) => (t ** 3) / 3 - t * t - t + 2, g = (t) => t * t - 2 * t - 1, m = g(x), y = f(x), y2 = f(x + e), mc = e ? (y2 - y) / e : m;
+      return [G.plot({ x: [-3, 5], y: [-5, 7], h: 320, w: 380, fns: [{ f }, { f: (t) => m * (t - x) + y, c: 'c2', l: L('tangen', 'tangent'), at: x + 1.6 > 4 ? x - 2 : x + 1.6 }, ...(e ? [{ f: (t) => mc * (t - x) + y, c: 'c3', dash: 1 }] : [])], pts: [{ x, y, l: 'A', p: 'nw' }, ...(e ? [{ x: x + e, y: y2, l: 'B', c: 'c3' }] : [])] }),
+        [['y', r`\tfrac13x^3-x^2-x+2`], [r`\frac{dy}{dx}`, `x^2-2x-1=${fx(m, 2)}`], [L('kecerunan perentas AB', 'gradient of chord AB'), fx(mc, 2)], [L('keadaan', 'state'), r`\text{${Math.abs(m) < 0.05 ? L('titik pegun', 'stationary point') : m > 0 ? L('menokok', 'increasing') : L('menyusut', 'decreasing')}}`]]]; } },
+  { id: 'luas', ch: 't5b3', t: ['Luas di bawah lengkung', 'Area under a curve'], d: ['Tambah bilangan segi empat tepat dan lihat jumlahnya menghampiri kamiran tentu.', 'Add more rectangles and watch the total approach the definite integral.'],
+    c: [['n', 1, 40, 1, 4], ['b', 1, 4, 0.5, 3]], draw({ n, b }) {
+      const f = (x) => 0.5 * x * x + 1, w = b / n, S = Array.from({ length: n }, (_, i) => f(i * w) * w).reduce((a, c) => a + c, 0), I = b ** 3 / 6 + b;
+      return [G.plot({ x: [-0.5, 5], y: [0, 10], h: 300, w: 380, fns: [{ f }], poly: Array.from({ length: n }, (_, i) => ({ p: [[i * w, 0], [i * w + w, 0], [i * w + w, f(i * w)], [i * w, f(i * w)]], c: i % 2 ? 'c2' : 'c1' })) }),
+        [['y', r`\tfrac12x^2+1`], [L('jumlah segi empat', 'rectangle total'), fx(S, 4)], [r`\int_0^{${b}}y\,dx`, fx(I, 4)], [L('beza', 'difference'), fx(I - S, 4)]]]; } },
+  { id: 'trig', ch: 't5b6', t: ['Graf trigonometri', 'Trigonometric graphs'], d: ['Ubah a, b dan c dalam y = a sin bx + c.', 'Change a, b and c in y = a sin bx + c.'],
+    c: [['a', -4, 4, 0.5, 2], ['b', 0.5, 4, 0.5, 2], ['c', -3, 3, 0.5, 0]], draw({ a, b, c }) {
+      return [G.plot({ x: [0, 2 * Math.PI], y: [-7, 7], xs: Math.PI / 2, ys: 2, piX: 1, h: 300, w: 400, fns: [{ f: Math.sin, c: 'c0', dash: 1, l: 'sin x', at: 1.2 }, { f: (x) => a * Math.sin(b * x) + c }], seg: [[0, c, 2 * Math.PI, c, 'c3', 1]] }), [['y', `${co(a, r`\sin ${co(b, 'x')}`)}${sg(c)}`], [L('amplitud', 'amplitude'), nf(Math.abs(a))], [L('kala', 'period'), piT(2 * 2, b * 2)], [L('julat y', 'range of y'), r`${nf(c - Math.abs(a))}\le y\le ${nf(c + Math.abs(a))}`]]]; } },
+  { id: 'normal', ch: 't5b5', t: ['Taburan normal', 'Normal distribution'], d: ['Cari P(p < X < q) dan lihat kawasan di bawah lengkung.', 'Find P(p < X < q) and see the area under the curve.'],
+    c: [[r`\mu`, 30, 70, 1, 50, 'm'], [r`\sigma`, 2, 12, 1, 8, 's'], ['p', 20, 80, 1, 42], ['q', 20, 80, 1, 62]], draw({ m, s, p, q }) {
+      if (p > q) [p, q] = [q, p]; const f = (x) => phi((x - m) / s) / s, zp = (p - m) / s, zq = (q - m) / s, v = Qz(zp) - Qz(zq);
+      return [G.plot({ x: [14, 86], y: [0, 0.21], h: 270, w: 400, xs: 10, ys: 0.05, xl: 'X', yl: '', fns: [{ f }], area: [{ f, a: p, b: q }], seg: [[m, 0, m, f(m), 'c3', 1]] }), [['X', r`N(${m},\ ${s}^2)`], [r`z_p,\ z_q`, `${fx(zp, 2)},\\ ${fx(zq, 2)}`], [`P(${p}<X<${q})`, fx(v, 4)], [`P(X>${q})`, fx(Qz(zq), 4)]]]; } },
+  { id: 'segitiga', ch: 't4b9', t: ['Kes berambiguiti', 'Ambiguous case'], d: ['Tetapkan sudut A, sisi c dan sisi a. Berapa segi tiga boleh dibina?', 'Set angle A, side c and side a. How many triangles can be built?'],
+    c: [['A', 20, 70, 1, 35], ['c', 5, 12, 0.5, 9], ['a', 2, 14, 0.1, 6.2]], draw({ A, c, a }) {
+      const h = c * Math.sin(rad(A)), bx = c * Math.cos(rad(A)), d = a * a - h * h, S = d < -1e-9 ? [] : Math.abs(d) < 0.02 ? [bx] : [bx - Math.sqrt(d), bx + Math.sqrt(d)].filter((x) => x > 1e-6), w = 18;
+      return [G.plot({ x: [-1.5, w], y: [-2, 13], h: 300, w: 400, noTicks: true, noGrid: true, noAx: true, xl: '', yl: '', seg: [[0, 0, w, 0, 'c0'], [0, 0, bx, h, 'c1'], [bx, h, bx, 0, 'c3', 1], ...S.map((x) => [bx, h, x, 0, 'c2'])], pts: [{ x: 0, y: 0, l: 'A', p: 'sw' }, { x: bx, y: h, l: 'B', p: 'n' }, ...S.map((x, i) => ({ x, y: 0, l: 'C' + (S.length > 1 ? '₁₂'[i] : ''), p: 's' }))] }),
+        [[r`c\sin A`, fx(h, 2)], ['a', nf(a)], [L('bilangan segi tiga', 'number of triangles'), String(S.length)], ['C', S.length ? S.map((x) => { const z = deg(Math.asin(Math.min(1, h / a))); return fx(x < bx - 1e-9 ? 180 - z : z, 1) + D; }).join(r`,\ `) : '-']]]; } },
+  { id: 'lp', ch: 't5b7', t: ['Garis objektif', 'Objective line'], d: ['Gerakkan garis px + qy = k selari sehingga bucu terakhir rantau.', 'Slide the line px + qy = k until it leaves the region at a vertex.'],
+    c: [['p', 1, 6, 1, 3], ['q', 1, 6, 1, 2], ['k', 0, 70, 1, 18]], draw({ p, q, k }) {
+      const cs = [{ a: 1, b: 1, c: 12, s: -1 }, { a: 2, b: -1, c: 0, s: 1 }, { a: 1, b: 3, c: 9, s: 1 }], V = lpVerts([...cs, { a: 0, b: 1, c: 0, s: 1 }]), v = V.map((t) => p * t[0] + q * t[1]), hi = Math.max(...v), lo = Math.min(...v);
+      return [G.plot({ x: [0, 14], y: [0, 14], h: 340, w: 380, poly: [{ p: V }], seg: [[0, 12, 12, 0, 'c1'], [0, 0, 7, 14, 'c1'], [0, 3, 9, 0, 'c1'], [0, k / q, k / p, 0, 'c3']], pts: V.map(([x, y]) => ({ x, y })) }), [[L('kekangan', 'constraints'), r`x+y\le12,\ y\le2x,\ x+3y\ge9`], [L('garis', 'line'), `${co(p, 'x')}+${co(q, 'y')}=${k}`], [L('minimum dalam rantau', 'minimum in region'), ratTex(lo)], [L('maksimum dalam rantau', 'maximum in region'), ratTex(hi)]]]; } },
+  { id: 'gerakan', ch: 't5b8', t: ['Graf s, v dan a', 's, v and a graphs'], d: ['Satu zarah dengan v = 3(t − 1)(t − p). Lihat bila ia berpatah balik.', 'A particle with v = 3(t − 1)(t − p). See when it reverses.'],
+    c: [['p', 1, 5, 1, 3], ['t', 0, 6, 0.1, 2]], draw({ p, t }) {
+      const V = [3, -3 * (1 + p), 3 * p], Sx = [1, -1.5 * (1 + p), 3 * p, 0], A = diffP(V), o = (C, l, c) => G.plot({ x: [0, 6], y: autoY((x) => at(C, x), 0, 6), w: 380, h: 150, xl: 't', yl: l, fns: [{ f: (x) => at(C, x), c }], pts: [{ x: t, y: at(C, t) }] }), v = at(V, t);
+      return [o(Sx, 's', 'c1') + o(V, 'v', 'c2') + o(A, 'a', 'c3'), [['s', fx(at(Sx, t), 2) + r`\text{ m}`], ['v', fx(v, 2) + uv], ['a', fx(at(A, t), 2) + ua], [L('gerakan', 'motion'), r`\text{${Math.abs(v) < 0.02 ? L('rehat seketika', 'at rest') : v > 0 ? L('ke kanan', 'to the right') : L('ke kiri', 'to the left')}}`]]]; } },
+];

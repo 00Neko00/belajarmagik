@@ -1,0 +1,15 @@
+/* Bahagian atas topik dan kotak "Cuba sendiri" dalam lima app bahasa (js/asas.js). Guna bersama suara.css, cuba.css dan aneka.css. */
+.as-bar:empty { display: none; } .as-bar { margin: 16px 0 0; } .as-contoh { margin: 0 0 18px; } .as-contoh .an-atas { margin-bottom: 12px; }
+.as-kad { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.as-k { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 12px; border-radius: 18px; background: #fff; border: 2px solid var(--line, #e2dccf); text-align: center; min-width: 0; }
+.as-tx { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; } .as-k .as-p { font-size: 44px; line-height: 1.1; } .as-k .as-t { font-size: 30px; font-weight: 800; line-height: 1.35; max-width: 100%; overflow-wrap: anywhere; } .as-k .as-m { font-size: 18px; } .as-b { display: flex; gap: 10px; margin-top: auto; padding-top: 4px; }
+.as-r { font-weight: 700; color: var(--ink2, #5b667d); font-size: 17px; } .as-t .as-r { font-size: inherit; }
+.as-p { display: inline-block; } .as-k .su-b, .as-cuba .su-b { width: 44px; height: 44px; font-size: 19px; margin: 0; }
+.nbox.cuba.as-cuba { background: #fffbea; border: 2px solid #f2d56b; border-radius: 16px; padding: 16px; margin: 22px 0; } .as-cuba .nbox-t { font-weight: 900; font-size: 20px; }
+.as-q { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 8px; } .as-q .as-t { font-size: 28px; font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; } .as-q .as-p { font-size: 34px; line-height: 1.1; } .as-q .as-r { font-size: 24px; color: inherit; font-weight: 800; }
+.nbox.cuba.as-cuba .jw { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; } .as-cuba .jw .as-t { font-size: 26px; } .as-cuba .jw .as-p { font-size: 30px; }
+[lang="ar"].as-t { direction: rtl; font-size: 34px; }
+.as-xsuara { display: none; } .as-tiadasuara .as-xsuara { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 16px; }
+.as-ketik { cursor: pointer; text-decoration: underline dotted; text-underline-offset: .25em; text-decoration-thickness: 2px; border-radius: 6px; } .as-ketik:hover { background: #fff6d8; } .as-ketik:focus-visible { outline: 3px solid #ffb648; outline-offset: 2px; } .as-ketik.su-main { background: #ffe58a; color: inherit; }
+@media (max-width: 560px) { .as-kad { display: block; } .as-k { flex-direction: row; text-align: left; gap: 14px; padding: 12px; margin: 0 0 10px; } .as-k .as-p { flex: none; width: 48px; text-align: center; font-size: 36px; } .as-k .as-tx { flex: 1 1 0; align-items: flex-start; } .as-k .as-tx > * { width: 100%; } .as-k .as-t { font-size: 25px; } .as-k .as-b { flex: none; flex-direction: column; margin: 0; padding: 0; } }
+@media print { .as-bar { display: none; } .as-kad { grid-template-columns: repeat(3, 1fr); } .as-k { border: 1px solid #888; break-inside: avoid; } .as-xsuara { display: inline; font-size: 11pt; } .as-ketik { text-decoration: none; } }

@@ -1,0 +1,121 @@
+/* Akaun awan (pilihan): Firebase Authentication dan Firestore. Aktif hanya apabila config.js mempunyai firebase.apiKey.
+   Tanpa itu, semua kemajuan disimpan pada peranti (localStorage). */
+(function () {
+  const cfg = (window.SJ_CONFIG && window.SJ_CONFIG.firebase) || {};
+  const VER = '10.12.2';
+  const load = (src) => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('Tiada sambungan internet.')); document.head.appendChild(s); });
+  const timers = {};
+  let initP = null;
+
+  const ERR = {
+    'auth/invalid-email': 'E-mel tidak sah.',
+    'auth/user-not-found': 'Akaun tidak dijumpai. Sila daftar dahulu.',
+    'auth/wrong-password': 'Kata laluan salah.',
+    'auth/invalid-credential': 'E-mel atau kata laluan salah.',
+    'auth/invalid-login-credentials': 'E-mel atau kata laluan salah.',
+    'auth/email-already-in-use': 'E-mel ini sudah didaftarkan. Sila log masuk.',
+    'auth/weak-password': 'Kata laluan mesti sekurang-kurangnya 6 aksara.',
+    'auth/too-many-requests': 'Terlalu banyak cubaan. Cuba lagi sebentar.',
+    'auth/network-request-failed': 'Tiada sambungan internet.',
+    'auth/operation-not-allowed': 'Log masuk e-mel belum dihidupkan dalam Firebase (Authentication → Sign-in method → Email/Password).',
+    'permission-denied': 'Akses ditolak — semak Rules Firestore.',
+  };
+  const nice = (e) => { const m = ERR[e && e.code]; return new Error(m ? m : (e && e.message) || String(e)); };
+
+  const Sync = {
+    enabled: !!cfg.apiKey,
+    ready: false,
+    user: null,
+    online: false,
+
+    init() {
+      if (!this.enabled) return Promise.resolve(false);
+      if (initP) return initP;
+      initP = (async () => {
+        const base = `https://www.gstatic.com/firebasejs/${VER}`;
+        await load(`${base}/firebase-app-compat.js`);
+        await load(`${base}/firebase-auth-compat.js`);
+        await load(`${base}/firebase-firestore-compat.js`);
+        firebase.initializeApp(cfg);
+        this.auth = firebase.auth();
+        this.db = firebase.firestore();
+        try { await this.db.enablePersistence({ synchronizeTabs: true }); } catch (e) { /* another tab / unsupported */ }
+        await new Promise((res) => { const off = this.auth.onAuthStateChanged((u) => { this.user = u; off(); res(); }); });
+        this.auth.onAuthStateChanged((u) => { this.user = u; if (this.onAuth) this.onAuth(u); });
+        this.ready = true; this.online = true;
+        return true;
+      })().catch((e) => { initP = null; this.online = false; throw e; });
+      return initP;
+    },
+
+    async signUp(email, pw) { await this.init(); try { const r = await this.auth.createUserWithEmailAndPassword(email, pw); this.user = r.user; return r.user; } catch (e) { throw nice(e); } },
+    async signIn(email, pw) { await this.init(); try { const r = await this.auth.signInWithEmailAndPassword(email, pw); this.user = r.user; return r.user; } catch (e) { throw nice(e); } },
+    async signOut() { Object.keys(timers).forEach((k) => this.flush(k)); if (this.auth) await this.auth.signOut(); this.user = null; },
+    async resetPassword(email) { await this.init(); try { await this.auth.sendPasswordResetEmail(email); } catch (e) { throw nice(e); } },
+
+    col() { return this.db.collection('users').doc(this.user.uid).collection('sejarah'); },
+
+    /** All children / pupil profiles of the signed-in account. */
+    async listProfiles() {
+      await this.init(); if (!this.user) return [];
+      try { const snap = await this.col().get(); return snap.docs.map((d) => d.data().profile).filter(Boolean); } catch (e) { throw nice(e); }
+    },
+    async pull(pid) {
+      await this.init(); if (!this.user) return null;
+      try { const d = await this.col().doc(pid).get(); return d.exists ? d.data().profile : null; } catch (e) { throw nice(e); }
+    },
+    /** Save now (used when creating a profile). */
+    async saveNow(p) {
+      await this.init(); if (!this.user || p.owner !== this.user.uid) return;
+      try { await this.col().doc(p.id).set({ profile: JSON.parse(JSON.stringify(p)), updatedAt: Date.now() }); this.online = true; } catch (e) { this.online = false; throw nice(e); }
+    },
+    /** Save after a short pause (fewer writes = stays inside the free quota). */
+    push(p) {
+      if (!this.enabled || !p || !p.owner || !this.user || p.owner !== this.user.uid) return;
+      clearTimeout(timers[p.id]);
+      timers[p.id] = setTimeout(() => this.flush(p.id, p), 4000);
+      timers[p.id]._p = p;
+    },
+    flush(pid, p) {
+      const t = timers[pid]; p = p || (t && t._p); clearTimeout(t); delete timers[pid];
+      if (p) this.saveNow(p).catch((e) => console.warn('sync', e));
+    },
+    /** Permanently delete the account: all children's progress in the cloud, then the login itself. */
+    async deleteAccount(pw) {
+      await this.init(); if (!this.user) throw new Error('Tidak log masuk.');
+      try {
+        const cred = firebase.auth.EmailAuthProvider.credential(this.user.email, pw);
+        await this.user.reauthenticateWithCredential(cred); // Firebase requires a fresh password check
+        const snap = await this.col().get();
+        await Promise.all(snap.docs.map((d) => d.ref.delete()));
+        await this.user.delete();
+        this.user = null;
+      } catch (e) { throw nice(e); }
+    },
+    async removeProfile(pid) { await this.init(); if (!this.user) return; try { await this.col().doc(pid).delete(); } catch (e) { throw nice(e); } },
+
+    merge(local, remote) {
+      if (!remote) return local;
+      if (!local) return remote;
+      const base = (remote.updatedAt || 0) > (local.updatedAt || 0) ? { ...remote } : { ...local };
+      const tests = new Map();
+      [...(local.tests || []), ...(remote.tests || [])].forEach((t) => tests.set(t.id, t));
+      base.tests = [...tests.values()].sort((a, b) => b.date - a.date).slice(0, 200);
+      const units = { ...(local.units || {}) };
+      Object.entries(remote.units || {}).forEach(([k, v]) => { if (!units[k] || (v.n || 0) > (units[k].n || 0)) units[k] = v; });
+      base.units = units;
+      const games = { ...(local.games || {}) };
+      Object.entries(remote.games || {}).forEach(([k, v]) => { games[k] = Math.max(games[k] || 0, v); });
+      base.games = games;
+      const st = { ...(local.stickers || {}) };
+      Object.entries(remote.stickers || {}).forEach(([k, v]) => { st[k] = Math.max(st[k] || 0, v); });
+      base.stickers = st;
+      base.certs = { ...(remote.certs || {}), ...(local.certs || {}) };
+      base.xp = Math.max(local.xp || 0, remote.xp || 0);
+      return base;
+    },
+  };
+  // save anything pending when the page/app is hidden or closed
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') Object.keys(timers).forEach((k) => Sync.flush(k)); });
+  window.Sync = Sync;
+})();
