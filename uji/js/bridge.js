@@ -89,10 +89,14 @@
     const front = () => { const x = document.querySelector('a.brand'); if (x) x.click(); else location.hash = '#/'; scrollTo(0, 0); };
     /* Tukar subjek terus dari sini, tanpa kembali ke laman utama. */
     const senarai = () => Object.keys(A.SUBJEK).filter((i) => { const x = A.SUBJEK[i]; return x[8] === 'ada' && (x[5] === 'b' ? !!(BM.appsOf(uid, kid.id).includes(i)) : year >= x[6] && year <= x[7]); }).map((i) => ({ id: i, href: `${BM.root}apps/${i}/index.html`, icon: `${BM.root}icons/subjek/${i}.svg`, name: L(A.SUBJEK[i][1], A.SUBJEK[i][2]) }));
-    const paint = () => { if (!window.BM_BAR) return; const t = BM.total(uid, kid.id), l = lang(), v = l + t.xp + '|' + t.n; if (v === t0) return; t0 = v; const o = { root: BM.root, lang: l };
+    const paint = () => { if (!window.BM_BAR) return; const t = BM.total(uid, kid.id), l = lang(), v = l + t.xp + '|' + t.n; if (v === t0) return; t0 = v; if (TH) TH.tulis(); const o = { root: BM.root, lang: l };
       window.BM_BAR(b, { ...o, tema: year > 6 ? 'm' : 'r', name: window.BM_CONFIG.name, kid: kid.name, profil: BM.get('bmu.muka.' + kid.id) || '', sub: { id: app, icon: BM.root + 'icons/subjek/' + app + '.svg', name: L(S[1], S[2]), go: front, senarai }, t: se.role === 'teacher' ? null : t }); window.BM_BAR.quick(q, o); };
     /* Permainan bersama diletakkan di atas halaman Main app. App tanpa halaman Main menunjukkannya di hujung halaman depan. */
     const ADA_MAIN = 'nav a[href="#/main"],nav a[href="#main"],nav a[href="#/permainan"],nav a[href="#permainan"]';
+    /* Tahukah Anda? (js/tahukah.js): di hujung halaman depan app ini sahaja, tidak pernah pada nota, soalan, ujian atau permainan. */
+    const th = document.createElement('div'); th.id = 'tahukah'; th.hidden = true; let TH = null;
+    { const s = document.createElement('script'); s.src = BM.root + 'js/tahukah.js'; s.onload = () => { TH = window.BM_TAHU(th, { root: BM.root, app, menengah: year > 6 }); later(); }; document.head.appendChild(s); }
+    const hujung = () => { const m = document.querySelector('main'), z = !q.hidden && q.className === 'bawah' ? q : m, ya = !!(TH && m && FRONT.test(location.hash) && !MAINP.test(location.hash)); if (th.hidden === ya) th.hidden = !ya; if (ya && z.nextElementSibling !== th) z.after(th); };
     const where = () => { const m = document.querySelector('main'), top = MAINP.test(location.hash), end = !top && FRONT.test(location.hash) && !document.querySelector(ADA_MAIN); q.hidden = !m || !(top || end); if (q.hidden) return; q.className = end ? 'bawah' : ''; if (top && m.previousElementSibling !== q) m.before(q); if (end && m.nextElementSibling !== q) m.after(q); };
     const kosong = () => document.querySelectorAll('header.top,header#top').forEach((h) => { h.classList.remove('kosong'); if (![...h.querySelectorAll('a,button')].some((e) => e.offsetWidth)) h.classList.add('kosong'); }); // telefon: menu app ada di bawah, jadi baris atas yang kosong disembunyikan
     // nombor bintang dan hari app sendiri disembunyikan: jumlah semua subjek sudah ada di bar. Tab album lama juga, kerana Album ada di bar.
@@ -103,7 +107,7 @@
       if (kekal) document.querySelectorAll('main h1,main h2,#app h1,#app h2').forEach((h) => { if (/^(👤\s*)?(Profil|Profile)$/u.test(h.textContent.trim())) h.textContent = L(kekal[1], kekal[2]); }); };
     const tidy = () => { profil(); document.querySelectorAll('header *').forEach((e) => { if (e.children.length > 3) return; const x = e.textContent.trim(); if (/^\d+\s*XP$/.test(x) || /^(⭐|🔥)/u.test(x) || /^[\d,. ]+\s*(⭐|🔥)$/u.test(x)) e.classList.add('bmoff'); });
       document.querySelectorAll('header a[href="#/album"], header a[href="#album"], nav a[href="#/album"], nav a[href="#album"]' + (DUNIA ? '' : ', .album-btn')).forEach((e) => { if (e.closest('#bmbar')) return; if (!DUNIA) e.classList.add('bmoff'); else [...e.childNodes, ...e.querySelectorAll('*')].forEach((n) => { const w = n.nodeType === 3 ? n : n.children.length ? null : n.firstChild; if (w && w.nodeType === 3 && /Album/.test(w.data)) w.data = w.data.replace('Album', app === 'm2' ? L('Kad', 'Cards') : L('Haiwan', 'Animals')); }); }); };
-    let w; const later = () => { if (!w) w = requestAnimationFrame(() => { w = 0; tidy(); where(); kosong(); }); };
+    let w; const later = () => { if (!w) w = requestAnimationFrame(() => { w = 0; tidy(); where(); hujung(); kosong(); }); };
     paint();
     q.addEventListener('click', () => sessionStorage.setItem('bmu.balik', app)); later(); addEventListener('hashchange', later); addEventListener('resize', later);
     new MutationObserver(later).observe(document.body, { childList: true, subtree: true, characterData: true }); new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
