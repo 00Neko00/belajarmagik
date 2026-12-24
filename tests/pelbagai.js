@@ -1,8 +1,8 @@
 /* Nota rawak dan video pendek (js/pelbagai.js): semak data dwibahasa, rajah, susun atur setiap babak dan pemain.
    Guna: node tests/pelbagai.js [fz,km,bi,ak,r2,n2,s2,e2,b2,g2,am] */
 const { B, start, ctx, ok } = require('./lib');
-const JALAN = { r2: (id) => `#/unit/${id}`, s2: (id) => `#/unit/${id}`, e2: (id) => `#/unit/${id}`, b2: (id) => `#/unit/${id}`, g2: (id) => `#/unit/${id}`, am: (id) => `#${id}` }; // laluan bab; lazimnya #bab-<id>
-const SATU = { e2: 'en', b2: 'ms', g2: 'ms' }; // app satu bahasa
+const JALAN = { r2: (id) => `#/unit/${id}`, s2: (id) => `#/unit/${id}`, e2: (id) => `#/unit/${id}`, b2: (id) => `#/unit/${id}`, g2: (id) => `#/unit/${id}`, am: (id) => `#${id}`, bm: (id) => `#/unit/${id}`, en: (id) => `#/unit/${id}`, mz: (id) => `#/unit/${id}`, z2: (id) => `#/unit/${id}` }; // laluan bab; lazimnya #bab-<id>
+const SATU = { e2: 'en', b2: 'ms', g2: 'ms', bm: 'ms', en: 'en' }; // app satu bahasa
 const IDS = (process.argv[2] || 'fz,km,bi,ak,r2,n2,s2,e2,b2,g2,am').split(',');
 /** dijalankan di dalam app: pulangkan senarai masalah dalam data */
 const semakData = (satu) => {
