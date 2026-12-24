@@ -20,14 +20,14 @@
     return w === 'ayah' ? L('Ayah', 'Dad') : w === 'ibu' ? L('Ibu', 'Mum') : a.name || L('Pemain', 'Player');
   };
   const room = (c) => sync().db.collection('duels').doc(c);
-  const KL = () => /^#\/keluarga/.test(location.hash), redraw = () => { if (/^#\/(duel2|keluarga)/.test(location.hash)) M().render(); };
+  const redraw = () => { if (/^#\/duel2/.test(location.hash)) M().render(); };
 
   function makeQs(t, u, n) {
     const C = window.CURRICULUM, ids = u ? [u] : C[t].units.filter((x) => !x.off).map((x) => x.id), out = [];
     for (let k = 0; out.length < n && k < n * 40; k++) {
       const un = M().unitOf(t, ids[Math.floor(Math.random() * ids.length)]);
       const q = un && M().genOne(t, un, 'nokbat', false);
-      if (q && q.choices && q.choices.length >= 2 && q.choices.length <= 4 && q.choices.indexOf(q.answer) >= 0 && !out.some((x) => x.h === String(q.q))) out.push({ h: String(q.q), ch: q.choices.map((c) => M().math(String(c))), a: q.choices.indexOf(q.answer) });
+      if (q && q.choices && q.choices.length >= 2 && q.choices.length <= 4 && q.choices.indexOf(q.answer) >= 0) out.push({ h: String(q.q), ch: q.choices.map((c) => M().math(String(c))), a: q.choices.indexOf(q.answer) });
     }
     return out;
   }
@@ -36,17 +36,17 @@
     stop();
     offs.push(room(code).onSnapshot((s) => {
       if (!R || R.code !== code) return;
-      if (!s.exists) { if (R.akhir && R.d && R.akhir.r === R.d.round) return; R.gone = true; redraw(); return; }
-      const d = Sync.tidy(s.data());
+      if (!s.exists) { R.gone = true; redraw(); return; }
+      const d = s.data();
       R.d = d;
       if (!R.host && d.guest !== myUid()) { R.kicked = true; stop(); redraw(); return; }
-      if (d.state === 'lobby' && R.lobbyRound !== d.round) { R.lobbyRound = d.round; R.ready = !!R.auto && d.round === 1; R.me = null; R.starting = false; R.celebrated = null; push(); }
+      if (d.state === 'lobby' && R.lobbyRound !== d.round) { R.lobbyRound = d.round; R.ready = false; R.me = null; R.starting = false; R.celebrated = null; push(); }
       if (d.state === 'play' && R.playRound !== d.round) { R.playRound = d.round; R.me = { i: 0, s: 0, done: false, fb: null }; R.countUntil = Date.now() + 3000; setTimeout(redraw, 1000); setTimeout(redraw, 2000); setTimeout(redraw, 3050); push(); }
       redraw();
     }, (e) => { R && (R.err = e.message); redraw(); }));
     offs.push(room(code).collection('p').onSnapshot((q) => {
       if (!R || R.code !== code) return;
-      R.ps = Object.fromEntries(q.docs.map((x) => [x.id, Sync.clean(x.data())]));
+      R.ps = Object.fromEntries(q.docs.map((x) => [x.id, x.data()]));
       R.seen = R.seen || {}; const now = Date.now();
       q.docChanges().forEach((c) => { if (c.type !== 'removed') R.seen[c.doc.id] = now; else delete R.seen[c.doc.id]; });
       autoStart();
@@ -81,20 +81,20 @@
       const ref = room(code);
       try {
         await ref.set({ host: myUid(), hostName: myName(), guest: null, guestName: '', t: cfg.t, u: cfg.u || '', n: cfg.n, qs, state: 'lobby', round: 1, at: Date.now() });
-        R = { code, host: true, cfg, auto: cfg.auto }; listen(code); return code;
+        R = { code, host: true, cfg }; listen(code); return code;
       } catch (e) { if (k === 4) throw e; } // code already used: try another
     }
   }
-  async function join(code, auto) {
+  async function join(code) {
     code = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
     if (code.length !== 6) throw new Error(L('Kod mesti 6 aksara.', 'The code must be 6 characters.'));
     const s = await room(code).get();
     if (!s.exists) throw new Error(L('Bilik tidak dijumpai. Semak kod.', 'Room not found. Check the code.'));
-    const d = Sync.tidy(s.data());
+    const d = s.data();
     if (d.host === myUid()) { R = { code, host: true }; listen(code); return; }
     if (d.guest && d.guest !== myUid()) throw new Error(L('Bilik ini sudah penuh.', 'This room is already full.'));
     if (!d.guest) await room(code).update({ guest: myUid(), guestName: myName() });
-    R = { code, host: false, auto }; listen(code);
+    R = { code, host: false }; listen(code);
   }
   async function startRound(fresh) {
     const d = R.d; if (!d || !R.host) return;
@@ -122,14 +122,14 @@
     push();
   }
   function players() {
-    const d = R.d || {}, ps = R.ps || {}, round = d.round || 1; if (R.akhir && R.akhir.r === round) return R.akhir.pl;
+    const d = R.d || {}, ps = R.ps || {}, round = d.round || 1;
     const one = (uid, nm) => { const p = ps[uid] && ps[uid].round === round ? ps[uid] : { i: 0, s: 0, done: false }; return { uid, name: (ps[uid] && ps[uid].name) || nm || '…', ...p }; };
     return [one(d.host, d.hostName), d.guest ? one(d.guest, d.guestName) : null].filter(Boolean);
   }
   function finishCheck() {
     const pl = players();
     if (pl.length === 2 && pl.every((p) => p.done) && !R.celebrated) {
-      R.celebrated = R.d.round; R.akhir = { r: R.d.round, pl }; const w = winner(pl);
+      R.celebrated = R.d.round; const w = winner(pl);
       if (w && w.uid === myUid()) { snd('win'); M().confetti(); }
       const S = M().S; if (S.p) { S.p.xp = (S.p.xp || 0) + 10 + (R.me ? R.me.s : 0) * 2; try { M().save(S.p); } catch (e) { /* */ } }
     }
@@ -144,7 +144,7 @@
   // ---------- views ----------
   function page(inner) {
     const back = M().S.p ? '#/' : '#/anak';
-    return `<div class="rduel-page"><div class="rduel-top"><a class="btn ghost sm" href="${back}" data-act="rdquit">← ${L('Kembali', 'Back')}</a><b>${KL() ? L('Duel Keluarga', 'Family Duel') : `🌐 ${L('Battle Online', 'Online Battle')}`}</b></div>${inner}</div>`;
+    return `<div class="rduel-page"><div class="rduel-top"><a class="btn ghost sm" href="${back}" data-act="rdquit">← ${L('Kembali', 'Back')}</a><b>🌐 ${L('Battle Online', 'Online Battle')}</b></div>${inner}</div>`;
   }
   function setupView(params) {
     const S = M().S, C = window.CURRICULUM;
@@ -173,7 +173,6 @@
     const both = pl.length === 2 && pl.every((p) => p.ready && isOnline(p.uid));
     const status = both ? `<p class="rd-ready">⚔️ ${L('Kedua-dua pemain sedia — battle bermula!', 'Both players ready — the battle is starting!')}</p>`
       : !d.guest ? '' : `<p class="fine">${L('Battle bermula sendiri bila <b>kedua-dua pemain dalam talian dan tekan Sedia</b>.', 'The battle starts by itself when <b>both players are online and press Ready</b>.')}</p>`;
-    if (KL() && !d.guest) return page(window.KELUARGA.lobi(R));
     return page(`<div class="card rd-lobby">
       <p>${R.host ? L('Di telefon lawan: buka BelajarMagik, tekan Permainan, pilih <b>Battle Online</b>, dan taip kod ini:', 'On the other phone: open BelajarMagik, press Games, choose <b>Online Battle</b>, and type this code:') : L('Anda dalam bilik', 'You are in room')}</p>
       <div class="codebig">${esc(R.code)}</div>
@@ -206,8 +205,8 @@
   }
   function view(parts, params) {
     if (!R) return setupView(params);
-    if (R.kicked) { R = null; return page(`<div class="card"><p>🚪 ${L('Anda telah dikeluarkan oleh tuan bilik.', 'You were removed by the room owner.')}</p><a class="btn primary" href="${KL() ? '#/keluarga' : '#/duel2'}">${L('Bilik baharu', 'New room')}</a></div>`); }
-    if (R.gone) { R = null; stop(); return page(`<div class="card"><p>${L('Bilik telah ditutup.', 'The room was closed.')}</p><a class="btn primary" href="${KL() ? '#/keluarga' : '#/duel2'}">${L('Bilik baharu', 'New room')}</a></div>`); }
+    if (R.kicked) { R = null; return page(`<div class="card"><p>🚪 ${L('Anda telah dikeluarkan oleh tuan bilik.', 'You were removed by the room owner.')}</p><a class="btn primary" href="#/duel2">${L('Bilik baharu', 'New room')}</a></div>`); }
+    if (R.gone) { R = null; stop(); return page(`<div class="card"><p>${L('Bilik telah ditutup.', 'The room was closed.')}</p><a class="btn primary" href="#/duel2">${L('Bilik baharu', 'New room')}</a></div>`); }
     if (!R.d) return page(`<p class="fine">${L('Menyambung…', 'Connecting…')}</p>${R.err ? `<div class="notice">⚠️ ${esc(R.err)}</div>` : ''}`);
     return (R.d.state === 'play' ? playView() : lobbyView()) + (R.err ? `<div class="notice">⚠️ ${esc(R.err)}</div>` : '');
   }
@@ -236,7 +235,7 @@
     if (a === 'rdcopy') { e.preventDefault(); try { await navigator.clipboard.writeText(b.dataset.t); M().toast('📋 ' + L('Disalin — hantar melalui WhatsApp', 'Copied — send it by WhatsApp')); } catch (x) { M().toast(L('Tidak dapat salin.', 'Could not copy.')); } }
     if (a === 'rdquit') { leave(); }
   }, true);
-  window.addEventListener('hashchange', () => { if (R && !/^#\/(duel2|keluarga)/.test(location.hash)) leave(); });
+  window.addEventListener('hashchange', () => { if (R && !/^#\/duel2/.test(location.hash)) leave(); });
 
-  window.RDUEL = { view, page, buat: create, sertai: join, keluar: leave, bilik: () => R };
+  window.RDUEL = { view };
 })();

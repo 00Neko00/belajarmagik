@@ -1,7 +1,7 @@
 /* NOTA PELBAGAI: kad nota rawak dan video pendek bagi setiap bab. Satu fail ini dikongsi oleh semua app yang memakainya.
    Sumber: nota-video-src/ (pasang.js menyalinnya ke setiap app). Muat selepas data app dan sebelum app.js:
      pelbagai.js, pelbagai-isi.js (isi), pelbagai-app.js (sambungan app). Gaya: css/pelbagai.css.
-   PELBAGAI.video(bab) -> kad video (sebelum nota app), PELBAGAI.nota(bab) -> kad nota rawak (selepas nota app); '' jika bab itu tiada isi.
+   PELBAGAI.video(bab) -> kad video dan rajah js/rajah.js jika ada (sebelum nota app), PELBAGAI.nota(bab) -> kad nota rawak (selepas nota app); '' jika bab itu tiada isi.
 
    Isi: PELBAGAI.isi[bab] = { v: [[ayat, gambar], …], c: [[jenis, teks, jawapan?], …] }. Semua teks "Bahasa Melayu|English".
    jenis kad: h kehidupan, p petua ingat, b beza, k kenapa (ada jawapan tersembunyi), j jangan keliru.
@@ -63,6 +63,7 @@
     const B = [], add = (say, h, o = {}) => B.push({ say, h, ...o });
     add(`${L('Hari ini kita belajar', 'Today we are learning')}: <b>${tx(A.tajuk(id))}</b>.`, masuk(0, '🎬', 'besar') + masuk(0.2, tx(A.tajuk(id)), 'tajuk'), { sec: 3 });
     isi[id].v.forEach(([a, b]) => { const say = F(a), g = gambar(b, say); add(say, g.h, { rajah: g.rajah, sec: g.rajah ? 7 : 4 }); });
+    if (window.RAJAH) B.push(...RAJAH.babak(id));
     (cuba(() => A.anim && A.anim(id)) || []).forEach((x) => add(F(x.say), '<div class="nv-g" data-lukis></div>', { lukis: x.lukis, sec: x.sec || 5, rajah: true }));
     let c = null; for (let i = 0; i < 12 && !c; i++) { const x = cuba(() => A.contoh && A.contoh(id)); if (x && !/<svg|<table/.test(x.q + x.steps.join('')) && polos(x.q).length < 260) c = x; }
     if (c) { const t = `<div class="nv-ct">${L('Contoh kiraan', 'Worked example')}</div><div class="nv-cq">${c.q}</div>`; add(`${L('Mari cuba satu contoh.', 'Let us try an example.')} ${c.q}`, t, { sec: 7 });
@@ -121,5 +122,5 @@
   });
   addEventListener('hashchange', () => { if (kini) kini.henti(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden && kini) kini.henti(); });
-  window.PELBAGAI = { isi, pasang: (o) => { A = { fmt: (s) => s, ...o }; }, video: (id) => (A && isi[id] ? video(id) : ''), nota: (id) => (A && isi[id] ? nota(id) : ''), babak, buka };
+  window.PELBAGAI = { isi, pasang: (o) => { A = { fmt: (s) => s, ...o }; if (window.RAJAH) RAJAH.pasang(en); }, video: (id) => (A && isi[id] ? video(id) : '') + (A && window.RAJAH ? RAJAH.nota(id) : ''), nota: (id) => (A && isi[id] ? nota(id) : ''), babak, buka };
 })();

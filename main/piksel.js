@@ -35,7 +35,7 @@
     // (Before, the newer copy simply replaced the other — a phone with less progress could undo levels.)
     const m = mergeSave(s, c);
     SAVE = Object.assign({ coins: 0, own: { kucing: ['oren'] }, sel: { a: 'kucing', k: 'oren' }, lv: {}, music: true, party: [] }, m || {});
-    capCoins(); migrateTop(SAVE.lv, 'top');
+    migrateTop(SAVE.lv, 'top');
     
     if (CFG.sync && JSON.stringify(m) !== JSON.stringify(c)) cloudSoon(); // the cloud copy is missing something → send the merged one up
   }
@@ -50,8 +50,7 @@
     return m;
   }
   function cloudSoon() { if (!CFG.sync) return; try { CFG.sync(JSON.parse(JSON.stringify(SAVE))); } catch (e) { /* */ } }
-  const capCoins = () => { SAVE.coins = Math.min(99999, Math.max(0, Math.round(+SAVE.coins || 0))); }; // full purse: 99,999
-  function save() { capCoins(); SAVE.t = Date.now(); cloudSoon(); }
+  function save() { SAVE.t = Date.now(); cloudSoon(); }
 
   // ---------------- animals & skins ----------------
   // skin: [id, ms, en, cost, main, light, dark, deco]
@@ -1250,14 +1249,14 @@
     onOff(); ON.code = code;
     ON.offs.push(rref(code).onSnapshot((s) => {
       if (!s.exists) { ON.err = L('Bilik telah ditutup.', 'The room was closed.'); ON.room = null; ON.code = ''; onOff(); if (SCREEN !== 'menu') show('online'); return; }
-      const d = window.Sync.tidy(s.data()), prev = ON.room; ON.room = d;
+      const d = s.data(), prev = ON.room; ON.room = d;
       if (!(d.seats || []).includes(myId())) { ON.err = L('Kamu telah dikeluarkan dari bilik.', 'You were removed from the room.'); ON.room = null; ON.code = ''; onOff(); show('online'); return; }
       if (d.state === 'play' && (!prev || prev.state !== 'play' || prev.round !== d.round)) { startRace(d); return; }
       if (d.state === 'lobby' && prev && prev.state !== 'lobby') { pset({ ready: false, fin: 0 }); show('online'); return; }
       if (SCREEN === 'online') show('online');
     }, (e) => { ON.err = e.message; if (SCREEN === 'online') show('online'); }));
     ON.offs.push(rref(code).collection('p').onSnapshot((q) => {
-      ON.ps = {}; q.forEach((d) => { ON.ps[d.id] = window.Sync.clean(d.data()); });
+      ON.ps = {}; q.forEach((d) => { ON.ps[d.id] = d.data(); });
       if (G && G.online) Object.entries(ON.ps).forEach(([id, v]) => { if (id === myId()) return; const g = G.ghosts[id] || (G.ghosts[id] = { x: v.x || 0, y: v.y || 0 }); if (v.x != null && v.at !== g.at) { if (g.at && g.lt != null && G.time > g.lt) { const n = G.time - g.lt; g.vx = clamp((v.x - g.sx) / n, -4, 4); } else g.vx = 0; g.sx = v.x; g.lt = G.time; g.at = v.at; g.tx = v.x; g.ty = v.y; } Object.assign(g, { seat: ((ON.room && ON.room.seats) || []).indexOf(id), name: v.name, a: v.a, k: v.k, f: v.f, d: v.d, b: v.b, fin: v.fin }); if (g.tx == null) { g.tx = g.x; g.ty = g.y; } });
       if (SCREEN === 'online' || SCREEN === 'result') show(SCREEN);
     }));
@@ -1625,7 +1624,7 @@ html.pk-open,html.pk-open body{overflow:hidden;background:#1b1530}
 .pk-msg{position:absolute;bottom:12px;left:50%;transform:translateX(-50%) scale(.8);background:#ffd23f;color:#4a3000;font-weight:900;padding:6px 16px;border-radius:999px;opacity:0;transition:.2s;pointer-events:none;white-space:nowrap}
 .pk-msg.on{opacity:1;transform:translateX(-50%) scale(1)}
 .pk-pause{position:absolute;inset:0;background:rgba(10,6,24,.72);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:10px;z-index:3}.pk-pause[hidden]{display:none}
-.pk-game,.pk-game .pk-stage,.pk-game canvas{touch-action:none}.pk-touch{display:flex;justify-content:space-between;padding:2px 8px 8px;user-select:none;-webkit-user-select:none;touch-action:none}.pk-touch div{display:flex;gap:12px;align-items:flex-end}
+.pk-touch{display:flex;justify-content:space-between;padding:2px 8px 8px;user-select:none;-webkit-user-select:none;touch-action:none}.pk-touch div{display:flex;gap:12px;align-items:flex-end}
 .pk-touch button{width:70px;height:70px;border-radius:50%;border:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:rgba(255,255,255,.18);color:#fff;font-size:28px;box-shadow:0 4px 0 rgba(0,0,0,.4);touch-action:none}
 .pk-touch button.j{background:rgba(255,210,63,.6);width:84px;height:84px}
 .pk-touch button{zoom:var(--pkbs,1.2)}
@@ -1659,7 +1658,7 @@ html.pk-open,html.pk-open body{overflow:hidden;background:#1b1530}
   // Each finger goes to the NEAREST button (the gaps count too), a finger can slide from ◀ to ▶,
   // and a quick tap is held for at least 90 ms so the game never misses it (old buttons lost taps shorter than a frame).
   function bindTouch(root, T) {
-    if (!root) return; if (root._pkT === T) { root._pkLepas(); return; } root._pkT = T;
+    if (!root || root._pkT === T) return; root._pkT = T;
     const ptr = new Map(), sticky = {};
     const btns = () => [...root.querySelectorAll('.pk-touch [data-t]')];
     const near = (x, y) => { if (root.querySelector('.pk-pause:not([hidden]), .pk-q:not([hidden])')) return null; let best = null, bd = 1e9; for (const b of btns()) { const r = b.getBoundingClientRect(); if (!r.width) continue; const d = Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2)); if (d < r.width * 0.9 && d < bd) { bd = d; best = b; } } return best; };
@@ -1671,20 +1670,14 @@ html.pk-open,html.pk-open body{overflow:hidden;background:#1b1530}
     };
     const press = (b) => { if (!b) return; sticky[b.dataset.t] = performance.now() + 90; setTimeout(sync, 100); };
     root.addEventListener('pointerdown', (e) => {
-      if (e.pointerType === 'mouse' && e.button) return; const lain = e.target.closest && e.target.closest('button'); if (lain && !lain.closest('.pk-touch')) return; const b = near(e.clientX, e.clientY); if (!b) return;
-      e.preventDefault(); try { root.setPointerCapture(e.pointerId); } catch (x) { /* */ }
+      if (e.pointerType === 'mouse' && e.button) return; const b = near(e.clientX, e.clientY); if (!b) return;
+      e.preventDefault(); try { e.target.releasePointerCapture && e.target.releasePointerCapture(e.pointerId); } catch (x) { /* */ }
       ptr.set(e.pointerId, b); press(b); sync();
     }, { passive: false });
     root.addEventListener('pointermove', (e) => { if (!ptr.has(e.pointerId)) return; e.preventDefault(); const b = near(e.clientX, e.clientY); if (b !== ptr.get(e.pointerId)) { ptr.set(e.pointerId, b); press(b); sync(); } }, { passive: false });
     const up = (e) => { if (!ptr.has(e.pointerId)) return; e.preventDefault(); ptr.delete(e.pointerId); sync(); setTimeout(sync, 100); };
     root.addEventListener('pointerup', up, { passive: false }); root.addEventListener('pointercancel', up);
     root.addEventListener('contextmenu', (e) => { if (e.target.closest && e.target.closest('.pk-touch')) e.preventDefault(); });
-    // tiada butang boleh kekal ditekan: bilangan jari sebenar (touches) sentiasa menang, dan semuanya dilepaskan apabila permainan dilukis semula, saiz butang ditukar atau halaman dibuka semula
-    const semak = (e) => { let n = ptr.size - e.touches.length; if (n <= 0) return; for (const k of [...ptr.keys()]) if (n-- > 0) ptr.delete(k); sync(); setTimeout(sync, 100); };
-    for (const t of ['touchstart', 'touchend', 'touchcancel']) window.addEventListener(t, semak, { capture: true, passive: true });
-    const lepas = (root._pkLepas = () => { ptr.clear(); Object.keys(sticky).forEach((k) => delete sticky[k]); sync(); });
-    window.addEventListener('pageshow', lepas); window.addEventListener('pagehide', lepas); document.addEventListener('visibilitychange', () => { if (document.hidden) lepas(); });
-    root.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-pkbs],[data-pk],[data-kk]')) lepas(); });
     window.addEventListener('blur', () => { ptr.clear(); Object.keys(sticky).forEach((k) => delete sticky[k]); sync(); });
   }
   // ---- touch-button size (chosen in the pause menu, kept on this device) ----
