@@ -160,13 +160,13 @@
     const l = byId[id], ws = wordsOf(l), u = S.p.units[id] || { best: 0 }, i = LS.indexOf(l), nx = LS[i + 1];
     return shell(`<div class="crumbs"><a href="#utama">‹ ${L('Semua pelajaran', 'All lessons')}</a></div>
       <section class="unit-head" style="--uc:${l.color}"><span class="uicon big">${l.icon}</span><div><h2>${L(l.ms, l.en)}</h2><p>${stars(u.best)} ${u.best ? u.best + '%' : ''}</p></div></section>
-      <div class="actions-row"><a class="btn primary" href="#l-${id}">✏️ ${L('Latihan', 'Practice')}</a><a class="btn" href="#t-${id}">⌨️ ${L('Taip pinyin', 'Type the pinyin')}</a><a class="btn" href="#w-${id}">🖌️ ${L('Tulis aksara', 'Write characters')}</a></div>${as.atas}
+      <div class="actions-row"><a class="btn primary" href="#l-${id}">✏️ ${L('Latihan', 'Practice')}</a><a class="btn" href="#t-${id}">⌨️ ${L('Taip pinyin', 'Type the pinyin')}</a><a class="btn" href="#w-${id}">🖌️ ${L('Tulis aksara', 'Write characters')}</a></div>${as.atas}${window.PELBAGAI ? PELBAGAI.video(id) : ''}
       ${id === 'nada' ? toneGuide() : ''}
       <h3 class="sec">${L('Perkataan', 'Words')}</h3><section class="vocab">${ws.map((w) => `<div class="vw"><button class="vwb" data-act="sayw" data-z="${w.z}"><span class="vp">${w.pic || '<span class="nopic" lang="zh-Hans">' + w.z[0] + '</span>'}</span>${hz(w, 'lg')}<b class="vm">${mean(w)}</b></button>${how(w.z)}</div>`).join('')}</section>
       <h3 class="sec">${L('Ayat', 'Sentences')}</h3><p class="fine">${L('Ketik mana-mana perkataan untuk melihat maksudnya.', 'Tap any word to see what it means.')}</p><section class="sents">${l.sents.slice(0, l.s.length).map((s) => `<div class="srow"><span class="says">${say(s.plain)}${slow(s.plain)}</span><div>${sent(s)}<p class="tr">${s.mean()}</p>${spokenHtml(clauses(s))}</div></div>`).join('')}</section>
       ${l.d ? `<h3 class="sec">${L('Perbualan', 'Conversation')}</h3><div class="dlg">${l.sents.slice(l.s.length).map((s, k) => `<div class="${l.d[k][0].toLowerCase()}">${sent(s)} ${say(s.plain)}<p class="tr">${s.mean()}</p></div>`).join('')}</div><div class="actions-row"><a class="btn primary" href="#c-${id}">🗣️ ${L('Lakonkan perbualan ini', 'Act out this conversation')}</a></div>` : ''}
       <div class="nbox tip"><div class="nbox-t">💡 ${L('Tahukah awak?', 'Did you know?')}</div><span>${L(l.tip.ms, l.tip.en)}</span></div>
-      ${as.cuba}<div class="actions-row between"><a class="btn primary big" href="#l-${id}">✏️ ${L('Jom berlatih', "Let's practise")}</a>${nx ? `<a class="btn big" href="#p-${nx.id}">${nx.icon} ${L(nx.ms, nx.en)} ›</a>` : ''}</div>`, 'utama');
+      ${window.PELBAGAI ? PELBAGAI.nota(id) : ''}${as.cuba}<div class="actions-row between"><a class="btn primary big" href="#l-${id}">✏️ ${L('Jom berlatih', "Let's practise")}</a>${nx ? `<a class="btn big" href="#p-${nx.id}">${nx.icon} ${L(nx.ms, nx.en)} ›</a>` : ''}</div>`, 'utama');
   }
 
   // ---------- practice and tests ----------

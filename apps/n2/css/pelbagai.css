@@ -44,3 +44,5 @@
 @media print { .nv, .np-b { display: none !important; } }
 /* formula KaTeX: sebaris, dan langkah kiraan cukup besar pada telefon */
 .nv .katex { font-size: 1.08em; } .nv-i.rumus .katex { white-space: nowrap; } .nv-i.rumus:has(.katex) { font-size: 5.2cqw; padding: 3cqw; } .nv-cs .katex { font-size: 1.3em; }
+/* tulisan Tamil, Arab, Cina dan Jepun: lebih besar daripada teks di sekelilingnya */
+.nv-as { font-size: 1.3em; line-height: 1.35; } .nv-f .nv-as { font-size: 1.5em; } .nv-r.n3 .nv-as { font-size: 1.25em; } .nv-r.padat .nv-as { font-size: 1.1em; }

@@ -8,7 +8,7 @@
    gambar: '🍎 🌍' emoji · '=F = ma' formula besar · 'A + B → C' rantaian proses · 'A · B' senarai sebaris · 'A: x ⚖ B: y' banding · 'L:a ; b' senarai
            'T:tajuk ; debit, … ; kredit, …' akaun T · 'fig:nama' rajah app. Sebahagian gambar boleh dwibahasa dengan '|'.
 
-   Sambungan app: PELBAGAI.pasang({ lg, tajuk(bab), warna(bab), fmt(teks), fig(nama), anim(bab), contoh(bab), soal(bab), latihan(bab), sebut(html) }). sebut menukar formula kepada perkataan untuk suara.
+   Sambungan app: PELBAGAI.pasang({ lg, tajuk(bab), warna(bab), fmt(teks), fig(nama), anim(bab), contoh(bab), soal(bab), latihan(bab), sebut(html), rantai }). rantai: true melukis 'A + B' tanpa anak panah sebagai rantai (app bahasa). rtl: true menyusun rantai yang ada '+' dari kanan ke kiri (Arab). sebut menukar formula kepada perkataan untuk suara.
      contoh -> { q, steps: [html] } contoh kiraan dengan nombor rawak, atau null
      soal   -> { q, choices, answer, why } soalan daripada bank app, atau null
      anim   -> [{ say, lukis(el, p) }] babak animasi app sendiri */
@@ -55,7 +55,7 @@
     if (s.startsWith('T:')) { const [t, d, k] = s.slice(2).split(' ; '), sisi = (x, a) => `<div>${(x || '').split(', ').filter(Boolean).map((r, i) => { const m = /^(.*?)\s([\d\u00a0]+)$/.exec(r); return masuk(a + i * 0.12, `<span>${m ? m[1] : r}</span><b>${m ? m[2] : ''}</b>`, 'baris'); }).join('')}</div>`;
       return { h: `<div class="nv-t"><div class="nv-tt"><small>${L('Debit', 'Debit')}</small><b>${t}</b><small>${L('Kredit', 'Credit')}</small></div><div class="nv-tb">${sisi(d, 0.1)}${sisi(k, 0.45)}</div></div>` + kk(0.7) }; }
     if (s.includes(' ⚖ ')) return { h: `<div class="nv-b">${s.split(' ⚖ ').map((x, i) => { const j = x.indexOf(': '); return masuk(0.05 + i * 0.3, j < 0 ? benda(x) : `<b>${A.fmt(x.slice(0, j))}</b>${x.slice(j + 2).split(', ').map((y) => `<span>${A.fmt(y)}</span>`).join('')}`, 'kotak'); }).join('')}</div>` };
-    if (/ [→·] /.test(s)) { const l = s.split(/ ([→·+]) /), n = (l.length + 1) / 2; return { h: `<div class="nv-r n${n}${padat(l) > 34 ? ' padat p2' : padat(l) > 21 ? ' padat' : ''}">${l.map((x, j) => (j % 2 ? masuk(0.02 + (j * 0.31) / n, x === '·' ? '' : x, 'anak') : masuk(0.06 + (j * 0.31) / n, benda(x), 'simpul'))).join('')}</div>` + kk(0.72) }; }
+    if (/ [→·] /.test(s) || (A.rantai && s.includes(' + '))) { const l = s.split(/ ([→·+]) /), n = (l.length + 1) / 2, kiri = A.rtl && s.includes(' + '); return { h: `<div${kiri ? ' dir="rtl"' : ''} class="nv-r n${n}${padat(l) > 34 ? ' padat p2' : padat(l) > 21 ? ' padat' : ''}">${l.map((x, j) => (j % 2 ? masuk(0.02 + (j * 0.31) / n, x === '·' ? '' : kiri && x === '→' ? '←' : x, 'anak') : masuk(0.06 + (j * 0.31) / n, benda(x), 'simpul'))).join('')}</div>` + kk(0.72) }; }
     if (/\p{L}/u.test(s)) return { h: masuk(0.05, benda(s), 'tunggal') + kk(0.4) };
     const l = s.split(/\s+/).filter(Boolean); return { h: `<div class="nv-r e n${l.length}">${l.map((x, i) => masuk(0.03 + (i * 0.4) / l.length, `<span class="nv-e">${x}</span>`, 'simpul apung')).join('')}</div>` + kk(0.35) };
   }
@@ -69,7 +69,7 @@
     if (c) { const t = `<div class="nv-ct">${L('Contoh kiraan', 'Worked example')}</div><div class="nv-cq">${c.q}</div>`; add(`${L('Mari cuba satu contoh.', 'Let us try an example.')} ${c.q}`, t, { sec: 7, rawak: true });
       c.steps.slice(0, 5).forEach((s, i, all) => add(`${L('Langkah', 'Step')} ${i + 1}: ${s}`, `${t}<div class="nv-cs">${all.slice(0, i + 1).map((x, j) => (j < i ? `<div class="nv-i lama">${x}</div>` : masuk(0.05, x, 'kiri'))).join('')}</div>`, { sec: 5, rawak: true })); }
     let q = null; for (let i = 0; i < 30 && !q; i++) { const x = cuba(() => A.soal && A.soal(id)); if (x && x.choices.includes(x.answer) && polos(x.q).length < 150 && !/<svg|<table|<img/.test(x.q + x.choices.join('')) && x.choices.every((y) => polos(y).length < 70)) q = x; }
-    if (q) { const p = (jwb) => `<div class="nv-sq">${q.q}</div><div class="nv-so">${q.choices.map((o, i) => (jwb ? `<div class="nv-i pilihan ${o === q.answer ? 'ya' : 'pudar2'}"><b>${'ABCD'[i]}</b><span>${o}</span>${o === q.answer ? '<i>✓</i>' : ''}</div>` : masuk(0.08 + i * 0.06, `<b>${'ABCD'[i]}</b><span>${o}</span>`, 'pilihan'))).join('')}</div>${jwb ? '' : '<div class="nv-masa"><i></i></div>'}`;
+    if (q) { const p = (jwb) => `<div class="nv-sq">${q.q}</div><div class="nv-so">${q.choices.map((o, i) => (jwb ? `<div class="nv-i pilihan ${o === q.answer ? 'ya' : 'pudar2'}"><b>${'ABCDEF'[i]}</b><span>${o}</span>${o === q.answer ? '<i>✓</i>' : ''}</div>` : masuk(0.08 + i * 0.06, `<b>${'ABCDEF'[i]}</b><span>${o}</span>`, 'pilihan'))).join('')}</div>${jwb ? '' : '<div class="nv-masa"><i></i></div>'}`;
       add(`${L('Jeda dan fikir.', 'Pause and think.')} ${q.q}`, p(false), { sec: 9, rawak: true }); add(`${L('Jawapannya', 'The answer is')} <b>${q.answer}</b>. ${q.why || ''}`, p(true), { sec: 6, rawak: true }); }
     add(L('Itu sahaja untuk video ini. Sekarang cuba latihan bab ini.', 'That is all for this video. Now try the practice for this chapter.'), masuk(0, '⭐', 'besar') + masuk(0.2, L('Giliran anda!', 'Your turn!'), 'tajuk'), { sec: 4, akhir: true });
     return B;
@@ -122,5 +122,11 @@
   });
   addEventListener('hashchange', () => { if (kini) kini.henti(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden && kini) kini.henti(); });
-  window.PELBAGAI = { isi, skrip: (id) => babak(id).map((b) => ({ teks: polos(b.say), sebut: sebutan(b.say), rawak: !!b.rawak })), pasang: (o) => { A = { fmt: (s) => s, ...o }; if (window.RAJAH) RAJAH.pasang(en); }, video: (id) => (A && isi[id] ? video(id) : '') + (A && window.RAJAH ? RAJAH.nota(id) : ''), nota: (id) => (A && isi[id] ? nota(id) : ''), babak, buka };
+  /** soalan pilihan daripada senarai kata app bahasa: X = [{ t: tulisan, r: rumi, m: jawapan }], tanya(x) -> teks soalan. Pilihan lain diambil daripada senarai yang sama. */
+  function pilihan(X, tanya) {
+    const kocok = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]), M = [...new Map(kocok(X.filter((x) => x.m)).map((x) => [x.m, x])).values()];
+    if (M.length < 3) return null;
+    const x = M[0]; return { q: tanya(x), choices: kocok(M.slice(0, 4).map((y) => y.m)), answer: x.m, why: '' };
+  }
+  window.PELBAGAI = { isi, pilihan, skrip: (id) => babak(id).map((b) => ({ teks: polos(b.say), sebut: sebutan(b.say), rawak: !!b.rawak })), pasang: (o) => { A = { fmt: (s) => s, ...o }; if (window.RAJAH) RAJAH.pasang(en); }, video: (id) => (A && isi[id] ? video(id) : '') + (A && window.RAJAH ? RAJAH.nota(id) : ''), nota: (id) => (A && isi[id] ? nota(id) : ''), babak, buka };
 })();

@@ -95,7 +95,7 @@
     if (u.s && u.s.length) body += `<h3 class="sec">${L('Ayat', 'Sentences')}</h3><div class="slist">${S.sents(u).map(sline).join('')}</div>`;
     const go = `<a class="btn primary big" href="#latihan-${id}">✏️ ${L('Mula latihan', 'Start practice')}</a>`;
     return shell(`<div class="crumbs"><a href="#tahap-${u.stage}">‹ ${li(TITLE[u.stage])}</a></div><section class="unit-head" style="--uc:${u.color}">${icon(u, 'big')}<div><h2>${title(u)}</h2><p>${stars(p.best)} ${p.n ? L(`Terbaik ${p.best}%`, `Best ${p.best}%`) : ''}</p></div></section>
-      <div class="actions-row">${go}</div>${optbar()}${as.atas}<article class="notes">${u.notes.map((n) => `<p>${note(li(n))}</p>`).join('')}</article>${body}${as.cuba}<div class="actions-row center">${go}</div>`, 'utama');
+      <div class="actions-row">${go}</div>${optbar()}${as.atas}${window.PELBAGAI ? PELBAGAI.video(id) : ''}<article class="notes">${u.notes.map((n) => `<p>${note(li(n))}</p>`).join('')}</article>${window.PELBAGAI ? PELBAGAI.nota(id) : ''}${body}${as.cuba}<div class="actions-row center">${go}</div>`, 'utama');
   }
 
   // ---------- latihan ----------

@@ -8,7 +8,7 @@
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const math = (s) => String(s);
-  const LET = 'ABCD';
+  const LET = 'ABCDEF'; // sesetengah soalan ada lima pilihan
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   const fmtDate = (ms) => new Date(ms).toLocaleDateString(window.LANG() === 'en' ? 'en-GB' : 'ms-MY', { day: 'numeric', month: 'short', year: 'numeric' });
   const fmtDur = (s) => L(`${Math.floor(s / 60)} min ${s % 60} saat`, `${Math.floor(s / 60)} min ${s % 60} s`);
