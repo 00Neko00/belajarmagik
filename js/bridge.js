@@ -16,9 +16,9 @@
     if (last === t) o.count = Math.max(c, n + 1); else if (n) { o.last = BM.day(y); o.count = n; } if (o.last !== last || o.count !== c) BM.set(pre + k, JSON.stringify(p)); })();
 
   const count = () => { const r = A.read(app, g); return r ? r.xp + Object.values(r.t).reduce((n, x) => n + x[0], 0) : 0; };
-  let repaint = () => {}, start = count(), t1, t2, busy = false, leaving = false;
+  let repaint = () => {}, start = count(), t1, t2, laju = false, busy = false, leaving = false;
   const leave = () => { if (leaving) return; leaving = true; location.href = home('belajar'); };
-  const changed = () => { BM.dirty(uid, kid.id, app); clearTimeout(t1); t1 = setTimeout(() => { if (mate) { const p = mate.baca(uid, kid, app); if (p) mate.ringkas(uid, kid, app, p); } check(); repaint(); }, 800); if (!guest) { clearTimeout(t2); t2 = setTimeout(push, 5000); } };
+  const changed = () => { BM.dirty(uid, kid.id, app); clearTimeout(t1); t1 = setTimeout(() => { if (mate) { const p = mate.baca(uid, kid, app); if (p) mate.ringkas(uid, kid, app, p); } check(); repaint(); }, 800); if (guest) return; laju = laju || !mate || count() !== start; clearTimeout(t2); t2 = setTimeout(push, laju ? 5000 : 3e5); }; // MateMagik mengira masa belajar setiap minit: itu sahaja tidak perlu dihantar serta-merta
   const check = () => { const n = count(); if (n <= start) return; start = n; const first = !(BM.days(uid, kid.id)[BM.day()] || {})[app]; BM.markDay(uid, kid.id, app); if (AL) gift(first); };
 
   /* App tanpa album sendiri: pelekat dimenangi di sini dan masuk ke album bersama. Kad kecil di bucu, supaya soalan atau ujian tidak terganggu. */
@@ -29,7 +29,7 @@
   function show() { const x = queue.shift(); if (!x || !document.body) return; const s = x.s, st = AL.STAGE[AL.stageOf(s, x.n)], d = document.createElement('div'); d.id = 'bmgift'; d.setAttribute('role', 'status');
     d.innerHTML = `<i aria-hidden="true">${AL.face(s, x.n)}</i><div><b>${x.n === 1 ? L('Pelekat baharu', 'New sticker') : x.grew ? L('Haiwan anda membesar', 'Your animal grew') : L('Dapat lagi', 'Got it again')}: ${L(s.ms, s.en)}</b><span>${x.grew ? L(st[0], st[1]) + ' · ' : ''}${L(...WHY[x.why])}</span></div><button type="button" aria-label="${L('Tutup', 'Close')}">×</button>`;
     const off = () => { clearTimeout(t); d.remove(); setTimeout(show, 300); }, t = setTimeout(off, 6000); d.querySelector('button').onclick = off; document.body.append(d); }
-  async function push() { if (busy || guest) return; busy = true; try { const F = BM.F; await F.init(); if (F.user && F.user.uid === uid) { await F.push(uid, kid.id, app, true); if (BM.appsOf(uid, kid.id).includes('_laman')) await F.push(uid, kid.id, '_laman', true); await F.share(uid, kid); } } catch (e) { /* cuba lagi pada simpanan seterusnya atau di laman utama */ } busy = false; }
+  async function push() { if (busy || guest) return; busy = true; laju = false; try { const F = BM.F; await F.init(); if (F.user && F.user.uid === uid) { await F.push(uid, kid.id, app, true); if (BM.appsOf(uid, kid.id).includes('_laman')) await F.push(uid, kid.id, '_laman', true); await F.share(uid, kid); } } catch (e) { /* cuba lagi pada simpanan seterusnya atau di laman utama */ } busy = false; }
 
   const P = Storage.prototype, R = BM.raw, mine = (o) => o === window.localStorage;
   P.getItem = function (k) { return R.get.call(this, mine(this) ? pre + k : k); };
