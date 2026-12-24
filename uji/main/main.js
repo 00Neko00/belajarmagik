@@ -17,6 +17,7 @@
   // ---- lumba dalam talian: guna log masuk sedia ada, atau log masuk tanpa nama pada app Firebase yang berasingan ----
   // ajakan daripada Duel Keluarga: ajak = telefon ibu atau bapa (tidak menyimpan apa-apa pada rekod anak), anak=1 = telefon anak (pemain berasingan walaupun akaun sama)
   const jemput = /[?&]anak=1/.test(location.hash); let ajak = null; try { ajak = /[?&]ajak=1/.test(location.hash) ? JSON.parse(sessionStorage.getItem('bmu.ajak')) : null; } catch (e) { /* */ }
+  if (!ajak && !jemput) window.BM_TERUS = null; // sambungan terus antara telefon hanya untuk jemputan keluarga
   window.Sync = { clean: BM.clean, tidy: BM.tidy, get user() { return jemput ? null : F.user; }, get db() { return F.db; }, async liveApp() { await F.init(); if (this._l) return this._l;
     const app = firebase.apps.find((a) => a.name === 'bmu-lumba') || firebase.initializeApp(window.BM_CONFIG.firebase, 'bmu-lumba'), auth = app.auth(), db = app.firestore();
     if (window.BM_EMU) { auth.useEmulator('http://127.0.0.1:9099', { disableWarnings: true }); db.useEmulator('127.0.0.1', 8089); }
@@ -33,7 +34,7 @@
       onRight: () => { if (kid && !ajak) { BM.markDay(uid, kid.id, 'main'); if (kini) U.satu(uid, kid.id, kini.app, kini.kunci, true); kini = null; nanti(); } }, onWin: () => { if (kid) nanti(); } };
   }
   function buka() {
-    const [p, q] = location.hash.replace(/^#\/?/, '').split('?'), G = { piksel: window.PIKSEL, kancil: window.KANCIL }[p]; if (!G) return setTimeout(() => location.replace(balik), window.BM_TERUS && window.BM_TERUS.n ? 500 : 0); // beri masa untuk menutup bilik dalam talian
+    const [p, q] = location.hash.replace(/^#\/?/, '').split('?'), G = { piksel: window.PIKSEL, kancil: window.KANCIL }[p]; if (!G) return setTimeout(() => location.replace(balik), document.documentElement.dataset.bilik ? 500 : 0); // beri masa untuk menutup bilik dalam talian
     document.title = `${p === 'kancil' ? 'Kancil Kilat' : 'Geng Haiwan Piksel'} · ${window.BM_CONFIG.name}`; document.getElementById('muat').innerHTML = G.view(new URLSearchParams(q || ''), cfg());
   }
   /** Bilik lumba dibuat dan jemputan dihantar sendiri; pada telefon anak, "Sedia" ditekan sendiri. Paparan bilik datang daripada permainan itu. */

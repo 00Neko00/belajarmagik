@@ -1,7 +1,7 @@
 /* Album bersama sebagai tetamu (tanpa emulator): jumlah daripada beberapa app dan MateMagik, hadiah dalam app tanpa album, dan paparan telefon.
    Guna: node tests/album.js */
 const { B, start, ctx, ok } = require('./lib'), S = '/tmp/shots/';
-(async () => { const b = await start(), p = await ctx(b, { viewport: { width: 390, height: 844 } }); p.setDefaultTimeout(9000); await p.clock.setFixedTime(new Date(2026, 11, 24, 10)); /* sebelum halaman penggal dibuka; lihat album-halaman.js */ let step = ''; try {
+(async () => { const b = await start(), p = await ctx(b, { viewport: { width: 390, height: 844 } }); p.setDefaultTimeout(9000); let step = ''; try {
   const all = 'am fz km bi ak n2 ar'.split(' ');
   await p.goto(B + 'config.js'); await p.evaluate(() => { const y = new Date().getFullYear(), s = (k, v) => localStorage.setItem(k, JSON.stringify(v)), d = 'bmk.d.tetamu.k1.';
     s('bmk.sesi', { uid: 'tetamu', role: 'student', name: 'Zara', kid: 'k1', lang: 'ms' }); s('bmk.murid.tetamu', [{ id: 'k1', name: 'Zara', y: 10, ys: y, groups: [] }]);
@@ -21,6 +21,6 @@ const { B, start, ctx, ok } = require('./lib'), S = '/tmp/shots/';
     await add(10, 5); await p.waitForSelector('#bmgift'); const n1 = await n(); if (a === 'fz') await p.screenshot({ path: S + 'gift.png' });
     await add(12, 6); await p.waitForTimeout(1000); const n2 = await n(); await add(50, 25); await p.waitForTimeout(1000); const n3 = await n();
     ok(n1 === 1 && n2 === 1 && n3 === 2, `${a}: hadiah hari pertama, tiada ulangan, 20 betul (${n1} ${n2} ${n3})`); }
-  step = 'belajar'; await p.goto(B + '#belajar'); await p.waitForSelector('#bmquick.rumah'); ok(await p.evaluate(() => document.documentElement.scrollWidth) <= 390, 'halaman Belajar tiada tatal ke sisi'); await p.locator('#bmquick.rumah').scrollIntoViewIfNeeded(); await p.screenshot({ path: S + 'strip.png' });
+  step = 'belajar'; await p.goto(B + '#belajar'); await p.waitForSelector('.albstrip'); ok(await p.evaluate(() => document.documentElement.scrollWidth) <= 390, 'halaman Belajar tiada tatal ke sisi'); await p.locator('.albstrip').scrollIntoViewIfNeeded(); await p.screenshot({ path: S + 'strip.png' });
   await p.setViewportSize({ width: 1280, height: 900 }); await p.goto(B + '#album'); await p.waitForSelector('.album'); await p.screenshot({ path: S + 'album-w.png', fullPage: true });
 } catch (e) { ok(0, step + ': ' + e.message.split('\n')[0]); await p.screenshot({ path: S + 'gagal.png' }); } console.log([...new Set(p.errs)].slice(0, 5)); await b.close(); })();

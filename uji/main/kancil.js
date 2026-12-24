@@ -540,7 +540,7 @@
   }
 
   // ---------------- online race: everyone on their own device (rooms races/{code} with game:'kancil'; link + guest join) ----------------
-  let TR = null; const terus = () => { if (!TR && ON.room && window.BM_TERUS) { TR = window.BM_TERUS(); pset({ sid: TR.sid }).catch(() => {}); } if (TR && ON.room) TR.kemas(myId(), ON.room.seats || [], ON.ps, (d) => { if (ON.code) rref(ON.code).collection('p').doc(myId()).set(d, { merge: true }).catch(() => {}); }, dekat); };
+  let TR = null; const terus = () => { document.documentElement.dataset.bilik = 1; if (!TR && ON.room && window.BM_TERUS) { TR = window.BM_TERUS(); pset({ sid: TR.sid, rtc: FV().delete() }).catch(() => {}); } if (TR && ON.room) TR.kemas(myId(), ON.room.seats || [], ON.ps, (d) => { if (ON.code) rref(ON.code).collection('p').doc(myId()).set(d, { merge: true }).catch(() => {}); }, dekat); };
   function dekat(id, m) { if (!G || !G.online || !G.ghosts || G.done && G.ghosts[id] && G.ghosts[id].fin) return; const v = ON.ps[id] || {}, g = G.ghosts[id] || (G.ghosts[id] = { x: m[0], y: m[1] }); Object.assign(g, { seat: ((ON.room && ON.room.seats) || []).indexOf(id), name: v.name, a: v.a, k: v.k, sp: m[2], face: m[3] || 1, m: m[4], fin: v.fin }); g.vx = 0; g.tx = m[0]; g.ty = m[1]; g.terus = performance.now(); if (Math.abs(g.tx - g.x) > 160) { g.x = g.tx; g.y = g.ty; } }
   const ON = { code: '', room: null, ps: {}, offs: [], err: '', busy: false, sent: '', pending: '' };
   const roomLink = (code) => location.origin + location.pathname + '#/kancil?room=' + code;

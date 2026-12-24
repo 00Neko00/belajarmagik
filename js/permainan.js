@@ -26,13 +26,11 @@
     ['top', 'ktop', 'sel', 'ksel', 'seen', 'tried', 'trial'].forEach((k) => { if (o[k] != null) s[k] = o[k]; }); try { s.party = JSON.parse(o.party || '[]'); } catch (e) { s.party = []; } return s;
   }
   const simpan = (u, k) => BM.jget(base(u, k) + 'haiwan', null);
-  /** Kemajuan murid, digabungkan dengan kemajuan permainan yang sama dalam MateMagik. */
-  const baca = (u, k, AN) => { const m = BM.jget(`bmk.mate.${u}.${k}`, null) || {}; return dec([(m.mm || {}).pk, (m.m2 || {}).pk, ...BM.jget(`bmk.pkx.${u}.${k}`, [])].filter(Boolean).reduce((o, p) => BM.merge(o, enc(p, AN)), simpan(u, k)), AN); };
+  /** Kemajuan murid, digabungkan dengan kemajuan permainan yang sama dalam MateMagik (dibaca sahaja). */
+  const baca = (u, k, AN) => { const m = BM.jget(`bmk.mate.${u}.${k}`, null) || {}; return dec([(m.mm || {}).pk, (m.m2 || {}).pk].filter(Boolean).reduce((o, p) => BM.merge(o, enc(p, AN)), simpan(u, k)), AN); };
   const tulis = (u, k, s, AN) => { const key = base(u, k) + 'haiwan', n = JSON.stringify(BM.merge(enc(s, AN), simpan(u, k))); if (n === BM.get(key)) return false; BM.set(key, n); BM.dirty(u, k, '_laman'); return true; };
   /** { a: peringkat tertinggi Piksel, k: peringkat tertinggi Kancil, b: jumlah bintang } */
-  const ringkas = (u, k) => { const h = simpan(u, k) || {}, m = BM.jget(`bmk.mate.${u}.${k}`, null) || {}, o = { lv: { ...obj(h.lv) }, kk: { ...obj(h.kk) } };
-    [(m.mm || {}).pk, (m.m2 || {}).pk, ...BM.jget(`bmk.pkx.${u}.${k}`, [])].forEach((p) => ['lv', 'kk'].forEach((f) => Object.entries(obj(p && p[f])).forEach(([i, r]) => { if (r && r.done) o[f][i] = Math.max(+o[f][i] || 0, +r.stars || 0); }))); // supaya kemajuan MateMagik kelihatan sebelum permainan dibuka
-    const n = (x) => Object.values(obj(x)).reduce((a, b) => a + (+b || 0), 0), d = (x) => Object.keys(obj(x)).length; return { a: d(o.lv), k: d(o.kk), b: n(o.lv) + n(o.kk) }; };
+  const ringkas = (u, k) => { const o = simpan(u, k) || {}, n = (x) => Object.values(obj(x)).reduce((a, b) => a + (+b || 0), 0), d = (x) => Object.keys(obj(x)).length; return { a: d(o.lv), k: d(o.kk), b: n(o.lv) + n(o.kk) }; };
 
   // ---------- subjek ----------
   const boleh = (y) => Object.keys(SUBJEK).filter((i) => { const s = SUBJEK[i]; return ['ada', 'luar'].includes(s[8]) && (s[5] === 'b' || (s[5] === (y > 6 ? 'm' : 'r') && y >= s[6] && y <= s[7])); });
@@ -46,12 +44,12 @@
   async function muat(apps, y, lang) {
     const S = await ambil('senarai'), out = [];
     await Promise.all(apps.map(async (app) => { const s = SUBJEK[app], v = Math.min(s[7], Math.max(s[6], y)), lv = s[5] === 'b' ? 0 : v > 6 ? v - 6 : v, n = (S[app] || {})[lv]; if (!n) return;
-      const l = n === 2 && lang === 'en' ? 'en' : 'ms'; try { const d = await ambil(`${app}-${lv}-${l}`); out.push({ app, topik: d, lv, l }); } catch (e) { /* subjek ini belum disimpan pada peranti */ } }));
+      try { const d = await ambil(`${app}-${lv}-${n === 2 && lang === 'en' ? 'en' : 'ms'}`); out.push({ app, topik: d, lv }); } catch (e) { /* subjek ini belum disimpan pada peranti */ } }));
     return out;
   }
   const rnd = (a) => a[Math.floor(Math.random() * a.length)];
   /** Pilih satu soalan rawak: subjek dahulu, kemudian topik, supaya subjek kecil juga kerap keluar. `lepas` = soalan yang baru keluar. */
-  function pilih(bank, lepas) { let x = null; for (let i = 0; i < 30 && bank.length; i++) { const b = rnd(bank), t = rnd(Object.keys(b.topik)), q = rnd(b.topik[t]); x = { app: b.app, lv: b.lv, l: b.l, asal: q, topik: t, kunci: ((window.BM_TOPIK || {})[b.app] || {})[t] ? t : `${b.lv}-${t}`, q: q[0], betul: q[1][0], pilihan: q[1], sebab: q[2] }; if (!lepas.includes(q[0])) break; } if (x) { lepas.push(x.q); if (lepas.length > 60) lepas.shift(); } return x; }
+  function pilih(bank, lepas) { let x = null; for (let i = 0; i < 30 && bank.length; i++) { const b = rnd(bank), t = rnd(Object.keys(b.topik)), q = rnd(b.topik[t]); x = { app: b.app, topik: t, kunci: ((window.BM_TOPIK || {})[b.app] || {})[t] ? t : `${b.lv}-${t}`, q: q[0], betul: q[1][0], pilihan: q[1], sebab: q[2] }; if (!lepas.includes(q[0])) break; } if (x) { lepas.push(x.q); if (lepas.length > 60) lepas.shift(); } return x; }
 
   window.BM_MAIN = { enc, dec, baca, tulis, ringkas, boleh, subjek, setSubjek, muat, pilih };
 })();
