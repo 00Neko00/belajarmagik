@@ -49,8 +49,7 @@
   // ---------- rakaman ----------
   const kunci = (t) => String(t).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(), indeks = new Map();
   const muatIndeks = (p) => { if (!indeks.has(p)) { const x = { siap: null }; x.janji = fetch(`${ROOT}suara/${p.id}/${APP}.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((j) => (x.siap = j)); indeks.set(p, x); } return indeks.get(p); };
-  /* Ayat pendek yang sama dalam dua bahasa ("1", "pupa"): klip Inggeris disimpan di bawah 'en|<kunci>'. */
-  const alamat = (p, j, t) => { const k = kunci(t), f = (p.bahasa === 'en' && j['en|' + k]) || j[k]; return f ? `${ROOT}suara/${p.id}/${f}` : ''; };
+  const alamat = (p, j, t) => { const f = j[kunci(t)]; return f ? `${ROOT}suara/${p.id}/${f}` : ''; };
 
   // ---------- satu suara untuk semua app ----------
   let penuh = false, dialog = false;

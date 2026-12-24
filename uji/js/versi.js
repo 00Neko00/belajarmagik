@@ -1,5 +1,6 @@
 /* Senarai versi untuk halaman "Apa yang baharu". Yang terbaharu di atas. Tambah satu entri setiap kali laman dikemas kini. */
 window.BM_VERSI = [
+  { v: '1.23', d: '2026-12-25', ms: ['Suara Aisyah untuk video Sains sekolah rendah, 15 video Matematik dan Snowy di laman utama.', 'Suara Shahrul untuk video Bahasa Melayu dan English sekolah menengah.', 'Bunyi haiwan baharu dalam album.'], en: ['The Aisyah voice for primary Science videos, 15 Mathematics videos and Snowy on the main page.', 'The Shahrul voice for secondary Bahasa Melayu and English videos.', 'New animal sounds in the album.'] },
   { v: '1.22', d: '2026-12-25', ms: ['Blackgate kini ada rakaman suara narator, dalam Bahasa Melayu dan English.', 'Nombor malam dalam Blackgate dibetulkan.'], en: ['Blackgate now has a recorded narrator, in Malay and English.', 'The night number in Blackgate is fixed.'] },
   { v: '1.21', d: '2026-12-24', ms: ['Video pendek untuk semua 53 bab Matematik Tingkatan 1 hingga 5, dalam Bahasa Melayu dan English.'], en: ['Short videos for all 53 Form 1 to 5 Mathematics chapters, in Malay and English.'] },
   { v: '1.20', d: '2026-12-24', ms: ['Video pendek untuk semua 57 topik Matematik sekolah rendah, dalam Bahasa Melayu dan English.'], en: ['Short videos for all 57 primary Mathematics topics, in Malay and English.'] },
