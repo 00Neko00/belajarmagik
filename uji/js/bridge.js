@@ -8,7 +8,15 @@
   const uid = se.uid, guest = uid === BM.GUEST, a = A.SIMPAN[app] || A.MATE[app], mate = BM.mate && A.MATE[app] ? BM.mate : null, pre = BM.base(uid, kid.id, app), g = BM.g(uid, kid.id, app), s = BM.s(uid, kid.id, app);
   const year = BM.year(kid), en = se.lang === 'en', L = (m, e) => ((document.documentElement.lang || (en ? 'en' : 'ms')).startsWith('en') ? e : m);
   if (A.MATE[app] && !(mate && mate.sedia(uid, kid, app, en ? 'en' : 'ms'))) { location.replace(home('buka-' + app)); document.write('<plaintext hidden>'); return; } // rekod MateMagik mesti diambil dahulu
-  A.seed(app, g, s, kid, year, en ? 'en' : 'ms');
+  A.seed(app, g, s, kid, year, en ? 'en' : 'ms'); BM.guna(uid, kid, app, en ? 'en' : 'ms');
+
+  /* Profil dan Tetapan ialah satu halaman untuk semua subjek (index.html#profil). Laluan profil lama app ini dibuka di sana. */
+  const PROF = /^#\/?profil\b/, kekal = A.KEKAL[app], keProfil = () => { sessionStorage.setItem('bmu.balik', app); location.replace(home('profil')); };
+  if (!kekal) { if (PROF.test(location.hash)) { history.replaceState(null, '', location.pathname); keProfil(); }
+    addEventListener('hashchange', (e) => { if (!PROF.test(location.hash)) return; e.stopImmediatePropagation(); const o = e.oldURL.split('#')[1]; history.replaceState(null, '', location.pathname + (o ? '#' + o : '')); sessionStorage.setItem('bmu.balik', app); location.href = home('profil'); }, true); }
+  /* Butang bunyi atau bahasa di dalam app mengubah tetapan bersama juga. */
+  const kongsi = (k, v) => { try { if (k === A.bunyi(app)) { const x = JSON.parse(v), t = BM.tetapan(uid, kid), n = { ...t, b: x.enabled !== false, m: x.music !== false }; if (n.b !== t.b || n.m !== t.m) { kid.set = n; BM.ubahKid(uid, kid.id, { set: n }); } }
+    else if (k === a.langKey) BM.bahasa(v); else if (app === 'am' && k === a.key) { const l = JSON.parse(v).lang; if (l && l !== (BM.sesi() || {}).lang) BM.bahasa(l); } } catch (e) { /* */ } };
 
   /* Hari berturut-turut dikira daripada semua subjek, jadi app ini bermula dengan bilangan yang sama. */
   (() => { if (mate) return; const k = a.key, p = BM.jget(pre + k, null), o = p && p.streak; if (!o || typeof o !== 'object' || typeof o.count !== 'number' || typeof o.last !== 'string') return;
@@ -38,7 +46,7 @@
   P.setItem = function (k, v) {
     if (!mine(this)) return R.set.call(this, k, v);
     if (a.inner && k === a.key) { try { const x = JSON.parse(v); if (!x[a.inner]) { a.sign(x, kid.name, year); v = JSON.stringify(x); setTimeout(leave, 50); } } catch (e) { /* */ } } // butang "keluar" app
-    R.set.call(this, pre + k, v); changed();
+    R.set.call(this, pre + k, v); kongsi(k, v); changed();
   };
   P.removeItem = function (k) { if (!mine(this)) return R.del.call(this, k); R.del.call(this, pre + k); changed(); if (a.cur && k === a.cur) setTimeout(leave, 50); };
   try { if (navigator.serviceWorker) navigator.serviceWorker.register = () => Promise.resolve({}); } catch (e) { /* sw laman utama sudah meliputi app */ }
@@ -48,6 +56,8 @@
   // Bar kembali di atas setiap app, dan ayat "disimpan pada peranti ini" yang tidak lagi benar untuk akaun
   const css = document.createElement('style');
   css.textContent = '#bmbar{min-height:56px;background:#1e1b4b}header.top,header#top{top:var(--bmh,56px)!important;padding-inline:max(12px,calc(50% - var(--bmw,1024px)/2))!important}header.top>nav,header#top>nav{margin-left:0!important}header.kosong{display:none!important}html{scroll-padding-top:130px}.bmoff,body header a.brand{display:none!important}#bmgift{position:fixed;right:12px;bottom:max(84px,calc(env(safe-area-inset-bottom) + 72px));z-index:9999;display:flex;align-items:center;gap:12px;width:min(340px,calc(100vw - 24px));box-sizing:border-box;padding:10px 6px 10px 14px;border-radius:20px;border:3px solid #ffd84d;background:#1e1b4b;color:#fff;font:500 14px/1.35 Lexend,Nunito,Outfit,system-ui,sans-serif;text-align:left;box-shadow:0 10px 30px #0006;animation:bmgift .35s ease-out}#bmgift i{font:normal 42px/1 system-ui,sans-serif}#bmgift div{flex:1;min-width:0}#bmgift b{display:block;font-size:15px}#bmgift span{color:#d9d5f7}#bmgift button{width:44px;height:44px;border:0;background:none;color:#fff;font-size:24px;cursor:pointer}@keyframes bmgift{from{transform:translateY(24px);opacity:0}}@media(prefers-reduced-motion:reduce){#bmgift{animation:none}}@media print{#bmgift{display:none}}';
+  /* Tetapan, tukar murid, sandaran dan padam kini berada pada halaman Profil dan Tetapan bersama. */
+  if (kekal) css.textContent += { am: '#out,#rst', km: '#out,.card:has(#bk)', ar: '.optbar:has([data-act=snd]),[data-act=out-user],[data-act=del]', de: '.card:has(#bak),[data-act=logout],[data-act=wipe]', zh: '[data-act=logout]', ja: '#prof,[data-act=logout],[data-act=erase]', ta: '#profForm,[data-act=logout],[data-act=del]', ak: '.card:has(#pform),.card:has([data-act=wipe])' }[app] + '{display:none!important}';
   /* Gaya mengikut peringkat: rendah = angkasa ceria, menengah = panel matang. Hanya rupa; susun atur app tidak berubah. */
   css.textContent += year > 6
     ? 'html:not(.x-km) .hello,html:not(.x-km) .hero{background:linear-gradient(#ffffff0a 1px,#0000 1px) 0 0/100% 32px,linear-gradient(90deg,#ffffff0a 1px,#0000 1px) 0 0/32px 100%,radial-gradient(60% 90% at 100% 0,#0e6d8a99,#0000),#0c1524!important;color:#fff!important;border-radius:16px!important;border-color:#0c1524!important}.unit,.card{border-radius:14px!important}.unit:hover{transform:translateY(-2px)!important}.unit::before{height:4px!important}'
@@ -68,13 +78,18 @@
     const S = A.SUBJEK[app]; let t0 = '';
     const front = () => { const x = document.querySelector('a.brand'); if (x) x.click(); else location.hash = '#/'; scrollTo(0, 0); };
     const paint = () => { if (!window.BM_BAR) return; const t = BM.total(uid, kid.id), l = lang(), v = l + t.xp + '|' + t.n; if (v === t0) return; t0 = v; const o = { root: BM.root, lang: l };
-      window.BM_BAR(b, { ...o, tema: year > 6 ? 'm' : 'r', name: window.BM_CONFIG.name, kid: kid.name, sub: { icon: BM.root + 'icons/subjek/' + app + '.svg', name: L(S[1], S[2]), go: front }, t: se.role === 'teacher' ? null : t }); window.BM_BAR.quick(q, o); };
+      window.BM_BAR(b, { ...o, tema: year > 6 ? 'm' : 'r', name: window.BM_CONFIG.name, kid: kid.name, profil: BM.get('bmu.muka.' + kid.id) || '', sub: { id: app, icon: BM.root + 'icons/subjek/' + app + '.svg', name: L(S[1], S[2]), go: front }, t: se.role === 'teacher' ? null : t }); window.BM_BAR.quick(q, o); };
     /* Permainan bersama diletakkan di atas halaman Main app. App tanpa halaman Main menunjukkannya di hujung halaman depan. */
     const ADA_MAIN = 'nav a[href="#/main"],nav a[href="#main"],nav a[href="#/permainan"],nav a[href="#permainan"]';
     const where = () => { const m = document.querySelector('main'), top = MAINP.test(location.hash), end = !top && FRONT.test(location.hash) && !document.querySelector(ADA_MAIN); q.hidden = !m || !(top || end); if (q.hidden) return; q.className = end ? 'bawah' : ''; if (top && m.previousElementSibling !== q) m.before(q); if (end && m.nextElementSibling !== q) m.after(q); };
     const kosong = () => document.querySelectorAll('header.top,header#top').forEach((h) => { h.classList.remove('kosong'); if (![...h.querySelectorAll('a,button')].some((e) => e.offsetWidth)) h.classList.add('kosong'); }); // telefon: menu app ada di bawah, jadi baris atas yang kosong disembunyikan
     // nombor bintang dan hari app sendiri disembunyikan: jumlah semua subjek sudah ada di bar. Tab album lama juga, kerana Album ada di bar.
-    const tidy = () => { document.querySelectorAll('header *').forEach((e) => { if (e.children.length > 3) return; const x = e.textContent.trim(); if (/^\d+\s*XP$/.test(x) || /^(⭐|🔥)/u.test(x) || /^[\d,. ]+\s*(⭐|🔥)$/u.test(x)) e.classList.add('bmoff'); });
+    /* Pautan profil lama dalam menu app: disembunyikan kerana Profil ada di bar atas, atau dinamakan semula jika halamannya mengandungi kemajuan. */
+    const profil = () => { document.querySelectorAll('header a,nav a').forEach((e) => { if (e.closest('#bmbar') || !/^#\/?(profil|saya)$/.test(e.getAttribute('href') || '')) return;
+      if (!kekal) { if (A.LAGI[app] && app !== 'm2') { const x = A.LAGI[app][0]; e.setAttribute('href', x[0]); e.textContent = '📈 ' + L(x[1], x[2]); e.removeAttribute('title'); e.removeAttribute('aria-label'); } else e.classList.add('bmoff'); return; }
+      const t = L(kekal[1], kekal[2]); if (e.textContent.includes(t)) return; let ada = false; const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const n = w.currentNode; n.data = n.data.replace(/👤/u, kekal[0]).replace(/Profile?|Profil|Saya|Me\b/, () => { ada = true; return t; }); } if (!ada) { e.textContent = t; e.style.cssText = 'width:auto;border-radius:12px;padding:0 12px'; } e.removeAttribute('title'); e.removeAttribute('aria-label'); });
+      if (kekal) document.querySelectorAll('main h1,main h2,#app h1,#app h2').forEach((h) => { if (/^(👤\s*)?(Profil|Profile)$/u.test(h.textContent.trim())) h.textContent = L(kekal[1], kekal[2]); }); };
+    const tidy = () => { profil(); document.querySelectorAll('header *').forEach((e) => { if (e.children.length > 3) return; const x = e.textContent.trim(); if (/^\d+\s*XP$/.test(x) || /^(⭐|🔥)/u.test(x) || /^[\d,. ]+\s*(⭐|🔥)$/u.test(x)) e.classList.add('bmoff'); });
       document.querySelectorAll('header a[href="#/album"], header a[href="#album"], nav a[href="#/album"], nav a[href="#album"]' + (DUNIA ? '' : ', .album-btn')).forEach((e) => { if (e.closest('#bmbar')) return; if (!DUNIA) e.classList.add('bmoff'); else [...e.childNodes, ...e.querySelectorAll('*')].forEach((n) => { const w = n.nodeType === 3 ? n : n.children.length ? null : n.firstChild; if (w && w.nodeType === 3 && /Album/.test(w.data)) w.data = w.data.replace('Album', app === 'm2' ? L('Kad', 'Cards') : L('Haiwan', 'Animals')); }); }); };
     let w; const later = () => { if (!w) w = requestAnimationFrame(() => { w = 0; tidy(); where(); kosong(); }); };
     const s = document.createElement('script'); s.src = BM.root + 'js/bar.js'; s.onload = paint; document.head.appendChild(s);
