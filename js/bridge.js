@@ -19,7 +19,9 @@
   let repaint = () => {}, start = count(), t1, t2, laju = false, busy = false, leaving = false;
   const leave = () => { if (leaving) return; leaving = true; location.href = home('belajar'); };
   const changed = () => { BM.dirty(uid, kid.id, app); clearTimeout(t1); t1 = setTimeout(() => { if (mate) { const p = mate.baca(uid, kid, app); if (p) mate.ringkas(uid, kid, app, p); } check(); repaint(); }, 800); if (guest) return; laju = laju || !mate || count() !== start; clearTimeout(t2); t2 = setTimeout(push, laju ? 5000 : 3e5); }; // MateMagik mengira masa belajar setiap minit: itu sahaja tidak perlu dihantar serta-merta
-  const check = () => { const n = count(); if (n <= start) return; start = n; const first = !(BM.days(uid, kid.id)[BM.day()] || {})[app]; BM.markDay(uid, kid.id, app); if (AL) gift(first); };
+  const check = () => { const n = count(); if (n <= start) return; start = n; if (UL) UL.semak(); const first = !(BM.days(uid, kid.id)[BM.day()] || {})[app]; BM.markDay(uid, kid.id, app); if (AL) gift(first); };
+
+  let UL = null; { const s = document.createElement('script'); s.src = BM.root + 'js/ulang.js'; s.onload = () => { UL = window.BM_ULANG; UL.mula(uid, kid.id, app); }; document.head.appendChild(s); } // kesilapan dan masa belajar
 
   /* App tanpa album sendiri: pelekat dimenangi di sini dan masuk ke album bersama. Kad kecil di bucu, supaya soalan atau ujian tidak terganggu. */
   let AL = null; const queue = [];
@@ -41,7 +43,7 @@
   P.removeItem = function (k) { if (!mine(this)) return R.del.call(this, k); R.del.call(this, pre + k); changed(); if (a.cur && k === a.cur) setTimeout(leave, 50); };
   try { if (navigator.serviceWorker) navigator.serviceWorker.register = () => Promise.resolve({}); } catch (e) { /* sw laman utama sudah meliputi app */ }
   addEventListener('pagehide', () => { clearTimeout(t1); check(); });
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { check(); clearTimeout(t2); push(); } });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { check(); if (UL) UL.tuang(); clearTimeout(t2); push(); } });
 
   // Bar kembali di atas setiap app, dan ayat "disimpan pada peranti ini" yang tidak lagi benar untuk akaun
   const css = document.createElement('style');

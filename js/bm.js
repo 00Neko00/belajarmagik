@@ -163,7 +163,12 @@
   F.kick = (mid) => G(F.user.uid).collection('members').doc(mid).delete().catch((e) => { throw nice(e); });
   F.findCode = async (code) => { code = code.trim().toUpperCase(); if (!/^[A-Z0-9]{6}$/.test(code)) return null; try { const d = await F.db.collection('bmCodes').doc(code).get(); return d.exists ? { ...d.data(), code } : null; } catch (e) { throw nice(e); } };
   const mdoc = (gid, kid) => G(gid).collection('members').doc(F.user.uid + '_' + kid);
-  const card = (uid, k) => { const pr = BM.progress(uid, k), apps = {}; Object.entries(pr).forEach(([a, x]) => { if (x.n) apps[a] = x; }); return { name: k.name, y: BM.year(k), apps, streak: BM.streak(BM.hari(uid, k.id)), at: Date.now() }; };
+  /** Tujuh hari terakhir satu app: { h: { tarikh: saat }, t: { topik: [soalan, betul] } }. Dibaca oleh ringkasan mingguan (js/ulang.js). */
+  const minggu = (uid, kid, a) => { const had = new Date(), o = { h: {}, t: {} }; had.setDate(had.getDate() - 6); const awal = day(had), L7 = (n) => Object.entries(jget(base(uid, kid, '_laman') + n, {})).filter(([d]) => d >= awal);
+    L7('masa').forEach(([d, x]) => Object.entries(x).forEach(([i, s]) => { if (i.split('|')[1] === a) o.h[d] = (o.h[d] || 0) + s; }));
+    L7('kerja').forEach(([d, x]) => Object.entries(x).forEach(([i, e]) => { const [, app, t] = i.split('|'); if (app !== a) return; o.h[d] = o.h[d] || 0; const r = (o.t[t] = o.t[t] || [0, 0]); r[0] += e.n; r[1] += e.c; })); return Object.keys(o.h).length ? o : null; };
+  const card = (uid, k) => { const pr = BM.progress(uid, k), apps = {}; Object.keys(A.SUBJEK).forEach((a) => { const w = minggu(uid, k.id, a), x = pr[a] || (w && { p: 0, n: 0, t: {} }); if (x && (x.n || w)) apps[a] = { ...x, ...(w ? { w } : {}) }; }); return { name: k.name, y: BM.year(k), apps, streak: BM.streak(BM.hari(uid, k.id)), at: Date.now() }; };
+  BM.kad = card;
   F.join = async (uid, k, g) => { try { await mdoc(g.gid, k.id).set({ uid: F.user.uid, cid: k.id, code: g.code, ok: false, ...card(uid, k) }); } catch (e) { throw nice(e); } };
   F.leave = (gid, kid) => mdoc(gid, kid).delete().catch(() => {});
   /** Hantar ringkasan kepada kelas/keluarga yang murid ini sertai. Pulangkan kumpulan yang masih ada. */
