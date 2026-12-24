@@ -1,0 +1,26 @@
+/* Snowy: hidup di sudut laman, perbualan menjawab daripada nota, dan tidak muncul di halaman log masuk, permainan atau ulang kaji. */
+const {B,start,ctx,ok}=require('./lib'),fs=require('fs'),path=require('path'),R=path.join(__dirname,'..');
+(async()=>{const b=await start();let step='';try{
+ step='ayat';const w={};new Function('window',fs.readFileSync(R+'/js/snowy-ayat.js','utf8'))(w);const Y=Object.values(w.SNOWY_AYAT),bual=fs.readFileSync(R+'/js/snowy-bual.js','utf8'),hidup=fs.readFileSync(R+'/js/snowy-hidup.js','utf8');
+ ok(Y.every(a=>a.length===3&&a[1]&&a[2]),'setiap ayat ada BM dan English: '+Y.length);ok(['panggil-1','panggil-2'].every(i=>hidup.includes(`L('${w.SNOWY_AYAT[i][1]}', '${w.SNOWY_AYAT[i][2]}')`)),'belon kata sama dengan senarai ayat');
+ for(const [nama,v] of [['telefon',{viewport:{width:390,height:844},isMobile:true,hasTouch:true}],['komputer',{viewport:{width:1280,height:800},colorScheme:'dark'}]]){
+  step=nama;const p=await ctx(b,v);await p.goto(B);await p.evaluate(()=>{const j=(k,x)=>localStorage.setItem(k,JSON.stringify(x));j('bmk.sesi',{uid:'tetamu',role:'student',name:'Zara',kid:'k1',lang:'ms'});j('bmk.murid.tetamu',[{id:'k1',name:'<b>Zara',y:4,ys:new Date().getFullYear(),groups:[]}])});
+  await p.goto(B+'#belajar');await p.reload();await p.waitForSelector('#snowy:not([hidden])');ok(await p.evaluate(()=>!window.SNOWY_BUAL&&!performance.getEntriesByType('resource').some(r=>/snowy-(bual|tahu|ayat)/.test(r.name))),nama+': perbualan belum dimuatkan sebelum diketik');
+  const kena=await p.evaluate(()=>{const s=document.querySelector('#snowy').getBoundingClientRect(),n=document.querySelector('#bmbar nav').getBoundingClientRect();return s.right<=innerWidth&&s.bottom<=innerHeight&&(s.bottom<=n.top||s.top>=n.bottom)});ok(kena,nama+': Snowy tidak menutup menu');
+  await p.click('#snowy');await p.waitForSelector('#bual:not([hidden])');const T=q=>p.evaluate(q=>SNOWY_BUAL.jawab(q),q),uji=async(q,re)=>{const a=await T(q);ok(re.test(a),`${nama}: "${q}" ${re.test(a)?'':a.slice(0,200)}`)};
+  ok(await p.evaluate(()=>!document.querySelector('#bual .bl-log b')),nama+': nama murid dilepaskan sebagai teks');
+  await uji('apa itu fotosintesis',/membuat makanan/);
+  if(nama==='telefon'){await uji('what is photosynthesis',/make their own food/);await uji('7 x 8',/Petunjuk/);await uji('55',/Belum tepat/);await uji('56',/Betul/);await uji('100 000 - 45',/Petunjuk/);await uji('99955',/Betul/);await uji('5 ÷ 0',/sifar/);await uji('saya kena buli',/15999/);await uji('kod kelas',/enam huruf/);await uji('kamu ai ke',/bukan AI/);await uji('what is a fraction',/Fractions/);await uji('xyzzyqwerty',/tidak jumpa/);
+   const K=await p.evaluate(()=>['1/2 + 1/4','25% daripada 80','2 + 3 x 4','17 bahagi 5','0.1 + 0.2','(2+3)*4','berapa 12 darab 12'].map(x=>(SNOWY_BUAL.kira(x)||{}).j));ok(K.join('|')==='3/4 = 0.75|20|14|3 baki 2 (3.4)|0.3|20|144','kira '+K.join('|'));
+   ok(await p.evaluate(()=>['tahun 4','sejarah 1957','2024','bab 3'].every(x=>!SNOWY_BUAL.kira(x))),'tarikh dan tahun bukan soalan kira');
+   const mati=await p.evaluate(async()=>{const o=[];for(const t of ['pecahan','haiwan','magnet','parameswara'])await SNOWY_BUAL.jawab(t);for(const a of document.querySelectorAll('#bual .bl-but a[href^=apps]')){const r=await fetch(a.href.split('#')[0]);if(!r.ok)o.push(a.href)}return o});ok(!mati.length,'pautan topik '+mati.join(' '));}
+  step=nama+' soalan';await T('soalan sains');const betul=p.locator('.bl-pilih').last();for(let i=0;i<4;i++){const l=betul.locator('button:not(:disabled)');if(!await l.count())break;await l.first().click();}ok(await betul.locator('.betul').count()===1,nama+': soalan selesai dengan jawapan ditunjuk');
+  ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),nama+': tiada tatal melintang');
+  if(process.env.SS)await p.screenshot({path:`${process.env.SS}/bual-${nama}.png`});
+  await p.keyboard.press('Escape');ok(await p.isHidden('#bual')&&await p.evaluate(()=>document.activeElement.id==='snowy'),nama+': Escape menutup dan fokus kembali');
+  if(process.env.SS)await p.screenshot({path:`${process.env.SS}/snowy-${nama}.png`});
+  for(const h of ['main','gambar','betulkan','tahap']){await p.goto(B+'#'+h);await p.waitForFunction(()=>document.querySelector('#snowy').hidden,null,{timeout:3000}).catch(()=>ok(0,nama+': Snowy masih ada di '+h))}
+  ok(!p.errs.length,nama+': tiada ralat '+p.errs.join(' ; '));}
+ step='kurang gerak';const p=await ctx(b,{viewport:{width:390,height:844},reducedMotion:'reduce'});await p.goto(B);await p.waitForSelector('#snowy:not([hidden])');await p.waitForTimeout(3000);ok(await p.evaluate(()=>!document.querySelector('#snowy').getAnimations({subtree:true}).length),'kurang gerak: Snowy diam');
+ step='mata';const q=await ctx(b,{viewport:{width:1280,height:800}});await q.goto(B);await q.waitForSelector('#snowy:not([hidden])');const n=await q.evaluate(async()=>{const s=new Set(),e=document.querySelector('#snowy');new MutationObserver(()=>[...e.classList].forEach(c=>s.add(c))).observe(e,{attributes:true});await new Promise(r=>setTimeout(r,12000));return [...s]});ok(n.length>1,'Snowy bergerak sendiri: '+n.join(' '));
+}catch(e){ok(0,step+': '+e.message.split('\n').slice(0,3).join(' '))}await b.close()})();
