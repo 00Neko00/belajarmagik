@@ -816,7 +816,7 @@ const SENARAI = {/*mula*/
 'js/mate-app.js':'8ab361f183',
 'js/mate.js':'b45e84a047',
 'js/permainan.js':'392ae6fc9e',
-'js/privasi.js':'36bc95edd0',
+'js/privasi.js':'320b0c5fb9',
 'js/snowy-ayat.js':'d733691c5c',
 'js/snowy-bual.js':'3c0aa41bde',
 'js/snowy-hidup.js':'91dd6abe11',

@@ -19,3 +19,9 @@ html,body{min-height:100%}body{margin:0;min-height:100vh;background-repeat:no-re
 .duelform .duelnames{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end}.duelform .duelnames label{min-width:0;width:auto;font-size:14px}.duelform .duelnames input{width:100%;max-width:none;box-sizing:border-box}.duelform .duelnames .vs{display:block;min-width:0;font-size:16px;padding:0 0 14px;width:auto;height:auto}
 .lv-ch b,.dch b{overflow-wrap:break-word;word-break:normal;min-width:0}
 @media(max-width:560px){.rd-q .dch{grid-template-columns:1fr}.rd-q .dch .lv-ch{font-size:17px}}
+/* Duel Keluarga */
+.kl-anak{border:0;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:10px}.kl-anak legend{font-weight:800;margin-bottom:8px;padding:0}.kl-anak label{position:relative;flex:1 1 130px;display:grid;margin:0;padding:12px 14px;border:3px solid #dcd6f7;border-radius:18px;cursor:pointer;background:#fff;color:#1e1b4b}.kl-anak label.on{border-color:#6246ea;background:#f0edfd}.kl-anak label input{position:absolute;opacity:0;width:1px;min-width:0;height:1px;min-height:0;padding:0;margin:0}.kl-anak label:focus-within{outline:3px solid #ffb703;outline-offset:2px}.kl-anak b{font-size:19px}.kl-anak small{font-size:14px;color:#57547d}
+.kl-dua{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;margin-bottom:14px}.kl-dua label{min-width:0}.kl-dua select{width:100%;box-sizing:border-box}#klNew .btn.big{width:100%}
+.kl-kod{margin-top:16px}.kl-kod summary{cursor:pointer;font-weight:700;padding:10px 4px}.kl-qr{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;margin:10px 0}.kl-qr img{border-radius:12px;border:8px solid #fff;box-sizing:border-box}
+#klJoin .rdcode-in{width:100%;box-sizing:border-box;border:2px solid #dcd6f7;border-radius:16px;padding:12px;margin:6px 0 12px;background:#fff;color:#1e1b4b}
+.kl-cara{margin-top:14px}.kl-cara label small{line-height:1.3}.kl-dua[hidden]{display:none}
