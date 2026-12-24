@@ -33,3 +33,5 @@ window.BM_SUARA_PEK = [
 ];
 /* Rakaman narator Blackgate dalam suara/blackgate/<ms|en>/, dimainkan oleh main/blackgate-suara.js. Buang baris ini untuk kembali kepada suara peranti. */
 window.BM_NARATOR = { ms: 'Zain', en: 'Callum' };
+/* Bunyi haiwan album dalam js/bunyi-data.js. Buang baris ini untuk kembali kepada bunyi asal; jika ElevenLabs tidak membenarkannya, padam juga js/bunyi-data.js. */
+window.BM_BUNYI_RAKAMAN = true;
