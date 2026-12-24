@@ -16,37 +16,3 @@ m|"Gingham", sejenis kain bercorak petak, berasal daripada perkataan Melayu "gen
 s|Bahasa Melayu ialah bahasa rasmi di Malaysia, Brunei dan Singapura.|Malay is an official language of Malaysia, Brunei and Singapore.
 m|Batu bersurat bahasa Melayu Kuno yang tertua diketahui ialah Kedukan Bukit di Sumatera, bertarikh tahun 683.|The oldest known inscription in Old Malay is Kedukan Bukit in Sumatra, dated 683.
 m|Bahasa Melayu meminjam banyak perkataan daripada bahasa Sanskrit, Arab, Tamil, Cina dan Parsi.|Malay has borrowed many words from Sanskrit, Arabic, Tamil, Chinese languages and Persian.
-@Wikipedia: Jawi script|https://en.wikipedia.org/wiki/Jawi_script
-s|Tulisan Jawi menambah enam huruf untuk bunyi yang tiada dalam bahasa Arab: ca, pa, ga, nga, va dan nya.|Jawi script added six letters for sounds not found in Arabic: ca, pa, ga, nga, va and nya.
-s|Tulisan Jawi terdapat pada wang kertas ringgit Malaysia.|Jawi script appears on Malaysian ringgit banknotes.
-@Wikipedia: Pantun|https://en.wikipedia.org/wiki/Pantun
-s|Rekod bertulis pantun yang paling awal bertarikh dari abad ke-15, zaman Kesultanan Melaka.|The earliest written records of pantun date from the 15th century, the time of the Melaka Sultanate.
-s|Pantun terpanjang, pantun enam belas kerat, mempunyai 16 baris.|The longest kind of pantun, pantun enam belas kerat, has 16 lines.
-m|Pantun diperkenalkan kepada penyair Barat pada abad ke-19 dan dipopularkan oleh Victor Hugo.|Pantun reached Western poets in the 19th century and was made popular by Victor Hugo.
-@Wikipedia: Hikayat Hang Tuah|https://en.wikipedia.org/wiki/Hikayat_Hang_Tuah
-m|Dua manuskrip Hikayat Hang Tuah di Perpustakaan Negara disenaraikan dalam Daftar Ingatan Dunia UNESCO pada 2001.|Two Hikayat Hang Tuah manuscripts in Malaysia's National Library joined UNESCO's Memory of the World Register in 2001.
-@Wikipedia: Malay Annals|https://en.wikipedia.org/wiki/Malay_Annals
-s|Nama asal Sejarah Melayu ialah Sulalatus Salatin, yang bermaksud "Salasilah Raja-raja".|The original title of the Malay Annals is Sulalatus Salatin, which means "Genealogy of Kings".
-m|Lebih 30 salinan manuskrip Sejarah Melayu masih wujud hari ini.|More than 30 manuscript copies of the Malay Annals survive today.
-@Wikipedia: Austronesian languages|https://en.wikipedia.org/wiki/Austronesian_languages
-s|Bahasa Melayu tergolong dalam keluarga bahasa Austronesia yang mempunyai lebih 1,200 bahasa.|Malay belongs to the Austronesian language family, which has more than 1,200 languages.
-m|Kira-kira 386 juta orang bertutur dalam bahasa Austronesia.|About 386 million people speak Austronesian languages.
-@Wikipedia: List of English words of Malay origin|https://en.wikipedia.org/wiki/List_of_English_words_of_Malay_origin
-s|Perkataan Inggeris "cootie", yang bermaksud kutu, berasal daripada perkataan Melayu "kutu".|The English word "cootie", meaning a louse, comes from the Malay word "kutu".
-m|"Caddy", bekas simpanan teh, berasal daripada perkataan Melayu "kati", iaitu ukuran berat.|"Caddy", a box for keeping tea, comes from the Malay word "kati", a unit of weight.
-s|Nama burung "cassowary" dalam bahasa Inggeris berasal daripada "kesuari".|The bird name "cassowary" comes from the Malay word "kesuari".
-s|Haiwan "babirusa" dinamakan daripada dua perkataan Melayu: babi dan rusa.|The animal called the babirusa is named after two Malay words: babi (pig) and rusa (deer).
-@Wikipedia: Malay language|https://en.wikipedia.org/wiki/Malay_language
-m|Kira-kira 80 juta orang menggunakan bahasa Melayu sebagai bahasa pertama.|About 80 million people speak Malay as a first language.
-@Wikipedia: Usman Awang|https://en.wikipedia.org/wiki/Usman_Awang
-m|Sasterawan Negara Usman Awang pernah menjadi anggota polis dari 1946 hingga 1951.|National Laureate Usman Awang was once a police officer, from 1946 to 1951.
-m|Antara nama pena Usman Awang ialah "Tongkat Warrant", mengingatkan zamannya sebagai polis.|One of Usman Awang's pen names was "Tongkat Warrant", from his days as a police officer.
-@Wikipedia: Reduplication|https://en.wikipedia.org/wiki/Reduplication
-s|Mengulang perkataan boleh menukar maknanya: "langit" ialah sky, tetapi "langit-langit" ialah siling.|Repeating a Malay word can change its meaning: "langit" is the sky, but "langit-langit" is a ceiling.
-s|Dahulu, angka 2 digunakan untuk memendekkan kata ganda. "Orang2" bermaksud "orang-orang".|People once used the number 2 to shorten repeated words. "Orang2" meant "orang-orang" (people).
-@Kira sendiri; Work it out|
-s|"Malam", "katak", "kapak" dan "tamat" dibaca sama dari depan dan dari belakang.|The Malay words "malam", "katak", "kapak" and "tamat" read the same forwards and backwards.
-s|Eja "ramas" dari belakang dan anda dapat "samar".|Spell the Malay word "ramas" (squeeze) backwards and you get "samar" (faint).
-s|"Kasut" dan "sukat" menggunakan huruf yang sama, cuma susunannya berbeza.|The Malay words "kasut" (shoe) and "sukat" (to measure) use the same letters in a different order.
-@Wikipedia: Mandarin Chinese|https://en.wikipedia.org/wiki/Mandarin_Chinese
-s|Perkataan Inggeris "mandarin" berasal daripada perkataan Melayu "menteri", melalui bahasa Portugis.|The English word "mandarin" comes from the Malay word "menteri" (minister), through Portuguese.

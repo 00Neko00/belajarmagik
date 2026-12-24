@@ -3,7 +3,7 @@
    Fakta:   tahap|Bahasa Melayu|English      tahap: r = rendah, m = menengah, s = semua
    Setiap fakta mesti ditulis dengan ayat sendiri dan disemak dengan sumbernya sebelum dimasukkan. Fakta agama Islam menunggu semakan ustaz atau ustazah. */
 const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..'), IN = path.join(__dirname, 'tahukah'), OUT = path.join(R, 'js/tahukah');
-const KUMPULAN = ['angkasa', 'haiwan', 'alam', 'badan', 'fizik', 'kimia', 'mate', 'bm', 'en', 'sejarah', 'geo', 'reka', 'muzik', 'akaun', 'dunia', 'sukan'];
+const KUMPULAN = ['angkasa', 'haiwan', 'alam', 'badan', 'fizik', 'kimia', 'mate', 'bm', 'en', 'sejarah', 'geo', 'reka', 'muzik', 'akaun', 'dunia'];
 fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
 const salah = [], nampak = new Map(), kira = {}; let jumlah = 0;
 for (const k of KUMPULAN) {
