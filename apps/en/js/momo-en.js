@@ -1,17 +1,17 @@
-/* Momo lessons for EnglishMagik. Short sentences, one idea on each card. The content follows the notes of each topic (js/curriculum.js). */
+/* Snowy lessons for EnglishMagik. Short sentences, one idea on each card. The content follows the notes of each topic (js/curriculum.js). */
 (function () {
   const { besar: big, kata: w, padan: pair, beza: fix, hai } = window.MOMO, P = {};
   const s = (say, pic) => ({ say, pic }), go = (q, c, a, say = 'Your turn! 💪') => ({ say, try: { q, c, a } });
   const hi = (t) => s(t, hai()), tap = (t, l) => s(t, w(l));
 
   // ---------- Year 1 ----------
-  P['1-bunyi'] = [hi('Hi! I am <b>Momo</b>. Let’s learn letters and sounds!'),
+  P['1-bunyi'] = [hi('Hi! I am <b>Snowy</b>. Let’s learn letters and sounds!'),
     tap('These are the <b>vowels</b>. Tap each one and say it with me.', ['|a', '|e', '|i', '|o', '|u']),
     tap('Listen for the vowel in the middle of each word.', ['🐱|cat', '🐔|hen', '📌|pin', '🐶|dog', '☀️|sun']),
     s('Join the sounds to read a word.', big('c + a + t ➜ <b>cat</b> 🐱')),
     tap('<b>Rhyming words</b> end with the same sound.', ['🐱|cat', '👒|hat', '🐶|dog', '🐸|frog']),
     go('Which word rhymes with <b>box</b>? 📦', ['fox 🦊', 'bag 🎒', 'sun ☀️'], 0)];
-  P['1-kawan'] = [hi('Hi! My name is <b>Momo</b>. What is your name?'),
+  P['1-kawan'] = [hi('Hi! My name is <b>Snowy</b>. What is your name?'),
     s('This is how we meet a new friend.', pair([['Adam', 'Hello! What is your name?'], ['Hana', 'My name is Hana.'], ['Adam', 'Nice to meet you!']])),
     s('Say <b>I am</b>, <b>she is</b> and <b>they are</b>.', pair([['I', 'I <b>am</b> seven.'], ['she', 'She <b>is</b> my friend.'], ['they', 'They <b>are</b> in the classroom.']])),
     tap('This is a family. Tap and listen!', ['👨|father', '👩|mother', '👴|grandfather', '👵|grandmother', '👶|baby']),
@@ -19,7 +19,7 @@
     go('They ___ my friends.', ['am', 'is', 'are'], 2)];
   P['1-warna'] = [tap('Hi! Let’s say the <b>colours</b>!', ['🔴|red', '🔵|blue', '🟢|green', '🟡|yellow', '🟣|purple']),
     tap('More colours! What colour is your bag?', ['🟠|orange', '🟤|brown', '⚫|black', '⚪|white']),
-    tap('Now count with Momo.', ['1️⃣|one', '2️⃣|two', '3️⃣|three', '4️⃣|four', '5️⃣|five']),
+    tap('Now count with Snowy.', ['1️⃣|one', '2️⃣|two', '3️⃣|three', '4️⃣|four', '5️⃣|five']),
     tap('Keep counting!', ['6️⃣|six', '7️⃣|seven', '8️⃣|eight', '9️⃣|nine', '🔟|ten']),
     s('The colour comes <b>before</b> the thing.', fix('a ball <b>red</b>', 'a <b>red</b> ball 🔴')),
     go('Which one is right?', ['a bag blue', 'a blue bag', 'bag a blue'], 1)];
@@ -33,17 +33,17 @@
     s('Whose toy is it? Use <b>my</b>, <b>your</b>, <b>his</b> or <b>her</b>.', pair([['I', 'It is <b>my</b> kite.'], ['he', 'It is <b>his</b> car.'], ['she', 'It is <b>her</b> drum.']])),
     s('Listen to the difference.', fix('She <b>have</b> a ball.', 'She <b>has</b> a ball. ⚽')),
     go('Ali has a robot. It is ___ robot. 🤖', ['his', 'my', 'have'], 0)];
-  P['1-haiwan'] = [tap('Hi! Momo loves <b>animals</b>! Tap and listen.', ['🐱|cat', '🐶|dog', '🐰|rabbit', '🐟|fish', '🐦|bird']),
+  P['1-haiwan'] = [tap('Hi! Snowy loves <b>animals</b>! Tap and listen.', ['🐱|cat', '🐶|dog', '🐰|rabbit', '🐟|fish', '🐦|bird']),
     tap('Big and small, fast and slow!', ['🐘|elephant', '🐢|turtle', '🐸|frog', '🦆|duck']),
     tap('Where is the cat?', ['📦|in the box', '⬆️|on the table', '⬇️|under the chair']),
     s('For more than one, add <b>s</b>.', pair([['one', '🐶 one dog'], ['two', '🐶🐶 two dog<b>s</b>']])),
     go('I can see three ___. 🐦🐦🐦', ['bird', 'birds', 'a bird'], 1)];
-  P['1-makan'] = [tap('Hi! Momo is hungry. What is for <b>lunch</b>?', ['🍚|rice', '🥚|egg', '🍎|apple', '🥛|milk', '🥕|carrot']),
+  P['1-makan'] = [tap('Hi! Snowy is hungry. What is for <b>lunch</b>?', ['🍚|rice', '🥚|egg', '🍎|apple', '🥛|milk', '🥕|carrot']),
     s('Say I <b>like</b>. But say he <b>likes</b> and she <b>likes</b>.', pair([['I', 'I <b>like</b> cake. 🎂'], ['he', 'He <b>likes</b> cake.']])),
     s('No, thank you! Say <b>don’t like</b> or <b>doesn’t like</b>.', pair([['I', 'I <b>don’t like</b> carrots.'], ['she', 'She <b>doesn’t like</b> carrots.']])),
     s('We can count eggs. We cannot count rice. Say <b>some</b> rice.', fix('<b>a</b> rice', '<b>some</b> rice 🍚')),
     go('Siti ___ ice cream. 🍦', ['like', 'likes', 'liking'], 1)];
-  P['1-tanya'] = [hi('Hi! Momo asks a lot of <b>questions</b>. Meow?'),
+  P['1-tanya'] = [hi('Hi! Snowy asks a lot of <b>questions</b>. Meow?'),
     s('<b>What</b> asks about a thing. <b>Who</b> asks about a person.', pair([['What', 'What is this? 🎒'], ['Who', 'Who is he? 👦']])),
     s('<b>Where</b> asks about a place. <b>When</b> asks about a time.', pair([['Where', 'Where is my bag?'], ['When', 'When is the party? 🎂']])),
     s('<b>Why</b> asks for a reason. <b>How many</b> asks for a number.', pair([['Why', 'Why are you sad?'], ['How many', 'How many cats? 🐱🐱']])),
@@ -67,7 +67,7 @@
     s('Ask with <b>do</b> or <b>does</b>.', pair([['you', '<b>Do</b> you play football? Yes, I do.'], ['she', '<b>Does</b> she sing? Yes, she does.']])),
     s('Say <b>on</b> with a day. Say <b>at</b> with a clock time.', pair([['on', '<b>on</b> Monday'], ['at', '<b>at</b> 7 o’clock ⏰']])),
     go('We go swimming ___ Sunday. 🏊', ['at', 'on', 'in'], 1)];
-  P['2-rumah'] = [hi('Hi! Welcome to Momo’s <b>house</b>!'),
+  P['2-rumah'] = [hi('Hi! Welcome to Snowy’s <b>house</b>!'),
     tap('These are the rooms.', ['🍳|kitchen', '🛏️|bedroom', '🚿|bathroom', '🛋️|living room']),
     tap('What can you see in the house?', ['🚪|door', '🪟|window', '🛋️|sofa', '🕐|clock']),
     s('One thing: <b>there is</b>. More than one: <b>there are</b>.', pair([['one', '<b>There is</b> a sofa.'], ['two', '<b>There are</b> two beds.']])),
@@ -116,7 +116,7 @@
     s('Ask about time like this.', pair([['Farid', 'What time <b>do</b> you get up?'], ['Lina', 'I get up at six o’clock. ⏰']])),
     s('Look at the spelling.', pair([['go', 'go<b>es</b>'], ['brush', 'brush<b>es</b>'], ['study', 'stud<b>ies</b>']])),
     go('My brother ___ his teeth every morning. 🪥', ['brush', 'brushes', 'brushing'], 1)];
-  P['3-sekarang'] = [hi('Hi! What is Momo doing <b>right now</b>? I am teaching you!'),
+  P['3-sekarang'] = [hi('Hi! What is Snowy doing <b>right now</b>? I am teaching you!'),
     s('For <b>now</b>, use am, is or are and a verb with <b>ing</b>.', big('Look! The baby <b>is</b> sleep<b>ing</b>. 👶💤')),
     s('You need <b>two parts</b>. Do not lose one!', fix('She playing now.', 'She <b>is</b> play<b>ing</b> now.')),
     s('Sometimes the spelling changes.', pair([['make', 'mak<b>ing</b>'], ['run', 'run<b>ning</b>'], ['swim', 'swim<b>ming</b>']])),
@@ -179,7 +179,7 @@
     s('Put them <b>before</b> the verb, but <b>after</b> am, is and are.', pair([['verb', 'I <b>always walk</b> to school. 🚶'], ['is', 'She <b>is always</b> happy. 😄']])),
     s('In the morning, on Monday, at half past seven.', pair([['in', '<b>in</b> the morning'], ['on', '<b>on</b> Friday evening'], ['at', '<b>at</b> night 🌙']])),
     go('Which sentence is right?', ['I walk always to school.', 'I always walk to school.', 'Always I to school walk.'], 1)];
-  P['4-dahulu'] = [hi('Hi! What did you do <b>yesterday</b>? Momo slept all day! 😴'),
+  P['4-dahulu'] = [hi('Hi! What did you do <b>yesterday</b>? Snowy slept all day! 😴'),
     s('Regular verbs: add <b>ed</b>.', pair([['play', 'play<b>ed</b>'], ['wash', 'wash<b>ed</b>'], ['carry', 'carr<b>ied</b>']])),
     tap('Special verbs change. Learn them by heart!', ['|went', '|ate', '|saw', '|bought', '|made']),
     s('After <b>did</b> and <b>didn’t</b>, use the base verb.', fix('He didn’t <b>went</b>.', 'He didn’t <b>go</b>.')),
@@ -255,7 +255,7 @@
     s('Talk about a match in the <b>past</b>.', pair([['win', 'We <b>won</b> the race. 🏆'], ['run', 'She <b>ran</b> very fast.'], ['catch', 'He <b>caught</b> the ball.']])),
     s('In past questions, use <b>did</b> and the base verb.', fix('Did you <b>won</b>?', 'Did you <b>win</b>?')),
     go('Our team ___ the match last Friday. ⚽', ['win', 'won', 'winned'], 1)];
-  P['5-membesar'] = [hi('Hi! Everyone <b>grows up</b>. Even Momo was a kitten! 🐱'),
+  P['5-membesar'] = [hi('Hi! Everyone <b>grows up</b>. Even Snowy was a kitten! 🐱'),
     s('Two questions, two meanings.', pair([['What does he look like?', 'He is tall. He has got curly hair.'], ['What is he like?', 'He is kind and generous.']])),
     s('Ask about the past.', pair([['Mia', 'When <b>were</b> you <b>born</b>, Grandma?'], ['Grandma', 'I <b>was born</b> in 1955. 👵']])),
     s('After <b>did</b>, use the base verb.', fix('Where did you <b>grew</b> up?', 'Where did you <b>grow</b> up?')),

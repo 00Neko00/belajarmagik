@@ -1,4 +1,4 @@
-/* tambahan untuk app yang ada bank soalan: pilihan jawapan dalam kotak "Cuba sendiri", sebab, dan butang kad Momo */
+/* tambahan untuk app yang ada bank soalan: pilihan jawapan dalam kotak "Cuba sendiri", sebab, dan butang kad Snowy */
 .nbox.cuba .cs-o{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .nbox.cuba .cs-p{min-height:46px;padding:9px 14px;border:2px solid #e3d6a4;border-radius:12px;background:#fffdf5;font-size:17px;font-weight:600;line-height:1.4;cursor:pointer;overflow-wrap:anywhere}
 .nbox.cuba .cs-p:hover{border-color:#8a6100}.nbox.cuba .cs-p:focus-visible{outline:3px solid #ffab00;outline-offset:2px}
