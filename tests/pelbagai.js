@@ -1,11 +1,12 @@
 /* Nota rawak dan video pendek (js/pelbagai.js): semak data dwibahasa, rajah, susun atur setiap babak dan pemain.
-   Guna: node tests/pelbagai.js [fz,km,bi,ak,r2,n2] */
+   Guna: node tests/pelbagai.js [fz,km,bi,ak,r2,n2,s2,e2] */
 const { B, start, ctx, ok } = require('./lib');
-const JALAN = { r2: (id) => `#/unit/${id}` }; // laluan bab; lazimnya #bab-<id>
-const IDS = (process.argv[2] || 'fz,km,bi,ak,r2,n2').split(',');
+const JALAN = { r2: (id) => `#/unit/${id}`, s2: (id) => `#/unit/${id}`, e2: (id) => `#/unit/${id}` }; // laluan bab; lazimnya #bab-<id>
+const SATU = ['e2']; // app satu bahasa (Inggeris sahaja)
+const IDS = (process.argv[2] || 'fz,km,bi,ak,r2,n2,s2,e2').split(',');
 /** dijalankan di dalam app: pulangkan senarai masalah dalam data */
-const semakData = () => {
-  const E = [], seen = new Map(), I = PELBAGAI.isi, dua = (s, w) => { const a = String(s).split('|'); if (a.length !== 2 || !a[0].trim() || !a[1].trim()) E.push(`${w}: bukan dwibahasa: ${String(s).slice(0, 60)}`); if (/[—]|undefined|NaN/.test(s)) E.push(`${w}: aksara: ${String(s).slice(0, 60)}`); for (const t of ['b', 'i', 'sub', 'sup']) if ((s.split(`<${t}>`).length) !== (s.split(`</${t}>`).length)) E.push(`${w}: tag ${t}: ${s.slice(0, 60)}`); if ((s.split('**').length - 1) % 2) E.push(`${w}: ** ganjil`); if (seen.has(s)) E.push(`${w}: ulangan daripada ${seen.get(s)}`); seen.set(s, w); };
+const semakData = (satu) => {
+  const E = [], seen = new Map(), I = PELBAGAI.isi, dua = (s, w) => { const a = String(s).split('|'); if (satu ? a.length !== 1 || !a[0].trim() : a.length !== 2 || !a[0].trim() || !a[1].trim()) E.push(`${w}: bilangan bahasa: ${String(s).slice(0, 60)}`); if (/[—]|undefined|NaN/.test(s)) E.push(`${w}: aksara: ${String(s).slice(0, 60)}`); for (const t of ['b', 'i', 'sub', 'sup']) if ((s.split(`<${t}>`).length) !== (s.split(`</${t}>`).length)) E.push(`${w}: tag ${t}: ${s.slice(0, 60)}`); if ((s.split('**').length - 1) % 2) E.push(`${w}: ** ganjil`); if (seen.has(s)) E.push(`${w}: ulangan daripada ${seen.get(s)}`); seen.set(s, w); };
   for (const id in I) { const { v, c } = I[id]; if (v.length < 3) E.push(`${id}: video terlalu pendek`); if (c.length < 6) E.push(`${id}: hanya ${c.length} kad`);
     v.forEach(([a, g], i) => { dua(a, `${id} v${i}`); if (g.includes('|') && g.split('|').length !== 2) E.push(`${id} v${i}: gambar`); if (g.includes('|')) { const n = g.split('|').map((x) => x.split(/ [→⚖;] /).length); if (n[0] !== n[1]) E.push(`${id} v${i}: gambar ms dan en tidak sepadan`); } });
     c.forEach(([k, a, j], i) => { dua(a, `${id} c${i}`); if (!'hpbkj'.includes(k)) E.push(`${id} c${i}: jenis ${k}`); if ((k === 'k') !== !!j) E.push(`${id} c${i}: jawapan`); if (j) dua(j, `${id} c${i}j`); }); }
@@ -27,8 +28,8 @@ const semakBabak = () => {
     try {
       await p.goto(B + 'config.js');
       await p.evaluate((lang) => { localStorage.setItem('bmk.sesi', JSON.stringify({ uid: 'tetamu', role: 'student', name: 'Zara', kid: 'k1', lang })); localStorage.setItem('bmk.murid.tetamu', JSON.stringify([{ id: 'k1', name: 'Zara', y: 10, ys: new Date().getFullYear(), groups: [] }])); }, lg);
-      await p.goto(`${B}apps/${app}/#${lg}`); await p.waitForFunction(() => window.PELBAGAI); await p.waitForTimeout(600); ok((await p.evaluate(() => document.documentElement.lang)) === lg, `${app} bahasa ${lg}`);
-      if (lg === 'ms') { const d = await p.evaluate(semakData); ok(!d.E.length, `${app} data ${d.n} bab, ${d.kad} kad ${d.E.slice(0, 8).join(' ; ')}`); }
+      await p.goto(`${B}apps/${app}/#${lg}`); await p.waitForFunction(() => window.PELBAGAI); await p.waitForTimeout(600); ok((await p.evaluate(() => document.documentElement.lang)) === (SATU.includes(app) ? 'en' : lg), `${app} bahasa ${lg}`);
+      if (lg === 'ms') { const d = await p.evaluate(semakData, SATU.includes(app)); ok(!d.E.length, `${app} data ${d.n} bab, ${d.kad} kad ${d.E.slice(0, 8).join(' ; ')}`); }
       const bab = await p.evaluate(() => Object.keys(PELBAGAI.isi)), E = [];
       for (const id of bab) { await p.evaluate((h) => { location.hash = h; }, (JALAN[app] || ((x) => `#bab-${x}`))(id)); await p.waitForTimeout(120); (await p.evaluate(semakBabak)).forEach((x) => E.push(`${id} ${x}`)); }
       ok(!E.length, `${app} ${lg} babak ${E.slice(0, 12).join(' ; ')}`);
