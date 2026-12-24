@@ -13,3 +13,74 @@ m|Jantung orang dewasa mengepam kira-kira 5 liter darah setiap minit semasa reha
 @Wikipedia: DNA|https://en.wikipedia.org/wiki/DNA
 m|Jika DNA dalam satu sel manusia diregangkan, panjangnya kira-kira 2 meter.|If the DNA in one human cell were stretched out, it would be about 2 metres long.
 m|Genom manusia mengandungi kira-kira 3 bilion pasangan bes DNA.|The human genome has about 3 billion base pairs of DNA.
+@Wikipedia: Human brain|https://en.wikipedia.org/wiki/Human_brain
+s|Otak hanya kira-kira 2% daripada berat badan, tetapi menggunakan hingga 20% tenaga badan.|Your brain is only about 2% of your body weight, but uses up to 20% of your energy.
+s|Otak manusia mengandungi lebih 86 bilion sel saraf.|The human brain has more than 86 billion nerve cells.
+m|Kira-kira 80% sel saraf otak berada di serebelum, bahagian belakang otak yang mengawal gerakan.|About 80% of the brain's nerve cells are in the cerebellum, the part at the back that controls movement.
+r|Otak orang dewasa seberat kira-kira 1.2 hingga 1.4 kg.|An adult's brain weighs about 1.2 to 1.4 kg.
+@Wikipedia: Human eye|https://en.wikipedia.org/wiki/Human_eye
+s|Kira-kira 79% manusia di dunia mempunyai mata berwarna perang.|About 79% of people in the world have brown eyes.
+m|Mata bayi baru lahir berdiameter 16 hingga 17 mm. Mata orang dewasa kira-kira 24 mm.|A newborn's eye is 16 to 17 mm across. An adult's is about 24 mm.
+@Wikipedia: Human skin|https://en.wikipedia.org/wiki/Human_skin
+s|Kulit ialah organ terbesar badan manusia.|Skin is the largest organ of the human body.
+s|Kulit orang dewasa seluas 1.5 hingga 2 meter persegi, kira-kira sebesar permukaan sebuah pintu.|An adult's skin covers 1.5 to 2 square metres, about the size of a door.
+m|Kira-kira 1,000 spesies bakteria pernah ditemui pada kulit manusia. Kebanyakannya tidak berbahaya.|About 1,000 species of bacteria have been found on human skin. Most of them do no harm.
+m|Kulit seluas 6.5 cm persegi mempunyai kira-kira 650 kelenjar peluh.|A patch of skin 6.5 square cm in size has about 650 sweat glands.
+@Wikipedia: Fingerprint|https://en.wikipedia.org/wiki/Fingerprint
+s|Kembar seiras pun mempunyai cap jari yang berlainan.|Even identical twins have different fingerprints.
+s|Cap jari koala sangat serupa dengan cap jari manusia sehingga sukar dibezakan.|Koala fingerprints look so much like human ones that they are hard to tell apart.
+m|Corak cap jari terbentuk sebelum lahir, sekitar minggu ke-15 dalam kandungan.|Fingerprint patterns form before birth, at around the 15th week in the womb.
+@Wikipedia: Tooth enamel|https://en.wikipedia.org/wiki/Tooth_enamel
+s|Enamel gigi ialah bahan paling keras dalam badan manusia.|Tooth enamel is the hardest substance in the human body.
+s|Enamel gigi yang rosak tidak boleh tumbuh semula. Sebab itu kita perlu memberus gigi.|Damaged tooth enamel cannot grow back. That is why we need to brush our teeth.
+@Wikipedia: Red blood cell|https://en.wikipedia.org/wiki/Red_blood_cell
+s|Badan orang dewasa menghasilkan kira-kira 2.4 juta sel darah merah setiap saat.|An adult's body makes about 2.4 million new red blood cells every second.
+s|Sel darah merah mengambil masa kira-kira satu minit untuk mengelilingi badan.|A red blood cell takes about one minute to travel around the body.
+m|Sel darah merah hidup selama 100 hingga 120 hari.|Red blood cells live for 100 to 120 days.
+m|Setiap sel darah merah mengandungi kira-kira 270 juta molekul hemoglobin.|Each red blood cell contains about 270 million haemoglobin molecules.
+@Wikipedia: Lung|https://en.wikipedia.org/wiki/Lung
+s|Paru-paru kanan lebih besar daripada paru-paru kiri.|Your right lung is bigger than your left lung.
+s|Jika semua saluran udara dalam paru-paru disambung, panjangnya kira-kira 2,400 km.|If all the airways in your lungs were joined end to end, they would be about 2,400 km long.
+m|Paru-paru mengandungi 300 hingga 500 juta alveolus, kantung udara yang sangat kecil.|The lungs contain 300 to 500 million alveoli, which are tiny air sacs.
+r|Bayi biasanya mengambil nafas pertama dalam masa kira-kira sepuluh saat selepas dilahirkan.|A baby usually takes its first breath within about ten seconds of being born.
+@Wikipedia: Small intestine|https://en.wikipedia.org/wiki/Small_intestine
+s|Usus kecil orang dewasa yang hidup biasanya sepanjang 3 hingga 5 meter, berlipat di dalam perut.|A living adult's small intestine is usually 3 to 5 metres long, folded up inside the belly.
+m|Lipatan dan vilus menjadikan luas permukaan dalam usus kecil kira-kira 30 meter persegi.|Folds and villi give the inside of the small intestine a surface of about 30 square metres.
+@Wikipedia: Hair|https://en.wikipedia.org/wiki/Hair
+m|Moyang mamalia sudah mempunyai asal usul rambut kira-kira 300 juta tahun dahulu.|Hair goes back to the ancestors of mammals, about 300 million years ago.
+@Wikipedia: Sleep|https://en.wikipedia.org/wiki/Sleep
+s|Tidur berlaku dalam kitaran kira-kira 90 minit. Satu malam yang lena ada 4 hingga 6 kitaran.|Sleep comes in cycles of about 90 minutes. A good night has 4 to 6 of them.
+r|Bayi yang baru lahir boleh tidur hingga 18 jam sehari.|Newborn babies may need up to 18 hours of sleep a day.
+@Wikipedia: Hiccup|https://en.wikipedia.org/wiki/Hiccup
+s|Charles Osborne dari Amerika Syarikat tersedu selama 68 tahun, dari 1922 hingga 1990.|Charles Osborne of the United States had hiccups for 68 years, from 1922 to 1990.
+r|Bayi boleh tersedu walaupun masih di dalam perut ibunya.|Babies can hiccup even before they are born.
+@Wikipedia: Middle ear|https://en.wikipedia.org/wiki/Middle_ear
+m|Tiga tulang di telinga tengah dinamakan mengikut bentuknya: tukul, andas dan rakap.|The three bones of the middle ear are named after their shapes: hammer, anvil and stirrup.
+m|Otot rangka terkecil dalam badan ialah stapedius, di dalam telinga.|The smallest skeletal muscle in the body is the stapedius, inside the ear.
+@Wikipedia: Heart|https://en.wikipedia.org/wiki/Heart
+m|Semasa bersenam, jantung boleh berdegup 150 kali seminit.|During exercise, your heart can beat 150 times a minute.
+r|Jantung orang dewasa seberat hanya 250 hingga 350 gram.|An adult's heart weighs only 250 to 350 grams.
+@Wikipedia: Tongue|https://en.wikipedia.org/wiki/Tongue
+s|Semua bahagian lidah boleh mengesan semua rasa. Peta rasa lidah yang lama itu tidak tepat.|Every part of your tongue can sense every taste. The old "tongue map" is wrong.
+r|Lidah manusia mempunyai lapan otot.|The human tongue has eight muscles.
+@Wikipedia: Liver|https://en.wikipedia.org/wiki/Liver
+s|Hati boleh tumbuh semula. Sebanyak 25% daripada hati sahaja boleh menjadi hati yang lengkap semula.|The liver can regrow. As little as 25% of a liver can become a whole liver again.
+m|Hati dipercayai menjalankan sehingga 500 tugas yang berlainan.|The liver is thought to do up to 500 different jobs.
+@Wikipedia: Kidney|https://en.wikipedia.org/wiki/Kidney
+s|Buah pinggang orang dewasa menapis kira-kira 180 liter cecair sehari. Kebanyakannya diserap semula.|An adult's kidneys filter about 180 litres of fluid a day. Most of it is taken back by the body.
+m|Setiap buah pinggang mengandungi kira-kira sejuta penapis kecil yang dipanggil nefron.|Each kidney has about one million tiny filters called nephrons.
+@Wikipedia: Yawn|https://en.wikipedia.org/wiki/Yawn
+s|Menguap boleh berjangkit daripada manusia kepada anjing. Dalam satu kajian, 21 daripada 29 anjing turut menguap.|Dogs can catch yawns from people. In one study, 21 of 29 dogs yawned when a stranger yawned.
+r|Hampir semua haiwan bertulang belakang menguap, malah ikan juga.|Almost all animals with backbones yawn, even fish.
+@Wikipedia: Sneeze|https://en.wikipedia.org/wiki/Sneeze
+s|Satu bersin boleh menghasilkan 40,000 titisan kecil. Tutup mulut dan hidung anda!|One sneeze can make 40,000 tiny droplets. Cover your mouth and nose!
+m|Sesetengah orang bersin apabila terkena cahaya terang. Sifat ini boleh diwarisi.|Some people sneeze when they step into bright light. This trait can be inherited.
+@Wikipedia: Hand washing|https://en.wikipedia.org/wiki/Hand_washing
+s|Gosok tangan dengan sabun sekurang-kurangnya 20 saat untuk membuang kebanyakan kuman.|Scrub your hands with soap for at least 20 seconds to remove most germs.
+s|Galakan membasuh tangan boleh mengurangkan kes cirit-birit kira-kira satu pertiga.|Encouraging people to wash their hands can cut cases of diarrhoea by about a third.
+@Wikipedia: Vaccine|https://en.wikipedia.org/wiki/Vaccine
+s|Vaksin telah menghapuskan penyakit cacar (smallpox) dari dunia.|Vaccines wiped out the disease smallpox from the world.
+m|Perkataan "vaksin" berasal daripada nama Latin bagi cacar lembu.|The word "vaccine" comes from the Latin name for cowpox.
+@Wikipedia: Blood type|https://en.wikipedia.org/wiki/Blood_type
+m|Karl Landsteiner memenangi Hadiah Nobel pada tahun 1930 kerana menemui kumpulan darah.|Karl Landsteiner won the Nobel Prize in 1930 for discovering blood groups.
+m|Setakat Jun 2025, saintis mengiktiraf 48 sistem kumpulan darah manusia. ABO hanyalah salah satu daripadanya.|As of June 2025, scientists recognised 48 human blood group systems. ABO is only one of them.

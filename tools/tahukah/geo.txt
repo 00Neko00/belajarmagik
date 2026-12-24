@@ -22,3 +22,80 @@ m|Perlombongan dan aktiviti ketenteraan dilarang di Antartika di bawah sistem tr
 @Wikipedia: Dead Sea|https://en.wikipedia.org/wiki/Dead_Sea
 s|Laut Mati sangat masin sehingga sesiapa sahaja mudah terapung di dalamnya.|The Dead Sea is so salty that anyone can float in it easily.
 m|Tebing Laut Mati ialah daratan paling rendah di Bumi, lebih 430 meter di bawah aras laut.|The shores of the Dead Sea are the lowest land on Earth, more than 430 metres below sea level.
+@Wikipedia: Volcano|https://en.wikipedia.org/wiki/Volcano
+s|Mungkin ada lebih sejuta gunung berapi di dasar laut.|There may be more than a million volcanoes on the ocean floor.
+m|Awan gas dan abu panas dari gunung berapi, dipanggil aliran piroklastik, boleh mencapai kira-kira 850 °C.|Clouds of hot gas and ash from volcanoes, called pyroclastic flows, can reach about 850 °C.
+m|Pemindahan penduduk sebelum letusan Gunung Pinatubo di Filipina dipercayai menyelamatkan 20,000 nyawa.|Moving people away before Mount Pinatubo erupted in the Philippines is believed to have saved 20,000 lives.
+@Wikipedia: Krakatoa 1883|https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa
+s|Letusan Krakatoa di Indonesia pada tahun 1883 kedengaran hingga ke Perth, Australia, lebih 3,000 km jauhnya.|The 1883 eruption of Krakatoa in Indonesia was heard in Perth, Australia, more than 3,000 km away.
+m|Gelombang tekanan daripada letusan Krakatoa mengelilingi dunia lebih tiga kali.|The pressure wave from Krakatoa's eruption circled the globe more than three times.
+@Wikipedia: Earthquake|https://en.wikipedia.org/wiki/Earthquake
+s|Kira-kira 500,000 gempa bumi dikesan setiap tahun. Kebanyakannya terlalu kecil untuk dirasai.|About 500,000 earthquakes can be detected each year. Most are too small to feel.
+m|Kira-kira 90% gempa bumi berlaku di Lingkaran Api Pasifik.|About 90% of earthquakes happen along the Pacific Ring of Fire.
+m|Setiap kenaikan satu magnitud gempa bermaksud tenaga yang dilepaskan kira-kira 30 kali ganda lebih besar.|Each step up in earthquake magnitude means about 30 times more energy released.
+m|Gempa bumi paling kuat yang pernah diukur berlaku di Chile pada tahun 1960.|The strongest earthquake ever measured happened in Chile in 1960.
+@Wikipedia: Tide|https://en.wikipedia.org/wiki/Tide
+s|Air laut biasanya pasang dan surut kira-kira dua kali sehari, terutamanya kerana tarikan graviti Bulan.|The tide usually rises and falls about twice a day, mainly because of the Moon's gravity.
+m|Hari di Bumi menjadi semakin panjang. Dalam 600 juta tahun, ia bertambah kira-kira 2 jam.|Days on Earth are getting longer. In 600 million years they have grown by about 2 hours.
+m|Teluk Fundy di Kanada sering disebut sebagai tempat dengan air pasang tertinggi di dunia.|The Bay of Fundy in Canada is often said to have the highest tides in the world.
+@Wikipedia: Kuala Lumpur|https://en.wikipedia.org/wiki/Kuala_Lumpur
+s|"Kuala Lumpur" bermaksud pertemuan sungai yang berlumpur.|"Kuala Lumpur" means "muddy confluence", the muddy place where rivers meet.
+@Wikipedia: Penang Bridge|https://en.wikipedia.org/wiki/Penang_Bridge
+s|Jambatan Pulau Pinang yang dibuka pada tahun 1985 merentasi laut sejauh 8.4 km.|The Penang Bridge, opened in 1985, crosses 8.4 km of water.
+@Wikipedia: Russia|https://en.wikipedia.org/wiki/Russia
+s|Rusia begitu luas sehingga mempunyai 11 zon waktu.|Russia is so wide that it has 11 time zones.
+s|Luas negara Rusia hampir sama dengan luas permukaan Pluto.|Russia has about the same surface area as Pluto.
+@Wikipedia: Vatican City|https://en.wikipedia.org/wiki/Vatican_City
+s|Kota Vatican ialah negara terkecil di dunia. Penduduknya kurang 1,000 orang.|Vatican City is the smallest country in the world. It has fewer than 1,000 people.
+@Wikipedia: Nile|https://en.wikipedia.org/wiki/Nile
+s|Lembangan Sungai Nil merangkumi 11 buah negara.|The basin of the River Nile covers 11 countries.
+@Wikipedia: Amazon rainforest|https://en.wikipedia.org/wiki/Amazon_rainforest
+s|Hutan Amazon dianggarkan mempunyai 390 bilion pokok.|The Amazon rainforest has an estimated 390 billion trees.
+s|Satu daripada sepuluh spesies yang diketahui di dunia hidup di hutan Amazon.|One in ten known species in the world lives in the Amazon rainforest.
+m|Debu dari Gurun Sahara diterbangkan angin merentasi lautan hingga ke Amazon setiap tahun.|Dust from the Sahara Desert is blown across the ocean to the Amazon every year.
+@Wikipedia: Mariana Trench|https://en.wikipedia.org/wiki/Mariana_Trench
+s|Jika Gunung Everest diletakkan di dasar Jurang Mariana, puncaknya masih lebih 2 km di bawah permukaan laut.|If Mount Everest stood at the bottom of the Mariana Trench, its peak would still be more than 2 km under water.
+m|Tekanan di dasar Jurang Mariana kira-kira 1,100 kali tekanan udara di aras laut.|The pressure at the bottom of the Mariana Trench is about 1,100 times the air pressure at sea level.
+@Wikipedia: Pacific Ocean|https://en.wikipedia.org/wiki/Pacific_Ocean
+s|Lautan Pasifik mempunyai kira-kira 25,000 pulau.|The Pacific Ocean has about 25,000 islands.
+s|Nama Pasifik bermaksud "laut yang tenang".|The name Pacific means "peaceful sea".
+m|Lautan Pasifik mengecil kira-kira 2.5 cm setahun pada tiga sisinya.|The Pacific Ocean is shrinking by about 2.5 cm a year on three of its sides.
+@Wikipedia: Borneo|https://en.wikipedia.org/wiki/Borneo
+s|Borneo ialah pulau ketiga terbesar di dunia, dikongsi oleh Malaysia, Indonesia dan Brunei.|Borneo is the world's third-largest island, shared by Malaysia, Indonesia and Brunei.
+s|Hutan hujan Borneo berusia kira-kira 140 juta tahun, antara yang tertua di dunia.|Borneo's rainforest is about 140 million years old, one of the oldest in the world.
+m|Borneo mempunyai kira-kira 15,000 spesies tumbuhan berbunga.|Borneo has about 15,000 species of flowering plants.
+@Wikipedia: Lake Baikal|https://en.wikipedia.org/wiki/Lake_Baikal
+s|Tasik Baikal di Rusia ialah tasik tertua di dunia, berusia 25 hingga 30 juta tahun.|Lake Baikal in Russia is the oldest lake in the world, at 25 to 30 million years.
+m|Tasik Baikal menyimpan kira-kira 19% air tawar tidak beku di dunia.|Lake Baikal holds about 19% of the world's unfrozen fresh water.
+@Wikipedia: Iceland|https://en.wikipedia.org/wiki/Iceland
+m|Hampir semua elektrik di Iceland datang daripada haba bumi dan kuasa air.|Nearly all of Iceland's electricity comes from the Earth's heat and from water power.
+m|Iceland tidak mempunyai tentera tetap, tetapi mempunyai pengawal pantai.|Iceland has no standing army, but it does have a coast guard.
+@Wikipedia: Time zone|https://en.wikipedia.org/wiki/Time_zone
+s|China sangat luas, tetapi seluruh negara menggunakan satu zon waktu sahaja.|China is very wide, but the whole country uses just one time zone.
+m|Waktu di Nepal bukan genap jam: 5 jam 45 minit lebih awal daripada waktu piawai dunia (UTC).|Nepal's clock is not a whole number of hours off: it is 5 hours 45 minutes ahead of world time (UTC).
+@Wikipedia: Atacama Desert|https://en.wikipedia.org/wiki/Atacama_Desert
+s|Sesetengah stesen cuaca di Gurun Atacama tidak pernah merekodkan hujan.|Some weather stations in the Atacama Desert have never recorded rain.
+m|NASA menguji alat untuk misi Marikh di Gurun Atacama.|NASA tests instruments for Mars missions in the Atacama Desert.
+@Wikipedia: Greenland|https://en.wikipedia.org/wiki/Greenland
+s|Greenland ialah pulau terbesar di dunia. Kira-kira 81% daripadanya dilitupi ais.|Greenland is the world's largest island. About 81% of it is covered by ice.
+m|Menurut cerita lama, Erik the Red memilih nama Greenland ("tanah hijau") supaya orang tertarik ke sana.|An old saga says Erik the Red chose the name Greenland so that people would want to go there.
+@Wikipedia: Flag of Nepal|https://en.wikipedia.org/wiki/Flag_of_Nepal
+s|Bendera Nepal ialah satu-satunya bendera negara yang tidak berbentuk segi empat.|Nepal's flag is the only national flag that is not a rectangle or a square.
+@Wikipedia: Bangkok|https://en.wikipedia.org/wiki/Bangkok
+s|Nama rasmi Bangkok ialah nama tempat terpanjang di dunia, dengan 168 huruf.|Bangkok's ceremonial name is the world's longest place name, with 168 letters.
+@Wikipedia: Singapore|https://en.wikipedia.org/wiki/Singapore
+s|Nama Singapura berasal daripada perkataan Sanskrit yang bermaksud "kota singa".|The name Singapore comes from Sanskrit words meaning "lion city".
+@Wikipedia: Indonesia|https://en.wikipedia.org/wiki/Indonesia
+s|Indonesia mempunyai kira-kira 130 gunung berapi yang dianggap aktif.|Indonesia has about 130 volcanoes that are considered active.
+s|Indonesia mempunyai lebih 13,000 pulau yang bernama.|Indonesia has more than 13,000 named islands.
+@Wikipedia: Japan|https://en.wikipedia.org/wiki/Japan
+s|Jepun terdiri daripada 14,125 buah pulau.|Japan is made up of 14,125 islands.
+@Wikipedia: Panama Canal|https://en.wikipedia.org/wiki/Panama_Canal
+s|Terusan Panama sepanjang 82 km. Kapal dinaikkan ke tasik setinggi 26 meter dari aras laut.|The Panama Canal is 82 km long. Ships are lifted to a lake 26 metres above sea level.
+@Wikipedia: Netherlands|https://en.wikipedia.org/wiki/Netherlands
+s|Kira-kira 26% daripada negara Belanda berada di bawah aras laut.|About 26% of the Netherlands lies below sea level.
+s|Belanda mempunyai lebih banyak basikal daripada penduduk.|The Netherlands has more bicycles than people.
+@Wikipedia: Canada|https://en.wikipedia.org/wiki/Canada
+s|Kanada mempunyai garis pantai terpanjang di dunia: 243,042 km.|Canada has the longest coastline in the world: 243,042 km.
+s|Kanada mempunyai lebih dua juta buah tasik.|Canada has more than two million lakes.
+m|Nama Kanada berasal daripada perkataan "kanata", yang bermaksud kampung atau penempatan.|The name Canada comes from the word "kanata", meaning village or settlement.

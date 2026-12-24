@@ -52,3 +52,148 @@ m|Dalam keadaan dorman, tardigrad boleh hidup tanpa makanan atau air selama bebe
 s|Gua-gua di Mulu, Sarawak menjadi rumah kepada berjuta-juta burung walit dan kelawar.|The caves of Mulu in Sarawak are home to millions of swiftlets and bats.
 @Wikipedia: Honeycomb|https://en.wikipedia.org/wiki/Honeycomb
 m|Lebah memakan kira-kira 3.8 kg madu untuk menghasilkan 450 g lilin.|Bees eat about 3.8 kg of honey to make 450 g of wax.
+@Wikipedia: Asian elephant|https://en.wikipedia.org/wiki/Asian_elephant
+s|Seekor gajah Asia makan kira-kira 150 kg tumbuhan sehari.|An Asian elephant eats about 150 kg of plants a day.
+s|Gajah Asia boleh mengenali lebih 20 arahan yang disebut oleh manusia.|Asian elephants can recognise more than 20 spoken commands.
+r|Gajah Asia memerlukan 80 hingga 200 liter air sehari untuk minum.|An Asian elephant needs 80 to 200 litres of water a day.
+m|Gajah Asia mengandung selama 18 hingga 22 bulan.|An Asian elephant is pregnant for 18 to 22 months.
+m|Kajian genetik menunjukkan gajah Borneo terpisah daripada gajah tanah besar kira-kira 300,000 tahun dahulu.|Genetic studies suggest Borneo's elephants separated from mainland elephants about 300,000 years ago.
+@Wikipedia: Penguin|https://en.wikipedia.org/wiki/Penguin
+s|Penguin gentoo boleh berenang selaju 36 km sejam.|Gentoo penguins can swim at up to 36 km/h.
+s|Penguin maharaja boleh menyelam sedalam kira-kira 550 meter.|Emperor penguins can dive to about 550 metres.
+r|Penguin terkecil di dunia hanya setinggi kira-kira 30 cm, sama dengan sebatang pembaris.|The smallest penguin in the world is only about 30 cm tall, the length of a ruler.
+m|Kira-kira satu daripada 50,000 penguin lahir dengan bulu perang, bukan hitam.|About one in 50,000 penguins is born with brown feathers instead of black.
+@Wikipedia: Kangaroo|https://en.wikipedia.org/wiki/Kangaroo
+s|Anak kanggaru merah lahir selepas 33 hari sahaja, kemudian membesar di dalam kantung ibunya.|A baby red kangaroo is born after only 33 days, then grows inside its mother's pouch.
+s|Lompatan tertinggi kanggaru merah yang direkodkan ialah kira-kira 3 meter.|The highest recorded jump by a red kangaroo is about 3 metres.
+r|Anak kanggaru biasanya tinggal di dalam kantung ibunya selama kira-kira 9 bulan.|A baby kangaroo usually stays in its mother's pouch for about 9 months.
+@Wikipedia: Koala|https://en.wikipedia.org/wiki/Koala
+s|Koala tidur hingga 20 jam sehari kerana daun yang dimakannya memberi sedikit tenaga sahaja.|Koalas sleep up to 20 hours a day because the leaves they eat give them little energy.
+r|Koala jarang minum air. Kebanyakan airnya datang daripada daun yang dimakan.|Koalas rarely drink. They get most of their water from the leaves they eat.
+s|Anak koala yang baru lahir tidak melebihi 0.5 gram, lebih ringan daripada klip kertas.|A newborn koala weighs no more than 0.5 g, lighter than a paper clip.
+@Wikipedia: Sea otter|https://en.wikipedia.org/wiki/Sea_otter
+s|Memerang laut ada bulu paling tebal antara semua haiwan: hingga 150,000 helai dalam satu sentimeter persegi.|The sea otter has the thickest fur of any animal: up to 150,000 hairs in one square centimetre.
+s|Memerang laut menggunakan batu untuk membuka cangkerang makanannya.|Sea otters use rocks to open shells.
+m|Memerang laut perlu makan 25% hingga 38% daripada berat badannya setiap hari untuk kekal hangat dan aktif.|A sea otter must eat 25% to 38% of its body weight every day to stay warm and active.
+@Wikipedia: Chameleon|https://en.wikipedia.org/wiki/Chameleon
+s|Setiap mata sesumpah kameleon boleh bergerak sendiri, jadi ia boleh melihat dua benda serentak.|Each of a chameleon's eyes can move on its own, so it can look at two things at once.
+s|Lidah kameleon boleh mengenai mangsa dalam masa 0.07 saat sahaja.|A chameleon's tongue can hit its prey in just 0.07 seconds.
+m|Tulang sesetengah kameleon bercahaya di bawah sinar ultraungu.|The bones of some chameleons glow under ultraviolet light.
+m|Kameleon menunjukkan warna yang lebih terang apabila mahu menakutkan kameleon lain.|Chameleons show brighter colours when they are being aggressive to other chameleons.
+@Wikipedia: Butterfly|https://en.wikipedia.org/wiki/Butterfly
+s|Rama-rama merasa dengan kakinya!|Butterflies can taste with their feet!
+s|Terdapat kira-kira 18,500 spesies rama-rama, di semua benua kecuali Antartika.|There are about 18,500 species of butterfly, on every continent except Antarctica.
+s|Warna sayap rama-rama datang daripada sisik halus yang tersusun rapat.|The colours of a butterfly's wings come from tiny scales.
+m|Rama-rama painted lady berhijrah pergi dan balik sejauh 14,000 km dari Britain, melalui beberapa generasi.|Painted lady butterflies from Britain make a 14,000 km round trip, spread over several generations.
+r|Rama-rama terbesar di dunia ialah Queen Alexandra's birdwing dari Papua New Guinea.|The largest butterfly in the world is Queen Alexandra's birdwing from Papua New Guinea.
+@Wikipedia: Ant|https://en.wikipedia.org/wiki/Ant
+s|Permaisuri semut boleh hidup hingga 30 tahun, tetapi semut pekerja hanya 1 hingga 3 tahun.|A queen ant can live up to 30 years, but worker ants live only 1 to 3 years.
+m|Rahang semut Odontomachus boleh mengatup selaju 126 hingga 230 km sejam.|The jaws of Odontomachus ants can snap shut at 126 to 230 km/h.
+s|Semut terbesar sepanjang 52 mm, dan yang terkecil kurang daripada 1 mm.|The largest ants are 52 mm long, and the smallest are under 1 mm.
+@Wikipedia: Spider silk|https://en.wikipedia.org/wiki/Spider_silk
+s|Jika beratnya sama, sutera labah-labah lebih kuat daripada keluli.|Weight for weight, spider silk is stronger than steel.
+s|Benang labah-labah yang cukup panjang untuk mengelilingi Bumi hanya seberat kira-kira 2 kg.|A strand of spider silk long enough to circle the Earth would weigh only about 2 kg.
+m|Sesetengah sutera labah-labah boleh meregang hingga lima kali panjang asalnya tanpa putus.|Some spider silk can stretch to five times its relaxed length without breaking.
+@Wikipedia: Bat|https://en.wikipedia.org/wiki/Bat
+s|Kelawar ialah satu-satunya mamalia yang benar-benar boleh terbang.|Bats are the only mammals that can truly fly.
+s|Satu daripada lima spesies mamalia di dunia ialah kelawar.|One in five of the world's mammal species is a bat.
+r|Banyak kelawar mencari jalan dalam gelap dengan mengeluarkan bunyi dan mendengar gemanya.|Many bats find their way in the dark by making sounds and listening for the echoes.
+m|Kira-kira 500 spesies tumbuhan berbunga bergantung pada kelawar untuk pendebungaan.|About 500 species of flowering plants rely on bats for pollination.
+@Wikipedia: Whale shark|https://en.wikipedia.org/wiki/Whale_shark
+s|Yu paus boleh menapis lebih 6,000 liter air sejam untuk mendapatkan makanan.|A whale shark can filter over 6,000 litres of water an hour to get its food.
+s|Mulut yu paus boleh mempunyai lebih 300 baris gigi yang sangat kecil.|A whale shark's mouth can hold over 300 rows of tiny teeth.
+m|Kulit yu paus boleh setebal 15 cm.|A whale shark's skin can be up to 15 cm thick.
+@Wikipedia: Seahorse|https://en.wikipedia.org/wiki/Seahorse
+s|Kuda laut jantan yang mengeram dan melahirkan anak, bukan kuda laut betina.|It is the male seahorse, not the female, that carries and gives birth to the babies.
+s|Ikan paling perlahan di dunia ialah kuda laut kerdil. Ia bergerak kira-kira 1.5 meter sejam.|The slowest fish in the world is the dwarf seahorse. It moves about 1.5 metres an hour.
+m|Kurang daripada 0.5% anak kuda laut hidup hingga dewasa.|Fewer than 0.5% of baby seahorses survive to adulthood.
+@Wikipedia: Jellyfish|https://en.wikipedia.org/wiki/Jellyfish
+s|Obor-obor sudah wujud sekurang-kurangnya 500 juta tahun, lebih lama daripada dinosaur.|Jellyfish have existed for at least 500 million years, longer than dinosaurs.
+s|Obor-obor tiada otak yang sebenar.|Jellyfish have no true brain.
+m|Tentakel obor-obor surai singa boleh mencapai 36.5 meter.|The tentacles of the lion's mane jellyfish can reach 36.5 metres.
+@Wikipedia: Starfish|https://en.wikipedia.org/wiki/Starfish
+s|Sesetengah tapak sulaiman boleh menumbuhkan semula lengan yang putus.|Some starfish can regrow an arm they have lost.
+s|Tapak sulaiman ada titik mata di hujung setiap lengannya.|A starfish has an eyespot at the end of each arm.
+m|Sejenis tapak sulaiman di Antartika boleh ada lebih 50 lengan.|One kind of Antarctic starfish can have more than 50 arms.
+@Wikipedia: Mudskipper|https://en.wikipedia.org/wiki/Mudskipper
+s|Ikan belacak boleh hidup di darat hingga tiga perempat hayatnya.|Mudskippers can spend up to three-quarters of their life on land.
+s|Ikan belacak boleh melompat sejauh 61 cm dengan tolakan ekornya.|A mudskipper can leap up to 61 cm by pushing with its tail.
+r|Ikan belacak boleh bernafas melalui kulitnya.|Mudskippers can breathe through their skin.
+@Wikipedia: Rhinoceros hornbill|https://en.wikipedia.org/wiki/Rhinoceros_hornbill
+s|Burung kenyalang badak ialah burung negeri Sarawak.|The rhinoceros hornbill is the state bird of Sarawak.
+s|Burung kenyalang betina bersarang dalam lubang pokok yang hampir tertutup. Burung jantan menghantar makanan melalui lubang kecil.|The female hornbill nests inside a nearly sealed tree hole. The male passes food through a small gap.
+@Wikipedia: Sunda pangolin|https://en.wikipedia.org/wiki/Sunda_pangolin
+s|Tenggiling tiada gigi. Ia menangkap semut dan anai-anai dengan lidahnya yang panjang dan melekit.|Pangolins have no teeth. They catch ants and termites with a long, sticky tongue.
+r|Tenggiling bergulung menjadi bola apabila berasa terancam.|A pangolin rolls into a ball when it feels threatened.
+@Wikipedia: Sun bear|https://en.wikipedia.org/wiki/Sun_bear
+s|Beruang matahari yang hidup di hutan Malaysia ialah beruang terkecil di dunia.|The sun bear, which lives in Malaysia's forests, is the smallest bear in the world.
+r|Beruang matahari menjulurkan lidahnya yang panjang untuk mengambil madu dan serangga.|The sun bear uses its very long tongue to reach honey and insects.
+@Wikipedia: Sunda flying lemur|https://en.wikipedia.org/wiki/Sunda_flying_lemur
+s|Kubung boleh meluncur sejauh 100 meter di antara pokok, tetapi hampir tidak berdaya di atas tanah.|The colugo can glide 100 metres between trees, but is nearly helpless on the ground.
+@Wikipedia: Ostrich|https://en.wikipedia.org/wiki/Ostrich
+s|Burung unta boleh berlari selaju 70 km sejam, burung paling laju di darat.|Ostriches can run at 70 km/h, the fastest birds on land.
+s|Burung unta bertelur dengan telur terbesar antara semua haiwan darat yang masih hidup.|Ostriches lay the largest eggs of any living land animal.
+r|Burung unta menelan batu kecil untuk mengisar makanan di dalam perutnya, kerana ia tiada gigi.|Ostriches swallow small stones to grind up food in their stomachs, because they have no teeth.
+@Wikipedia: Owl|https://en.wikipedia.org/wiki/Owl
+s|Burung hantu boleh memusingkan kepalanya hingga 270 darjah.|Owls can turn their heads as far as 270 degrees.
+s|Burung hantu tidak boleh menggerakkan matanya. Sebab itu ia memusingkan kepala.|Owls cannot move their eyes. That is why they turn their heads.
+m|Burung hantu mengesan mangsa dengan beza masa bunyi sampai ke setiap telinga, sekecil 30 mikrosaat.|Owls locate prey using the tiny difference in when sound reaches each ear, about 30 microseconds.
+@Wikipedia: Arctic tern|https://en.wikipedia.org/wiki/Arctic_tern
+s|Burung camar Artik membuat penghijrahan paling jauh antara semua haiwan, dari Artik ke Antartik dan balik semula.|The Arctic tern makes the longest migration of any animal, from the Arctic to the Antarctic and back.
+m|Seekor burung camar Artik boleh terbang kira-kira 2.4 juta km sepanjang hayatnya.|An Arctic tern can fly about 2.4 million km in its lifetime.
+@Wikipedia: Peregrine falcon|https://en.wikipedia.org/wiki/Peregrine_falcon
+m|Falko kembara terkenal kerana menjunam sangat laju. Rekod 389 km sejam pernah dilaporkan, tetapi radar belum mengesahkan kelajuan setinggi itu.|The peregrine falcon is famous for its dive. A speed of 389 km/h has been reported, but radar has never confirmed speeds that high.
+@Wikipedia: Polar bear|https://en.wikipedia.org/wiki/Polar_bear
+s|Kulit beruang kutub berwarna hitam di bawah bulunya.|A polar bear's skin is black under its fur.
+s|Bulu luar beruang kutub sebenarnya lut sinar, bukan putih.|A polar bear's outer hairs are actually see-through, not white.
+m|Beruang kutub boleh berenang purata 3.4 hari tanpa henti, sejauh kira-kira 154 km.|Polar bears can swim for an average of 3.4 days at a time, covering about 154 km.
+@Wikipedia: Giant panda|https://en.wikipedia.org/wiki/Giant_panda
+s|Seekor panda gergasi makan 9 hingga 14 kg pucuk buluh sehari.|A giant panda eats 9 to 14 kg of bamboo shoots a day.
+s|Anak panda yang baru lahir hanya kira-kira 100 gram, 1/800 daripada berat ibunya.|A newborn panda weighs only about 100 grams, 1/800 of its mother's weight.
+m|"Ibu jari" panda sebenarnya tulang pergelangan tangan yang berubah bentuk untuk memegang buluh.|A panda's "thumb" is really a changed wrist bone that helps it hold bamboo.
+@Wikipedia: Platypus|https://en.wikipedia.org/wiki/Platypus
+s|Platipus ialah mamalia yang bertelur.|The platypus is a mammal that lays eggs.
+s|Apabila saintis Eropah pertama kali memeriksa platipus pada tahun 1799, mereka menyangka ia haiwan palsu yang dijahit.|When European scientists first examined a platypus in 1799, they thought it was a fake, sewn together.
+m|Platipus mengesan medan elektrik mangsanya di dalam air.|The platypus can sense the electric fields of its prey in water.
+m|Platipus jantan ada taji berbisa pada kaki belakangnya.|A male platypus has a venomous spur on each hind foot.
+@Wikipedia: Camel|https://en.wikipedia.org/wiki/Camel
+s|Bonggol unta menyimpan lemak, bukan air.|A camel's hump stores fat, not water.
+s|Unta yang dahaga boleh minum kira-kira 140 liter air sekali gus.|A thirsty camel can drink about 140 litres of water at once.
+r|Unta boleh menutup lubang hidungnya supaya pasir tidak masuk.|A camel can close its nostrils to keep sand out.
+@Wikipedia: Cat|https://en.wikipedia.org/wiki/Cat
+s|Kucing tidak boleh merasa manis.|Cats cannot taste sweetness.
+s|Misai kucing membantunya mengagak lebar ruang sempit dan mengesan benda dalam gelap.|A cat's whiskers help it judge narrow gaps and sense things in the dark.
+s|Kucing boleh melihat dengan cahaya enam kali lebih malap daripada yang diperlukan oleh manusia.|Cats can see in light six times dimmer than humans need.
+m|Kucing mendengar bunyi hingga 79 kHz. Manusia hanya hingga kira-kira 20 kHz.|Cats hear sounds up to 79 kHz. Humans hear only up to about 20 kHz.
+@Wikipedia: Dolphin|https://en.wikipedia.org/wiki/Dolphin
+s|Lumba-lumba tidur dengan separuh otaknya sahaja pada satu masa.|Dolphins sleep with only half of their brain at a time.
+s|Setiap lumba-lumba hidung botol ada siulan sendiri, seperti nama.|Each bottlenose dolphin has its own whistle, like a name.
+m|Sesetengah lumba-lumba menutup muncungnya dengan span laut semasa mencari makanan, sebagai pelindung.|Some dolphins cover their snouts with sea sponges for protection while looking for food.
+@Wikipedia: Saltwater crocodile|https://en.wikipedia.org/wiki/Saltwater_crocodile
+s|Buaya tembaga, yang terdapat di Malaysia, ialah reptilia terbesar di dunia.|The saltwater crocodile, found in Malaysia, is the largest reptile in the world.
+m|Jantina anak buaya ditentukan oleh suhu sarangnya.|Whether a baby crocodile is male or female depends on the temperature of the nest.
+s|Anak buaya tembaga yang baru menetas hanya sepanjang kira-kira 28 cm.|A newly hatched saltwater crocodile is only about 28 cm long.
+@Wikipedia: Dinosaur|https://en.wikipedia.org/wiki/Dinosaur
+s|Burung ialah dinosaur yang masih hidup.|Birds are living dinosaurs.
+s|Perkataan "dinosaur" bermaksud "cicak yang menggerunkan".|The word "dinosaur" means "terrible lizard".
+m|Dinosaur sauropod terbesar dianggarkan sepanjang hampir 40 meter.|The largest sauropod dinosaurs are estimated to have been nearly 40 metres long.
+@Wikipedia: Mosquito|https://en.wikipedia.org/wiki/Mosquito
+s|Hanya nyamuk betina yang menghisap darah. Nyamuk jantan minum cecair manis seperti nektar.|Only female mosquitoes drink blood. Males drink sugary liquids such as nectar.
+s|Nyamuk jantan mengibas sayapnya 450 hingga 600 kali sesaat.|Male mosquitoes beat their wings 450 to 600 times a second.
+m|Dalam cuaca panas, nyamuk boleh menjadi dewasa dalam lima hari sahaja. Sebab itu air bertakung perlu dibuang selalu.|In hot weather, a mosquito can become an adult in as few as five days. That is why standing water should be cleared often.
+@Wikipedia: Dragonfly|https://en.wikipedia.org/wiki/Dragonfly
+s|Mata pepatung mempunyai hampir 24,000 kanta kecil.|A dragonfly's eye is made of nearly 24,000 tiny lenses.
+s|Saudara purba pepatung mempunyai sayap selebar kira-kira 75 cm.|An ancient relative of the dragonfly had a wingspan of about 75 cm.
+m|Satu kajian mendapati pepatung menangkap hingga 95% mangsa yang dikejarnya.|One study found that dragonflies catch up to 95% of the prey they chase.
+@Wikipedia: Snail|https://en.wikipedia.org/wiki/Snail
+s|Siput darat terkecil di dunia hanya berdiameter 0.6 mm.|The smallest land snail in the world is only 0.6 mm across.
+r|Kalau siput makan kertas berwarna, najisnya pun berwarna!|If a snail eats coloured paper, its poo is coloured too!
+@Wikipedia: Dinosaur|https://en.wikipedia.org/wiki/Dinosaur
+s|Saintis telah mengenal pasti lebih 1,000 spesies dinosaur, tidak termasuk burung.|Scientists have identified more than 1,000 species of dinosaur, not counting birds.
+s|Kebanyakan dinosaur pupus kira-kira 66 juta tahun dahulu.|Most dinosaurs died out about 66 million years ago.
+@Wikipedia: Tyrannosaurus|https://en.wikipedia.org/wiki/Tyrannosaurus
+s|T. rex sepanjang kira-kira 12 meter, tetapi lengannya hanya kira-kira 1 meter.|T. rex was about 12 metres long, but its arms were only about 1 metre.
+m|Gigi T. rex terpanjang yang ditemui kira-kira 30 cm termasuk akarnya, sepanjang pembaris sekolah.|The longest T. rex tooth found is about 30 cm including its root, as long as a school ruler.
+@Wikipedia: Megalodon|https://en.wikipedia.org/wiki/Megalodon
+s|Gigi jerung purba megalodon boleh melebihi 18 cm.|Teeth of the ancient shark megalodon could be more than 18 cm long.
+m|Rahang megalodon yang besar mungkin selebar kira-kira 2 meter.|A large megalodon's jaws may have been about 2 metres wide.
