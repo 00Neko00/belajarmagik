@@ -9,6 +9,7 @@ window.MM_CONFIG = {
   "versionUrl": "",
   "schoolName": "",
   "adminEmails": [],
+  "adminGoogle": "pilih",
   "free": {
     "practicePerDay": 10,
     "games": [
