@@ -25,7 +25,7 @@
   /* Susunan tetap yang bercampur topik: rawak dengan benih yang sama untuk semua, supaya fakta hari ini sama bagi setiap murid. */
   const kocok = (a) => { let s = 20261224; const r = () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const hari = () => { const d = new Date(); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
-  const SIMPAN = 'bmk.tahukah';
+  const SIMPAN = 'bmu.tahukah';
   function sumber(d, x) { const [nama, url] = d.s[x[3]], [m, e] = nama.split(';').map((t) => t.trim()), n = esc(L(m, e || m)); return url ? `${L('Sumber', 'Source')}: <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${n}</a>` : n; }
 
   window.BM_TAHU = function (el, o) {
