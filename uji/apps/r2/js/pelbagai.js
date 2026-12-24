@@ -8,7 +8,7 @@
    gambar: '🍎 🌍' emoji · '=F = ma' formula besar · 'A + B → C' rantaian proses · 'A · B' senarai sebaris · 'A: x ⚖ B: y' banding · 'L:a ; b' senarai
            'T:tajuk ; debit, … ; kredit, …' akaun T · 'fig:nama' rajah app. Sebahagian gambar boleh dwibahasa dengan '|'.
 
-   Sambungan app: PELBAGAI.pasang({ lg, tajuk(bab), warna(bab), fmt(teks), fig(nama), anim(bab), contoh(bab), soal(bab), latihan(bab) }).
+   Sambungan app: PELBAGAI.pasang({ lg, tajuk(bab), warna(bab), fmt(teks), fig(nama), anim(bab), contoh(bab), soal(bab), latihan(bab), sebut(html) }). sebut menukar formula kepada perkataan untuk suara.
      contoh -> { q, steps: [html] } contoh kiraan dengan nombor rawak, atau null
      soal   -> { q, choices, answer, why } soalan daripada bank app, atau null
      anim   -> [{ say, lukis(el, p) }] babak animasi app sendiri */
@@ -18,7 +18,7 @@
   const tx = (s) => { s = String(s == null ? '' : s); const i = s.indexOf('|'); return i < 0 ? s : en() ? s.slice(i + 1) : s.slice(0, i); };
   const F = (s) => A.fmt(tx(s));
   const esc = (s) => String(s).replace(/&(?!#?\w+;)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  const polos = (h) => { const d = document.createElement('i'); d.innerHTML = String(h).replace(/<br\s*\/?>|<\/(p|li|span|div)>/g, ' '); return d.textContent.replace(/\s+/g, ' ').trim(); };
+  const polos = (h) => { const d = document.createElement('i'); d.innerHTML = String(h).includes('katex') ? h : String(h).replace(/<br\s*\/?>|<\/(p|li|span|div)>/g, ' '); d.querySelectorAll('.katex-mathml').forEach((x) => x.remove()); return d.textContent.replace(/\s+/g, ' ').trim(); };
   const diam = matchMedia('(prefers-reduced-motion: reduce)');
   const acak = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const cuba = (f) => { try { return f() || null; } catch (e) { console.error(e); return null; } };
@@ -79,7 +79,7 @@
   const S = window.speechSynthesis; let suara = []; const muat = () => { try { suara = S.getVoices(); } catch (e) { suara = []; } document.querySelectorAll('.nv').forEach((el) => el._v && el._v.ui()); };
   if (S) { muat(); try { S.addEventListener('voiceschanged', muat); } catch (e) { /* pelayar lama */ } }
   const pilihSuara = () => { const v = (x) => suara.filter((s) => s.lang.toLowerCase().replace('_', '-').startsWith(x)); const l = en() ? v('en') : v('ms').concat(v('id')); return l.find((s) => /natural|online|neural/i.test(s.name)) || l[0] || null; };
-  const sebutan = (s) => polos(s).replace(/−/g, L(' tolak ', ' minus ')).replace(/×/g, L(' darab ', ' times ')).replace(/÷/g, L(' bahagi ', ' divided by ')).replace(/=/g, L(' sama dengan ', ' equals ')).replace(/→/g, ', ').replace(/\p{Extended_Pictographic}/gu, '').replace(/\s+/g, ' ');
+  const sebutan = (s) => polos(A.sebut ? A.sebut(s) : s).replace(/−/g, L(' tolak ', ' minus ')).replace(/×/g, L(' darab ', ' times ')).replace(/÷/g, L(' bahagi ', ' divided by ')).replace(/=/g, L(' sama dengan ', ' equals ')).replace(/→/g, ', ').replace(/\p{Extended_Pictographic}/gu, '').replace(/\s+/g, ' ');
   const simpan = (v) => { try { if (v != null) localStorage.setItem('np-suara', v); return localStorage.getItem('np-suara'); } catch (e) { return null; } };
 
   // ---------- pemain ----------

@@ -207,7 +207,7 @@
     paint(); if (!still.matches) setPlay(true); cur.raf = requestAnimationFrame(frame);
   }
   function stop() { if (!cur) return; cancelAnimationFrame(cur.raf); if (cur.talk) speechSynthesis.cancel(); cur = null; }
-  /** untuk Video Momo: lukis satu langkah di dalam svg lain (640 × 360) -> f(langkah, kemajuan, masa) */
+  /** untuk Video Snowy: lukis satu langkah di dalam svg lain (640 × 360) -> f(langkah, kemajuan, masa) */
   function lukis(svg, A) {
     svg.innerHTML = '<rect width="640" height="360" fill="#fff7e6"/><svg x="80" y="0" width="480" height="360" viewBox="0 0 400 300"><g data-base></g><g data-over></g></svg>';
     const r = { base: svg.querySelector('[data-base]'), over: svg.querySelector('[data-over]') };

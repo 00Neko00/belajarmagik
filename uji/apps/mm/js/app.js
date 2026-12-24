@@ -1051,7 +1051,7 @@
     const pl = Sync.plan || {}, acct = !!(S.p && S.p.owner), r = ROLE();
     const msg = { test: L('Ujian Rawak & Ujian Bab', 'Random & Chapter Tests'), kbat: L('Latihan KBAT', 'HOTS practice'), cert: L('Sijil Tamat Tahun', 'Year certificates'), game: L('Semua 20 permainan', 'All 20 games'), print: L('Cetak nota, lembaran kerja & kertas ujian', 'Printing notes, worksheets & test papers'), class: L('Kelas guru', 'Teacher class'), live: L('Permainan Kelas Langsung (Kuiz & Serigala Nombor)', 'Live Class Games (Quiz & Number Wolf)'), blackgate: L('Menjadi Moderator Blackgate Online (mana-mana akaun Premium, termasuk murid dalam kelas atau keluarga Premium)', 'Moderating Blackgate Online (any Premium account, including students in a Premium class or family)'), liveteacher: L('Menganjurkan Permainan Kelas Langsung (akaun Guru Premium)', 'Hosting Live Class Games (Premium Teacher account)'), practice: L(`Latihan tanpa had (Percuma: ${FREE().practicePerDay} set sehari)`, `Unlimited practice (Free: ${FREE().practicePerDay} sets a day)`) }[why];
     const rows = [
-      [L('Nota, Belajar dengan Momo, Contoh, Sifir', 'Notes, Learn with Momo, Examples, Times tables'), true, true],
+      [L('Nota, Belajar dengan Snowy, Contoh, Sifir', 'Notes, Learn with Snowy, Examples, Times tables'), true, true],
       [L('Latihan objektif & subjektif', 'Objective & subjective practice'), L(`${FREE().practicePerDay} set / hari`, `${FREE().practicePerDay} sets / day`), L('Tanpa had', 'Unlimited')],
       [L('Ujian Rawak & Ujian Bab', 'Random & Chapter Tests'), false, true],
       [L('Latihan KBAT', 'HOTS practice'), false, true],
@@ -1243,7 +1243,7 @@
           : `<p class="fine">${L('Belum ada murid. Tambah melalui e-mel atau kongsi kod kelas.', 'No students yet. Add by email or share the class code.')}</p>`}</div>`, '#/kelas');
   }
 
-  // ----- Belajar dengan Momo (child-friendly slides) -----
+  // ----- Belajar dengan Snowy (child-friendly slides) -----
   function viewKids(t, id) {
     if (!window.KIDS) return '';
     const sl = KIDS(t, id); if (!sl.length) return '';
@@ -1251,13 +1251,13 @@
     const K = S.kid, i = Math.min(K.i, sl.length - 1), x = sl[i], last = i === sl.length - 1, done = (S.p.lessons || {})[key];
     const tr = x.try;
     return `<section class="kid-lesson" id="kidTop" aria-live="polite">
-      <div class="kl-top"><span class="kl-badge">🐱 ${L('Belajar dengan Momo', 'Learn with Momo')}${done ? ' · ✅' : ''}</span>
+      <div class="kl-top"><span class="kl-badge">${SNOWY.kepala('hai')} ${L('Belajar dengan Snowy', 'Learn with Snowy')}${done ? ' · ✅' : ''}</span>
         <div class="kl-dots">${sl.map((_, k) => `<button data-act="kidgo" data-i="${k}" class="${k === i ? 'on' : k < i ? 'past' : ''}" aria-label="${k + 1}"></button>`).join('')}</div></div>
       <div class="kl-body">
-        <div class="kl-say"><span class="kl-momo" aria-hidden="true">${tr ? '🤔' : ['🐱', '😺', '😸', '😻'][i % 4]}</span><div class="kl-bubble">${math(x.say)}${speechOK() ? ` <button class="kl-sound" data-act="kidsay" aria-label="${L('Dengar', 'Listen')}">🔊</button>` : ''}</div></div>
+        <div class="kl-say"><span class="kl-momo" aria-hidden="true">${SNOWY.badan(tr ? 'fikir' : ['hai', 'gembira', 'kenyit', 'galak'][i % 4])}</span><div class="kl-bubble">${math(x.say)}${speechOK() ? ` <button class="kl-sound" data-act="kidsay" aria-label="${L('Dengar', 'Listen')}">🔊</button>` : ''}</div></div>
         ${x.pic ? `<div class="kl-pic">${math(x.pic)}</div>` : ''}
         ${tr ? `<div class="kl-try"><div class="kl-q">${math(tr.q)}</div><div class="kl-ch">${tr.c.map((c, k) => `<button class="choice ${K.pick == null ? '' : k === tr.a ? 'right' : k === K.pick ? 'wrong' : 'dim'}" data-act="kidpick" data-i="${k}" ${K.pick != null && K.pick === tr.a ? 'disabled' : ''}><span class="lbl">${LET[k]}</span><span>${math(c)}</span></button>`).join('')}</div>
-          ${K.pick == null ? '' : K.pick === tr.a ? `<div class="feedback ok">🎉 ${L('Hebat! Betul!', 'Great! That\'s right!')} ${L('Momo bangga dengan kamu!', 'Momo is proud of you!')}</div>` : `<div class="feedback bad">💪 ${L('Hampir! Cuba lagi.', 'Almost! Try again.')}</div>`}</div>` : ''}
+          ${K.pick == null ? '' : K.pick === tr.a ? `<div class="feedback ok">🎉 ${L('Hebat! Betul!', 'Great! That\'s right!')} ${L('Snowy bangga dengan kamu!', 'Snowy is proud of you!')}</div>` : `<div class="feedback bad">💪 ${L('Hampir! Cuba lagi.', 'Almost! Try again.')}</div>`}</div>` : ''}
       </div>
       <div class="kl-nav"><button class="btn" data-act="kidprev" ${i === 0 ? 'disabled' : ''}>← ${L('Kembali', 'Back')}</button><span class="fine">${i + 1} / ${sl.length}</span>
         ${last ? `<a class="btn primary" href="#/latihan/${t}/${id}">${L('Jom berlatih!', 'Let\'s practise!')} ✏️</a>` : `<button class="btn primary" data-act="kidnext">${L('Seterusnya', 'Next')} →</button>`}</div>
