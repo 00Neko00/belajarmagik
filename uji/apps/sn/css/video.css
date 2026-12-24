@@ -1,0 +1,28 @@
+/* Video Momo (js/video.js) */
+.vm { margin: 0 0 18px; padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--sh); max-width: 760px; }
+.vm-t { font-weight: 900; font-size: 19px; margin-bottom: 10px; }
+.vm-t small { font-weight: 700; font-size: 14px; color: var(--ink2); margin-left: 6px; white-space: nowrap; }
+.vm-s { position: relative; border-radius: 16px; overflow: hidden; border: 2px solid var(--ink); line-height: 0; background: #fff; }
+.vm-s > svg { width: 100%; height: auto; display: block; font-family: var(--font); }
+.vm-big { position: absolute; left: 64%; top: 33%; transform: translate(-50%, -50%); width: 88px; height: 88px; border-radius: 50%; border: 5px solid #fff; background: #d7401a; color: #fff; font-size: 34px; line-height: 1; padding: 0 0 0 7px; cursor: pointer; box-shadow: 0 6px 20px rgba(36, 48, 79, .35); }
+.vm-big:hover { background: #b4320f; }
+.vm [hidden] { display: none !important; }
+.vm-c { display: flex; align-items: center; gap: 10px; min-height: 5.6em; margin: 10px 0 2px; }
+.vm-c p { margin: 0; font-weight: 700; font-size: 18px; line-height: 1.45; }
+.vm-m { width: 62px; flex: none; }
+.vm-r { width: 100%; height: 32px; margin: 0; accent-color: #d7401a; cursor: pointer; display: block; }
+.vm-b { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.vm-b button { min-height: 44px; min-width: 44px; padding: 6px 12px; border-radius: 12px; border: 2px solid var(--ink); background: #fff; color: var(--ink); font-weight: 800; cursor: pointer; }
+.vm-b .pl { background: #d7401a; color: #fff; min-width: 108px; }
+.vm-b [data-vx=slow][aria-pressed=true] { background: var(--ink); color: #fff; }
+.vm button:focus-visible, .vm-r:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.vm-n { margin: 10px 0 0; }
+.vm-go { margin-top: 12px; }
+.vm:fullscreen { max-width: none; margin: 0; border-radius: 0; overflow: auto; display: flex; flex-direction: column; justify-content: center; }
+.vm:fullscreen .vm-t { display: none; }
+.vm:fullscreen .vm-s { width: min(100%, calc((100vh - 230px) * 16 / 9)); margin: 0 auto; }
+.vm:fullscreen .vm-k { width: min(100%, 1000px); margin: 0 auto; }
+.vm:fullscreen .vm-c p { font-size: clamp(18px, 2.2vw, 28px); }
+body.vm-on .su-player { display: none !important; }
+.vm-ada { display: inline-block; margin-top: 2px; font-size: 13px; font-weight: 800; color: var(--ink2); }
+@media print { .vm { display: none; } }

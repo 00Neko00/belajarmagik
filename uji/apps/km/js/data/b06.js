@@ -1,0 +1,91 @@
+BAB.push({
+  id: 6, f: 4, n: 6, sy: 'As|Ab', t: 'Asid, Bes dan Garam|Acid, Base and Salt', c: '#d0342c',
+  notes: [
+    ['6.1', 'Peranan air|The role of water', [
+      '**Asid** mengion dalam air menghasilkan ion hidrogen [[H^+]]. **Alkali** ialah bes yang larut dalam air dan mengion menghasilkan ion hidroksida [[OH^-]].|An **acid** ionises in water to produce hydrogen ions [[H^+]]. An **alkali** is a base that dissolves in water and ionises to produce hydroxide ions [[OH^-]].',
+      { eq: 'HCl(g) + H2O(l) -> H3O^+(aq) + Cl^-(aq)' }, { eq: 'NaOH(s) ->[H2O] Na^+(aq) + OH^-(aq)' },
+      '**Kebesan asid** ialah bilangan ion [[H^+]] yang dihasilkan oleh satu molekul asid: [[HCl]] monoprotik, [[H2SO4]] diprotik, [[H3PO4]] triprotik.|The **basicity of an acid** is the number of [[H^+]] ions produced by one molecule: [[HCl]] is monoprotic, [[H2SO4]] diprotic, [[H3PO4]] triprotic.',
+      { tip: 'Tanpa air, asid kekal sebagai molekul, tiada ion [[H^+]], jadi kertas litmus biru kering tidak berubah.|Without water the acid stays as molecules, there are no [[H^+]] ions, so dry blue litmus paper does not change.' },
+    ]],
+    ['6.2', 'Nilai pH|pH values', [
+      { box: 'pH = −log[H⁺]     pOH = −log[OH⁻]     pH + pOH = 14' },
+      { fig: 'ph', cap: 'Skala pH: semakin tinggi kepekatan H⁺, semakin rendah pH|pH scale: the higher the concentration of H⁺, the lower the pH' },
+      { ex: ['Hitung pH bagi 0.01 mol dm⁻³ natrium hidroksida.|Calculate the pH of 0.01 mol dm⁻³ sodium hydroxide.', 'pOH = −log(0.01) = 2', 'pH = 14 − 2 = **12**'] },
+    ]],
+    ['6.3', 'Kekuatan asid dan alkali|Strength of acids and alkalis', [
+      '**Asid kuat** mengion lengkap dalam air. **Asid lemah** mengion separa. Jangan keliru kekuatan dengan kepekatan.|A **strong acid** ionises completely in water. A **weak acid** ionises partially. Do not confuse strength with concentration.',
+      { eq: 'CH3COOH(aq) <-> CH3COO^-(aq) + H^+(aq)' },
+      { tb: [['Kuat|Strong', 'Lemah|Weak'], ['[[HCl]], [[HNO3]], [[H2SO4]]', '[[CH3COOH]], [[H2CO3]]'], ['[[NaOH]], [[KOH]]', '[[NH3]] akueus|Aqueous [[NH3]]']] },
+    ]],
+    ['6.4', 'Sifat kimia|Chemical properties', [
+      { eq: '2HCl(aq) + CuO(s) -> CuCl2(aq) + H2O(l)' }, { eq: 'H2SO4(aq) + Zn(s) -> ZnSO4(aq) + H2(g)' }, { eq: '2HNO3(aq) + CaCO3(s) -> Ca(NO3)2(aq) + H2O(l) + CO2(g)' },
+      'Alkali yang dipanaskan dengan garam ammonium membebaskan gas ammonia:|An alkali heated with an ammonium salt releases ammonia gas:',
+      { eq: 'NaOH(aq) + NH4Cl(aq) ->[Δ] NaCl(aq) + H2O(l) + NH3(g)' },
+    ]],
+    ['6.5', 'Kepekatan|Concentration', [
+      { box: 'Kemolaran (mol dm⁻³) = mol ÷ isi padu (dm³)     n = MV ÷ 1000 (V dalam cm³)     g dm⁻³ = kemolaran × jisim molar|Molarity (mol dm⁻³) = moles ÷ volume (dm³)     n = MV ÷ 1000 (V in cm³)     g dm⁻³ = molarity × molar mass' },
+      { ex: ['Hitung jisim NaOH dalam 250 cm³ larutan 0.2 mol dm⁻³. [Jisim molar NaOH = 40 g mol⁻¹]|Calculate the mass of NaOH in 250 cm³ of 0.2 mol dm⁻³ solution. [Molar mass of NaOH = 40 g mol⁻¹]', 'n = 0.2 × 250 ÷ 1000 = 0.05 mol', 'Jisim = 0.05 × 40 = **2.0 g**|Mass = 0.05 × 40 = **2.0 g**'] },
+    ]],
+    ['6.6', 'Larutan piawai|Standard solutions', [
+      '**Larutan piawai** ialah larutan yang kepekatannya diketahui dengan tepat. Sediakan dalam **kelalang volumetrik**.|A **standard solution** is a solution whose concentration is known accurately. Prepare it in a **volumetric flask**.',
+      { box: 'Pencairan: M₁V₁ = M₂V₂|Dilution: M₁V₁ = M₂V₂' },
+      { ex: ['Berapakah isi padu asid 2.0 mol dm⁻³ yang perlu dicairkan untuk menyediakan 250 cm³ asid 0.4 mol dm⁻³?|What volume of 2.0 mol dm⁻³ acid must be diluted to make 250 cm³ of 0.4 mol dm⁻³ acid?', 'V₁ = 0.4 × 250 ÷ 2.0', '= **50 cm³**'] },
+      { warn: 'Apabila mencairkan asid pekat, tuang **asid ke dalam air** perlahan-lahan, bukan sebaliknya.|When diluting concentrated acid, pour the **acid into water** slowly, never the other way round.' },
+    ]],
+    ['6.7', 'Peneutralan|Neutralisation', [
+      'Tindak balas antara asid dan bes menghasilkan garam dan air sahaja. Persamaan ion:|The reaction between an acid and a base producing only salt and water. Ionic equation:',
+      { eq: 'H^+(aq) + OH^-(aq) -> H2O(l)' },
+      { anim: 'titration' },
+      { box: 'M<sub>a</sub>V<sub>a</sub> ÷ M<sub>b</sub>V<sub>b</sub> = a ÷ b (nisbah mol daripada persamaan)|M<sub>a</sub>V<sub>a</sub> ÷ M<sub>b</sub>V<sub>b</sub> = a ÷ b (mole ratio from the equation)' },
+      { tb: [['Penunjuk|Indicator', 'Asid|Acid', 'Neutral', 'Alkali'], ['Fenolftalein|Phenolphthalein', 'Tanpa warna|Colourless', 'Tanpa warna|Colourless', 'Merah jambu|Pink'], ['Metil jingga|Methyl orange', 'Merah|Red', 'Jingga|Orange', 'Kuning|Yellow'], ['Litmus', 'Merah|Red', 'Ungu|Purple', 'Biru|Blue']] },
+    ]],
+    ['6.8', 'Garam dan hablur|Salts and crystals', [
+      '**Garam** ialah sebatian ion yang terbentuk apabila ion [[H^+]] daripada asid digantikan oleh ion logam atau ion ammonium.|A **salt** is an ionic compound formed when the [[H^+]] ion of an acid is replaced by a metal ion or ammonium ion.',
+      'Hablur mempunyai bentuk geometri tertentu, permukaan rata, sisi lurus dan bucu tajam.|Crystals have a fixed geometric shape, flat surfaces, straight edges and sharp corners.',
+      ['Perubatan: plaster Paris (kalsium sulfat)|Medicine: plaster of Paris (calcium sulphate)', 'Pertanian: ammonium nitrat|Agriculture: ammonium nitrate', 'Makanan: natrium klorida, natrium nitrit|Food: sodium chloride, sodium nitrite'],
+    ]],
+    ['6.9', 'Penyediaan garam|Preparation of salts', [
+      { tb: [['Garam|Salt', 'Larut|Soluble', 'Tidak larut|Insoluble'], ['Nitrat, [[Na^+]], [[K^+]], [[NH4^+]]|Nitrates, [[Na^+]], [[K^+]], [[NH4^+]]', 'Semua|All', 'Tiada|None'], ['Klorida|Chlorides', 'Kebanyakan|Most', '[[AgCl]], [[PbCl2]], [[Hg2Cl2]]'], ['Sulfat|Sulphates', 'Kebanyakan|Most', '[[BaSO4]], [[PbSO4]], [[CaSO4]]'], ['Karbonat|Carbonates', '[[Na2CO3]], [[K2CO3]], [[(NH4)2CO3]]', 'Lain-lain|All others']] },
+      ['Garam Na, K, ammonium: asid + alkali (pentitratan), kemudian penghabluran|Na, K, ammonium salts: acid + alkali (titration), then crystallisation', 'Garam larut lain: asid + logam / oksida logam / karbonat logam berlebihan, turas, hablurkan|Other soluble salts: acid + excess metal / metal oxide / metal carbonate, filter, crystallise', 'Garam tak larut: tindak balas penguraian ganda dua (pemendakan), turas, bilas, keringkan|Insoluble salts: double decomposition (precipitation), filter, rinse, dry'],
+      { eq: 'Pb(NO3)2(aq) + 2KI(aq) -> PbI2(s) + 2KNO3(aq)' }, { eq: 'Pb^2+(aq) + 2I^-(aq) -> PbI2(s)' },
+    ]],
+    ['6.10', 'Ujian gas dan tindakan haba|Gas tests and action of heat', [
+      { tb: [['Gas', 'Ujian|Test', 'Pemerhatian|Observation'], ['[[H2]]', 'Kayu uji menyala|Lighted splint', 'Bunyi "pop"|"Pop" sound'], ['[[O2]]', 'Kayu uji berbara|Glowing splint', 'Menyala semula|Relights'], ['[[CO2]]', 'Air kapur|Limewater', 'Menjadi keruh|Turns cloudy'], ['[[NH3]]', 'Litmus merah lembap|Damp red litmus', 'Menjadi biru|Turns blue'], ['[[Cl2]]', 'Litmus biru lembap|Damp blue litmus', 'Merah kemudian luntur|Red, then bleached'], ['[[SO2]]', 'Kalium manganat(VII) berasid|Acidified potassium manganate(VII)', 'Ungu menjadi tanpa warna|Purple to colourless'], ['[[NO2]]', 'Warna dan litmus biru lembap|Colour and damp blue litmus', 'Gas perang; litmus menjadi merah|Brown gas; litmus turns red']] },
+      { eq: 'CuCO3(s) ->[Δ] CuO(s) + CO2(g)' }, { eq: '2Pb(NO3)2(s) ->[Δ] 2PbO(s) + 4NO2(g) + O2(g)' },
+      'Zink oksida: kuning semasa panas, putih apabila sejuk. Plumbum(II) oksida: perang semasa panas, kuning apabila sejuk.|Zinc oxide: yellow when hot, white when cold. Lead(II) oxide: brown when hot, yellow when cold.',
+    ]],
+    ['6.11', 'Analisis kualitatif|Qualitative analysis', [
+      { tb: [['Anion', 'Ujian|Test', 'Keputusan|Result'], ['[[CO3^2-]]', 'Asid cair, uji gas dengan air kapur|Dilute acid, test gas with limewater', 'Pembuakan, air kapur keruh|Effervescence, limewater turns cloudy'], ['[[Cl^-]]', 'Asid nitrik cair + argentum nitrat|Dilute nitric acid + silver nitrate', 'Mendakan putih|White precipitate'], ['[[SO4^2-]]', 'Asid cair + barium klorida|Dilute acid + barium chloride', 'Mendakan putih|White precipitate'], ['[[NO3^-]]', 'Asid sulfurik cair + ferum(II) sulfat + asid sulfurik pekat|Dilute sulphuric acid + iron(II) sulphate + concentrated sulphuric acid', 'Cincin perang|Brown ring']] },
+      { tb: [['Kation|Cation', 'NaOH(ak) sedikit → berlebihan|NaOH(aq) little → excess', 'NH₃(ak) sedikit → berlebihan|NH₃(aq) little → excess'], ['[[Al^3+]]', 'Putih → larut|White → dissolves', 'Putih → tidak larut|White → insoluble'], ['[[Zn^2+]]', 'Putih → larut|White → dissolves', 'Putih → larut|White → dissolves'], ['[[Pb^2+]]', 'Putih → larut|White → dissolves', 'Putih → tidak larut|White → insoluble'], ['[[Mg^2+]]', 'Putih → tidak larut|White → insoluble', 'Putih → tidak larut|White → insoluble'], ['[[Ca^2+]]', 'Putih → tidak larut|White → insoluble', 'Tiada mendakan|No precipitate'], ['[[Cu^2+]]', 'Biru → tidak larut|Blue → insoluble', 'Biru → larut, biru tua|Blue → dissolves, dark blue'], ['[[Fe^2+]]', 'Hijau → tidak larut|Green → insoluble', 'Hijau → tidak larut|Green → insoluble'], ['[[Fe^3+]]', 'Perang → tidak larut|Brown → insoluble', 'Perang → tidak larut|Brown → insoluble']] },
+      'Bezakan [[Al^3+]] daripada [[Pb^2+]] dengan kalium iodida: [[Pb^2+]] memberikan mendakan kuning.|Tell [[Al^3+]] from [[Pb^2+]] with potassium iodide: [[Pb^2+]] gives a yellow precipitate.',
+    ]],
+  ],
+  exps: [{
+    t: 'Pentitratan asid dengan alkali|Acid-alkali titration',
+    aim: 'Menentukan kepekatan larutan natrium hidroksida dengan asid hidroklorik 0.1 mol dm⁻³.|To determine the concentration of sodium hydroxide solution using 0.1 mol dm⁻³ hydrochloric acid.',
+    mat: 'Asid hidroklorik 0.1 mol dm⁻³, natrium hidroksida, fenolftalein, buret, pipet 25 cm³, pengisi pipet, kelalang kon, jubin putih, kaki retort.|0.1 mol dm⁻³ hydrochloric acid, sodium hydroxide, phenolphthalein, burette, 25 cm³ pipette, pipette filler, conical flask, white tile, retort stand.',
+    steps: ['Bilas buret dengan asid dan pipet dengan alkali.|Rinse the burette with the acid and the pipette with the alkali.', 'Pindahkan 25.0 cm³ alkali ke dalam kelalang kon dan tambah 3 titis fenolftalein.|Transfer 25.0 cm³ of alkali to a conical flask and add 3 drops of phenolphthalein.', 'Isi buret dengan asid dan catat bacaan awal.|Fill the burette with acid and record the initial reading.', 'Alirkan asid sambil memusar kelalang sehingga warna merah jambu baru sahaja hilang. Catat bacaan akhir.|Run in the acid while swirling the flask until the pink colour just disappears. Record the final reading.', 'Ulang sehingga dapat bacaan yang konsisten (beza tidak melebihi 0.10 cm³) dan hitung purata.|Repeat until the readings are consistent (within 0.10 cm³) and calculate the average.'],
+    safe: ['Pakai gogal. Asid dan alkali menghakis mata dan kulit.|Wear goggles. Acids and alkalis are corrosive to eyes and skin.', 'Gunakan pengisi pipet, jangan sedut dengan mulut.|Use a pipette filler, never your mouth.', 'Isi buret di bawah aras mata.|Fill the burette below eye level.'],
+    res: 'Contoh: 20.0 cm³ asid meneutralkan 25.0 cm³ alkali. M<sub>b</sub> = 0.1 × 20.0 ÷ 25.0 = 0.08 mol dm⁻³. [[HCl(aq) + NaOH(aq) -> NaCl(aq) + H2O(l)]]|Example: 20.0 cm³ of acid neutralises 25.0 cm³ of alkali. M<sub>b</sub> = 0.1 × 20.0 ÷ 25.0 = 0.08 mol dm⁻³. [[HCl(aq) + NaOH(aq) -> NaCl(aq) + H2O(l)]]',
+  }, {
+    t: 'Penyediaan kuprum(II) sulfat|Preparing copper(II) sulphate',
+    aim: 'Menyediakan hablur garam larut kuprum(II) sulfat.|To prepare crystals of the soluble salt copper(II) sulphate.',
+    mat: 'Serbuk kuprum(II) oksida, asid sulfurik 1.0 mol dm⁻³, bikar, corong turas, kertas turas, mangkuk penyejat, penunu Bunsen, rod kaca.|Copper(II) oxide powder, 1.0 mol dm⁻³ sulphuric acid, beaker, filter funnel, filter paper, evaporating dish, Bunsen burner, glass rod.',
+    steps: ['Panaskan 50 cm³ asid sulfurik.|Warm 50 cm³ of sulphuric acid.', 'Tambah serbuk kuprum(II) oksida sambil mengacau sehingga berlebihan.|Add copper(II) oxide powder while stirring until it is in excess.', 'Turas untuk membuang serbuk berlebihan.|Filter to remove the excess powder.', 'Panaskan hasil turasan sehingga larutan tepu dan sejukkan.|Heat the filtrate until saturated, then let it cool.', 'Turas hablur, bilas dengan sedikit air suling sejuk dan keringkan antara kertas turas.|Filter the crystals, rinse with a little cold distilled water and dry between filter papers.'],
+    safe: ['Jangan panaskan larutan sehingga kering kerana hablur akan memercik dan terurai.|Do not heat to dryness because the crystals will spit and decompose.', 'Kuprum(II) sulfat berbahaya jika tertelan dan mencemarkan air. Kumpulkan sisa.|Copper(II) sulphate is harmful if swallowed and pollutes water. Collect the waste.'],
+    res: 'Hablur biru terbentuk. [[CuO(s) + H2SO4(aq) -> CuSO4(aq) + H2O(l)]]|Blue crystals form. [[CuO(s) + H2SO4(aq) -> CuSO4(aq) + H2O(l)]]',
+  }],
+  q: [
+    [1, 'Apakah ion yang menyebabkan sifat asid?|Which ion causes acidic properties?', ['[[H^+]]', '[[OH^-]]', '[[Cl^-]]', '[[Na^+]]'], 'Ion hidrogen (sebagai ion hidroksonium dalam air) memberikan sifat asid.|Hydrogen ions (as hydroxonium ions in water) give acidic properties.'],
+    [1, 'Asid manakah diprotik?|Which acid is diprotic?', ['[[H2SO4]]', '[[HCl]]', '[[CH3COOH]]', '[[HNO3]]'], 'Satu molekul asid sulfurik menghasilkan dua ion [[H^+]].|One sulphuric acid molecule gives two [[H^+]] ions.'],
+    [2, 'Mengapakah pH asid etanoik 0.1 mol dm⁻³ lebih tinggi daripada pH asid hidroklorik 0.1 mol dm⁻³?|Why is the pH of 0.1 mol dm⁻³ ethanoic acid higher than that of 0.1 mol dm⁻³ hydrochloric acid?', ['Asid etanoik mengion separa|Ethanoic acid ionises partially', 'Asid etanoik lebih pekat|Ethanoic acid is more concentrated', 'Asid etanoik tidak larut|Ethanoic acid is insoluble', 'Asid etanoik ialah alkali|Ethanoic acid is an alkali'], 'Kepekatan ion [[H^+]] lebih rendah, maka pH lebih tinggi.|The [[H^+]] concentration is lower, so the pH is higher.'],
+    [2, 'Garam manakah disediakan melalui pemendakan?|Which salt is prepared by precipitation?', ['Barium sulfat|Barium sulphate', 'Natrium klorida|Sodium chloride', 'Kuprum(II) nitrat|Copper(II) nitrate', 'Kalium sulfat|Potassium sulphate'], 'Barium sulfat tidak larut dalam air.|Barium sulphate is insoluble in water.'],
+    [2, 'Larutan X memberikan mendakan putih yang larut dalam ammonia akueus berlebihan. Apakah kation dalam X?|Solution X gives a white precipitate that dissolves in excess aqueous ammonia. Which cation is in X?', ['[[Zn^2+]]', '[[Al^3+]]', '[[Pb^2+]]', '[[Mg^2+]]'], 'Hanya zink hidroksida putih yang larut dalam ammonia berlebihan.|Only white zinc hydroxide dissolves in excess ammonia.'],
+    [1, 'Gas yang mengeruhkan air kapur ialah|The gas that turns limewater cloudy is', ['karbon dioksida|carbon dioxide', 'oksigen|oxygen', 'hidrogen|hydrogen', 'ammonia'], '[[CO2(g) + Ca(OH)2(aq) -> CaCO3(s) + H2O(l)]]'],
+    [2, 'Apabila garam Y dipanaskan, baki berwarna kuning semasa panas dan putih apabila sejuk. Baki itu ialah|When salt Y is heated, the residue is yellow when hot and white when cold. The residue is', ['zink oksida|zinc oxide', 'plumbum(II) oksida|lead(II) oxide', 'kuprum(II) oksida|copper(II) oxide', 'magnesium oksida|magnesium oxide'], 'Plumbum(II) oksida pula perang semasa panas dan kuning apabila sejuk.|Lead(II) oxide is brown when hot and yellow when cold.'],
+    [2, 'Apakah perubahan warna metil jingga apabila asid dititratkan ke dalam alkali sehingga takat akhir?|What is the colour change of methyl orange when acid is titrated into alkali up to the end point?', ['Kuning ke jingga|Yellow to orange', 'Merah ke kuning|Red to yellow', 'Merah jambu ke tanpa warna|Pink to colourless', 'Biru ke merah|Blue to red'], 'Kuning dalam alkali, jingga pada takat akhir.|Yellow in alkali, orange at the end point.'],
+    [2, 'Mengapakah buret dibilas dengan asid dan bukan air suling sahaja sebelum pentitratan?|Why is the burette rinsed with acid and not just distilled water before a titration?', ['Supaya asid tidak dicairkan|So the acid is not diluted', 'Supaya warna lebih jelas|So the colour is clearer', 'Supaya buret tidak pecah|So the burette does not crack', 'Supaya asid lebih kuat|So the acid becomes stronger'], 'Baki air akan mengurangkan kepekatan asid.|Leftover water would lower the acid concentration.'],
+    [3, 'Petani mendapati tanahnya terlalu berasid. Mengapakah kalsium oksida sesuai tetapi natrium hidroksida tidak?|A farmer finds the soil too acidic. Why is calcium oxide suitable but sodium hydroxide not?', ['Kalsium oksida ialah bes yang kurang menghakis dan bertindak perlahan|Calcium oxide is a less corrosive base that acts gradually', 'Kalsium oksida ialah asid|Calcium oxide is an acid', 'Natrium hidroksida tidak meneutralkan asid|Sodium hydroxide does not neutralise acids', 'Natrium hidroksida tidak larut|Sodium hydroxide is insoluble'], 'Natrium hidroksida ialah alkali kuat yang boleh merosakkan akar dan menaikkan pH terlalu tinggi.|Sodium hydroxide is a strong alkali that can damage roots and raise the pH too far.'],
+    [3, 'Garam Z hijau terurai apabila dipanaskan menjadi pepejal hitam dan gas yang mengeruhkan air kapur. Z ialah|Green salt Z decomposes on heating to a black solid and a gas that turns limewater cloudy. Z is', ['kuprum(II) karbonat|copper(II) carbonate', 'ferum(II) sulfat|iron(II) sulphate', 'kuprum(II) nitrat|copper(II) nitrate', 'zink karbonat|zinc carbonate'], '[[CuCO3(s) ->[Δ] CuO(s) + CO2(g)]]. Kuprum(II) oksida berwarna hitam.|[[CuCO3(s) ->[Δ] CuO(s) + CO2(g)]]. Copper(II) oxide is black.'],
+  ],
+});
