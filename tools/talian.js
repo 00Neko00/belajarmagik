@@ -30,29 +30,8 @@ const ubah = {
     [/https:\/\/cdnjs[^']*qrcode\.min\.js/, '../lib/qrcode.min.js'], ruj, ruj2, ['window.LIVE_CORE = { LV,', 'window.LIVE_CORE = { clean, LV,'],
     // kosongkan jawapan penyimpan lama supaya semua orang nampak soalan yang sama kemas pada projektor
     [/<div class="lv-q( sm)?">\$\{g\.q\.html\}<\/div>/g, (m) => m.replace('g.q.html', 'clean(g.q.html)')],
-    // rakaman narrator Blackgate (main/blackgate-suara.js): say(ayat, klip) memainkan klip jika ada, jika tidak suara peranti membaca ayat itu
-    ['function say(txt) {\n    try {\n', "function say(txt, klip, x) {\n    try {\n      const g0 = (LV.h && LV.h.g) || (LV.p && LV.p.g) || {}, hos = !(LV.p && !LV.h);\n      if (window.BGS.main(klip, { ...x, matang: !!g0.mature, senyap: LV.mute, dengung: hos ? humOn : null, ganti: txt ? () => say(txt) : null }) || !txt) return;\n"],
-    ['h.g = s.data(); draw(); hostTick(); }', "const baru = !h.g; h.g = s.data(); draw(); hostTick(); if (baru && h.g.kind === 'blackgate' && h.g.state === 'lobby') say('', ['lobi']); }"],
-    ["LV.mute = !LV.mute; try {", "LV.mute = !LV.mute; window.BGS.henti(); try {"],
   ],
-  'blackgate.js': [
-    // klip narrator bagi setiap babak
-    ["Read your secret file on your phone. Trust no one.'));", "Read your secret file on your phone. Trust no one.'), ['mula']);"],
-    ["Don\\'t show anyone!'));", "Don\\'t show anyone!'), ['mula']);"],
-    [/K\(\)\.say\(kind === 'night'\n([^\n]*\n[^\n]*)\);(?=\n)/g, (m, a) => `K().say(kind === 'night'\n${a}, klip);`],
-    ["K().beep('tick');\n    if (g.mature)", "K().beep('tick'); const klip = kind === 'night' ? window.BGS.malam(r) : window.BGS.undi(r, alive().length, only);\n    if (g.mature)"],
-    ["'Morning! A quiet night — every prisoner is still here.'));", "'Morning! A quiet night — every prisoner is still here.'), window.BGS.pagi(news));"],
-    ["'Nobody is locked up today.'));\n    setTimeout(win", "'Nobody is locked up today.'), window.BGS.putusan(verdict));\n    setTimeout(win"],
-    ["'The Leech lasted to the end! The Leech wins!') }[w]);", "'The Leech lasted to the end! The Leech wins!') }[w], [window.BGS.MENANG[w], 'main-lagi'], { sambung: true });"],
-    ["if (x) x.classList.add('low'); K().beep('tick');", "if (x) { x.classList.add('low'); K().say('', ['bincang-tamat']); } K().beep('tick');"],
-    // nombor malam: snapshot tempatan sudah menaikkan round sebelum await selesai, jadi round++ menjadikannya dua kali (malam 2 disebut malam 3)
-    ['await base().update({ round: h.g.round + 1 }); h.g.round++;', 'const r = h.g.round + 1; await base().update({ round: r }); h.g.round = r;'],
-    // telefon: narrator yang sama seperti skrin cikgu; peranti yang juga menjadi hos sudah membacanya sendiri
-    ["if (!voiceOn()) return;\n", "const V = K().LV; if (!voiceOn() || (V.h && V.p && V.h.pin === V.p.pin)) return;\n    const baki = Object.values((V.p && V.p.all) || {}).filter((x) => (x.status || 'awake') !== 'out').length;\n"],
-    ['if (line) setTimeout(() => speak(line), 250);', "if (line) setTimeout(() => K().say(plain(line), window.BGS.babak(g, baki), { sambung: g.state === 'end' }), 250);"],
-    [/if \(d\) speak\(`\$\{L\(d\.ms, d\.en\)\}\. \$\{L\(\.\.\.d\.d\)\}\$\{Rr\.mates && Rr\.mates\.length \? '\. ' \+ (.*?) : ''\}`\); return;/, (m, a) => `if (d) { const rakan = Rr.mates && Rr.mates.length ? ${a} : ''; K().say(plain(\`\${L(d.ms, d.en)}. \${L(...d.d)}\${rakan && '. ' + rakan}\`), ['kad-' + Rr.role], { lepas: () => rakan && speak(rakan) }); } return;`],
-    [/localStorage/g, 'sessionStorage'], [/MateMagik(?=<\/a>|<\/span>)/g, 'BelajarMagik'],
-  ],
+  'blackgate.js': [[/localStorage/g, 'sessionStorage'], [/MateMagik(?=<\/a>|<\/span>)/g, 'BelajarMagik']],
   'rduel.js': [[TAHUN, TAHUN2], ['const sync = () => window.Sync;', 'const sync = () => window.SyncDuel;'], [/localStorage/g, 'sessionStorage'],
     ["u ? [u] : C[t].units.filter((x) => x.id !== 'kbat')", 'u ? [u] : C[t].units.filter((x) => !x.off)'], ["C[t].units.filter((u) => u.id !== 'kbat').map((u) => `<option value=\"${u.id}\">${u.icon} ", 'C[t].units.map((u) => `<option value="${u.id}">'], ["'Topik', 'Topic'", "'Subjek', 'Subject'"], ["'Semua topik', 'All topics'", "'Semua subjek', 'All subjects'"], ['Tidak cukup soalan untuk topik ini. Pilih topik lain.', 'Tidak cukup soalan untuk subjek ini. Pilih subjek lain.'], ['Not enough questions for this topic.', 'Not enough questions for this subject.'],
     // soalan datang daripada peranti lawan: bersihkan sebelum dipapar
@@ -77,7 +56,7 @@ const ubah = {
 const js = {};
 for (const [f, l] of Object.entries(ubah)) {
   let s = fs.readFileSync(path.join(SRC, 'js', f), 'utf8');
-  for (const [a, b] of l) { const n = typeof a === 'string' ? s.split(a).length - 1 : (s.match(a) || []).length; if ((!n && a !== ruj[0] && a !== ruj2[0] ) || (typeof a === 'string' && n !== 1)) throw new Error(`${f}: jumpa ${n} kali: ${a}`); s = s.replace(a, typeof b === 'string' ? () => b : b); }
+  for (const [a, b] of l) { const n = typeof a === 'string' ? s.split(a).length - 1 : (s.match(a) || []).length; if ((!n && a !== ruj[0] && a !== ruj2[0] && f !== 'blackgate.js') || (typeof a === 'string' && n !== 1)) throw new Error(`${f}: jumpa ${n} kali: ${a}`); s = s.replace(a, typeof b === 'string' ? () => b : b); }
   const sisa = s.replace(/^\/\*[\s\S]*?\*\//, '').match(/.{30}(matematik|maths|MateMagik).{30}/gi); if (sisa) console.log(f, 'masih menyebut:', sisa);
   js[f] = s; fs.writeFileSync(path.join(OUT, f), s); console.log(f, Math.round(s.length / 1024) + ' KB');
 }

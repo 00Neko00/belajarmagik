@@ -29,5 +29,3 @@ window.BM_SUARA_PEK = [
   { id: 'aisyah', nama: 'Aisyah', bahasa: 'ms', tahap: 'rendah', app: ['bm', 'sj', 'rb', 'mz'] },
   { id: 'aisyah', nama: 'Aisyah', bahasa: 'en', tahap: 'rendah', app: ['en'] },
 ];
-/* Rakaman narator Blackgate dalam suara/blackgate/<ms|en>/, dimainkan oleh main/blackgate-suara.js. Buang baris ini untuk kembali kepada suara peranti. */
-window.BM_NARATOR = { ms: 'Zain', en: 'Callum' };
