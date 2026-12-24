@@ -1,7 +1,7 @@
 /* Rajah pengajaran (js/rajah.js): setiap rajah muncul dalam nota bab, teksnya muat, tidak bertindih dan cukup besar pada telefon kecil, serta ada dalam video.
    Guna: node tests/rajah.js [s2,g2,bi,km,am] */
 const { B, start, ctx, ok } = require('./lib');
-const JALAN = { s2: (id) => `#/unit/${id}`, g2: (id) => `#/unit/${id}`, am: (id) => `#${id}` }, SATU = { g2: 'ms' }, IDS = (process.argv[2] || 's2,g2,bi,km,am').split(',');
+const JALAN = { s2: (id) => `#/unit/${id}`, g2: (id) => `#/unit/${id}`, am: (id) => `#${id}` }, SATU = { g2: 'ms', s2: 'ms' }, IDS = (process.argv[2] || 's2,g2,bi,km,am').split(',');
 const semak = (id) => {
   const E = [], S = [...document.querySelectorAll('.rj figure svg')]; if (S.length !== RAJAH.isi[id].length) E.push(`${S.length} daripada ${RAJAH.isi[id].length} rajah`);
   if (document.documentElement.scrollWidth > innerWidth + 1) E.push('halaman melebihi skrin');
