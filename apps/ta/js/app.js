@@ -214,7 +214,8 @@
     const words = u.items.filter((i) => i.type === 'word' || i.type === 'letter'), sents = u.dialogs ? [] : u.items.filter((i) => i.type === 'sent');
     return shell(`${head(u, 'unit')}
       <div class="opts"><button data-act="opt" data-k="showRo" class="${S.p.showRo ? 'on' : ''}" aria-pressed="${S.p.showRo}">${S.p.showRo ? '✓ ' : ''}${L('Sebutan rumi', 'Pronunciation')}</button><button data-act="opt" data-k="showTr" class="${S.p.showTr ? 'on' : ''}" aria-pressed="${S.p.showTr}">${S.p.showTr ? '✓ ' : ''}${L('Terjemahan', 'Translation')}</button></div>
-      ${as.atas}${u.notes.map(([m, e]) => `<div class="nbox tip">💡 ${L(m, e)}</div>`).join('')}
+      ${as.atas}${window.PELBAGAI ? PELBAGAI.video(u.id) : ''}${u.notes.map(([m, e]) => `<div class="nbox tip">💡 ${L(m, e)}</div>`).join('')}
+      ${window.PELBAGAI ? PELBAGAI.nota(u.id) : ''}
       ${u.kind === 'syll' ? syllTable(u) : ''}
       ${words.length ? `<div class="words">${words.map(wordCard).join('')}</div>` : ''}
       ${sents.length ? `${words.length ? `<h3 class="sec">${L('Contoh', 'Examples')}</h3>` : ''}<div class="sents">${sents.map(sentRow).join('')}</div>` : ''}
