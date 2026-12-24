@@ -38,6 +38,7 @@ for (const [id, from] of Object.entries(MATE ? { mm: 'rendah', m2: 'menengah' } 
   h = h.replace(/<\/title>/, `</title>\n${tags}`).replace('</body>', SIAP).replace(/(<script src="js\/sync\.js"><\/script>)/, '$1\n  <script src="../../js/mate-app.js"></script>');
   if (!h.includes('mate-app.js') || /AndroidBridge/.test(h)) throw new Error('index.html MateMagik telah berubah: semak tools/build.js'); fs.writeFileSync(path.join(out, 'index.html'), h);
 }
+require('./snowy')(ONLY.length ? ONLY : undefined); // Momo → Snowy
 (async () => {
   const { chromium } = require('playwright'), TY = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
   const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); p = p.startsWith('/_mate/') ? path.join(MATE, p.slice(6)) : path.join(ROOT, p); if (p.endsWith('/')) p += 'index.html'; fs.readFile(p, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': TY[path.extname(p)] || 'application/octet-stream' }); r.end(d || ''); }); }).listen(0);
