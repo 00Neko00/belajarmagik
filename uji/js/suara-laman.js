@@ -4,7 +4,8 @@
    (nama murid, soalan rawak, sembang bebas) atau apabila rakaman tidak dapat dimuatkan. Selagi PEK kosong, semuanya dibaca oleh suara peranti.
 
    Menambah rakaman, selepas lesennya disahkan:
-     1. window.BM_SUARA_PEK dalam config.js: { id: 'aisyah', nama: 'Aisyah', bahasa: 'ms', app: ['bm'] }   (satu baris bagi setiap suara dan bahasa; app = app yang ada rakaman)
+     1. window.BM_SUARA_PEK dalam config.js: { id: 'aisyah', nama: 'Aisyah', bahasa: 'ms', tahap: 'rendah', app: ['bm', 'laman'] }
+        satu baris bagi setiap suara dan bahasa; tahap = 'rendah' atau 'menengah' (tanpa tahap: kedua-duanya); app = app yang ada rakaman
      2. suara/<id>/<app>.json: { '<ayat, melalui kunci()>': '<fail>.mp3' }, dengan <app> = laman bagi halaman utama dan main bagi permainan
      3. suara/<id>/<fail>.mp3
    Kunci API ElevenLabs tidak pernah diletakkan di sini: laman hanya memainkan fail siap.
@@ -37,7 +38,11 @@
   /* Suara Indonesia hanya digunakan jika peranti tiada suara Melayu. */
   const senarai = (l) => { const a = semua(), b = a.filter((v) => bahasa(v) === l), c = b.length || l !== 'ms' ? b : a.filter((v) => bahasa(v) === 'id'); return c.sort((x, y) => markah(y) - markah(x)); };
   const peranti = (l) => { const a = senarai(l); return a.find((v) => v.localService || navigator.onLine !== false) || a[0] || null; };
-  const pek = (l) => { const a = PEK.filter((p) => p.bahasa === l); return a.find((p) => p.id === pilih[l]) || a[0] || null; };
+  /** Peringkat: daripada app itu sendiri, atau daripada Tahun murid semasa di laman utama dan permainan. Tetamu dan akaun tanpa murid: rendah. */
+  const tahap = () => { try { const x = ((window.BM_APPS || {}).SUBJEK || {})[APP], g = x && x[5]; if (g === 'r' || g === 'm') return g === 'm' ? 'menengah' : 'rendah'; const k = window.BM && window.BM.kid(); return k && window.BM.year(k) > 6 ? 'menengah' : 'rendah'; } catch (e) { return 'rendah'; } };
+  /** Suara untuk peringkat ini. Jika belum ada (contohnya suara menengah), guna yang ada untuk app ini. */
+  const pilihan = (l) => { const a = PEK.filter((p) => p.bahasa === l), t = tahap(), b = a.filter((p) => !p.tahap || p.tahap === t); return b.length ? b : a; };
+  const pek = (l) => { const a = pilihan(l); return a.find((p) => p.id === pilih[l]) || a[0] || null; };
   const wajah = new Map(PEK.map((p) => [p, { name: p.nama, voiceURI: 'bm-' + p.id, lang: p.bahasa === 'en' ? 'en-GB' : 'ms-MY', localService: true, default: false, bmPek: p }])); // rakaman menyamar sebagai suara peranti
   const suara = (l) => wajah.get(pek(l)) || peranti(l);
 
@@ -106,7 +111,7 @@
 #bmsuara .l label{flex-direction:column;justify-content:center;padding:8px 4px;gap:4px}#bmsuara .t{position:sticky;bottom:12px;box-shadow:0 14px 0 14px #fff}`;
   let kotak = null;
   const baris = (l, p, on) => `<div class="r"><label><input type="radio" name="bms-${l}" value="${esc(p.id)}" ${on ? 'checked' : ''}><span>${esc(p.nama)}</span></label><button type="button" data-c="${l}" data-v="${esc(p.id)}" aria-label="${L('Dengar suara', 'Hear the voice')} ${esc(p.nama)}">${L('Dengar', 'Listen')}</button></div>`;
-  const kumpulan = (l) => { const a = PEK.filter((p) => p.bahasa === l), s = pek(l); return a.length ? `<fieldset><legend>${l === 'ms' ? L('Suara Bahasa Melayu', 'Malay voice') : L('Suara bahasa Inggeris', 'English voice')}</legend>${a.map((p) => baris(l, p, p === s)).join('')}</fieldset>` : ''; };
+  const kumpulan = (l) => { const a = pilihan(l), s = pek(l); return a.length ? `<fieldset><legend>${l === 'ms' ? L('Suara Bahasa Melayu', 'Malay voice') : L('Suara bahasa Inggeris', 'English voice')}</legend>${a.map((p) => baris(l, p, p === s)).join('')}</fieldset>` : ''; };
   const bantu = () => (/Android/i.test(navigator.userAgent) ? L('Buka Tetapan telefon, cari "Teks ke pertuturan" dan pasang data suara Google.', 'Open the phone Settings, search for "Text-to-speech" and install the Google voice data.') : /iPhone|iPad|Macintosh/.test(navigator.userAgent) ? L('Buka Tetapan, Kebolehcapaian, Kandungan Dituturkan, Suara, kemudian muat turun suara itu.', 'Open Settings, Accessibility, Spoken Content, Voices, then download the voice.') : L('Buka laman ini dalam Microsoft Edge. Suaranya jelas dan tidak perlu dipasang.', 'Open this site in Microsoft Edge. Its voices are clear and need no installing.'));
   const isi = () => { const n = pilih.laju || 1, l = L('ms', 'en'); kotak.innerHTML = `<div class="i"><h2 id="bmsT">${L('Suara', 'Voice')}</h2><p>${PEK.length ? L('Snowy, semua video dan nota guna suara ini. Pilihan disimpan pada peranti ini.', 'Snowy, every video and every note use this voice. Your choice is saved on this device.') : suara(l) ? L('Snowy, video dan nota dibaca oleh suara peranti ini.', 'Snowy, the videos and the notes are read by the voice on this device.') : L('Peranti ini belum ada suara untuk membaca.', 'This device has no voice for reading yet.') + ' ' + bantu()}</p>${kumpulan('ms')}${kumpulan('en')}
 <fieldset><legend>${L('Kelajuan', 'Speed')}</legend><div class="r l">${[[0.8, L('Perlahan', 'Slow')], [1, L('Biasa', 'Normal')], [1.2, L('Laju', 'Fast')]].map(([v, t]) => `<label><input type="radio" name="bms-laju" value="${v}" ${v === n ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div></fieldset><button type="button" class="t" data-t>${L('Siap', 'Done')}</button></div>`; };

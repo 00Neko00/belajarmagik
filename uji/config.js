@@ -22,4 +22,4 @@ window.BM_CONFIG = {
     appId: '1:274829090403:web:5a3eb205b4c817857a2256',
   },
 };
-window.BM_SUARA_PEK = [{"id":"aisyah","nama":"Aisyah","bahasa":"ms","app":["bm"]},{"id":"aisyah","nama":"Aisyah","bahasa":"en","app":["en"]}];
+window.BM_SUARA_PEK = [{"id":"aisyah","nama":"Aisyah","bahasa":"ms","tahap":"rendah","app":["bm","sj","rb","mz"]},{"id":"aisyah","nama":"Aisyah","bahasa":"en","tahap":"rendah","app":["en"]}];
