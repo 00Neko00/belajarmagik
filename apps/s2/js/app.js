@@ -324,7 +324,7 @@
         <button class="btn" data-act="print-ws" data-t="${t}" data-id="${id}">📄 Cetak Lembaran Kerja</button>
       </div>
       ${(() => { const l = window.ANIM.list(t, id); return l.length ? `<div class="animlist unit-anims">${l.map(animCard).join('')}</div>` : ''; })()}
-      <article class="notes">${math(u.notes())}</article>`, '#/');
+      <div data-raw>${PELBAGAI.video(`${t}/${id}`)}</div><article class="notes">${math(u.notes())}</article><div data-raw>${PELBAGAI.nota(`${t}/${id}`)}</div>`, '#/');
   }
 
   // ----- animasi -----
