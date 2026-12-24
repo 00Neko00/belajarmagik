@@ -56,7 +56,7 @@
   function kemas() { lukis = Date.now();
     const r = (decodeURIComponent(location.hash.slice(1)) || 'utama').split('?')[0], app = document.getElementById('app');
     b.hidden = !app || !app.firstChild || SEMBUNYI.includes(r) || r.startsWith('buka-') || !!app.querySelector('main.auth'); b.setAttribute('aria-label', L('Tanya Snowy', 'Ask Snowy')); if (b.hidden && window.SNOWY_BUAL) SNOWY_BUAL.tutup(); hidup();
-    if (!b.hidden && !window.BM.get('bmk.snowy')) { BM.set('bmk.snowy', '1'); setTimeout(() => { if (b.hidden || b.classList.contains('sw-buka')) return; kata.textContent = L('Hai! Ketik saya jika kamu ada soalan.', 'Hi! Tap me if you have a question.'); kata.hidden = false; if (!kurang.matches) lakon('sw-lambai', 2300, { rasa: 'hai', mulut: 0.4 }); setTimeout(() => { kata.hidden = true; }, 6500); }, 1600); }
+    if (!b.hidden && !window.BM.get('bmu.snowy')) { BM.set('bmu.snowy', '1'); setTimeout(() => { if (b.hidden || b.classList.contains('sw-buka')) return; kata.textContent = L('Hai! Ketik saya jika kamu ada soalan.', 'Hi! Tap me if you have a question.'); kata.hidden = false; if (!kurang.matches) lakon('sw-lambai', 2300, { rasa: 'hai', mulut: 0.4 }); setTimeout(() => { kata.hidden = true; }, 6500); }, 1600); }
   }
   document.body.append(b); new MutationObserver(kemas).observe(document.getElementById('app'), { childList: true }); addEventListener('hashchange', () => setTimeout(kemas)); document.addEventListener('visibilitychange', hidup); kurang.addEventListener && kurang.addEventListener('change', hidup); kemas();
 })();

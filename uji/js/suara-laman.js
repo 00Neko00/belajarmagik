@@ -20,7 +20,7 @@
   const PEK = window.BM_SUARA_PEK || [];
   const ROOT = document.currentScript.src.replace(/js\/suara-laman\.js.*$/, ''), APP = (location.pathname.match(/\/apps\/(\w+)\//) || [])[1] || (/\/main\/[^/]*$/.test(location.pathname) ? 'main' : 'laman');
   if (PEK.length && !window.speechSynthesis) { const X = class extends EventTarget { getVoices() { return []; } speak(u) { setTimeout(() => u.onerror && u.onerror({ error: 'voice-unavailable' })); } cancel() {} pause() {} resume() {} }; Object.defineProperty(window, 'speechSynthesis', { value: new X(), configurable: true }); window.SpeechSynthesisUtterance = window.SpeechSynthesisUtterance || class { constructor(t) { this.text = t; } }; }
-  const S = window.speechSynthesis, KUNCI = 'bmk.suara', G = Storage.prototype.getItem, T = Storage.prototype.setItem; // sebelum bridge menukarnya
+  const S = window.speechSynthesis, KUNCI = 'bmu.suara', G = Storage.prototype.getItem, T = Storage.prototype.setItem; // sebelum bridge menukarnya
   const simpanan = () => { try { return JSON.parse(G.call(localStorage, KUNCI)) || {}; } catch (e) { return {}; } };
   let pilih = simpanan();
   const simpan = () => { try { T.call(localStorage, KUNCI, JSON.stringify(pilih)); } catch (e) { /* storan penuh: pilihan kekal sehingga halaman ditutup */ } };

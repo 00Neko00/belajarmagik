@@ -29,7 +29,7 @@ tf: [['Graf berganda memerlukan petunjuk.', 1, 'Petunjuk membezakan set data.'],
 k: [['Negara P: jumlah eksport RM100 bilion, 60% elektronik. Negara Q: jumlah RM400 bilion, 20% elektronik. Negara manakah mengeksport elektronik lebih banyak?', 'Q, RM80 bilion', ['P, RM60 bilion', 'Sama banyak', 'P, kerana 60% lebih besar'], 'P = RM60 bilion. Q = RM80 bilion.'],
  ['Garisan suhu Kuala Lumpur hampir rata, garisan London naik pada bulan Julai. Apakah sebabnya?', 'London mengalami empat musim', ['Kuala Lumpur berada di kutub', 'London terletak di Khatulistiwa', 'Termometer Kuala Lumpur rosak'], 'Latitud tinggi mengalami perubahan musim yang ketara.'],
  ['Paksi menegak sebuah graf bermula pada 95, bukan 0. Apakah kesannya?', 'Perbezaan kecil kelihatan sangat besar', ['Data menjadi lebih tepat', 'Graf menjadi carta pai', 'Tiada kesan langsung'], 'Semak skala sebelum membuat kesimpulan.']],
-m: [['Hai, saya <b>Snowy</b>! Dua set data, satu graf. Dua ikan, satu pinggan!', '📊 ; 🐟🐟'], ['Sudut = nilai ÷ jumlah × <b>360°</b>.', '🥧 ; 📐'], ['Jangan lupa <b>petunjuk</b>, nanti pembaca keliru!', '🟦🟧 ; 🔑']] },
+m: [['Hai, saya <b>Momo</b>! Dua set data, satu graf. Dua ikan, satu pinggan!', '📊 ; 🐟🐟'], ['Sudut = nilai ÷ jumlah × <b>360°</b>.', '🥧 ; 📐'], ['Jangan lupa <b>petunjuk</b>, nanti pembaca keliru!', '🟦🟧 ; 🔑']] },
 
 { id: 'foto', icon: '📷', title: 'Foto',
 n: `
@@ -59,7 +59,7 @@ tf: [['Foto udara tegak menyerupai peta.', 1, 'Kedua-duanya melihat dari atas.']
 k: [['Dua foto udara kawasan yang sama, tahun 2000 dan 2025, menunjukkan hutan bertukar menjadi rumah. Apakah kegunaannya?', 'Mengukur perubahan guna tanah', ['Mengukur suhu badan penduduk', 'Mengetahui nama penduduk', 'Mengira gaji penduduk'], 'Perbandingan foto menunjukkan kadar pembangunan.'],
  ['Pasukan penyelamat mahu melihat kawasan banjir dengan cepat. Alat manakah paling sesuai?', 'Dron yang mengambil foto udara', ['Foto aras mata dari jalan', 'Lukisan tangan', 'Foto lama keluarga'], 'Dron meliputi kawasan luas dan terkini.'],
  ['Sebuah iklan menunjukkan pantai bersih dari satu sudut sahaja. Mengapakah kita perlu berhati-hati?', 'Bahagian lain mungkin tidak ditunjukkan', ['Foto sentiasa lengkap', 'Pantai tidak boleh difoto', 'Iklan ialah peta rasmi'], 'Foto hanya menunjukkan apa yang dipilih oleh jurugambar.']],
-m: [['Hai, saya Snowy! Senyum! Klik! Mari baca <b>foto</b>.', '😺 ; 📸'], ['<b>Hadapan, tengah, belakang</b> × kiri, tengah, kanan = 9 bahagian.', '=3 × 3 = 9'], ['Nampak kren dan kontena? Itu <b>pelabuhan</b>!', '🏗️ ; 📦 ; 🚢']] },
+m: [['Hai, saya Momo! Senyum! Klik! Mari baca <b>foto</b>.', '😺 ; 📸'], ['<b>Hadapan, tengah, belakang</b> × kiri, tengah, kanan = 9 bahagian.', '=3 × 3 = 9'], ['Nampak kren dan kontena? Itu <b>pelabuhan</b>!', '🏗️ ; 📦 ; 🚢']] },
 
 { id: 'fenomena', icon: '🌪️', title: 'Fenomena Cuaca dan Iklim',
 n: `
@@ -92,7 +92,7 @@ tf: [['El Niño kerap membawa cuaca lebih kering ke Malaysia.', 1, 'Hujan berali
 k: [['Agensi meramalkan El Niño kuat tahun depan. Apakah langkah terbaik untuk Malaysia?', 'Menjimatkan air dan mengawal pembakaran', ['Mengosongkan empangan', 'Menambah pembakaran terbuka', 'Membina bot banjir sahaja'], 'El Niño meningkatkan risiko kemarau dan jerebu.'],
  ['Apabila mata taufan melintasi sebuah bandar, angin tiba-tiba reda. Apakah nasihat yang betul?', 'Kekal berlindung kerana angin kencang akan kembali', ['Keluar membeli-belah', 'Berenang di pantai', 'Membuka semua tingkap'], 'Sebelah lagi dinding siklon belum tiba.'],
  ['Pemanasan global menjadikan laut lebih panas. Apakah kesan yang paling mungkin kepada siklon?', 'Siklon menjadi lebih kuat', ['Siklon hilang', 'Siklon hanya berlaku di gurun', 'Siklon menjadi salji'], 'Laut panas membekalkan lebih banyak tenaga.']],
-m: [['Hai, saya Snowy! Angin kuat boleh terbangkan misai saya!', '🌪️ ; 🙀'], ['<b>El Niño</b>: Malaysia kering. <b>La Niña</b>: Malaysia basah.', '☀️ ; 🌧️'], ['<b>Taufan, hurikan, siklon</b>: fenomena sama, nama lain.', '🌀 ; 🌀 ; 🌀']] },
+m: [['Hai, saya Momo! Angin kuat boleh terbangkan misai saya!', '🌪️ ; 🙀'], ['<b>El Niño</b>: Malaysia kering. <b>La Niña</b>: Malaysia basah.', '☀️ ; 🌧️'], ['<b>Taufan, hurikan, siklon</b>: fenomena sama, nama lain.', '🌀 ; 🌀 ; 🌀']] },
 
 { id: 'iklimdunia', icon: '☁️', title: 'Cuaca dan Iklim serta Pengaruhnya',
 n: `
@@ -129,7 +129,7 @@ tf: [['Suhu menurun apabila ketinggian bertambah dalam troposfera.', 1, 'Kira-ki
 k: [['Petani mahu menanam zaitun dan anggur. Iklim manakah yang paling sesuai?', 'Mediterranean', ['Tundra', 'Khatulistiwa', 'Gurun panas tanpa pengairan'], 'Tanaman ini tahan musim panas yang kering.'],
  ['Rumah di gurun berdinding tebal dan bertingkap kecil. Mengapa?', 'Mengurangkan haba siang dan sejuk malam', ['Menahan salji', 'Mengumpul air hujan', 'Menarik angin ribut'], 'Dinding tebal melambatkan pemindahan haba.'],
  ['Suhu di kaki gunung 27 °C dan di puncak 7.5 °C. Berapakah tinggi gunung itu?', '3 000 m', ['1 500 m', '4 500 m', '2 000 m'], 'Beza 19.5 °C ÷ 6.5 = 3 km.']],
-m: [['Hai, saya Snowy! Naik gunung, bawa baju sejuk!', '⛰️ ; 🧥'], ['Naik 1 000 m, suhu turun <b>6.5 °C</b>.', '=⬆️ 1 km = ⬇️ 6.5 °C'], ['Ingat faktor: <b>latitud, ketinggian, laut, arus, angin</b>.', '🌐 ; ⛰️ ; 🌊 ; 💨']] },
+m: [['Hai, saya Momo! Naik gunung, bawa baju sejuk!', '⛰️ ; 🧥'], ['Naik 1 000 m, suhu turun <b>6.5 °C</b>.', '=⬆️ 1 km = ⬇️ 6.5 °C'], ['Ingat faktor: <b>latitud, ketinggian, laut, arus, angin</b>.', '🌐 ; ⛰️ ; 🌊 ; 💨']] },
 
 { id: 'biosfera', icon: '🦁', title: 'Tumbuh-tumbuhan Semula Jadi dan Hidupan Liar',
 n: `
@@ -161,7 +161,7 @@ tf: [['Bonggol unta menyimpan lemak.', 1, 'Lemak menjadi sumber tenaga.'], ['Dau
 k: [['Jika semua singa di savana hilang, apakah kesan pertama yang munasabah?', 'Bilangan zebra bertambah dan rumput berkurang', ['Rumput bertambah serta-merta', 'Savana menjadi laut', 'Zebra memakan daging'], 'Pemangsa mengawal bilangan haiwan pemakan rumput.'],
  ['Tumbuhan yang ditemui mempunyai daun berlilin, akar panjang dan batang tebal. Apakah iklim kawasannya?', 'Kering', ['Sangat lembap', 'Bersalji sepanjang tahun', 'Berpaya'], 'Semua ciri itu menjimatkan atau mencari air.'],
  ['Ais Artik semakin berkurang. Mengapakah beruang kutub terancam?', 'Beruang memerlukan ais untuk memburu anjing laut', ['Beruang memakan ais', 'Beruang tidak boleh berenang', 'Beruang hidup di gurun'], 'Ais menjadi tempat berburu dan berehat.']],
-m: [['Hai, saya Snowy! Sepupu saya, <b>singa</b>, tinggal di savana!', '🐱 ; 🦁'], ['Kering: <b>kaktus</b>. Sejuk: <b>pain</b>. Lembap: <b>hutan hujan</b>.', '🌵 ; 🌲 ; 🌴'], ['Bonggol unta = <b>lemak</b>, bukan air!', '🐪 ; ✅']] },
+m: [['Hai, saya Momo! Sepupu saya, <b>singa</b>, tinggal di savana!', '🐱 ; 🦁'], ['Kering: <b>kaktus</b>. Sejuk: <b>pain</b>. Lembap: <b>hutan hujan</b>.', '🌵 ; 🌲 ; 🌴'], ['Bonggol unta = <b>lemak</b>, bukan air!', '🐪 ; ✅']] },
 
 { id: 'pemuliharaan', icon: '♻️', title: 'Pemeliharaan dan Pemuliharaan',
 n: `
@@ -196,7 +196,7 @@ tf: [['Pemuliharaan termasuk memulihkan kawasan yang rosak.', 1, 'Contohnya mena
 k: [['Lebuh raya baharu akan melintasi hutan gajah. Apakah cadangan yang seimbang?', 'Membina jejantas dan laluan bawah untuk hidupan liar', ['Memindahkan semua gajah ke zoo', 'Memagar hutan dengan elektrik sepenuhnya', 'Menebang hutan supaya gajah pergi'], 'Pembangunan diteruskan, dan haiwan masih boleh bergerak.'],
  ['Penduduk memburu kerana miskin. Apakah penyelesaian yang paling kekal?', 'Melatih mereka sebagai pemandu ekopelancongan', ['Membiarkan pemburuan', 'Membina lebih banyak perangkap', 'Menaikkan harga daging liar'], 'Hidupan liar menjadi sumber pendapatan apabila dilindungi.'],
  ['Hutan tanam semula dengan satu jenis pokok sahaja kurang baik untuk biodiversiti. Mengapa?', 'Makanan dan habitatnya terhad', ['Pokoknya tidak menghasilkan oksigen', 'Pokoknya tidak mempunyai akar', 'Hutan itu terlalu berwarna-warni'], 'Pelbagai jenis tumbuhan menampung pelbagai haiwan.']],
-m: [['Hai, saya Snowy! Sepupu besar saya, <b>Harimau Malaya</b>, terancam!', '🐅 ; 😿'], ['<b>Pelihara</b>: kekalkan. <b>Pulihara</b>: pulihkan dan urus.', '🛡️ ; 🩹'], ['<b>Koridor</b> hidupan liar: jambatan untuk gajah!', '🐘 ; 🌉 ; 🌳']] },
+m: [['Hai, saya Momo! Sepupu besar saya, <b>Harimau Malaya</b>, terancam!', '🐅 ; 😿'], ['<b>Pelihara</b>: kekalkan. <b>Pulihara</b>: pulihkan dan urus.', '🛡️ ; 🩹'], ['<b>Koridor</b> hidupan liar: jambatan untuk gajah!', '🐘 ; 🌉 ; 🌳']] },
 
 { id: 'tenaga', icon: '⚡', title: 'Sumber Tenaga',
 n: `
@@ -234,7 +234,7 @@ tf: [['Biojisim ialah tenaga boleh baharu.', 1, 'Tumbuhan boleh ditanam semula.'
 k: [['Pulau kecil yang cerah menggunakan penjana diesel yang mahal. Apakah gabungan terbaik?', 'Panel suria dengan bateri dan diesel sandaran', ['Loji nuklear besar', 'Empangan di tengah laut', 'Arang batu yang diimport'], 'Suria mengurangkan kos, dan sandaran memastikan bekalan.'],
  ['Harga minyak dunia jatuh. Negara manakah paling terjejas?', 'Negara yang bergantung pada eksport minyak', ['Negara pengimport minyak', 'Negara tanpa kenderaan', 'Negara yang mengeksport kopi'], 'Hasil negaranya berkurang. Kepelbagaian ekonomi penting.'],
  ['Mengapakah negara tidak boleh bergantung kepada satu sumber tenaga?', 'Bekalan terganggu jika sumber itu bermasalah', ['Satu sumber terlalu murah', 'Satu sumber tidak boleh diukur', 'Undang-undang alam melarangnya'], 'Campuran tenaga meningkatkan keselamatan bekalan.']],
-m: [['Hai, saya Snowy! Sumber tenaga saya: <b>tidur dan ikan</b>!', '😴 ; 🐟 ; ⚡'], ['Boleh baharu: <b>suria, angin, air, biojisim, geoterma</b>.', '☀️ ; 💨 ; 💧 ; 🌿'], ['Air jatuh ➜ <b>turbin</b> ➜ <b>penjana</b> ➜ elektrik!', '💧 ; ⚙️ ; 💡']] },
+m: [['Hai, saya Momo! Sumber tenaga saya: <b>tidur dan ikan</b>!', '😴 ; 🐟 ; ⚡'], ['Boleh baharu: <b>suria, angin, air, biojisim, geoterma</b>.', '☀️ ; 💨 ; 💧 ; 🌿'], ['Air jatuh ➜ <b>turbin</b> ➜ <b>penjana</b> ➜ elektrik!', '💧 ; ⚙️ ; 💡']] },
 
 { id: 'urustenaga', icon: '🛢️', title: 'Kesan Penerokaan dan Pengurusan Sumber Tenaga',
 n: `
@@ -266,7 +266,7 @@ tf: [['Tumpahan minyak membahayakan burung laut.', 1, 'Minyak melekat pada bulu 
 k: [['Rumah kamu memasang 10 lampu 0.05 kW yang digantikan dengan LED 0.01 kW, 5 jam sehari. Berapakah tenaga dijimatkan sehari?', '2 kWj', ['0.2 kWj', '20 kWj', '0.5 kWj'], '10 × (0.05 − 0.01) × 5 = 2 kWj.'],
  ['Empangan baharu akan memindahkan sebuah kampung. Apakah langkah yang adil?', 'Berunding, memberi pampasan dan rumah gantian', ['Memindahkan tanpa notis', 'Membina dahulu dan berbincang kemudian', 'Menyembunyikan kajian kesan'], 'Penduduk terjejas berhak didengar dan dibantu.'],
  ['Kereta elektrik dicas dengan elektrik daripada arang batu. Apakah kesimpulan yang tepat?', 'Manfaatnya bertambah jika elektrik lebih bersih', ['Kereta elektrik tidak menggunakan tenaga', 'Arang batu menjadi boleh baharu', 'Kereta elektrik langsung tiada kesan'], 'Punca elektrik mempengaruhi jumlah pelepasan karbon.']],
-m: [['Hai, saya Snowy! Tutup lampu, jimat tenaga. Saya nampak dalam gelap!', '💡 ; 🐱'], ['kWj = <b>kW × jam</b>.', '=1 kW × 8 j = 8 kWj'], ['Campur sumber, jangan bergantung kepada <b>satu</b> sahaja.', '☀️ ; 💧 ; 🌿 ; ⛽']] },
+m: [['Hai, saya Momo! Tutup lampu, jimat tenaga. Saya nampak dalam gelap!', '💡 ; 🐱'], ['kWj = <b>kW × jam</b>.', '=1 kW × 8 j = 8 kWj'], ['Campur sumber, jangan bergantung kepada <b>satu</b> sahaja.', '☀️ ; 💧 ; 🌿 ; ⛽']] },
 
 { id: 'ekonomiutama', icon: '🏭', title: 'Kegiatan Ekonomi Utama',
 n: `
@@ -300,7 +300,7 @@ tf: [['Eksport ditolak import memberikan imbangan dagangan.', 1, 'Positif bermak
 k: [['Negara X hanya mengeksport koko. Harga koko jatuh separuh. Apakah pengajarannya?', 'Pelbagaikan ekonomi dan hasilkan coklat', ['Menanam koko lebih banyak', 'Menghentikan semua perdagangan', 'Menurunkan harga lagi'], 'Barang siap bernilai lebih tinggi dan lebih stabil.'],
  ['Syarikat cip memilih antara kawasan murah tanpa elektrik stabil dengan kawasan mahal berinfrastruktur baik. Yang manakah wajar?', 'Kawasan berinfrastruktur baik', ['Kawasan tanpa elektrik stabil', 'Mana-mana sahaja', 'Tengah hutan'], 'Gangguan elektrik merosakkan pengeluaran cip yang mahal.'],
  ['Automasi mengurangkan pekerja kilang. Apakah tindakan yang membantu pekerja?', 'Latihan kemahiran baharu', ['Melarang semua mesin', 'Menutup sekolah teknikal', 'Mengurangkan gaji semua orang'], 'Kemahiran baharu membolehkan mereka mengendalikan teknologi.']],
-m: [['Hai, saya Snowy! Kedai ikan saya: jual <b>eksport</b>, beli <b>import</b>!', '🐟 ; 🚢'], ['Eksport lebih besar = <b>lebihan</b>. Import lebih besar = <b>defisit</b>.', '📈 ; 📉'], ['Kilang memilih tempat: <b>bahan, buruh, pasaran, jalan</b>.', '🏭 ; 📍']] },
+m: [['Hai, saya Momo! Kedai ikan saya: jual <b>eksport</b>, beli <b>import</b>!', '🐟 ; 🚢'], ['Eksport lebih besar = <b>lebihan</b>. Import lebih besar = <b>defisit</b>.', '📈 ; 📉'], ['Kilang memilih tempat: <b>bahan, buruh, pasaran, jalan</b>.', '🏭 ; 📍']] },
 
 { id: 'kesanekonomi', icon: '🌫️', title: 'Kesan Kegiatan Ekonomi Terhadap Alam Sekitar',
 n: `
@@ -336,7 +336,7 @@ tf: [['EIA dijalankan sebelum projek bermula.', 1, 'Kesan boleh dikenal pasti da
 k: [['Ikan mati di tasik berhampiran ladang selepas hujan lebat. Apakah siasatan pertama?', 'Menguji kandungan baja dan oksigen dalam air', ['Mengira kereta di jalan', 'Mengukur suhu di puncak gunung', 'Menukar jenis ikan'], 'Hujan mungkin membawa baja ke tasik.'],
  ['Pulau pelancongan menerima 5 000 pelawat sehari, tetapi terumbu karangnya semakin rosak. Apakah langkah yang wajar?', 'Mengehadkan pelawat dan mengenakan yuran pemuliharaan', ['Menambah pelawat', 'Memberi makan ikan setiap hari', 'Menjual karang sebagai cenderamata'], 'Bilangan pelawat perlu dalam had keupayaan alam.'],
  ['Kilang mendakwa memasang penapis terlalu mahal. Apakah hujah terbaik untuk membalasnya?', 'Kos rawatan kesihatan dan pembersihan lebih tinggi', ['Penapis menambah asap', 'Asap baik untuk pokok', 'Kilang tidak perlu untung'], 'Mencegah lebih murah daripada memulihkan.']],
-m: [['Hai, saya Snowy! Ekonomi maju, alam pun mesti <b>sihat</b>!', '🏭 ; 💚 ; 🌳'], ['Baja + tasik = alga banyak, <b>ikan mati</b>.', '🧪 ; 🟢 ; 🐟❌'], ['<b>EIA</b> dahulu, bina kemudian!', '📋 ; ➡️ ; 🏗️']] },
+m: [['Hai, saya Momo! Ekonomi maju, alam pun mesti <b>sihat</b>!', '🏭 ; 💚 ; 🌳'], ['Baja + tasik = alga banyak, <b>ikan mati</b>.', '🧪 ; 🟢 ; 🐟❌'], ['<b>EIA</b> dahulu, bina kemudian!', '📋 ; ➡️ ; 🏗️']] },
 
 { id: 'kerjalapangan5', icon: '🔬', title: 'Kerja Lapangan',
 n: `
@@ -371,5 +371,5 @@ tf: [['Median ialah nilai tengah selepas data disusun.', 1, 'Data mesti disusun 
 k: [['Kajian mendapati jualan ais krim dan kes lemas naik pada bulan yang sama. Apakah tafsiran terbaik?', 'Cuaca panas mungkin mempengaruhi kedua-duanya', ['Ais krim menyebabkan lemas', 'Lemas menyebabkan jualan ais krim', 'Data itu pasti palsu'], 'Lebih ramai orang makan ais krim dan berenang apabila panas.'],
  ['Kamu menjalankan soal selidik pada pukul 10 pagi hari bekerja di sebuah taman. Siapakah yang mungkin kurang diwakili?', 'Orang yang bekerja dan murid sekolah', ['Pesara', 'Suri rumah', 'Penjaga bayi'], 'Mereka berada di tempat kerja atau sekolah pada waktu itu.'],
  ['Cadangan manakah paling baik untuk masalah sampah di sungai kajian?', 'Memasang perangkap sampah di tiga tempat yang dikenal pasti', ['Semua orang mesti jadi baik', 'Sungai dipindahkan', 'Berharap sampah hilang'], 'Cadangan yang baik khusus, boleh dilaksanakan dan berasaskan data.']],
-m: [['Hai, saya Snowy! Kamu sudah hampir jadi <b>ahli geografi</b>!', '🎓 ; 🌍'], ['<b>Min</b> purata. <b>Mod</b> paling kerap. <b>Median</b> tengah.', '➗ ; 🔁 ; 🎯'], ['Terima kasih belajar dengan saya! <b>Semoga berjaya SPM!</b>', '😻 ; 🏆']] },
+m: [['Hai, saya Momo! Kamu sudah hampir jadi <b>ahli geografi</b>!', '🎓 ; 🌍'], ['<b>Min</b> purata. <b>Mod</b> paling kerap. <b>Median</b> tengah.', '➗ ; 🔁 ; 🎯'], ['Terima kasih belajar dengan saya! <b>Semoga berjaya SPM!</b>', '😻 ; 🏆']] },
 ];

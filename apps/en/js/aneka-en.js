@@ -1,5 +1,5 @@
 /* Changing examples and questions for EnglishMagik (used by js/aneka.js). Every answer was read and checked.
-   T(year, topic, [try it yourself: "question|answer"], [Snowy questions: "question|right answer|other|other"]) */
+   T(year, topic, [try it yourself: "question|answer"], [Momo questions: "question|right answer|other|other"]) */
 (function () {
   const T = (y, id, cuba, uji, kad) => window.ANEKA.tambah(id, y, y, { cuba, uji, kad }), { kata } = window.MOMO, k = (l) => ({ pic: kata(l) });
 
@@ -70,7 +70,7 @@
   T(1, 'bunyi', ['c _ t (🐱)|cat', 'd _ g (🐶)|dog', 'p _ n (📌)|pin', 's _ n (☀️)|sun', 'h _ n (🐔)|hen', 'What rhymes with “cat”?|hat', 'What rhymes with “sun”?|run', 'What rhymes with “dog”?|frog', 'Which letter is a vowel: b, e or t?|e', 'What is the first letter of “fish”?|f'],
     ['Which word rhymes with <b>cat</b>? 🐱|hat 👒|dog 🐶|sun ☀️', 'Which letter is a <b>vowel</b>?|a|b|t', 'What is the first letter of <b>dog</b>? 🐶|d|g|o', 'Which word has the sound <b>e</b>?|hen 🐔|pin 📌|sun ☀️'], { 2: [k(['🛏️|bed', '🗺️|map', '🐷|pig', '📦|box', '🚌|bus']), k(['👒|hat', '🔟|ten', '👄|lip', '🐸|frog', '☕|cup'])] });
   T(1, 'kawan', ['I ___ seven years old.|am', 'She ___ my friend.|is', 'They ___ in the classroom.|are', 'My father is a man. ___ is tall. (He / She)|He', 'My sister is a girl. ___ is kind. (He / She)|She', 'We ___ happy.|are', 'What do you say when you meet a new friend?|Nice to meet you!', 'Your father’s father is your ...|grandfather'],
-    ['I ___ Snowy. 🐱|am|is|are', 'She ___ my sister. 👧|is|am|are', 'Your mother’s mother is your ... 👵|grandmother|brother|father', 'This is my brother. ___ is six. 👦|He|She|They']);
+    ['I ___ Momo. 🐱|am|is|are', 'She ___ my sister. 👧|is|am|are', 'Your mother’s mother is your ... 👵|grandmother|brother|father', 'This is my brother. ___ is six. 👦|He|She|They']);
   T(1, 'warna', ['What colour is the sun?|yellow', 'What colour is grass?|green', 'What comes after six?|seven', 'What comes before ten?|nine', 'Put in order: ball / a / blue|a blue ball', 'What is the opposite of big?|small', 'What is the opposite of long?|short', 'How many days are there in a week?|seven', 'What shape is a wheel?|a circle'],
     ['What comes after <b>four</b>?|five|three|nine', 'What colour is a banana? 🍌|yellow|blue|black', 'Which one is right?|a red ball 🔴|a ball red|red a ball', 'What is the opposite of <b>big</b>? 🐘|small|long|blue'], { 0: [k(['⚫|black', '⚪|white', '🟤|brown', '🟠|orange', '🔵|blue'])] });
   T(1, 'sekolah', ['___ apple (a / an)|an', '___ pencil (a / an)|a', '___ egg (a / an)|an', '___ book (a / an)|a', '___ umbrella (a / an)|an', 'You write with it. ✏️|a pencil', 'You measure lines with it. 📏|a ruler', 'You carry books in it. 🎒|a bag', '___ your hand. (Raise / Read)|Raise'],

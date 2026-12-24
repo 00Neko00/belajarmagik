@@ -29,7 +29,7 @@ tf: [['Rujukan grid enam angka menunjukkan titik yang lebih tepat.', 1, 'Setiap 
 k: [['Bot nelayan bergerak pada bearing 60° ke Pulau X. Untuk pulang mengikut laluan lurus yang sama, apakah bearingnya?', '240°', ['120°', '300°', '30°'], '60° + 180° = 240°.'],
  ['Dari menara P, asap dilihat pada bearing 90°. Dari menara Q, tepat di selatan P, asap yang sama dilihat pada bearing 45°. Bagaimanakah lokasi asap ditentukan?', 'Titik persilangan dua garisan bearing', ['Titik tengah antara P dan Q', 'Titik di barat P', 'Titik di selatan Q'], 'Dua bearing dari dua tempat bersilang pada satu titik.'],
  ['Pusat kecemasan menerima rujukan grid 1236 bagi satu kemalangan di hutan. Apakah yang perlu ditanya?', 'Rujukan enam angka atau koordinat GPS', ['Warna peta', 'Nama pelukis peta', 'Tarikh peta dicetak'], 'Satu petak grid 1 km × 1 km terlalu luas untuk dicari.']],
-m: [['Hai, saya <b>Snowy</b>! Jom jadi pakar peta SPM!', '🐱 ; 🎓'], ['Enam angka: <b>timuran 235</b>, <b>utaraan 457</b> ➜ 235457.', '=235 + 457'], ['Bearing balik: tambah atau tolak <b>180°</b>.', '↗️ ; 🔁 ; ↙️']] },
+m: [['Hai, saya <b>Momo</b>! Jom jadi pakar peta SPM!', '🐱 ; 🎓'], ['Enam angka: <b>timuran 235</b>, <b>utaraan 457</b> ➜ 235457.', '=235 + 457'], ['Bearing balik: tambah atau tolak <b>180°</b>.', '↗️ ; 🔁 ; ↙️']] },
 
 { id: 'skalatopo', icon: '📐', title: 'Skala, Jarak dan Luas dalam Peta Topografi',
 n: `
@@ -60,7 +60,7 @@ tf: [['Satu petak grid pada peta 1 : 50 000 mewakili 1 km².', 1, 'Sisinya 2 cm,
 k: [['Kawasan sawah meliputi 6 petak penuh, 5 petak separuh atau lebih dan 3 petak kurang separuh pada peta 1 : 50 000. Berapakah luasnya?', '11 km²', ['14 km²', '6 km²', '8.5 km²'], '6 + 5 = 11 petak. Petak kurang separuh diabaikan.'],
  ['Jalan sepanjang 14 cm pada peta 1 : 50 000. Kos menurap RM200 000 bagi setiap km. Berapakah jumlah kos?', 'RM1.4 juta', ['RM2.8 juta', 'RM700 000', 'RM14 juta'], '14 × 0.5 = 7 km. 7 × RM200 000 = RM1.4 juta.'],
  ['Dua orang murid mendapat jawapan luas yang sedikit berbeza dengan kaedah kira petak. Mengapa?', 'Kaedah ini ialah anggaran', ['Salah seorang menggunakan peta palsu', 'Luas tanah sentiasa berubah', 'Skala peta berubah setiap hari'], 'Setiap orang mungkin menilai petak separuh secara berbeza.']],
-m: [['Hai, saya Snowy! Satu petak grid = <b>1 km × 1 km</b>. Senang!', '🟩 ; 1️⃣'], ['Bentuk pelik? <b>Kira petak!</b> Separuh atau lebih dikira 1.', '🧩 ; 🔢'], ['Tukar kepada km <b>dahulu</b>, baru darab.', '=cm ➜ km ➜ km²']] },
+m: [['Hai, saya Momo! Satu petak grid = <b>1 km × 1 km</b>. Senang!', '🟩 ; 1️⃣'], ['Bentuk pelik? <b>Kira petak!</b> Separuh atau lebih dikira 1.', '🧩 ; 🔢'], ['Tukar kepada km <b>dahulu</b>, baru darab.', '=cm ➜ km ➜ km²']] },
 
 { id: 'ketinggian', icon: '📈', title: 'Ketinggian dan Keratan Rentas',
 n: `
@@ -95,7 +95,7 @@ tf: [['Kecerunan 1 : 5 lebih curam daripada 1 : 40.', 1, 'Naik 1 meter bagi seti
 k: [['Kontur 40 m dan 140 m dilintasi oleh jalan sepanjang 5 cm pada peta 1 : 50 000. Berapakah kecerunannya?', '1 : 25', ['1 : 50', '1 : 5', '1 : 250'], 'Tinggi 100 m. Jarak 2.5 km = 2 500 m. 2 500 ÷ 100 = 25.'],
  ['Laluan kerusi roda yang selamat memerlukan kecerunan tidak melebihi 1 : 12. Laluan manakah sesuai?', 'Laluan 1 : 20', ['Laluan 1 : 8', 'Laluan 1 : 5', 'Laluan 1 : 10'], 'Nombor yang lebih besar bermaksud cerun yang lebih landai.'],
  ['Menara telekomunikasi mahu dibina supaya isyaratnya paling luas. Tapak manakah yang terbaik?', 'Puncak bukit yang kelilingnya lebih rendah', ['Dasar lembah', 'Kaki cerun curam', 'Tepi sungai di tanah pamah'], 'Kedudukan tinggi tanpa halangan meluaskan liputan.']],
-m: [['Hai, saya Snowy! Potong bukit macam potong kek. Itulah <b>keratan rentas</b>!', '⛰️ ; 🔪 ; 🍰'], ['V ke tanah tinggi = <b>lembah</b>. V ke tanah rendah = <b>permatang</b>.', '⬆️🏞️ ; ⬇️⛰️'], ['<b>1 : 5</b> curam. <b>1 : 40</b> landai.', '🧗 ; 🚶']] },
+m: [['Hai, saya Momo! Potong bukit macam potong kek. Itulah <b>keratan rentas</b>!', '⛰️ ; 🔪 ; 🍰'], ['V ke tanah tinggi = <b>lembah</b>. V ke tanah rendah = <b>permatang</b>.', '⬆️🏞️ ; ⬇️⛰️'], ['<b>1 : 5</b> curam. <b>1 : 40</b> landai.', '🧗 ; 🚶']] },
 
 { id: 'pandangdarat', icon: '🏞️', title: 'Pandang Darat Fizikal dan Budaya dalam Peta Topografi',
 n: `
@@ -130,7 +130,7 @@ tf: [['Paya ialah pandang darat fizikal.', 1, 'Paya terjadi secara semula jadi.'
 k: [['Peta menunjukkan jalan utama, landasan kereta api, sekolah, hospital dan rumah yang rapat. Apakah tafsiran yang terbaik?', 'Kawasan itu ialah sebuah bandar', ['Kawasan itu hutan simpan', 'Kawasan itu ladang getah', 'Kawasan itu tanah tinggi terpencil'], 'Kemudahan yang banyak dan petempatan berpusat ialah ciri bandar.'],
  ['Kawasan P mempunyai cerun landai, sungai dan jalan raya. Kawasan Q bercerun curam tanpa jalan. Manakah sesuai untuk padi?', 'P, kerana rata dan mudah diairi', ['Q, kerana lebih tinggi', 'Q, kerana tiada jalan', 'P, kerana tiada air'], 'Padi memerlukan tanah rata, air dan pengangkutan.'],
  ['Peta tahun 1990 dan 2020 bagi kawasan yang sama menunjukkan bakau berkurang dan kolam udang bertambah. Apakah isu yang timbul?', 'Pantai lebih terdedah kepada hakisan', ['Hasil udang menjadi sifar', 'Laut menjadi tawar', 'Kontur menjadi lebih rapat'], 'Bakau melindungi pantai daripada ombak.']],
-m: [['Hai, saya Snowy! Peta pun boleh bercerita kalau kita pandai baca!', '🗺️ ; 📖'], ['Pola sungai: <b>ranting, selari, jejari, kekisi, memusat</b>.', '🌿 ; 🟰 ; ☀️'], ['Tafsir mesti ada <b>bukti</b>!', '🔎 ; ✅']] },
+m: [['Hai, saya Momo! Peta pun boleh bercerita kalau kita pandai baca!', '🗺️ ; 📖'], ['Pola sungai: <b>ranting, selari, jejari, kekisi, memusat</b>.', '🌿 ; 🟰 ; ☀️'], ['Tafsir mesti ada <b>bukti</b>!', '🔎 ; ✅']] },
 
 { id: 'plat', icon: '🌋', title: 'Pergerakan Plat Tektonik',
 n: `
@@ -164,7 +164,7 @@ tf: [['Plat bergerak akibat arus perolakan dalam mantel.', 1, 'Bahan panas naik 
 k: [['Sebuah negara terletak di sempadan plat dan mahu mengurangkan kematian akibat gempa. Apakah langkah paling berkesan?', 'Mewajibkan bangunan kalis gempa dan latihan', ['Menghentikan pergerakan plat', 'Membina rumah batu yang tinggi', 'Memindahkan semua penduduk ke negara lain'], 'Gempa tidak dapat dihalang, tetapi risikonya boleh dikurangkan.'],
  ['Lautan Atlantik semakin lebar beberapa sentimeter setahun. Apakah penjelasannya?', 'Plat di kedua-dua belah bergerak menjauhi', ['Air laut semakin banyak', 'Plat bertembung di tengah lautan', 'Pantai dihakis oleh ombak'], 'Magma naik di permatang tengah lautan dan membentuk kerak baharu.'],
  ['Iceland menjana elektrik daripada geoterma. Mengapakah Malaysia sukar melakukannya secara besar-besaran?', 'Malaysia jauh dari sempadan plat yang aktif', ['Malaysia tidak mempunyai air', 'Malaysia terlalu panas', 'Malaysia tidak menggunakan elektrik'], 'Sumber haba bawah tanah yang tinggi terdapat berhampiran sempadan plat.']],
-m: [['Hai, saya Snowy! Kerak Bumi macam <b>jigsaw</b> yang bergerak!', '🧩 ; 🌍'], ['<b>Bertembung</b>: gunung. <b>Mencapah</b>: permatang lautan. <b>Berselisih</b>: gempa.', '➡️⬅️ ; ⬅️➡️ ; ⬆️⬇️'], ['<b>Lingkaran Api Pasifik</b>: tempat banyak gunung berapi.', '🔥 ; 🌊 ; 🌋']] },
+m: [['Hai, saya Momo! Kerak Bumi macam <b>jigsaw</b> yang bergerak!', '🧩 ; 🌍'], ['<b>Bertembung</b>: gunung. <b>Mencapah</b>: permatang lautan. <b>Berselisih</b>: gempa.', '➡️⬅️ ; ⬅️➡️ ; ⬆️⬇️'], ['<b>Lingkaran Api Pasifik</b>: tempat banyak gunung berapi.', '🔥 ; 🌊 ; 🌋']] },
 
 { id: 'batuan', icon: '🪨', title: 'Pembentukan dan Kepentingan Batuan',
 n: `
@@ -200,7 +200,7 @@ tf: [['Granit ialah batuan igneus jalar dalam.', 1, 'Magma membeku perlahan di b
 k: [['Kamu menemui batuan berlapis-lapis yang mengandungi kesan cangkerang. Apakah kesimpulan yang paling munasabah?', 'Kawasan itu pernah menjadi dasar laut', ['Kawasan itu pernah menjadi gunung berapi', 'Batuan itu ialah granit', 'Batuan itu dibuat oleh manusia'], 'Lapisan dan fosil laut ialah ciri batuan enapan.'],
  ['Kuari dibuka di bukit batu kapur yang juga menjadi tarikan pelancong. Apakah keputusan yang seimbang?', 'Menetapkan zon larangan kuari di sekitar gua', ['Meletupkan semua bukit', 'Membenarkan kuari tanpa syarat', 'Menutup semua kuari di negara ini'], 'Zon membolehkan ekonomi dan warisan dijaga serentak.'],
  ['Pengukir mahu batu yang licin dan mudah digilap untuk lantai masjid. Batu manakah sesuai?', 'Marmar', ['Syal', 'Batu pasir', 'Arang batu'], 'Marmar padat dan boleh digilap sehingga berkilat.']],
-m: [['Hai, saya Snowy! Batu pun ada keluarga: <b>igneus, enapan, metamorfosis</b>!', '🪨 ; 👨‍👩‍👧'], ['Magma sejuk ➜ <b>igneus</b>. Lapisan mampat ➜ <b>enapan</b>. Haba dan tekanan ➜ <b>metamorfosis</b>.', '🌋 ; 🥪 ; 🔥'], ['Batu kapur + haba + tekanan = <b>marmar</b>.', '=⚪ + 🔥 = ✨']] },
+m: [['Hai, saya Momo! Batu pun ada keluarga: <b>igneus, enapan, metamorfosis</b>!', '🪨 ; 👨‍👩‍👧'], ['Magma sejuk ➜ <b>igneus</b>. Lapisan mampat ➜ <b>enapan</b>. Haba dan tekanan ➜ <b>metamorfosis</b>.', '🌋 ; 🥪 ; 🔥'], ['Batu kapur + haba + tekanan = <b>marmar</b>.', '=⚪ + 🔥 = ✨']] },
 
 { id: 'luluhawa', icon: '🍂', title: 'Proses dan Kesan Luluhawa',
 n: `
@@ -229,7 +229,7 @@ tf: [['Luluhawa berlaku di tempat asal batuan.', 1, 'Bahan tidak diangkut.'], ['
 k: [['Monumen marmar di bandar perindustrian rosak lebih cepat daripada di kampung. Mengapa?', 'Gas dari kilang menghasilkan hujan asid', ['Marmar di kampung lebih baharu', 'Kampung tidak menerima hujan', 'Marmar di bandar diperbuat daripada kayu'], 'Asid melarutkan kalsium karbonat dalam marmar.'],
  ['Mengapakah tanah runtuh lebih kerap di lereng yang batuannya sudah terluluhawa dalam?', 'Lapisan tanah longgar dan tebal', ['Batuannya masih keras', 'Tiada air di situ', 'Lerengnya menjadi rata'], 'Bahan yang longgar mudah bergerak apabila menyerap air.'],
  ['Dua batu bersaiz sama ditinggalkan, satu di gurun dan satu di Malaysia. Yang manakah mengalami perubahan kimia lebih cepat?', 'Batu di Malaysia', ['Batu di gurun', 'Kedua-duanya tidak berubah', 'Kedua-duanya sama cepat'], 'Air dan suhu tinggi mempercepat tindak balas kimia.']],
-m: [['Hai, saya Snowy! Batu besar pun boleh jadi tanah. Perlahan-lahan!', '🪨 ; ⏳ ; 🟤'], ['<b>Fizikal</b> pecah. <b>Kimia</b> berubah. <b>Biologi</b> oleh hidupan.', '🔨 ; 🧪 ; 🌱'], ['Hujan + batu kapur + masa = <b>gua</b>!', '=🌧️ + ⚪ + ⏳']] },
+m: [['Hai, saya Momo! Batu besar pun boleh jadi tanah. Perlahan-lahan!', '🪨 ; ⏳ ; 🟤'], ['<b>Fizikal</b> pecah. <b>Kimia</b> berubah. <b>Biologi</b> oleh hidupan.', '🔨 ; 🧪 ; 🌱'], ['Hujan + batu kapur + masa = <b>gua</b>!', '=🌧️ + ⚪ + ⏳']] },
 
 { id: 'gerakanjisim', icon: '⚠️', title: 'Proses dan Kesan Gerakan Jisim',
 n: `
@@ -266,7 +266,7 @@ tf: [['Graviti menggerakkan bahan menuruni cerun.', 1, 'Itulah daya utama geraka
 k: [['Penduduk melihat retakan baharu dan air keruh di lereng belakang rumah semasa hujan lebat. Apakah tindakan segera?', 'Berpindah dan melaporkan kepada pihak berkuasa', ['Menampal retakan dengan simen', 'Menunggu hujan berhenti di dalam rumah', 'Menebang pokok di lereng'], 'Itu tanda cerun hampir runtuh.'],
  ['Pemaju mahu membina kondominium di cerun curam. Apakah syarat yang paling penting?', 'Laporan geoteknik dan kawalan cerun diluluskan', ['Reka bentuk yang mewah', 'Kolam renang di puncak', 'Bilangan unit yang lebih banyak'], 'Kestabilan cerun mesti dipastikan sebelum pembinaan.'],
  ['Mengapakah menanam rumput dan pokok lebih mampan daripada konkrit sahaja?', 'Akar mencengkam tanah dan menyerap air', ['Pokok menambah kecuraman', 'Konkrit tidak boleh dibuat di Malaysia', 'Pokok menghentikan graviti'], 'Tumbuhan memulihkan diri dan mengekalkan alam sekitar.']],
-m: [['Hai, saya Snowy! Cerun curam + hujan lebat = <b>bahaya</b>!', '⛰️ ; 🌧️ ; ⚠️'], ['<b>Kesotan</b> perlahan macam siput. <b>Tanah runtuh</b> laju macam kereta!', '🐌 ; 🏎️'], ['Nampak <b>retakan</b>? Cepat berpindah dan lapor!', '👀 ; 🏃 ; 📞']] },
+m: [['Hai, saya Momo! Cerun curam + hujan lebat = <b>bahaya</b>!', '⛰️ ; 🌧️ ; ⚠️'], ['<b>Kesotan</b> perlahan macam siput. <b>Tanah runtuh</b> laju macam kereta!', '🐌 ; 🏎️'], ['Nampak <b>retakan</b>? Cepat berpindah dan lapor!', '👀 ; 🏃 ; 📞']] },
 
 { id: 'sungai4', icon: '🌊', title: 'Pembentukan dan Kelestarian Sungai',
 n: `
@@ -301,7 +301,7 @@ tf: [['Hakisan lebih kuat di tebing luar selekoh.', 1, 'Aliran di bahagian luar 
 k: [['Rumah dibina di tebing luar selekoh sungai. Apakah risikonya?', 'Tebing akan runtuh akibat hakisan', ['Sungai akan menjadi cetek di situ', 'Pasir akan menutup rumah', 'Tiada risiko'], 'Aliran deras di bahagian luar menghakis tebing.'],
  ['Selepas empangan dibina, pantai di muara semakin terhakis. Mengapa?', 'Muatan sungai terperangkap di empangan', ['Empangan menambah pasir di pantai', 'Ombak menjadi lebih tenang', 'Air laut menjadi tawar'], 'Kurang mendapan sampai ke muara untuk menggantikan pasir yang dihakis.'],
  ['Majlis bandaran mahu memulihkan sungai yang kotor. Apakah langkah pertama yang paling tepat?', 'Mengenal pasti dan mengawal punca pencemaran', ['Mewarnakan air sungai', 'Menutup sungai dengan konkrit', 'Memindahkan ikan ke tempat lain'], 'Pembersihan tidak akan kekal jika puncanya masih ada.']],
-m: [['Hai, saya Snowy! Sungai ialah <b>pengukir</b> yang sangat sabar!', '🏞️ ; 🗿'], ['Selekoh: <b>luar dihakis</b>, <b>dalam dimendapkan</b>.', '〰️ ; ⛏️ ; 🏖️'], ['Likuan terputus ➜ <b>tasik ladam</b>, bentuk ladam kuda!', '🐴 ; 🧲']] },
+m: [['Hai, saya Momo! Sungai ialah <b>pengukir</b> yang sangat sabar!', '🏞️ ; 🗿'], ['Selekoh: <b>luar dihakis</b>, <b>dalam dimendapkan</b>.', '〰️ ; ⛏️ ; 🏖️'], ['Likuan terputus ➜ <b>tasik ladam</b>, bentuk ladam kuda!', '🐴 ; 🧲']] },
 
 { id: 'ombak', icon: '🏖️', title: 'Tindakan Ombak di Pinggir Pantai',
 n: `
@@ -334,7 +334,7 @@ tf: [['Ombak pembinasa menghakis pantai.', 1, 'Basuhannya lebih kuat daripada da
 k: [['Pantai di Terengganu lebih kuat dihakis pada bulan Disember. Mengapa?', 'Monsun Timur Laut membawa ombak besar', ['Tiada angin pada bulan Disember', 'Laut menjadi kering', 'Pasir mencair akibat panas'], 'Angin kencang dan fetch yang panjang di Laut China Selatan menghasilkan ombak pembinasa.'],
  ['Kampung nelayan mengalami hakisan. Peruntukan sedikit, dan pantainya berlumpur. Apakah pilihan paling sesuai?', 'Menanam semula bakau', ['Membina tembok konkrit sepanjang pantai', 'Mengimport pasir setiap bulan', 'Memindahkan laut'], 'Bakau murah, sesuai di lumpur dan menambah hidupan laut.'],
  ['Hotel mengambil pasir dari pantai berhampiran untuk pembinaan. Apakah kesan jangka panjangnya?', 'Pantai semakin sempit dan pelancong berkurang', ['Pantai semakin lebar', 'Ombak berhenti', 'Terumbu karang bertambah'], 'Pasir yang diambil tidak sempat diganti oleh proses semula jadi.']],
-m: [['Hai, saya Snowy! Saya takut air, tetapi saya suka <b>pantai</b>!', '🐱 ; 🏖️'], ['<b>Gua</b> ➜ <b>gerbang</b> ➜ <b>batu tunggul</b>.', '🕳️ ; 🌉 ; 🗿'], ['Ombak <b>pembina</b> menambah pasir. Ombak <b>pembinasa</b> mengambil pasir.', '➕🏖️ ; ➖🏖️']] },
+m: [['Hai, saya Momo! Saya takut air, tetapi saya suka <b>pantai</b>!', '🐱 ; 🏖️'], ['<b>Gua</b> ➜ <b>gerbang</b> ➜ <b>batu tunggul</b>.', '🕳️ ; 🌉 ; 🗿'], ['Ombak <b>pembina</b> menambah pasir. Ombak <b>pembinasa</b> mengambil pasir.', '➕🏖️ ; ➖🏖️']] },
 
 { id: 'pendudukdunia', icon: '🌐', title: 'Taburan Penduduk Dunia',
 n: `
@@ -366,7 +366,7 @@ tf: [['Taburan penduduk dunia tidak sekata.', 1, 'Ada kawasan yang padat dan ada
 k: [['Dubai terletak di gurun tetapi padat penduduknya. Apakah kesimpulan yang boleh dibuat?', 'Faktor ekonomi dan teknologi mengatasi faktor fizikal', ['Gurun Dubai sebenarnya hutan', 'Iklim tidak pernah mempengaruhi penduduk', 'Penduduk Dubai ialah petani padi'], 'Penyaman udara, air nyahgaram dan pekerjaan menarik penduduk.'],
  ['Tasik yang membekalkan air kepada sebuah wilayah semakin kering. Apakah yang akan berlaku kepada taburan penduduk?', 'Penduduk berpindah dan kepadatan menurun', ['Kepadatan meningkat dengan cepat', 'Penduduk menjadi nelayan', 'Tiada perubahan'], 'Air ialah keperluan asas petempatan.'],
  ['Mengapakah kepadatan sahaja tidak menunjukkan taraf hidup?', 'Negara padat boleh jadi kaya atau miskin', ['Semua negara padat miskin', 'Semua negara jarang penduduk kaya', 'Kepadatan mengukur pendapatan'], 'Bandingkan Singapura dengan Bangladesh.']],
-m: [['Hai, saya Snowy! Lebih <b>8 bilion</b> manusia. Siapa akan garu dagu saya?', '🌍 ; 👥 ; 🐱'], ['Padat: <b>Asia Selatan, Asia Timur</b>. Jarang: <b>gurun, kutub</b>.', '🏙️ ; 🏜️'], ['<b>India</b> paling ramai penduduk sejak 2023.', '🇮🇳 ; 1️⃣']] },
+m: [['Hai, saya Momo! Lebih <b>8 bilion</b> manusia. Siapa akan garu dagu saya?', '🌍 ; 👥 ; 🐱'], ['Padat: <b>Asia Selatan, Asia Timur</b>. Jarang: <b>gurun, kutub</b>.', '🏙️ ; 🏜️'], ['<b>India</b> paling ramai penduduk sejak 2023.', '🇮🇳 ; 1️⃣']] },
 
 { id: 'pertambahan', icon: '👶', title: 'Pertambahan Penduduk Dunia',
 n: `
@@ -399,7 +399,7 @@ tf: [['Pertambahan semula jadi ialah kelahiran tolak kematian.', 1, 'Migrasi tid
 k: [['Piramid penduduk negara X mempunyai tapak yang sangat lebar. Apakah yang perlu ditambah dalam masa terdekat?', 'Sekolah dan klinik kanak-kanak', ['Rumah penjagaan warga emas', 'Umur persaraan', 'Pekerja asing'], 'Bilangan kanak-kanaknya sangat ramai.'],
  ['Malaysia menuju negara menua. Apakah persediaan individu yang terbaik?', 'Menyimpan untuk persaraan dan menjaga kesihatan', ['Berhenti bekerja lebih awal', 'Bergantung sepenuhnya kepada anak', 'Mengelakkan simpanan'], 'Jangka hayat yang panjang memerlukan simpanan yang lebih banyak.'],
  ['Pendidikan kepada wanita sering menurunkan kadar kelahiran. Mengapa?', 'Mereka berkahwin lewat dan merancang keluarga', ['Pendidikan menyebabkan penyakit', 'Wanita berpendidikan tidak boleh berkahwin', 'Sekolah melarang kelahiran'], 'Kerjaya dan pengetahuan mempengaruhi pilihan bilangan anak.']],
-m: [['Hai, saya Snowy! Kelahiran tolak kematian = <b>pertambahan semula jadi</b>.', '👶 ; ➖ ; ⚰️'], ['Piramid <b>tapak lebar</b>: ramai kanak-kanak. <b>Tapak sempit</b>: ramai warga emas.', '🔺👶 ; 🔻👴'], ['Bahagi 10 untuk tukar "setiap 1 000" kepada <b>peratus</b>.', '=13 ➜ 1.3%']] },
+m: [['Hai, saya Momo! Kelahiran tolak kematian = <b>pertambahan semula jadi</b>.', '👶 ; ➖ ; ⚰️'], ['Piramid <b>tapak lebar</b>: ramai kanak-kanak. <b>Tapak sempit</b>: ramai warga emas.', '🔺👶 ; 🔻👴'], ['Bahagi 10 untuk tukar "setiap 1 000" kepada <b>peratus</b>.', '=13 ➜ 1.3%']] },
 
 { id: 'migrasi', icon: '🧳', title: 'Migrasi Penduduk',
 n: `
@@ -433,7 +433,7 @@ tf: [['Peluang pekerjaan ialah faktor tarikan.', 1, 'Faktor ini menarik orang ke
 k: [['Kampung kamu kehilangan ramai belia. Apakah cara terbaik untuk menarik mereka kembali?', 'Mewujudkan pekerjaan dan Internet laju di kampung', ['Menutup jalan ke bandar', 'Mengurangkan sekolah', 'Menaikkan harga rumah di kampung'], 'Pekerjaan dan kemudahan ialah sebab utama mereka berpindah.'],
  ['Doktor Malaysia ramai yang bekerja di luar negara. Apakah kesan kepada Malaysia?', 'Beban doktor yang tinggal bertambah', ['Hospital menjadi lebih kosong', 'Pesakit menjadi lebih sihat', 'Kos latihan doktor menjadi sifar'], 'Ini contoh penghijrahan cerdik pandai.'],
  ['Kenaikan aras laut menyebabkan penduduk sebuah pulau berpindah. Apakah jenis migrasi ini?', 'Migrasi paksa akibat alam sekitar', ['Migrasi sukarela untuk bekerja', 'Pelancongan', 'Migrasi musiman pelajar'], 'Mereka berpindah kerana tempat asal tidak lagi selamat.']],
-m: [['Hai, saya Snowy! Saya pernah berhijrah: dari sofa ke katil!', '🛋️ ; ➡️ ; 🛏️'], ['<b>Tolakan</b> menolak kita pergi. <b>Tarikan</b> menarik kita datang.', '👋 ; 🧲'], ['<b>E</b>migrasi: keluar (exit). <b>I</b>migrasi: masuk (in).', '🛫 ; 🛬']] },
+m: [['Hai, saya Momo! Saya pernah berhijrah: dari sofa ke katil!', '🛋️ ; ➡️ ; 🛏️'], ['<b>Tolakan</b> menolak kita pergi. <b>Tarikan</b> menarik kita datang.', '👋 ; 🧲'], ['<b>E</b>migrasi: keluar (exit). <b>I</b>migrasi: masuk (in).', '🛫 ; 🛬']] },
 
 { id: 'petempatan4', icon: '🏡', title: 'Petempatan',
 n: `
@@ -466,7 +466,7 @@ tf: [['Semakin tinggi hierarki petempatan, semakin banyak perkhidmatannya.', 1, 
 k: [['Lombong emas ditemui di kawasan terpencil. Apakah urutan perubahan yang paling mungkin?', 'Perkhemahan pekerja, kemudian pekan, kemudian bandar', ['Megalopolis, kemudian kampung', 'Bandar raya, kemudian hutan', 'Tiada petempatan akan muncul'], 'Pekerjaan menarik penduduk, dan perkhidmatan mengikut.'],
  ['Dua pekan bersebelahan membesar sehingga tiada sempadan jelas. Apakah cabaran utama?', 'Menyelaras pengangkutan dan sampah antara dua majlis', ['Kekurangan penduduk', 'Terlalu banyak tanah kosong', 'Kedua-dua pekan mesti ditutup'], 'Konurbasi memerlukan perancangan bersama.'],
  ['Mengapakah pasar raya besar jarang dibuka di kampung kecil?', 'Pelanggannya tidak mencukupi untuk menampung kos', ['Penduduk kampung tidak makan', 'Undang-undang melarang kedai', 'Tanahnya terlalu mahal'], 'Setiap perkhidmatan memerlukan jumlah pelanggan minimum.']],
-m: [['Hai, saya Snowy! Dari kampung kecil ke <b>megalopolis</b>!', '🏡 ; 🏘️ ; 🏙️'], ['Semakin besar, semakin <b>sedikit bilangannya</b>. Macam piramid.', '🔺'], ['Bandar bercantum = <b>konurbasi</b>. Contohnya Lembah Klang.', '🏙️🤝🏙️']] },
+m: [['Hai, saya Momo! Dari kampung kecil ke <b>megalopolis</b>!', '🏡 ; 🏘️ ; 🏙️'], ['Semakin besar, semakin <b>sedikit bilangannya</b>. Macam piramid.', '🔺'], ['Bandar bercantum = <b>konurbasi</b>. Contohnya Lembah Klang.', '🏙️🤝🏙️']] },
 
 { id: 'urbanisasi', icon: '🌆', title: 'Urbanisasi',
 n: `
@@ -503,7 +503,7 @@ tf: [['Kira-kira tiga perempat penduduk Malaysia tinggal di bandar.', 1, 'Kadarn
 k: [['Bandar kamu menerima peruntukan untuk satu projek sahaja. Projek manakah memberi manfaat paling banyak?', 'Laluan bas elektrik dan pejalan kaki berteduh', ['Papan iklan digital', 'Tempat letak kereta VIP', 'Tugu yang mahal'], 'Projek ini mengurangkan sesak, pencemaran, haba dan kos hidup.'],
  ['Setinggan dirobohkan tanpa rumah gantian. Apakah yang mungkin berlaku?', 'Setinggan baharu muncul di tempat lain', ['Semua penghuni membeli banglo', 'Kemiskinan hilang serta-merta', 'Bandar menjadi kampung'], 'Punca masalah, iaitu kekurangan rumah mampu milik, belum selesai.'],
  ['Negara P mempunyai kadar urbanisasi 35% dan sedang membangun pesat. Apakah nasihat terbaik?', 'Merancang bandar baharu dan kemudahan lebih awal', ['Menunggu sehingga bandar sesak', 'Menghentikan semua pembangunan', 'Memusatkan semua kilang di ibu negara'], 'Perancangan awal lebih murah daripada membaiki masalah.']],
-m: [['Hai, saya Snowy! Ramai orang ke bandar, ramai kucing pun ikut!', '🏡 ; ➡️ ; 🏙️🐱'], ['Kira-kira <b>75%</b> penduduk Malaysia tinggal di bandar.', '=🏙️ 75%'], ['Bandar panas? Tambah <b>pokok</b>! Banjir kilat? <b>Terowong SMART</b>!', '🌳 ; 🚇💧']] },
+m: [['Hai, saya Momo! Ramai orang ke bandar, ramai kucing pun ikut!', '🏡 ; ➡️ ; 🏙️🐱'], ['Kira-kira <b>75%</b> penduduk Malaysia tinggal di bandar.', '=🏙️ 75%'], ['Bandar panas? Tambah <b>pokok</b>! Banjir kilat? <b>Terowong SMART</b>!', '🌳 ; 🚇💧']] },
 
 { id: 'kerjalapangan4', icon: '📝', title: 'Panduan Kerja Lapangan',
 n: `
@@ -534,5 +534,5 @@ tf: [['Objektif yang baik boleh diukur.', 1, 'Hasilnya boleh ditunjukkan dengan 
 k: [['Objektif kajian ialah "mengenal pasti waktu paling sesak di simpang sekolah". Data manakah paling diperlukan?', 'Bilangan kenderaan setiap 15 minit', ['Warna setiap kenderaan', 'Nama semua pemandu', 'Harga kenderaan'], 'Data itu menunjukkan waktu bilangan kenderaan tertinggi.'],
  ['Semua responden kamu ialah rakan sekelas, tetapi tajuknya tentang pendapat penduduk taman. Apakah kelemahannya?', 'Responden tidak mewakili penduduk', ['Bilangan soalan terlalu sedikit', 'Rakan sekelas tidak boleh membaca', 'Tajuk terlalu pendek'], 'Sampel mesti datang daripada kumpulan yang dikaji.'],
  ['Dapatan kamu bercanggah dengan jangkaan awal. Apakah tindakan yang betul?', 'Melaporkan dengan jujur dan mencari sebabnya', ['Menukar data', 'Membuang soal selidik', 'Meniru kajian lain'], 'Kejujuran data ialah asas penyelidikan.']],
-m: [['Hai, saya Snowy! Misi hari ini: <b>siasat!</b>', '🕵️ ; 📋'], ['Objektif mesti <b>khusus</b> dan boleh <b>diukur</b>.', '🎯 ; 📏'], ['Rumusan mesti menjawab <b>setiap objektif</b>.', '❓ ; ➡️ ; ✅']] },
+m: [['Hai, saya Momo! Misi hari ini: <b>siasat!</b>', '🕵️ ; 📋'], ['Objektif mesti <b>khusus</b> dan boleh <b>diukur</b>.', '🎯 ; 📏'], ['Rumusan mesti menjawab <b>setiap objektif</b>.', '❓ ; ➡️ ; ✅']] },
 ];

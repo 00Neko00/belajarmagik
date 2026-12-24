@@ -1,6 +1,6 @@
 /* Senarai contoh dan soalan yang bertukar untuk BahasaMagik (digunakan oleh js/aneka.js).
    cuba: "soalan|jawapan"     contoh, kbat: [soalan, langkah, ...]     salah: "salah|betul"
-   uji (Snowy): "soalan|jawapan betul|pilihan lain|pilihan lain"       x: tempat contoh dalam jadual nota       kad: kad Snowy ganti */
+   uji (Momo): "soalan|jawapan betul|pilihan lain|pilihan lain"       x: tempat contoh dalam jadual nota       kad: kad Momo ganti */
 (function () {
   const A = window.ANEKA.tambah, { kata, padan, beza } = window.MOMO, k = (l) => ({ pic: kata(l) }), sk = (l) => [...l].map(([a, b]) => ({ say: `Tepuk tangan bagi setiap suku kata: <b>${a[0]}</b>, <b>${a[1]}</b>. Dua tepukan! 👏👏`, pic: kata([`|${a[0]}`, `|${a[1]}`, b]) }));
 

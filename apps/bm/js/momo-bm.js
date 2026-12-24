@@ -1,4 +1,4 @@
-/* Pelajaran Snowy untuk BahasaMagik. Ayat pendek, satu perkara bagi setiap kad. Isinya ikut nota setiap topik (js/curriculum.js). */
+/* Pelajaran Momo untuk BahasaMagik. Ayat pendek, satu perkara bagi setiap kad. Isinya ikut nota setiap topik (js/curriculum.js). */
 (function () {
   const M = window.MOMO, { kotak, besar, kata, padan, beza, hai } = M;
   const jom = (q, c, a, say = 'Giliran kamu! 💪') => ({ say, try: { q, c, a } });
@@ -6,8 +6,8 @@
 
   // ---------- Tahun 1 ----------
   P['1-suku'] = [
-    { say: 'Hai! Saya <b>Snowy</b>. Jom belajar bunyi dan suku kata!', pic: hai() },
-    { say: 'Ini huruf <b>vokal</b>. Ada lima semuanya. Ketik setiap satu dan ikut Snowy!', pic: kata(['|a', '|e', '|i', '|o', '|u']) },
+    { say: 'Hai! Saya <b>Momo</b>. Jom belajar bunyi dan suku kata!', pic: hai() },
+    { say: 'Ini huruf <b>vokal</b>. Ada lima semuanya. Ketik setiap satu dan ikut Momo!', pic: kata(['|a', '|e', '|i', '|o', '|u']) },
     { say: 'Huruf lain ialah <b>konsonan</b>. Konsonan dan vokal bercantum menjadi <b>suku kata</b>.', pic: besar('b + a = ba') },
     { say: 'Dua suku kata boleh menjadi satu perkataan. Ketik dan dengar!', pic: kata(['|bo', '|la', '⚽|bola']) },
     { say: 'Tepuk tangan bagi setiap suku kata: <b>ru</b>, <b>mah</b>. Dua tepukan! 👏👏', pic: kata(['|ru', '|mah', '🏠|rumah']) },
@@ -42,12 +42,12 @@
     { say: 'Hai! Apakah yang kamu buat sekarang? Membaca! <b>Membaca</b> ialah <b>kata kerja</b>.', pic: hai() },
     { say: '<b>Kata kerja</b> menunjukkan <b>perbuatan</b>. Ketik dan buat gayanya!', pic: kata(['🏃|berlari', '📖|membaca', '😴|tidur', '🏊|berenang', '🎤|menyanyi']) },
     { say: 'Cari kata kerja dengan bertanya: <b>Apakah yang dia buat?</b>', pic: besar('🥛 Adik <b>minum</b> susu.') },
-    { say: 'Ini cara Snowy menguji: letakkan <b>sedang</b> di hadapan perkataan.', pic: beza('sedang <b>meja</b>', 'sedang <b>makan</b>') },
+    { say: 'Ini cara Momo menguji: letakkan <b>sedang</b> di hadapan perkataan.', pic: beza('sedang <b>meja</b>', 'sedang <b>makan</b>') },
     { say: 'Setiap tempat ada perbuatannya.', pic: padan([['🍳 dapur', 'memasak'], ['⚽ padang', 'menendang bola'], ['📚 perpustakaan', 'meminjam buku']]) },
     jom('Cari kata kerja: "Kakak menyapu lantai." 🧹', ['Kakak', 'lantai', 'menyapu'], 2),
   ];
   P['1-adjektif'] = [
-    { say: 'Hai! Snowy comel. <b>Comel</b> ialah <b>kata adjektif</b>.', pic: hai() },
+    { say: 'Hai! Momo comel. <b>Comel</b> ialah <b>kata adjektif</b>.', pic: hai() },
     { say: '<b>Kata adjektif</b> menerangkan <b>sifat</b> atau <b>keadaan</b>.', pic: kata(['🍎|merah', '🐘|besar', '😊|gembira', '🍬|manis']) },
     { say: 'Uji dengan perkataan <b>sangat</b>.', pic: beza('sangat <b>kerusi</b>', 'sangat <b>cantik</b>') },
     { say: 'Kata adjektif ada <b>lawannya</b>. Ketik dan dengar!', pic: kata(['🐘|besar', '🐜|kecil', '🔥|panas', '🧊|sejuk']) },
@@ -72,13 +72,13 @@
   ];
   P['1-faham'] = [
     { say: 'Hai! Membaca bukan setakat menyebut. Kita perlu <b>faham</b> ceritanya.', pic: hai() },
-    { say: 'Baca bersama-sama Snowy.', pic: besar('🐱 Saya ada seekor kucing. Namanya Si Putih. Si Putih suka makan ikan. 🐟') },
+    { say: 'Baca bersama-sama Momo.', pic: besar('🐱 Saya ada seekor kucing. Namanya Si Putih. Si Putih suka makan ikan. 🐟') },
     { say: 'Soalan <b>siapakah</b> mencari nama orang. Soalan <b>di manakah</b> mencari tempat.', pic: padan([['Siapakah', 'nama orang 🧒'], ['Di manakah', 'nama tempat 🏠'], ['Bilakah', 'waktu, hari atau tarikh ⏰'], ['Mengapakah', 'sebab 💭']]) },
     { say: 'Baca soalan dahulu. Kemudian baca cerita <b>dua kali</b>. Akhir sekali, cari jawapannya.', pic: besar('❓ ➜ 📖📖 ➜ 🔎') },
     jom('Namanya Si Putih. Si Putih suka makan ikan. Apakah yang Si Putih suka makan?', ['🍎 epal', '🐟 ikan', '🍚 nasi'], 1),
   ];
   P['1-kbat'] = [
-    { say: 'Hai! Soalan <b>KBAT</b> mengajak kita <b>berfikir</b>. Snowy suka!', pic: hai() },
+    { say: 'Hai! Soalan <b>KBAT</b> mengajak kita <b>berfikir</b>. Momo suka!', pic: hai() },
     { say: 'Cari <b>kata petunjuk</b> dalam ayat. <b>Tetapi</b> bermaksud berlawanan.', pic: besar('👕 Baju Ali kotor, <b>tetapi</b> baju Abu bersih.') },
     { say: 'Baca <b>semua</b> pilihan. Kemudian buang yang jelas salah.', pic: besar('A ✔️ &nbsp; <s>B</s> &nbsp; <s>C</s>') },
     { say: 'Akhir sekali, tanya diri: <b>Mengapakah jawapan ini betul?</b>', pic: besar('🤔 ➜ 💡') },

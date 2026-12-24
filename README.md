@@ -13,7 +13,6 @@ Hak Cipta © 2026 Amirul. Hak cipta terpelihara.
 | `js/app.js` | Halaman utama, daftar, log masuk, murid, ibu bapa, guru |
 | `js/bm.js` | Murid, storan, penyegerakan akaun |
 | `js/bridge.js` | Dimuatkan dahulu dalam setiap app supaya kemajuannya masuk ke akaun murid |
-| `js/suara-laman.js` | Satu suara untuk Snowy, video dan nota di seluruh laman: rakaman ElevenLabs, atau suara peranti untuk ayat tanpa rakaman. Cara menambah rakaman ada di atas fail itu. Ujian: `node tests/suara.js` |
 | `apps/<id>/` | Salinan setiap app subjek. Jangan ubah di sini; ubah sumbernya dan jalankan `tools/build.js` |
 | `js/permainan.js`, `main/` | Geng Haiwan Piksel, Kancil Kilat dan Kedai Haiwan. Tiga fail permainan disalin daripada MateMagik dengan `tools/permainan.js` |
 | `js/tugasan.js` | Tugasan guru dan ibu bapa: borang, senarai murid dan halaman menjawab. Ujian: `tests/tugasan.js` |

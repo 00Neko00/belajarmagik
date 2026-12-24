@@ -1,4 +1,4 @@
-/* MateMagik — "Belajar dengan Momo 🐱": child-friendly mini lessons for every topic.
+/* MateMagik — "Belajar dengan Snowy 🐱": child-friendly mini lessons for every topic.
    window.KIDS(tahun, unitId) -> [{ say, pic, try? }]  (say/pic are HTML; try = {q, c:[choices], a:index})
    Short sentences, one idea per screen, big pictures. Read-aloud is handled in app.js. */
 (function () {
@@ -20,7 +20,7 @@
     nombor: (b) => {
       const n = [47, 352, 352][b];
       return [
-        { say: L('Hai! Saya <b>Momo</b> 🐱. Jom kenal nombor bersama-sama!', 'Hi! I am <b>Momo</b> 🐱. Let\'s learn about numbers together!'), pic: box(`<div class="k-momo">🐱</div>`) },
+        { say: L('Hai! Saya <b>Snowy</b> 🐱. Jom kenal nombor bersama-sama!', 'Hi! I am <b>Snowy</b> 🐱. Let\'s learn about numbers together!'), pic: box(`<div class="k-momo">${SNOWY.badan('hai')}</div>`) },
         { say: L(`Ini nombor <b>${n}</b>. Kita boleh tunjuk dengan blok!`, `This is the number <b>${n}</b>. We can show it with blocks!`), pic: blocks(n) },
         { say: L('Setiap digit duduk di <b>rumah</b> sendiri. Rumah paling kanan ialah rumah <b>sa</b>.', 'Every digit lives in its own <b>house</b>. The house on the right is the <b>ones</b> house.'), pic: SV() ? SV().placeChart(n, 0) : '' },
         { say: L(`Digit <b>${String(n)[0]}</b> di depan nilainya paling besar: <b>${String(n)[0]}${'0'.repeat(String(n).length - 1)}</b>.`, `The first digit <b>${String(n)[0]}</b> is worth the most: <b>${String(n)[0]}${'0'.repeat(String(n).length - 1)}</b>.`), pic: big(`${n} = ${String(n).split('').map((d, i, a) => d + '0'.repeat(a.length - 1 - i)).join(' + ')}`) },

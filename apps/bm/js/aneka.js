@@ -1,5 +1,5 @@
 /* ANEKA: contoh dan soalan yang bertukar setiap kali topik dibuka, atau apabila butang "Contoh lain" ditekan.
-   Peraturan dan penerangan dalam nota tetap sama. Yang bertukar hanya contoh perkataan, contoh berpandu, "Cuba sendiri" dan soalan Snowy.
+   Peraturan dan penerangan dalam nota tetap sama. Yang bertukar hanya contoh perkataan, contoh berpandu, "Cuba sendiri" dan soalan Momo.
    Semua pilihan datang daripada senarai yang sudah disemak (js/aneka-bm.js atau js/aneka-en.js), jadi jawapannya sentiasa betul.
    Pilihan berputar: contoh yang baru dilihat tidak diulang sehingga yang lain sudah digunakan.
    Isi tidak bertukar semasa murid membaca, mendengar atau mencetak. Muatkan fail ini sebelum curriculum.js. */
@@ -33,7 +33,7 @@
     const elok = a.filter((x) => !bocor(x)), lain = l.filter((x) => !a.includes(x) && !bocor(x)); while (elok.length < n && lain.length) elok.push(lain.splice((nota() * 7) % lain.length, 1)[0]); return elok.length === n ? elok : a;
   };
 
-  // ---------- Snowy ----------
+  // ---------- Momo ----------
   const pusing = (t, n) => { const c = t.c.length, r = n % c; return { q: t.q, c: t.c.map((_, i) => t.c[(i + r) % c]), a: (t.a - r + c) % c }; }; // kedudukan jawapan turut bertukar
   function kids(asal) {
     return (t, id) => {
@@ -50,7 +50,7 @@
   // ---------- butang ----------
   const ada = (k) => !!data[k];
   const butang = (k, teks, cls = '') => (ada(k) ? `<button type="button" class="an-lain ${cls}" data-aneka="${k}"><span aria-hidden="true">🎲</span> ${teks}</button>` : '');
-  const atas = (k) => (ada(k) ? `<div class="an-atas">${butang(k, L('Contoh lain', 'New examples'))}<span>${L('Tukar contoh, soalan dan kad Snowy. Peraturannya tetap sama.', 'Changes the examples, questions and Snowy cards. The rules stay the same.')}</span></div>` : '');
+  const atas = (k) => (ada(k) ? `<div class="an-atas">${butang(k, L('Contoh lain', 'New examples'))}<span>${L('Tukar contoh, soalan dan kad Momo. Peraturannya tetap sama.', 'Changes the examples, questions and Momo cards. The rules stay the same.')}</span></div>` : '');
   const bawah = () => (!paksa ? butang(kini, L('Soalan lain', 'New questions'), 'an-kecil') : '');
   let ctx = null;
   document.addEventListener('click', (e) => {

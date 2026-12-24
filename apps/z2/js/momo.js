@@ -1,4 +1,4 @@
-/* MOMO: "Belajar dengan Snowy 🐱", rupa dan cara sama seperti MateMagik (viewKids dalam rendah/js/app.js).
+/* MOMO: "Belajar dengan Momo 🐱", rupa dan cara sama seperti MateMagik (viewKids dalam rendah/js/app.js).
    window.KIDS(tahun, idTopik) -> [{ say, pic?, try? }]   (say dan pic ialah HTML; try = { q, c: [pilihan], a: indeks betul })
    Dalam app.js: MOMO.pasang({ murid, simpan, betul, raikan }) sekali, dan ${MOMO.view(t, id)} dalam halaman topik. Suara: js/suara.js. */
 (function () {
@@ -11,13 +11,13 @@
     const i = Math.min(K.i, sl.length - 1), x = sl[i], tr = x.try, cap = tr ? tr.q + tr.c.join() : ''; if (K.cap !== undefined && K.cap !== cap) K.pick = null; K.cap = cap; // soalan bertukar: jawapan lama tidak dikira
     const akhir = i === sl.length - 1, m = ctx.murid && ctx.murid(), sudah = m && (m.lessons || {})[kunci()];
     return `<section class="kid-lesson" id="kidTop">
-      <div class="kl-top"><span class="kl-badge">${SNOWY.kepala('hai')} ${L('Belajar dengan Snowy', 'Learn with Snowy')}${sudah ? ' · ✅' : ''}</span>
+      <div class="kl-top"><span class="kl-badge">🐱 ${L('Belajar dengan Momo', 'Learn with Momo')}${sudah ? ' · ✅' : ''}</span>
         <div class="kl-dots">${sl.map((_, k) => `<button type="button" data-momo="pergi" data-i="${k}" class="${k === i ? 'on' : k < i ? 'past' : ''}" aria-label="${L('Kad', 'Card')} ${k + 1}" ${k === i ? 'aria-current="step"' : ''}></button>`).join('')}</div></div>
       <div class="kl-body" aria-live="polite">
-        <div class="kl-say"><span class="kl-momo" aria-hidden="true">${SNOWY.badan(tr ? 'fikir' : ['hai', 'gembira', 'kenyit', 'galak'][i % 4])}</span><div class="kl-bubble"><span class="kl-teks">${x.say}</span> <button type="button" class="kl-sound" data-momo="dengar" aria-label="${L('Dengar Snowy', 'Listen to Snowy')}"><span class="su-i" aria-hidden="true">🔊</span></button></div></div>
+        <div class="kl-say"><span class="kl-momo" aria-hidden="true">${tr ? '🤔' : ['🐱', '😺', '😸', '😻'][i % 4]}</span><div class="kl-bubble"><span class="kl-teks">${x.say}</span> <button type="button" class="kl-sound" data-momo="dengar" aria-label="${L('Dengar Momo', 'Listen to Momo')}"><span class="su-i" aria-hidden="true">🔊</span></button></div></div>
         ${x.pic ? `<div class="kl-pic">${x.pic}</div>` : ''}
         ${tr ? `<div class="kl-try"><div class="kl-q">${tr.q}</div><div class="kl-ch">${tr.c.map((c, k) => `<button type="button" class="choice ${K.pick === null ? '' : k === tr.a && K.pick === tr.a ? 'right' : k === K.pick ? 'wrong' : ''}" data-momo="pilih" data-i="${k}" ${K.pick === tr.a ? 'disabled' : ''}><span class="lbl">${H[k]}</span><span>${c}</span></button>`).join('')}</div>
-          ${K.pick === null ? '' : K.pick === tr.a ? `<div class="feedback ok">🎉 ${L('Hebat! Betul! Snowy bangga dengan kamu!', "Great! That's right! Snowy is proud of you!")}${tr.w ? `<p>${tr.w}</p>` : ''}</div>${window.ANEKA && ANEKA.uji(kunci()) && !x.lain ? `<button type="button" class="an-lain an-kecil kl-lagi" data-momo="lagi"><span aria-hidden="true">🎲</span> ${L('Soalan lain', 'Another question')}</button>` : ''}` : `<div class="feedback bad">💪 ${L('Hampir! Cuba lagi.', 'Almost! Try again.')}</div>`}</div>` : ''}
+          ${K.pick === null ? '' : K.pick === tr.a ? `<div class="feedback ok">🎉 ${L('Hebat! Betul! Momo bangga dengan kamu!', "Great! That's right! Momo is proud of you!")}${tr.w ? `<p>${tr.w}</p>` : ''}</div>${window.ANEKA && ANEKA.uji(kunci()) && !x.lain ? `<button type="button" class="an-lain an-kecil kl-lagi" data-momo="lagi"><span aria-hidden="true">🎲</span> ${L('Soalan lain', 'Another question')}</button>` : ''}` : `<div class="feedback bad">💪 ${L('Hampir! Cuba lagi.', 'Almost! Try again.')}</div>`}</div>` : ''}
         ${x.lain ? `<div class="kl-more"><button type="button" class="an-lain an-kecil" data-momo="${x.lain === 'kad' ? 'kad' : 'lagi'}"><span aria-hidden="true">🎲</span> ${x.lain === 'kad' ? L('Contoh lain', 'Another example') : L('Soalan lain', 'Another question')}</button></div>` : ''}
       </div>
       <div class="kl-nav"><button type="button" class="btn" data-momo="balik" ${i === 0 ? 'disabled' : ''}>← ${L('Kembali', 'Back')}</button><span class="fine">${i + 1} / ${sl.length}</span>
@@ -50,7 +50,7 @@
   const kata = (l) => kotak(l.map((x) => { const [p, w, s] = x.split('|'); return `<button type="button" class="k-w" data-momo="kata"${s ? ` data-s="${s}"` : ''}>${p ? `<i aria-hidden="true">${p}</i>` : ''}<b>${w}</b></button>`; }).join(''));
   const padan = (l) => kotak(l.map(([a, b]) => `<div class="k-pair"><b>${a}</b><span aria-hidden="true">➜</span><span>${b}</span></div>`).join(''), 'k-pairs');
   const beza = (salah, betul) => kotak(`<div class="k-pair bad"><span>❌</span><span>${salah}</span></div><div class="k-pair ok"><span>✅</span><span>${betul}</span></div>`, 'k-pairs');
-  const hai = () => kotak('<div class="k-momo">' + SNOWY.badan('hai') + '</div>');
+  const hai = () => kotak('<div class="k-momo">🐱</div>');
   window.MOMO = { view, semula: () => { if (K) { K.pick = null; lukis(); } }, // contoh baharu daripada js/aneka.js
      pasang: (c) => { ctx = c; }, kotak, besar, kata, padan, beza, hai, polos };
 })();

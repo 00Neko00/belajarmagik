@@ -49,7 +49,7 @@
   function html(s) { if (!en) return s; const t = document.createElement('div'); t.innerHTML = s; node(t); return t.innerHTML; }
   new MutationObserver((ms) => { if (!en) return; ms.forEach((m) => { if (m.type === 'characterData') node(m.target); else m.addedNodes.forEach(node); }); }).observe(document.body, { childList: true, subtree: true, characterData: true });
 
-  // LANG() memberikan 'ms' atau 'en' (untuk suara, video dan Snowy); LANG.en, LANG.L dan lain-lain untuk app
+  // LANG() memberikan 'ms' atau 'en' (untuk suara, video dan Momo); LANG.en, LANG.L dan lain-lain untuk app
   const API = window.LANG = Object.assign(() => (en ? 'en' : 'ms'), {
     L: (ms, e) => (en ? e : ms),
     tr: (s) => (en ? tr(s) : s), html,

@@ -1,7 +1,7 @@
 /* VIDEO MOMO: video mengajar bagi setiap topik (Sains, Sejarah, Reka Bentuk). Dilukis dengan kod, jadi tiada fail video dan boleh ditonton tanpa Internet.
    <script src="js/video.js"></script> selepas engine.js, data, anim.js, aneka.js dan suara.js, sebelum app.js. Gaya: css/video.css.
    VIDEO.html(tahun, topik) -> kad video untuk halaman topik ('' jika topik itu tiada isi).
-   Babak dibina daripada isi app yang sama: tajuk, kad Momo (MOMO_ISI), animasi topik (ANIM), rajah (V), isi penting, urutan atau garis masa, satu soalan daripada bank, penutup.
+   Babak dibina daripada isi app yang sama: tajuk, kad Snowy (MOMO_ISI), animasi topik (ANIM), rajah (V), isi penting, urutan atau garis masa, satu soalan daripada bank, penutup.
    Satu babak = { say: ayat, full: penuh skrin?, sec: masa paling singkat, d(p, T) -> isi SVG 640 × 360 } atau { say, mount(svg) -> d(p, T) }. */
 (function () {
   const LG = () => (window.LANG && window.LANG() === 'en' ? 'en' : 'ms'), L = (a, b) => (LG() === 'en' ? b : a);
@@ -15,27 +15,15 @@
   const balut = (s, w, z) => { const out = ['']; String(s).split(' ').forEach((k) => { const u = out[out.length - 1], v = u ? u + ' ' + k : k; if (u && lebar(v, z) > w) out.push(k); else out[out.length - 1] = v; }); return out; };
   /** teks berbalut, dikecilkan sehingga muat; y = tengah blok */
   const teks = (x, y, s, w, h, z, o = {}) => { let l; for (; z > 11; z -= 1) { l = balut(s, w, z); if (l.length * z * 1.22 <= h && l.every((k) => lebar(k, z) <= w)) break; } const y0 = y - (l.length - 1) * z * 0.61 + z * 0.35; return l.map((k, i) => `<text x="${f1(x)}" y="${f1(y0 + i * z * 1.22)}" text-anchor="${o.a || 'middle'}" font-size="${z}" font-weight="${o.b || 800}" fill="${o.f || INK}">${esc(k)}</text>`).join(''); };
-  const emo = (x, y, e, z, o = 1) => `<text x="${f1(x)}" y="${f1(y)}" font-size="${f1(z)}" text-anchor="middle" dominant-baseline="central" opacity="${cl(o).toFixed(2)}">${esc(e)}</text>`;
+  const emo = (x, y, e, z, o = 1) => e === '🐱' ? `<g transform="translate(${f1(x)} ${f1(y + z * 0.08)}) scale(${(z / 118).toFixed(3)})" opacity="${cl(o).toFixed(2)}">${SNOWY.gKepala({ rasa: 'hai' })}</g>` : `<text x="${f1(x)}" y="${f1(y)}" font-size="${f1(z)}" text-anchor="middle" dominant-baseline="central" opacity="${cl(o).toFixed(2)}">${esc(e)}</text>`;
   const kotak = (x, y, w, h, f, s = INK, sw = 3, r = 16) => `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="${r}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`;
   const skala = (x, y, k, s) => (k <= 0.01 ? '' : `<g transform="translate(${f1(x)} ${f1(y)}) scale(${k.toFixed(3)})">${s}</g>`);
 
-  // ---------- Momo ----------
-  /** kepala Momo berpusat di 0,0, lebih kurang 100 lebar */
-  function kepala(T, cakap) {
-    const kelip = !still.matches && T % 3.4 > 3.25, m = cakap && !still.matches ? Math.abs(Math.sin(T * 11) * Math.sin(T * 4.3 + 1)) : 0.15;
-    const mata = (x) => (kelip ? `<path d="M${x - 9} -2q9 7 18 0" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>` : `<ellipse cx="${x}" cy="-3" rx="9" ry="11" fill="${INK}"/><circle cx="${x + 3}" cy="-7" r="3.4" fill="#fff"/><circle cx="${x - 3}" cy="2" r="1.6" fill="#fff"/>`);
-    return `<path d="M-44 -14L-42 -54Q-40 -60 -34 -56L-10 -40Z" fill="#f6a13c" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/><path d="M44 -14L42 -54Q40 -60 34 -56L10 -40Z" fill="#f6a13c" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/><path d="M-37 -28L-36 -46L-22 -38Z" fill="#ffc9c0"/><path d="M37 -28L36 -46L22 -38Z" fill="#ffc9c0"/>
-      <ellipse cy="2" rx="50" ry="42" fill="#f6a13c" stroke="${INK}" stroke-width="3.5"/><path d="M-8 -39Q-6 -28 -9 -22M0 -40V-24M8 -39Q6 -28 9 -22" stroke="#d97b1c" stroke-width="4.5" fill="none" stroke-linecap="round"/><ellipse cy="19" rx="25" ry="18" fill="#fff4e3"/>${mata(-21)}${mata(21)}
-      <circle cx="-34" cy="14" r="6.5" fill="#ff9d8a" opacity=".7"/><circle cx="34" cy="14" r="6.5" fill="#ff9d8a" opacity=".7"/><path d="M-5 8h10l-5 6Z" fill="#e0556a"/><ellipse cy="${f1(22 + m * 3)}" rx="${f1(7 + m * 2)}" ry="${f1(1.5 + m * 8)}" fill="#8f2b3b" stroke="${INK}" stroke-width="2.5"/>
-      <path d="M-30 16L-58 11M-30 21L-57 24M30 16L58 11M30 21L57 24" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`;
-  }
-  /** Momo penuh, kaki di x,y */
+  // ---------- Snowy (js/snowy.js) ----------
+  /** Snowy penuh, kaki di x,y */
   function momo(x, y, k, T, cakap, warna, lambai) {
-    const q = still.matches ? 0 : Math.sin(T * 2.2) * 2, ekor = still.matches ? 0 : Math.sin(T * 1.7) * 12, a = lambai && !still.matches ? -118 + Math.sin(T * 7) * 16 : lambai ? -118 : -32 + q * 2;
-    return `<g transform="translate(${x} ${y}) scale(${k})"><ellipse cy="2" rx="52" ry="8" fill="#24304f" opacity=".15"/><path d="M30 -16Q${f1(76 + ekor)} -20 ${f1(64 + ekor)} -66" fill="none" stroke="${INK}" stroke-width="18" stroke-linecap="round"/><path d="M30 -16Q${f1(76 + ekor)} -20 ${f1(64 + ekor)} -66" fill="none" stroke="#f6a13c" stroke-width="11.5" stroke-linecap="round"/>
-      <path d="M-36 0Q-44 -76 0 -80Q44 -76 36 0Z" fill="#f6a13c" stroke="${INK}" stroke-width="3.5"/><path d="M-19 0Q-24 -52 0 -54Q24 -52 19 0Z" fill="#fff4e3"/><ellipse cx="-20" cy="-3" rx="15" ry="8" fill="#fff4e3" stroke="${INK}" stroke-width="3"/><ellipse cx="20" cy="-3" rx="15" ry="8" fill="#fff4e3" stroke="${INK}" stroke-width="3"/>
-      <g transform="translate(29 -56) rotate(${f1(a)})"><rect x="-8" y="-4" width="16" height="42" rx="8" fill="#f6a13c" stroke="${INK}" stroke-width="3.5"/><circle cy="34" r="6.5" fill="#fff4e3"/></g><g transform="translate(-29 -56) rotate(${f1(14 - q)})"><rect x="-8" y="-4" width="16" height="38" rx="8" fill="#f6a13c" stroke="${INK}" stroke-width="3.5"/></g>
-      <path d="M-33 -74Q0 -56 33 -74L30 -62Q0 -44 -30 -62Z" fill="${warna}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><g transform="translate(0 ${f1(-112 + q)})">${kepala(T, cakap)}</g></g>`;
+    const st = still.matches, m = cakap && !st ? Math.abs(Math.sin(T * 11) * Math.sin(T * 4.3 + 1)) : 0.3;
+    return `<g transform="translate(${x - 12} ${y}) scale(${f1(k * 7.7) / 10})">${SNOWY.gBadan({ rasa: 'hai', kelip: !st && T % 3.4 > 3.25, mulut: 0.12 + m * 0.88, ekor: st ? 0 : Math.sin(T * 1.7) * 5, warna, tangan: !lambai ? null : st ? -122 : -122 + Math.sin(T * 7) * 12 })}</g>`;
   }
 
   // ---------- latar ----------
@@ -46,7 +34,7 @@
 
   // ---------- jenis babak ----------
   const gambarMomo = (S, say, pic, lambai) => {
-    const besar = /^=/.test(pic || ''), l = besar ? [] : String(pic || '').split(' ; ').filter(Boolean), kunci = (say.match(/<b>.*?<\/b>/g) || []).map(plain).filter((k) => lebar(k, 20) < 370 && !/^momo$/i.test(k)).slice(0, 4);
+    const besar = /^=/.test(pic || ''), l = besar ? [] : String(pic || '').split(' ; ').filter(Boolean), kunci = (say.match(/<b>.*?<\/b>/g) || []).map(plain).filter((k) => lebar(k, 20) < 370 && !/^snowy$/i.test(k)).slice(0, 4);
     const besarT = besar ? plain(tx(pic.slice(1))) : '';
     return { say, d: (p, T) => {
       const n = l.length, z = Math.min(92, 350 / Math.max(1, n + 0.2)), ada = kunci.length, y = ada ? CY - 34 : CY; let o = '';
@@ -86,7 +74,7 @@
   }
   function sejarahPoin(n) { // ayat dan jadual nota Sejarah yang ada kata tebal
     const mk = (l) => l.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '$1'), L1 = [], L2 = []; let dulu = '';
-    String(n).split('\n').forEach((l) => { if (/^\|/.test(l)) { const c = l.split('|').slice(1, -1).map((x) => x.trim()); if (/^\|/.test(dulu) && c.length === 2) L2.push(`<b>${c[0].replace(/\*/g, '')}</b>: ${mk(c[1]).replace(/<\/?b>/g, '')}`); } else if (/^(- )?[^#>!|{\[-].*\*\*/.test(l)) L1.push(mk(l.replace(/^- /, ''))); dulu = l; });
+    String(n).split('\n').forEach((l) => { if (/^\|/.test(l)) { const c = l.split('|').slice(1, -1).map((x) => x.trim()); if (/^\|/.test(dulu) && c.length === 2) L2.push(`<b>${c[0].replace(/\*/g, '')}</b>: ${mk(c[1]).replace(/<\/?b>/g, '')}`); } else if (/^(- )?[^#>!|{\[-].*\*\*/.test(l)) L1.push(mk(l.replace(/^[-*~] /, ''))); dulu = l; });
     const ok = (l) => { const k = plain(l); return k.length > 16 && k.length < 200 && !/^((\S+ ){0,2}(ini|itu)\b|(Ia|Mereka|Beliau|Baginda|Kerana|This|These|That|It|They|He|She)\b)/.test(k); }, a = L1.filter(ok).slice(0, 5); return a.concat(L2.filter(ok).slice(0, 6 - a.length));
   }
 
@@ -120,7 +108,7 @@
   function html(t, id) {
     const S = babak(t, id); if (!S) return ''; const n = 'vm' + ++no, m = Math.max(1, Math.round(S.B.reduce((a, b) => a + masa(b), 0) / 60)); S.cakap = false;
     daftar.set(n, { t, id });
-    return `<section class="vm" data-vm="${n}" aria-label="${L('Video Momo', 'Momo video')}"><div class="vm-t">🎬 ${L('Tonton video Momo', 'Watch the Momo video')} <small>${L(`kira-kira ${m} minit`, `about ${m} min`)}</small></div>
+    return `<section class="vm" data-vm="${n}" aria-label="${L('Video Snowy', 'Snowy video')}"><div class="vm-t">🎬 ${L('Tonton video Snowy', 'Watch the Snowy video')} <small>${L(`kira-kira ${m} minit`, `about ${m} min`)}</small></div>
       <div class="vm-s"><svg viewBox="0 0 640 360" role="img" aria-label="${esc(S.title)}">${S.B[0].d(1, 0.4)}</svg><button type="button" class="vm-big" data-vx="play" aria-label="${L('Mainkan video', 'Play the video')}">▶</button></div>
       <div class="vm-k" hidden><div class="vm-c"><svg class="vm-m" viewBox="-62 -62 124 110" aria-hidden="true"></svg><p aria-live="off"></p></div>
       <input type="range" class="vm-r" min="0" max="${S.B.length - 1}" value="0" step="1" aria-label="${L('Babak video', 'Video scene')}">
@@ -135,7 +123,7 @@
     const draw = () => { const b = S.B[V.i], p = still.matches ? 1 : V.p; S.cakap = V.on && (V.baca || (!V.suara || !adaSuara()) && V.p < 0.8); if (b.mount) { if (V.lukis !== b) { V.lukis = b; svg.innerHTML = ''; V.f = b.mount(svg); } V.f(p, V.T); } else { V.lukis = null; svg.innerHTML = b.d(p, V.T); } const m = $('.vm-m'); if (b.full) m.innerHTML = kepala(V.T, S.cakap); };
     const senyap = () => { V.bacaan++; if (V.baca) { V.baca = false; SUARA.berhenti(); } };
     const sebut = () => { senyap(); if (!V.on || !V.suara || !adaSuara()) return; const n = ++V.bacaan, l = LG(); V.baca = true; V.had = performance.now() + 40000; Promise.resolve(SUARA.baca(SUARA.kemas(plain(S.B[V.i].say), l), { l, rate: V.slow ? 0.7 : undefined })).then(() => { if (n === V.bacaan) V.baca = false; }); };
-    const ui = () => { const b = S.B[V.i]; $('.vm-b .pl').textContent = V.on ? `⏸ ${L('Jeda', 'Pause')}` : `▶ ${L('Main', 'Play')}`; $('.vm-big').hidden = true; $('[data-vx=slow]').setAttribute('aria-pressed', V.slow); const s = $('[data-vx=say]'), a = adaSuara(); s.hidden = !a; s.textContent = V.suara ? `🔊 ${L('Suara', 'Voice')}` : `🔇 ${L('Suara', 'Voice')}`; s.setAttribute('aria-pressed', V.suara); const n = $('.vm-n'); n.hidden = a; if (!a) n.textContent = L('Peranti ini belum ada suara, jadi baca sari kata di atas. Dalam Microsoft Edge pada komputer, Momo boleh bercakap.', 'This device has no voice yet, so read the captions above. In Microsoft Edge on a computer, Momo can speak.'); $('.vm-m').style.display = b.full ? '' : 'none'; $('.vm-go').hidden = !b.akhir; document.body.classList.toggle('vm-on', !!kini); };
+    const ui = () => { const b = S.B[V.i]; $('.vm-b .pl').textContent = V.on ? `⏸ ${L('Jeda', 'Pause')}` : `▶ ${L('Main', 'Play')}`; $('.vm-big').hidden = true; $('[data-vx=slow]').setAttribute('aria-pressed', V.slow); const s = $('[data-vx=say]'), a = adaSuara(); s.hidden = !a; s.textContent = V.suara ? `🔊 ${L('Suara', 'Voice')}` : `🔇 ${L('Suara', 'Voice')}`; s.setAttribute('aria-pressed', V.suara); const n = $('.vm-n'); n.hidden = a; if (!a) n.textContent = L('Peranti ini belum ada suara, jadi baca sari kata di atas. Dalam Microsoft Edge pada komputer, Snowy boleh bercakap.', 'This device has no voice yet, so read the captions above. In Microsoft Edge on a computer, Snowy can speak.'); $('.vm-m').style.display = b.full ? '' : 'none'; $('.vm-go').hidden = !b.akhir; document.body.classList.toggle('vm-on', !!kini); };
     const pergi = (i) => { V.i = Math.max(0, Math.min(S.B.length - 1, i)); V.p = 0; const b = S.B[V.i], r = $('.vm-r'); $('.vm-c p').innerHTML = b.say; r.value = V.i; r.setAttribute('aria-valuetext', `${V.i + 1} / ${S.B.length}`); r.style.setProperty('--k', `${(V.i / (S.B.length - 1)) * 100}%`); if (!V.on) V.p = 0.9; draw(); sebut(); ui(); };
     const henti = () => { V.on = false; cancelAnimationFrame(V.raf); senyap(); if (kini === V) kini = null; draw(); ui(); };
     const tik = (now) => {

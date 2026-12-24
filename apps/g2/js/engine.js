@@ -153,7 +153,7 @@
     return false;
   }
 
-  window.MOMO_ISI = Object.fromEntries(YEARS.map((t) => [t, Object.fromEntries(GG[t].map((u) => [u.id, u.m]))])); // kad Snowy ditulis dalam setiap topik (m)
+  window.MOMO_ISI = Object.fromEntries(YEARS.map((t) => [t, Object.fromEntries(GG[t].map((u) => [u.id, u.m]))])); // kad Momo ditulis dalam setiap topik (m)
   window.ENGINE = { R, build, check, poolOf, realize, first, cap, uniq, years: YEARS, norm };
   window.CURRICULUM = C;
 })();

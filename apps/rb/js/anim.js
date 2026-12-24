@@ -53,7 +53,7 @@
       return s; } };
 
   A.reka = { n: 'Daripada masalah kepada produk|From a problem to a product', at: [[4, 'reka']], h: 220,
-    s: ['Kenal pasti masalah: mangkuk Snowy mudah terbalik kerana tapaknya kecil.|Find the problem: Snowy’s bowl tips over because its base is small.', 'Jana idea, kemudian lakar mangkuk dengan label dan ukuran.|Think of ideas, then sketch the bowl with labels and sizes.', 'Bina mangkuk baharu dengan tapak yang lebih lebar.|Build the new bowl with a wider base.', 'Uji produk: tolak mangkuk itu. Ia tidak terbalik.|Test the product: push the bowl. It does not tip over.'],
+    s: ['Kenal pasti masalah: mangkuk Momo mudah terbalik kerana tapaknya kecil.|Find the problem: Momo’s bowl tips over because its base is small.', 'Jana idea, kemudian lakar mangkuk dengan label dan ukuran.|Think of ideas, then sketch the bowl with labels and sizes.', 'Bina mangkuk baharu dengan tapak yang lebih lebar.|Build the new bowl with a wider base.', 'Uji produk: tolak mangkuk itu. Ia tidak terbalik.|Test the product: push the bowl. It does not tip over.'],
     d(i, p, T) {
       const mk = (b, f) => `<path d="M-42 -46H42Q38 -8 ${b} 0H${-b}Q-38 -8 -42 -46Z" fill="${f}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`;
       if (i === 0) { const a = sg(p, 0.3, 0.6) * 78; return WALL() + meja() + `<g transform="translate(${f1(160 + a * 0.4)} 174) rotate(${f1(a)})">${mk(9, '#ff9d8a')}</g>` + (a > 40 ? em(222, 172, '🐟', 24) + em(262, 178, '🐟', 20) : '') + em(mx(60, 104, sg(p, 0.1, 0.35)), 150, '🐾', 34) + em(300, 88, '😿', 46) + gp(sg(p, 0.6, 0.8), say2(170, 50, 'tapak terlalu kecil', 'the base is too small', RED)); }

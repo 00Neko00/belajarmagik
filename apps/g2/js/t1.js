@@ -1,5 +1,5 @@
 /* Kandungan Tingkatan 1 (KSSM Geografi). Nota dan soalan ditulis sendiri.
-   n nota, sq urutan proses [nama, [langkah]], p kumpulan petunjuk → jawapan (x = jawapan salah tambahan), tf [ayat, 1 betul / 0 salah, sebab], k KBAT [soalan, jawapan, [salah], sebab], m kad Snowy [ayat, gambar]. Lihat js/engine.js. */
+   n nota, sq urutan proses [nama, [langkah]], p kumpulan petunjuk → jawapan (x = jawapan salah tambahan), tf [ayat, 1 betul / 0 salah, sebab], k KBAT [soalan, jawapan, [salah], sebab], m kad Momo [ayat, gambar]. Lihat js/engine.js. */
 window.GG = window.GG || {};
 window.GG[1] = [
 { id: 'arah', icon: '🧭', title: 'Arah Mata Angin dan Bearing Sudutan',
@@ -31,7 +31,7 @@ tf: [['Bearing sudutan diukur mengikut arah jam dari utara.', 1, 'Itulah peratur
 k: [['Kamu sesat pada waktu pagi tanpa kompas dan telefon. Kampung terletak di sebelah utara. Apakah yang patut dibuat?', 'Hadap ke matahari, kemudian berjalan ke arah kiri', ['Berjalan terus ke arah matahari', 'Berjalan membelakangi matahari', 'Hadap ke matahari, kemudian berjalan ke arah kanan'], 'Pada waktu pagi matahari di timur. Jika kita menghadap timur, utara di sebelah kiri.'],
  ['Sebuah kapal menghantar isyarat kecemasan dengan arah "timur" sahaja. Mengapakah bearing sudutan lebih berguna kepada penyelamat?', 'Bearing memberi arah yang lebih tepat', ['Bearing menunjukkan nama kapal', 'Bearing lebih pendek untuk disebut', 'Bearing menunjukkan kedalaman laut'], 'Lapan arah terlalu umum, sedangkan bearing menunjukkan arah tepat hingga satu darjah.'],
  ['Masjid terletak pada bearing 90° dari sekolah. Klinik terletak pada bearing 270° dari sekolah. Apakah kesimpulan yang betul?', 'Sekolah terletak di antara klinik dengan masjid', ['Klinik terletak di antara sekolah dengan masjid', 'Masjid dan klinik di tempat yang sama', 'Klinik terletak di utara sekolah'], 'Masjid di timur dan klinik di barat, jadi sekolah di tengah.']],
-m: [['Hai, saya <b>Snowy</b>! Saya sesat! Mana satu utara?', '🐱 ; 🧭 ; ❓'], ['Matahari <b>terbit di timur</b> dan <b>terbenam di barat</b>. Itu kompas percuma!', '🌅 ; ➡️ ; 🌇'], ['<b>Bearing</b> diukur <b>ikut arah jam</b> dari utara. Timur 90°, selatan 180°, barat 270°.', '⬆️ ; 🕒 ; 📐']] },
+m: [['Hai, saya <b>Momo</b>! Saya sesat! Mana satu utara?', '🐱 ; 🧭 ; ❓'], ['Matahari <b>terbit di timur</b> dan <b>terbenam di barat</b>. Itu kompas percuma!', '🌅 ; ➡️ ; 🌇'], ['<b>Bearing</b> diukur <b>ikut arah jam</b> dari utara. Timur 90°, selatan 180°, barat 270°.', '⬆️ ; 🕒 ; 📐']] },
 
 { id: 'kedudukan', icon: '📍', title: 'Kedudukan',
 n: `
@@ -60,7 +60,7 @@ tf: [['Latitud ditulis sebelum longitud.', 1, 'Contohnya 3° U 102° T.'], ['Sem
 k: [['Dua buah kapal menyatakan kedudukan "di barat Pulau Tioman". Apakah masalah dengan maklumat itu?', 'Kedudukan relatif tidak menunjukkan titik yang tepat', ['Pulau Tioman tiada latitud', 'Barat bukan satu arah', 'Kapal tidak boleh guna peta'], 'Kawasan di barat pulau itu luas. Latitud dan longitud memberi titik yang tepat.'],
  ['Tempat P berada pada 60° U dan tempat Q pada 5° U. Apakah perbezaan yang paling mungkin?', 'Q lebih panas daripada P', ['P lebih panas daripada Q', 'P dan Q sama panas', 'Q mengalami musim sejuk bersalji'], 'Q dekat dengan Khatulistiwa, jadi menerima cahaya matahari yang lebih tegak.'],
  ['Mengapakah aplikasi e-hailing menggunakan latitud dan longitud?', 'Setiap tempat mempunyai koordinat yang tersendiri', ['Koordinat menunjukkan harga tambang', 'Koordinat menunjukkan nama pemandu', 'Koordinat sentiasa berubah setiap jam'], 'Tiada dua tempat yang mempunyai latitud dan longitud yang sama.']],
-m: [['Hai, saya Snowy! Di manakah rumah kamu? Di sebelah kedai? Itu <b>kedudukan relatif</b>!', '🏠 ; 🏪'], ['<b>Latitud</b> garisan melintang. <b>Longitud</b> garisan menegak. Bersilang, dan jumpa tempatnya!', '➖ ; ➕ ; 📍'], ['Latitud 0° ialah <b>Khatulistiwa</b>. Malaysia dekat sahaja, sebab itu panas!', '🌍 ; ☀️ ; 🥵']] },
+m: [['Hai, saya Momo! Di manakah rumah kamu? Di sebelah kedai? Itu <b>kedudukan relatif</b>!', '🏠 ; 🏪'], ['<b>Latitud</b> garisan melintang. <b>Longitud</b> garisan menegak. Bersilang, dan jumpa tempatnya!', '➖ ; ➕ ; 📍'], ['Latitud 0° ialah <b>Khatulistiwa</b>. Malaysia dekat sahaja, sebab itu panas!', '🌍 ; ☀️ ; 🥵']] },
 
 { id: 'petalakar', icon: '✏️', title: 'Peta Lakar',
 n: `
@@ -94,7 +94,7 @@ tf: [['Peta lakar mesti dilukis mengikut skala yang tepat.', 0, 'Peta lakar iala
 k: [['Rakan baharu mahu ke rumah kamu dengan peta lakar yang kamu lukis. Apakah maklumat yang paling membantu?', 'Mercu tanda yang mudah dilihat dan nama jalan', ['Bilangan pokok di setiap rumah', 'Warna langsir setiap rumah', 'Nama semua jiran'], 'Mercu tanda membantu orang mengesahkan laluan.'],
  ['Peta lakar seorang murid tidak mempunyai petunjuk. Apakah akibatnya?', 'Pembaca mungkin salah faham maksud simbol', ['Peta tidak boleh dilipat', 'Arah utara akan berubah', 'Sungai tidak boleh dilukis'], 'Petunjuk ialah kunci untuk membaca simbol.'],
  ['Peta sebuah kampung pada tahun 1980 menunjukkan paya. Peta tahun 2020 menunjukkan taman perumahan. Apakah yang telah berlaku?', 'Pandang darat fizikal berubah menjadi budaya', ['Pandang darat budaya berubah menjadi fizikal', 'Kampung itu berpindah tempat', 'Peta tahun 1980 salah'], 'Manusia menebus guna paya untuk membina rumah.']],
-m: [['Hai, saya Snowy! Jom lukis peta ke rumah nenek!', '🐱 ; ✏️ ; 👵'], ['Peta lengkap ada <b>tajuk, arah, petunjuk, simbol</b> dan <b>bingkai</b>.', '🗺️ ; 🧭 ; 🔑'], ['<b>Fizikal</b> terjadi sendiri, seperti sungai. <b>Budaya</b> dibuat oleh manusia, seperti jambatan.', '🏞️ ; 🌉']] },
+m: [['Hai, saya Momo! Jom lukis peta ke rumah nenek!', '🐱 ; ✏️ ; 👵'], ['Peta lengkap ada <b>tajuk, arah, petunjuk, simbol</b> dan <b>bingkai</b>.', '🗺️ ; 🧭 ; 🔑'], ['<b>Fizikal</b> terjadi sendiri, seperti sungai. <b>Budaya</b> dibuat oleh manusia, seperti jambatan.', '🏞️ ; 🌉']] },
 
 { id: 'petamalaysia', icon: '🇲🇾', title: 'Lakaran Peta Malaysia',
 n: `
@@ -128,7 +128,7 @@ tf: [['Malaysia mempunyai 13 buah negeri.', 1, 'Terdapat juga 3 Wilayah Persekut
 k: [['Mengapakah pusat pentadbiran kerajaan dipindahkan dari Kuala Lumpur ke Putrajaya?', 'Untuk mengurangkan kesesakan di Kuala Lumpur', ['Kerana Kuala Lumpur bukan ibu negara lagi', 'Kerana Putrajaya terletak di tepi laut', 'Kerana Kuala Lumpur tiada bangunan'], 'Bandar terancang memberi ruang yang lebih teratur kepada pejabat kerajaan.'],
  ['Apakah cabaran utama apabila Laut China Selatan memisahkan dua bahagian Malaysia?', 'Kos dan masa pengangkutan lebih tinggi', ['Rakyat menggunakan mata wang berbeza', 'Iklim kedua-dua bahagian sangat berbeza', 'Tiada perhubungan antara dua bahagian'], 'Barang dan penumpang perlu dibawa dengan kapal atau kapal terbang.'],
  ['Mengapakah Selat Melaka penting kepada Malaysia?', 'Selat itu laluan kapal dagang yang sibuk', ['Selat itu paling dalam di dunia', 'Selat itu membekalkan air minum', 'Selat itu tidak dilalui kapal asing'], 'Selat Melaka menghubungkan Lautan Hindi dengan Laut China Selatan.']],
-m: [['Hai, saya Snowy! Malaysia ada <b>13 negeri</b> dan <b>3 Wilayah Persekutuan</b>.', '🇲🇾 ; 1️⃣3️⃣ ; ➕ ; 3️⃣'], ['<b>Kuala Lumpur</b> ibu negara. <b>Putrajaya</b> pusat pentadbiran. <b>Labuan</b> sebuah pulau.', '🏙️ ; 🏛️ ; 🏝️'], ['Paling kecil <b>Perlis</b>, paling besar <b>Sarawak</b>. Cuba cari di halaman Peta!', '🤏 ; 🐘 ; 🗺️']] },
+m: [['Hai, saya Momo! Malaysia ada <b>13 negeri</b> dan <b>3 Wilayah Persekutuan</b>.', '🇲🇾 ; 1️⃣3️⃣ ; ➕ ; 3️⃣'], ['<b>Kuala Lumpur</b> ibu negara. <b>Putrajaya</b> pusat pentadbiran. <b>Labuan</b> sebuah pulau.', '🏙️ ; 🏛️ ; 🏝️'], ['Paling kecil <b>Perlis</b>, paling besar <b>Sarawak</b>. Cuba cari di halaman Peta!', '🤏 ; 🐘 ; 🗺️']] },
 
 { id: 'bumi', icon: '🌍', title: 'Bumi',
 n: `
@@ -161,7 +161,7 @@ tf: [['Mantel ialah lapisan Bumi yang paling tebal.', 1, 'Tebalnya kira-kira 2 9
 k: [['Selepas gempa bumi kuat, air laut tiba-tiba surut jauh dari pantai. Apakah tindakan terbaik?', 'Segera naik ke tempat tinggi', ['Kutip ikan di pantai', 'Naik bot ke tengah laut dari pantai', 'Tunggu di tepi pantai untuk melihat'], 'Air yang surut mendadak ialah tanda awal tsunami.'],
  ['Jika hidrosfera tercemar dengan teruk, sistem manakah yang paling cepat menerima kesan?', 'Biosfera', ['Teras Bumi', 'Mantel', 'Litosfera di dasar kerak'], 'Tumbuhan, haiwan dan manusia memerlukan air bersih untuk hidup.'],
  ['Mengapakah manusia masih tinggal berhampiran gunung berapi?', 'Tanah lava yang terluluhawa sangat subur', ['Gunung berapi tidak pernah meletus', 'Udara di situ paling bersih', 'Rumah di situ tidak boleh rosak'], 'Tanah volkanik subur untuk pertanian, contohnya di Pulau Jawa.']],
-m: [['Hai, saya Snowy! Bumi macam telur: ada kulit, ada putih, ada kuning!', '🥚 ; 🌍'], ['Dari luar: <b>kerak, mantel, teras luar, teras dalam</b>.', '=Kerak ➜ Mantel ➜ Teras'], ['Empat sistem: <b>atmosfera</b> udara, <b>litosfera</b> batuan, <b>hidrosfera</b> air, <b>biosfera</b> hidupan.', '💨 ; 🪨 ; 💧 ; 🌱']] },
+m: [['Hai, saya Momo! Bumi macam telur: ada kulit, ada putih, ada kuning!', '🥚 ; 🌍'], ['Dari luar: <b>kerak, mantel, teras luar, teras dalam</b>.', '=Kerak ➜ Mantel ➜ Teras'], ['Empat sistem: <b>atmosfera</b> udara, <b>litosfera</b> batuan, <b>hidrosfera</b> air, <b>biosfera</b> hidupan.', '💨 ; 🪨 ; 💧 ; 🌱']] },
 
 { id: 'bentukmuka', icon: '⛰️', title: 'Bentuk Muka Bumi di Malaysia',
 n: `
@@ -195,7 +195,7 @@ tf: [['Gunung Kinabalu terletak di Sabah.', 1, 'Tingginya 4 095 meter.'], ['Tana
 k: [['Suhu di Ipoh ialah 32 °C. Anggarkan suhu di puncak bukit setinggi 1 000 meter berhampirannya.', 'Kira-kira 25.5 °C', ['Kira-kira 32 °C', 'Kira-kira 38.5 °C', 'Kira-kira 15 °C'], '32 − 6.5 = 25.5 °C.'],
  ['Hutan di lereng tanah tinggi ditebang untuk ladang sayur. Apakah kesan yang paling mungkin di hilir?', 'Sungai menjadi keruh dan banjir kilat bertambah', ['Sungai menjadi lebih dalam dan jernih', 'Suhu di hilir turun mendadak', 'Pantai berubah menjadi tanah tinggi'], 'Tanpa akar pokok, tanah terhakis masuk ke sungai dan air mengalir lebih cepat.'],
  ['Sebuah syarikat mahu membina kilang besar. Mengapakah tanah pamah berhampiran pelabuhan dipilih?', 'Kos pembinaan dan pengangkutan lebih rendah', ['Udara lebih sejuk', 'Hujan tidak turun di situ', 'Tanahnya tidak boleh dilanda banjir'], 'Tanah rata mudah dibina dan pelabuhan memudahkan eksport.']],
-m: [['Hai, saya Snowy! Siapa mahu mendaki <b>Gunung Kinabalu</b>? 4 095 meter!', '🐱 ; 🥾 ; 🏔️'], ['<b>Tanah tinggi</b> lebih 180 meter. <b>Tanah pamah</b> kurang 180 meter.', '⛰️ ; 1️⃣8️⃣0️⃣ ; 🌾'], ['Naik 1 000 meter, suhu turun kira-kira <b>6.5 °C</b>. Bawa baju sejuk!', '⬆️ ; 🌡️ ; 🧥']] },
+m: [['Hai, saya Momo! Siapa mahu mendaki <b>Gunung Kinabalu</b>? 4 095 meter!', '🐱 ; 🥾 ; 🏔️'], ['<b>Tanah tinggi</b> lebih 180 meter. <b>Tanah pamah</b> kurang 180 meter.', '⛰️ ; 1️⃣8️⃣0️⃣ ; 🌾'], ['Naik 1 000 meter, suhu turun kira-kira <b>6.5 °C</b>. Bawa baju sejuk!', '⬆️ ; 🌡️ ; 🧥']] },
 
 { id: 'saliran', icon: '🏞️', title: 'Saliran di Malaysia',
 n: `
@@ -229,7 +229,7 @@ tf: [['Aliran sungai di peringkat hulu deras.', 1, 'Cerun di hulu curam.'], ['De
 k: [['Sebuah empangan hidroelektrik mahu dibina. Mengapakah kawasan hulu lebih sesuai?', 'Lembahnya sempit dan alirannya deras', ['Lembahnya luas dan rata', 'Airnya masin', 'Penduduknya paling ramai'], 'Lembah sempit mengurangkan saiz tembok dan aliran deras memutarkan turbin.'],
  ['Dataran banjir berisiko ditenggelami air, tetapi ramai petani memilihnya. Mengapa?', 'Tanah lanar yang dimendapkan sangat subur', ['Banjir tidak pernah berlaku', 'Tanahnya berbatu', 'Kawasannya paling sejuk'], 'Banjir memendapkan lanar yang kaya dengan nutrien.'],
  ['Sampah dibuang ke dalam sungai di bandar yang terletak di tengah sungai. Siapakah yang paling terjejas?', 'Penduduk di hilir', ['Penduduk di punca', 'Penduduk di puncak gunung', 'Penduduk di lembangan sungai lain'], 'Air membawa pencemaran ke arah hilir.']],
-m: [['Hai, saya Snowy! Sungai bermula di <b>punca</b> dan berakhir di <b>muara</b>.', '⛰️ ; 🏞️ ; 🌊'], ['<b>Hulu</b> deras dan curam. <b>Tengah</b> berliku. <b>Hilir</b> lebar dan perlahan.', '💨 ; 〰️ ; 🐢'], ['Sungai terpanjang di Malaysia ialah <b>Sungai Rajang</b> di Sarawak.', '🚤 ; 5️⃣6️⃣3️⃣']] },
+m: [['Hai, saya Momo! Sungai bermula di <b>punca</b> dan berakhir di <b>muara</b>.', '⛰️ ; 🏞️ ; 🌊'], ['<b>Hulu</b> deras dan curam. <b>Tengah</b> berliku. <b>Hilir</b> lebar dan perlahan.', '💨 ; 〰️ ; 🐢'], ['Sungai terpanjang di Malaysia ialah <b>Sungai Rajang</b> di Sarawak.', '🚤 ; 5️⃣6️⃣3️⃣']] },
 
 { id: 'penduduk', icon: '👨‍👩‍👧‍👦', title: 'Penduduk di Malaysia',
 n: `
@@ -260,7 +260,7 @@ tf: [['Kepadatan penduduk dikira dengan membahagikan jumlah penduduk dengan luas
 k: [['Kerajaan mahu mengurangkan kesesakan di Lembah Klang. Apakah cadangan yang paling berkesan?', 'Membangunkan industri di negeri lain', ['Menambah kilang di Lembah Klang', 'Menutup jalan raya di luar bandar', 'Mengurangkan sekolah di luar bandar'], 'Peluang pekerjaan di tempat lain mengurangkan penghijrahan ke Lembah Klang.'],
  ['Sebuah lombong ditutup. Apakah yang mungkin berlaku kepada bandar lombong itu?', 'Penduduk berkurang kerana mencari kerja di tempat lain', ['Penduduk bertambah dengan cepat', 'Bentuk muka bumi menjadi rata', 'Kepadatan penduduk tidak akan berubah'], 'Penduduk bergantung pada pekerjaan di lombong.'],
  ['Kawasan P seluas 10 km² mempunyai 5 000 penduduk. Kawasan Q seluas 100 km² mempunyai 20 000 penduduk. Yang manakah lebih padat?', 'P, dengan 500 orang per km²', ['Q, kerana penduduknya lebih ramai', 'Q, kerana kawasannya lebih luas', 'Kedua-duanya sama padat'], 'P: 5 000 ÷ 10 = 500. Q: 20 000 ÷ 100 = 200.']],
-m: [['Hai, saya Snowy! Sepuluh kucing dalam satu kotak: padat! Sepuluh kucing di padang: jarang!', '🐱🐱🐱 ; 📦'], ['<b>Kepadatan</b> = penduduk ÷ luas kawasan.', '=👥 ÷ 🗺️'], ['<b>Selangor</b> paling ramai penduduk. <b>Kuala Lumpur</b> paling padat.', '🏙️ ; 👨‍👩‍👧‍👦']] },
+m: [['Hai, saya Momo! Sepuluh kucing dalam satu kotak: padat! Sepuluh kucing di padang: jarang!', '🐱🐱🐱 ; 📦'], ['<b>Kepadatan</b> = penduduk ÷ luas kawasan.', '=👥 ÷ 🗺️'], ['<b>Selangor</b> paling ramai penduduk. <b>Kuala Lumpur</b> paling padat.', '🏙️ ; 👨‍👩‍👧‍👦']] },
 
 { id: 'petempatan', icon: '🏘️', title: 'Petempatan di Malaysia',
 n: `
@@ -290,7 +290,7 @@ tf: [['Rumah panjang ialah contoh petempatan luar bandar.', 1, 'Rumah panjang ba
 k: [['Lebuh raya baharu dibina melalui sebuah kampung berpola berselerak. Apakah perubahan yang mungkin berlaku?', 'Kedai dan rumah baharu berjajar di tepi jalan', ['Semua rumah berpindah ke atas bukit', 'Kampung menjadi pusat perlombongan', 'Penduduk berhenti menggunakan kenderaan'], 'Jalan utama menarik perniagaan dan rumah di sepanjangnya.'],
  ['Mengapakah rumah di pola berselerak lebih mahal untuk dibekalkan elektrik dan air?', 'Paip dan kabel yang lebih panjang diperlukan', ['Penduduknya lebih ramai', 'Rumahnya lebih besar', 'Airnya lebih masin'], 'Rumah yang berjauhan memerlukan sambungan yang lebih panjang bagi setiap rumah.'],
  ['Sebuah kampung mahu menambah pendapatan tanpa merosakkan alam. Apakah pilihan terbaik?', 'Menjalankan program inap desa', ['Membina kilang besi', 'Menebang hutan berhampiran', 'Membuka tapak pelupusan sampah'], 'Inap desa menggunakan budaya dan alam sedia ada.']],
-m: [['Hai, saya Snowy! Rumah kamu di bandar atau di luar bandar?', '🏙️ ; 🏡'], ['Empat pola: <b>berpusat, berjajar, berselerak, berkelompok</b>.', '🏠🏠🏠 ; 🏠 . 🏠'], ['Kampung nelayan mengikut garis pantai, jadi polanya <b>berjajar</b>.', '🏖️ ; 🏠🏠🏠🏠']] },
+m: [['Hai, saya Momo! Rumah kamu di bandar atau di luar bandar?', '🏙️ ; 🏡'], ['Empat pola: <b>berpusat, berjajar, berselerak, berkelompok</b>.', '🏠🏠🏠 ; 🏠 . 🏠'], ['Kampung nelayan mengikut garis pantai, jadi polanya <b>berjajar</b>.', '🏖️ ; 🏠🏠🏠🏠']] },
 
 { id: 'asiatenggara', icon: '🌏', title: 'Asia Tenggara',
 n: `
@@ -324,7 +324,7 @@ tf: [['Laos tidak mempunyai pantai.', 1, 'Laos dikelilingi daratan.'], ['Sungai 
 k: [['Empangan dibina di hulu Sungai Mekong. Negara manakah yang paling mungkin menerima kesan di hilir?', 'Vietnam', ['Filipina', 'Singapura', 'Brunei'], 'Muara Mekong terletak di Vietnam. Aliran air dan lanar ke delta akan berkurang.'],
  ['Singapura kecil dan kekurangan sumber asli, tetapi sangat maju. Mengapa?', 'Lokasinya strategik dan tenaga kerjanya mahir', ['Negaranya mempunyai banyak lombong emas', 'Negaranya mempunyai sawah yang luas', 'Penduduknya paling ramai di Asia Tenggara'], 'Singapura terletak di laluan kapal utama dan memberi perkhidmatan bernilai tinggi.'],
  ['Laos tidak mempunyai pantai. Apakah cabaran utamanya?', 'Eksport melalui laut perlu melalui negara jiran', ['Tiada sungai untuk pertanian', 'Tiada jiran untuk berdagang', 'Tiada hutan untuk dilindungi'], 'Barangnya perlu dibawa ke pelabuhan di Vietnam atau Thailand dahulu.']],
-m: [['Hai, saya Snowy! Asia Tenggara ada <b>11 negara</b>. Semuanya jiran kita!', '🌏 ; 1️⃣1️⃣ ; 🤝'], ['<b>Laos</b> tiada pantai. Kalau mahu mandi laut, kena pergi negara jiran!', '🏔️ ; 🚫🏖️'], ['Sungai terpanjang ialah <b>Mekong</b>. Tasik kawah gunung berapi ialah <b>Tasik Toba</b>.', '🏞️ ; 🌋']] },
+m: [['Hai, saya Momo! Asia Tenggara ada <b>11 negara</b>. Semuanya jiran kita!', '🌏 ; 1️⃣1️⃣ ; 🤝'], ['<b>Laos</b> tiada pantai. Kalau mahu mandi laut, kena pergi negara jiran!', '🏔️ ; 🚫🏖️'], ['Sungai terpanjang ialah <b>Mekong</b>. Tasik kawah gunung berapi ialah <b>Tasik Toba</b>.', '🏞️ ; 🌋']] },
 
 { id: 'sumberair', icon: '💧', title: 'Sumber Air',
 n: `
@@ -360,7 +360,7 @@ tf: [['Kebanyakan air di Bumi ialah air tawar.', 0, 'Kira-kira 97% ialah air mas
 k: [['Sebuah kilang membuang sisa kimia ke dalam sungai di hulu loji rawatan air. Apakah kesan yang paling segera?', 'Loji ditutup dan bekalan air terputus', ['Harga petrol naik', 'Hujan lebat turun', 'Paras laut turun'], 'Air mentah yang tercemar tidak selamat untuk dirawat.'],
  ['Antara tindakan berikut, yang manakah paling menjimatkan air di rumah setiap hari?', 'Mandi dengan pancuran yang singkat', ['Membasuh kereta dengan hos setiap hari', 'Membiarkan paip terbuka semasa memberus gigi', 'Mencuci sehelai baju dengan mesin penuh air'], 'Pancuran singkat menggunakan air yang jauh lebih sedikit.'],
  ['Mengapakah negara di Asia Barat banyak menggunakan penyahgaraman walaupun mahal?', 'Hujan dan sungainya sangat sedikit', ['Air lautnya tidak masin', 'Penduduknya tidak memerlukan air', 'Sungainya terlalu besar'], 'Iklim gurun memaksa mereka bergantung pada air laut.']],
-m: [['Hai, saya Snowy! Bumi biru, tetapi hampir semua airnya <b>masin</b>!', '🌍 ; 🌊 ; 🧂'], ['Sumber air: <b>hujan, sungai, tasik, air bawah tanah</b>. Air laut perlu dinyahgaramkan.', '🌧️ ; 🏞️ ; ⛲'], ['Tutup paip, tuai air hujan. <b>Setiap titik penting!</b>', '🚰 ; ✋ ; 💧']] },
+m: [['Hai, saya Momo! Bumi biru, tetapi hampir semua airnya <b>masin</b>!', '🌍 ; 🌊 ; 🧂'], ['Sumber air: <b>hujan, sungai, tasik, air bawah tanah</b>. Air laut perlu dinyahgaramkan.', '🌧️ ; 🏞️ ; ⛲'], ['Tutup paip, tuai air hujan. <b>Setiap titik penting!</b>', '🚰 ; ✋ ; 💧']] },
 
 { id: 'sisa', icon: '🗑️', title: 'Sisa Domestik',
 n: `
@@ -394,5 +394,5 @@ tf: [['Sisa makanan ialah bahagian terbesar sisa pepejal domestik di Malaysia.',
 k: [['Kantin sekolah membuang banyak sisa makanan. Apakah tindakan yang mengurangkan sisa dari puncanya?', 'Menyediakan makanan mengikut jumlah tempahan', ['Menambah bilangan tong sampah', 'Membakar sisa di belakang sekolah', 'Membuang sisa ke dalam longkang'], 'Mengurangkan sisa sebelum terhasil ialah langkah terbaik.'],
  ['Mengapakah kes denggi meningkat di kawasan yang banyak sampah?', 'Bekas terbiar menakung air tempat nyamuk membiak', ['Nyamuk memakan plastik', 'Sampah menghasilkan virus denggi', 'Sampah menyejukkan udara'], 'Nyamuk Aedes bertelur di dalam air bertakung yang jernih.'],
  ['Sebuah bandar kekurangan tanah untuk tapak pelupusan. Apakah penyelesaian jangka panjang terbaik?', 'Mengasingkan dan mengitar semula lebih banyak sisa', ['Membuang sisa ke laut', 'Menghantar sampah ke kampung', 'Membiarkan sampah di tepi jalan'], 'Kitar semula mengurangkan sisa yang perlu dilupuskan.']],
-m: [['Hai, saya Snowy! Sampah terbanyak di rumah kita ialah <b>sisa makanan</b>. Habiskan nasi!', '🍚 ; 🗑️'], ['Ingat warna tong: <b>biru</b> kertas, <b>perang</b> kaca, <b>oren</b> plastik dan tin.', '🟦📰 ; 🟫🍾 ; 🟧🥤'], ['Sampah sumbat longkang ➜ <b>banjir kilat</b>. Bekas terbiar ➜ <b>nyamuk Aedes</b>.', '🚯 ; 🌊 ; 🦟']] },
+m: [['Hai, saya Momo! Sampah terbanyak di rumah kita ialah <b>sisa makanan</b>. Habiskan nasi!', '🍚 ; 🗑️'], ['Ingat warna tong: <b>biru</b> kertas, <b>perang</b> kaca, <b>oren</b> plastik dan tin.', '🟦📰 ; 🟫🍾 ; 🟧🥤'], ['Sampah sumbat longkang ➜ <b>banjir kilat</b>. Bekas terbiar ➜ <b>nyamuk Aedes</b>.', '🚯 ; 🌊 ; 🦟']] },
 ];
