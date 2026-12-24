@@ -6,11 +6,13 @@
           pelekat  { app: { haiwan: bilangan } }
           hadiah   { app: { c: bilangan 20 betul yang sudah diberi hadiah, t: { topik: 1 } } }
    Bilangan hanya bertambah, jadi gabungan dua peranti (BM.merge) tidak pernah mengurangkannya.
-   Haiwan yang sama daripada semua subjek dijumlahkan, dan haiwan itu membesar seperti dalam MateMagik. */
+   Haiwan yang sama daripada semua subjek dijumlahkan, dan haiwan itu membesar seperti dalam MateMagik.
+   Album ada beberapa halaman (HALAMAN). Halaman 0 ialah 64 haiwan asal; satu halaman baharu dibuka pada hari pertama setiap penggal dan tidak pernah ditutup.
+   Haiwan halaman penggal hanya dimenangi di sini (medan `pelekat`), jadi app subjek dan MateMagik tidak perlu mengenalinya. */
 (function () {
   const BM = window.BMK || window.BM, A = window.BM_APPS;
   // id | haiwan | aksesori | kejarangan 1–4 | bunyi | nama BM | nama EN   (id sama dengan MateMagik dan semua app)
-  const LIST = `
+  const ASAL = `
 kucing|🐱|🕶️|1|meow|Kucing|Cat
 ayam|🐔|⏰|1|cluck|Ayam|Chicken
 katak|🐸|👑|2|ribbit|Katak|Frog
@@ -74,7 +76,53 @@ kongkang|🦥|🌙|3|snore|Kongkang|Slow Loris
 memerang|🦦|🪨|3|squeak|Memerang|Otter
 oborobor|🪼|💡|3|bubble|Obor-obor|Jellyfish
 harimaubintang|🐆|🌟|4|growl|Harimau Dahan|Clouded Leopard
-badaksumbu|🦏|🛡️|4|grunt|Badak Sumbu|Rhinoceros`.trim().split('\n').map((x) => { const [id, a, x2, r, snd, ms, en] = x.split('|'); return { id, a, x: x2, r: +r, snd, ms, en }; });
+badaksumbu|🦏|🛡️|4|grunt|Badak Sumbu|Rhinoceros`;
+  /* Halaman penggal: `buka` ialah hari pertama penggal (Kalendar Akademik KPM 2027, tarikh Kumpulan A yang lebih awal sehari daripada Kumpulan B).
+     Untuk tahun baharu, tambah halaman di hujung. Jangan ubah atau buang haiwan halaman yang sudah dibuka, kerana trofi dikira daripadanya.
+     Awalan id (p271_ = penggal 1, 2027) memastikan ia tidak bertembung dengan nama pelekat dalam app subjek. */
+  const PENGGAL = [
+    { id: 'p271', buka: '2027-01-04', ms: 'Ladang', en: 'Farm', p: 1, y: 2027, l: `
+ayamjantan|🐓|🌅|1|cluck|Ayam Jantan|Rooster
+hamster|🐹|🌻|1|squeak|Hamster|Hamster
+tikus|🐀|🧀|1|squeak|Tikus|Rat
+kucinghitam|🐈‍⬛|🧶|2|meow|Kucing Hitam|Black Cat
+ayambelanda|🦃|🍁|2|cluck|Ayam Belanda|Turkey
+biribirijantan|🐏|🧣|3|baa|Biri-biri Jantan|Ram
+lembujantan|🐂|🔔|3|moo|Lembu Jantan|Ox
+anakayam|🐥|🌟|4|chirp|Anak Ayam Emas|Golden Chick` },
+    { id: 'p272', buka: '2027-03-14', ms: 'Hutan dan Gurun', en: 'Forest and Desert', p: 2, y: 2027, l: `
+llama|🦙|🎀|1|grunt|Llama|Llama
+memerangtanah|🦫|🪵|1|squeak|Beaver|Beaver
+untaarab|🐪|🏜️|1|grunt|Unta Arab|Arabian Camel
+skunk|🦨|🌷|2|hiss|Skunk|Skunk
+luak|🦡|🔦|2|growl|Luak|Badger
+serigala|🐺|🌕|3|growl|Serigala|Wolf
+bison|🦬|⛰️|3|grunt|Bison|Bison
+gorila|🦍|🥁|4|roar|Gorila|Gorilla` },
+    { id: 'p273', buka: '2027-06-06', ms: 'Laut dan Taman', en: 'Sea and Garden', p: 3, y: 2027, l: `
+udang|🦐|🏊|1|bubble|Udang|Shrimp
+siputlaut|🐚|🏖️|1|bubble|Siput Laut|Sea Snail
+cacing|🪱|🌱|1|boing|Cacing Tanah|Earthworm
+kumbangtanduk|🪲|💪|2|buzz|Kumbang Tanduk|Horned Beetle
+tiram|🦪|💎|2|bubble|Tiram|Oyster
+labahlabah|🕷️|🕸️|3|squeak|Labah-labah|Spider
+kalajengking|🦂|🥋|3|hiss|Kala Jengking|Scorpion
+pausbiru|🐋|🌊|4|splash|Paus Biru|Blue Whale` },
+    { id: 'p274', buka: '2027-09-05', ms: 'Purba dan Khayalan', en: 'Ancient and Imaginary', p: 4, y: 2027, l: `
+brakiosaurus|🦕|🌿|1|honk|Brakiosaurus|Brachiosaurus
+haiwanrobot|🤖|🔋|1|kaching|Haiwan Robot|Robot Pet
+makhlukangkasa|👾|🛸|1|boing|Makhluk Angkasa|Space Creature
+mamot|🦣|❄️|2|trumpet|Mamot|Mammoth
+nagakecil|🐲|🎇|2|growl|Naga Kecil|Little Dragon
+trex|🦖|🍖|3|roar|T-Rex|T-Rex
+unikorn|🦄|🌈|3|neigh|Unikorn|Unicorn
+naga|🐉|🔥|4|roar|Naga|Dragon` },
+  ];
+  const baca = (t, hal, pre = '') => t.trim().split('\n').map((x) => { const [id, a, x2, r, snd, ms, en] = x.split('|'); return { id: pre + id, a, x: x2, r: +r, snd, ms, en, hal }; });
+  const HALAMAN = [{ id: 'asal', buka: '', ms: 'Haiwan Asal', en: 'First Animals', list: baca(ASAL, 0) }, ...PENGGAL.map(({ l, ...h }, i) => ({ ...h, list: baca(l, i + 1, h.id + '_') }))];
+  const LIST = HALAMAN.flatMap((h) => h.list);
+  const terbuka = () => HALAMAN.filter((h) => h.buka <= BM.day()), akanBuka = () => HALAMAN.find((h) => h.buka > BM.day());
+  const siap = (h, n) => h.list.every((s) => n[s.id]); // trofi: semua haiwan halaman itu ada, tidak perlu Legenda
   const BYID = Object.fromEntries(LIST.map((s) => [s.id, s]));
   // Kursus bahasa menamakan haiwannya sendiri. Yang tiada padanan (cth. robot, sakura) kekal dalam album app itu sahaja.
   const ALIAS = {
@@ -99,17 +147,23 @@ badaksumbu|🦏|🛡️|4|grunt|Badak Sumbu|Rhinoceros`.trim().split('\n').map((
     const m = BM.jget(`bmk.mate.${uid}.${kid}`, null); if (m && m.mm) add('mm', m.mm.s);
     return { n, from, apps, have: Object.keys(n).length };
   }
-  function pick(luck = 0) {
+  /** Halaman yang menerima pelekat seterusnya: yang terbaharu dan belum siap, kemudian yang lebih lama. Murid yang lewat bermula masih boleh menyiapkan semuanya. */
+  const sasaran = (n) => terbuka().reverse().find((h) => !siap(h, n));
+  function pick(luck, list, n) {
+    // halaman penggal kecil: satu daripada empat pelekat ialah haiwan yang belum ada, supaya halaman boleh disiapkan dalam satu penggal
+    const no = list[0].hal && list[0].hal === list[list.length - 1].hal ? list.filter((s) => !n[s.id]) : []; if (no.length && Math.random() < 0.25) return no[Math.floor(Math.random() * no.length)];
     const w = { 1: 60 - luck * 12, 2: 28 + luck * 4, 3: 10 + luck * 5, 4: 2 + luck * 3 }; let r = Math.random() * 100, rar = 1;
     for (const k of [1, 2, 3, 4]) { r -= w[k]; if (r <= 0) { rar = k; break; } }
-    const pool = LIST.filter((s) => s.r === rar); return pool[Math.floor(Math.random() * pool.length)];
+    const pool = list.filter((s) => s.r === rar); return pool[Math.floor(Math.random() * pool.length)];
   }
-  /** Beri satu pelekat kepada murid ini. Pulangkan { s, n, grew } dengan n = jumlah daripada semua subjek. */
-  function award(uid, kid, app, luck) {
-    const s = pick(luck), k = BM.base(uid, kid, '_laman') + 'pelekat', o = BM.jget(k, {}), was = collect(uid, kid).n[s.id] || 0;
+  /** Beri satu pelekat kepada murid ini. Pulangkan { s, n, grew, siap } dengan n = jumlah daripada semua subjek dan siap = halaman yang baru lengkap. */
+  function award(uid, kid, app, luck = 0, list = null) {
+    const n = collect(uid, kid).n, s = pick(luck, list || (sasaran(n) || { list: terbuka().flatMap((h) => h.list) }).list, n), k = BM.base(uid, kid, '_laman') + 'pelekat', o = BM.jget(k, {}), was = n[s.id] || 0;
     o[app] = o[app] || {}; o[app][s.id] = (o[app][s.id] || 0) + 1; if (!BM.jset(k, o)) return null; BM.dirty(uid, kid, '_laman');
-    return { s, n: was + 1, grew: was > 0 && stageOf(s, was + 1) > stageOf(s, was) };
+    const h = HALAMAN[s.hal]; return { s, n: was + 1, grew: was > 0 && stageOf(s, was + 1) > stageOf(s, was), siap: !was && siap(h, { ...n, [s.id]: 1 }) ? h : null };
   }
+  /** App yang ada album sendiri hanya mengenali haiwan asal. Setiap pelekat yang dimenangi di sana turut memberi satu pelekat halaman penggal, jika ada yang sudah dibuka. */
+  function bonus(uid, kid, app) { const h = terbuka().slice(1); if (!h.length) return null; const n = collect(uid, kid).n; return award(uid, kid, app, 0, (h.slice().reverse().find((x) => !siap(x, n)) || { list: h.flatMap((x) => x.list) }).list); }
   /** Hadiah yang layak bagi app tanpa album: soalan pertama hari ini, topik yang baru mencapai 80%, dan setiap 20 jawapan betul.
       Panggilan pertama (r = ringkasan sebelum belajar) hanya mencatat titik mula, supaya kemajuan lama tidak dikira sebagai kemenangan baharu. */
   const tally = (r) => ({ c: Math.floor(Object.values(r.t).reduce((a, x) => a + (+x[1] || 0), 0) / 20), t: Object.keys(r.t).filter((k) => r.t[k][0] >= 5 && r.t[k][2] >= 80) });
@@ -121,5 +175,5 @@ badaksumbu|🦏|🛡️|4|grunt|Badak Sumbu|Rhinoceros`.trim().split('\n').map((
     h[app] = { c: Math.max(me.c, x.c), t: { ...me.t, ...Object.fromEntries(neu.map((i) => [i, 1])) } }; BM.jset(k, h); BM.dirty(uid, kid, '_laman');
     return out.slice(0, 2);
   }
-  window.BM_ALBUM = { LIST, BYID, NEED, STAGE, stageOf, nextNeed, face, collect, award, begin, earned };
+  window.BM_ALBUM = { LIST, BYID, HALAMAN, terbuka, akanBuka, siap, bonus, NEED, STAGE, stageOf, nextNeed, face, collect, award, begin, earned };
 })();
