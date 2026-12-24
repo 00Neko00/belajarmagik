@@ -13,7 +13,7 @@ on:
       - '.github/workflows/build-apk.yml'
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: apk-${{ github.ref }}
@@ -23,6 +23,10 @@ jobs:
   apk:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
 
@@ -63,13 +67,6 @@ jobs:
           cp app/build/outputs/apk/*/release/*.apk app/build/outputs/apk/*/debug/*.apk "$RUNNER_TEMP/out/"
           ls -l "$RUNNER_TEMP/out"
 
-      - name: SEMENTARA hantar APK
-        run: |
-          mkdir -p keluaran && cp "$RUNNER_TEMP"/out/app-*-release*.apk keluaran/
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f keluaran && git commit -m "Hasil binaan $GITHUB_RUN_ID (sementara)" && git pull -q --rebase && git push origin "HEAD:$GITHUB_REF_NAME"
-
       - name: Benarkan KVM untuk telefon maya
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -94,17 +91,22 @@ jobs:
           disable-animations: true
           script: cd android-app/uji && npm install --no-save --no-package-lock playwright-core@1 && CSS=../../css/site.css node uji.js "$RUNNER_TEMP/out/app-awam-debug.apk" "$RUNNER_TEMP/out/uji" ../../download/BelajarMagik.apk "$RUNNER_TEMP/out/app-uji-debug.apk" && PKG=com.belajarmagik.app.uji SITE=https://00neko00.github.io/belajarmagik/uji/ node uji.js "$RUNNER_TEMP/out/app-uji-debug.apk" "$RUNNER_TEMP/out/uji-laman-ujian"
 
+      - name: Alat gambar
+        if: failure()
+        run: which ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg) >/dev/null 2>&1
+
       - name: Punca kegagalan
         if: failure()
         run: |
           tail -60 "$RUNNER_TEMP/memori.txt"
           sudo dmesg | grep -iE "oom|killed|segfault|qemu|emulator" | tail -20 || true
           grep -aiE "lowmemorykiller|FATAL|has died|Fatal signal|am_crash|crashed|renderer|OutOfMemory|onTrimMemory" "$RUNNER_TEMP/logcat.txt" | tail -80 || true
-          tail -30 "$RUNNER_TEMP/logcat.txt"
+          echo "--- app"; grep -aE "belajarmagik|WebViewFactory|webview_zygote|Killing|ANR in|installd|PackageManager: .*(webview|tts|gms)" "$RUNNER_TEMP/logcat.txt" | cut -c1-260 | tail -120 || true
+          echo "--- gambar"; for f in "$RUNNER_TEMP"/out/uji*/gagal-1.png; do echo "GAMBAR $f"; python3 -c "import subprocess,sys;subprocess.run(['ffmpeg','-v','error','-y','-i',sys.argv[1],'-vf','scale=300:-1','-q:v','8','/tmp/g.jpg'])" "$f"; base64 -w0 /tmp/g.jpg; echo; done
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: BelajarMagik-apk
+          name: BelajarMagik-apk-${{ matrix.n }}
           path: ${{ runner.temp }}/out/
           retention-days: 30
