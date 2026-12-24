@@ -321,7 +321,7 @@
         <button class="btn" data-act="print-notes" data-t="${t}" data-id="${id}">🖨️ Cetak Nota</button>
         <button class="btn" data-act="print-ws" data-t="${t}" data-id="${id}">📄 Cetak Lembaran Kerja</button>
       </div>
-      <article class="notes">${math(u.notes())}</article>`, '#/');
+      ${PELBAGAI.video(`${t}/${id}`)}<article class="notes">${math(u.notes())}</article>${PELBAGAI.nota(`${t}/${id}`)}`, '#/');
   }
 
   // ----- practice -----
