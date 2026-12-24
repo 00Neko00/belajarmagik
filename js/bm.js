@@ -84,7 +84,7 @@
   const ERR = { 'auth/invalid-email': ['E-mel tidak sah.', 'That email is not valid.'], 'auth/user-not-found': ['Akaun tidak dijumpai. Sila daftar dahulu.', 'No account found. Please sign up first.'],
     'auth/wrong-password': ['Kata laluan salah.', 'Wrong password.'], 'auth/invalid-credential': ['E-mel, ID atau kata laluan salah.', 'Wrong email, ID or password.'], 'auth/invalid-login-credentials': ['E-mel, ID atau kata laluan salah.', 'Wrong email, ID or password.'],
     'auth/email-already-in-use': ['E-mel ini sudah ada akaun, mungkin daripada MateMagik. Log masuk dengan kata laluan yang sama.', 'This email already has an account, maybe from MateMagik. Log in with the same password.'],
-    'auth/weak-password': ['Kata laluan mesti sekurang-kurangnya 6 aksara.', 'The password needs at least 6 characters.'], 'auth/too-many-requests': ['Terlalu banyak cubaan. Cuba lagi sebentar.', 'Too many tries. Please try again shortly.'],
+    'auth/weak-password': ['Kata laluan mesti sekurang-kurangnya 8 aksara.', 'The password needs at least 8 characters.'], 'auth/too-many-requests': ['Terlalu banyak cubaan. Cuba lagi sebentar.', 'Too many tries. Please try again shortly.'],
     'auth/network-request-failed': ['Tiada sambungan internet.', 'No internet connection.'], unavailable: ['Tiada sambungan internet.', 'No internet connection.'],
     'permission-denied': ['Simpanan akaun belum dibuka untuk laman ini. Kemajuan selamat pada peranti ini.', 'Account saving is not switched on for this website yet. Progress is safe on this device.'] };
   const nice = (e) => { const m = ERR[e && e.code]; const x = new Error(m ? L(m[0], m[1]) : (e && e.message) || String(e)); x.code = e && e.code; return x; };
@@ -106,7 +106,19 @@
   F.u = () => F.db.collection('users').doc(F.user.uid);
   F.col = () => F.u().collection('belajar');
   F.signIn = async (em, pw) => { await F.init(); try { F.user = (await F.auth.signInWithEmailAndPassword(F.toLogin(em), pw)).user; } catch (e) { throw nice(e); } return F.user; };
-  F.signUp = async (em, pw) => { await F.init(); try { F.user = (await F.auth.createUserWithEmailAndPassword(em.trim(), pw)).user; } catch (e) { throw nice(e); } return F.user; };
+  // choosing a password for a new account (same rule as MateMagik); old passwords still log in
+  const PW_COMMON = new Set('password pass passw passwd passcode katalaluan kata laluan rahsia rahasia qwerty qwertyuiop qwert qwer asdf asdfgh asdfghjkl zxcvbnm zxcv abc abcd abcde abcdef abcdefg abcdefgh test tes testing ujian contoh admin administrator welcome letmein login masuk user hello iloveyou love sayang sayangku sayangkamu cinta cintaku malaysia malaysiaku kualalumpur matemagik mate magik magic belajar belajarmagik matematik math maths murid pelajar student cikgu guru teacher sekolah school anak ibu ayah mama papa mak abah allah bismillah alhamdulillah princess football superman batman minecraft roblox pokemon naruto google facebook kucing bluecat kucingbiru'.split(' '));
+  F.pwCheck = (pw, ...who) => {
+    pw = String(pw || '');
+    if (pw.length < 8) return L('Kata laluan mesti sekurang-kurangnya 8 aksara.', 'The password must be at least 8 characters.');
+    if (/^[^\p{L}]+$/u.test(pw)) return L('Jangan guna nombor sahaja. Tambah perkataan, contohnya kucingbiru472.', 'Do not use numbers only. Add words, for example bluecat472.');
+    const letters = (x) => String(x || '').toLowerCase().split('@')[0].replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '').replace(/[@4]/g, 'a').replace(/0/g, 'o').replace(/3/g, 'e').replace(/[1!]/g, 'i').replace(/[$5]/g, 's').replace(/[^\p{L}]/gu, '');
+    let t = letters(pw.replace(/@/g, 'a')).replace(/^(.+?)\1+$/u, '$1');
+    who.flatMap((w) => [letters(w), ...String(w || '').toLowerCase().split('@')[0].split(/[^\p{L}]+/u)]).filter((w) => w.length > 2).sort((a, b) => b.length - a.length).forEach((w) => { t = t.split(w).join(''); });
+    if (t.length < 3 || PW_COMMON.has(t)) return L('Kata laluan ini mudah diteka. Guna dua perkataan dan nombor, contohnya kucingbiru472.', 'This password is easy to guess. Use two words and a number, for example bluecat472.');
+    return '';
+  };
+  F.signUp = async (em, pw) => { const bad = F.pwCheck(pw, em); if (bad) throw new Error(bad); await F.init(); try { F.user = (await F.auth.createUserWithEmailAndPassword(em.trim(), pw)).user; } catch (e) { throw nice(e); } return F.user; };
   F.reset = async (em) => { await F.init(); F.auth.languageCode = L('ms', 'en'); try { await F.auth.sendPasswordResetEmail(em.trim()); } catch (e) { throw nice(e); } };
   F.signOut = async () => { try { await F.init(); await F.auth.signOut(); } catch (e) { /* luar talian */ } F.user = null; };
 
