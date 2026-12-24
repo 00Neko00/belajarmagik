@@ -23,6 +23,8 @@
   Sync.addProfile = async () => {}; Sync.removeProfile = async () => {}; Sync.listProfiles = async () => [];
   Sync.signOut = Sync.signIn = Sync.signUp = Sync.deleteAccount = pergi('akaun');
 
+  try { document.startViewTransition = undefined; } catch (e) { /* */ } // kesan peralihan halaman menengah menyebabkan enjin Safari terhenti semasa diuji; halaman bertukar terus
+
   // ---------- halaman yang dikongsi oleh semua subjek ----------
   const RUMAH = { album: app === 'mm' ? 'album' : '', avatar: 'gambar', anak: 'belajar' }, LUAR = ['premium', 'langgan', 'kelas', 'pantau', 'anak-id', 'admin'];
   const arah = (h) => { const m = /^#\/?([a-z0-9-]+)(.*)$/.exec(h || ''); if (!m) return ''; const r = m[1], sisa = m[2];
