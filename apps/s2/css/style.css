@@ -93,7 +93,7 @@ label.check input { width: 20px; height: 20px; accent-color: var(--pri); }
 .unit-kbat { background: linear-gradient(135deg, #24304f, #4b3b8f); color: #fff; border-color: #24304f; }
 .unit-kbat .umeta { color: #d8dcf0; } .unit-kbat .ubar { background: rgba(255, 255, 255, .2); } .unit-kbat .ubar i { background: #ffd84d; }
 .unit-head { display: flex; gap: 16px; align-items: center; background: #fff; border-radius: var(--r); padding: 18px; border-left: 8px solid var(--uc); box-shadow: var(--sh); }
-.unit-head h2 { margin: 0; }
+.unit-head h2 { margin: 0; } .unit-head > div { min-width: 0; overflow-wrap: break-word; }
 .unit-head p { margin: 4px 0 0; color: var(--ink2); font-weight: 700; }
 
 /* ---------- notes ---------- */
