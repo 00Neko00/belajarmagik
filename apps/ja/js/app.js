@@ -116,7 +116,7 @@
     return shell(`<div class="crumbs"><a href="#langkah-${u.stage}">‹ ${L('Langkah', 'Step')} ${u.stage} · ${C.stages[u.stage - 1].title}</a></div>
       <section class="unit-head" style="--uc:${u.color}"><span class="uicon big ja" lang="ja">${u.icon}</span><div><h2>${u.title}</h2><p>${stars(best(u.id))} ${best(u.id)}%</p></div></section>
       <div class="actions-row"><a class="btn primary" href="#latih-${u.id}">✏️ ${L('Latihan', 'Practice')}</a>${canType ? `<a class="btn" href="#taip-${u.id}">⌨️ ${L('Taip romaji', 'Type romaji')}</a>` : ''}${u.kana.length ? `<a class="btn" href="#tulis-u${u.kana[0].codePointAt(0).toString(16)}">✍️ ${L('Tulis', 'Write')}</a>` : ''}<a class="btn" href="#sebut-${u.id}">🗣️ ${L('Sebut', 'Say it')}</a>${TALKS.filter((t) => t.unit === u.id).map((t) => `<a class="btn" href="#bual-${t.id}">💬 ${L(t.ms, t.en)}</a>`).join('')}</div>
-      ${as.atas}<article class="notes">${u.notes()}</article>${as.cuba}
+      ${as.atas}${window.PELBAGAI ? PELBAGAI.video(u.id) : ''}<article class="notes">${u.notes()}</article>${window.PELBAGAI ? PELBAGAI.nota(u.id) : ''}${as.cuba}
       <div class="actions-row between"><a class="btn primary" href="#latih-${u.id}">✏️ ${L('Mula latihan', 'Start practice')}</a>${nx ? `<a class="btn" href="#unit-${nx.id}">${nx.title} ›</a>` : ''}</div>`, 'utama');
   }
 

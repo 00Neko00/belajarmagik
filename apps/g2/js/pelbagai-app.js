@@ -6,8 +6,8 @@
   PELBAGAI.pasang({
     lg: () => 'ms', tajuk: (id) => unit(id).title, warna: (id) => unit(id).color, latihan: (id) => `#/latihan/${id}`,
     soal: (id) => {
-      const d = unit(id).data, bs = ['Betul', 'Salah'];
-      const p = (d.p || []).flatMap((g) => g.i.map(([c, a, why]) => ({ q: besar(g.q.replace('{c}', c)), answer: a, why, lain: [...new Set(g.i.map((x) => x[1]))].filter((x) => x !== a) }))).filter((x) => x.lain.length).map(({ lain, ...x }) => ({ ...x, choices: acak([x.answer, ...acak(lain).slice(0, 3)]) }));
+      const d = unit(id).data, bs = ['Betul', 'Salah'], satu = (a) => a.split('|')[0]; // jawapan bank ditulis "utama|ejaan lain"; hanya yang utama dipaparkan
+      const p = (d.p || []).flatMap((g) => g.i.map(([c, a, why]) => ({ q: besar(g.q.replace('{c}', c)), answer: satu(a), why, lain: [...new Set(g.i.map((x) => satu(x[1])))].filter((x) => x !== satu(a)) }))).filter((x) => x.lain.length).map(({ lain, ...x }) => ({ ...x, choices: acak([x.answer, ...acak(lain).slice(0, 3)]) }));
       const s = (d.tf || []).map(([q, ok, why]) => ({ q, choices: bs, answer: bs[ok ? 0 : 1], why }));
       return acak(Math.random() < 0.3 && s.length ? s : p.length ? p : s)[0];
     },

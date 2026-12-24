@@ -97,9 +97,9 @@
     return shell(`<div class="crumbs"><a href="#tahap-${u.lv}">‹ ${L('Tahap', 'Level')} ${u.lv}</a></div>
       <section class="unit-head" style="--uc:${u.color}"><span class="uicon big">${u.icon}</span><div><h2>${T(u)}</h2><p>${stars(p.best)} ${p.n ? L(`Skor terbaik ${p.best}%`, `Best score ${p.best}%`) : L('Belum dicuba', 'Not tried yet')}</p></div></section>
       <div class="actions-row"><a class="btn primary" href="#l-${u.id}">✏️ ${L('Latihan pilihan', 'Choose the answer')}</a><a class="btn" href="#lt-${u.id}">✍️ ${L('Latihan menulis', 'Write the answer')}</a><a class="btn" href="#s-${u.id}">👄 ${L('Latihan menyebut', 'Practise saying it')}</a></div>
-      ${as.atas}
+      ${as.atas}${window.PELBAGAI ? PELBAGAI.video(u.id) : ''}
       <section class="notes"><h3>💡 ${L('Nota ringkas', 'Quick notes')}</h3><ul class="tips">${u.tips.map((t) => `<li>${L(t[0], t[1])}</li>`).join('')}</ul></section>
-      ${table(u)}
+      ${window.PELBAGAI ? PELBAGAI.nota(u.id) : ''}${table(u)}
       <div class="sechead"><h3 class="sec">🗣️ ${L('Perkataan', 'Words')}</h3><button class="btn sm" data-act="hide" aria-pressed="${S.hide}">${S.hide ? '👁️ ' + L('Tunjuk maksud', 'Show meanings') : '🙈 ' + L('Sorok maksud', 'Hide meanings')}</button></div>
       ${pronKey()}
       <div class="words ${S.hide ? 'hidemean' : ''}">${u.words.map((w) => `<article class="wcard ${w.art ? 'b-' + w.art : ''}"><div class="wpic">${w.pic || '<i>✦</i>'}</div><div class="wtxt"><div class="wde" lang="de">${de(w)}</div>${how(w.de)}<div class="wmean" data-act="peek">${mean(w)}</div>${w.pl ? `<div class="wpl">${L('jamak', 'plural')}: <span lang="de">die ${w.pl}</span></div>` : ''}</div>${spk(w.de)}</article>`).join('')}</div>

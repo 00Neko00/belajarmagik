@@ -358,7 +358,9 @@
       </div>
       ${window.MOMO ? MOMO.view(t, id) : ''}
       ${window.ANEKA ? ANEKA.atas(`${t}-${id}`) : ''}
-      <article class="notes">${math(u.notes())}</article>`, '#/');
+      ${window.PELBAGAI ? PELBAGAI.video(`${t}/${id}`) : ''}
+      <article class="notes">${math(u.notes())}</article>
+      ${window.PELBAGAI ? PELBAGAI.nota(`${t}/${id}`) : ''}`, '#/');
   }
 
   // ----- practice -----
