@@ -86,7 +86,7 @@
   }
   function sejarahPoin(n) { // ayat dan jadual nota Sejarah yang ada kata tebal
     const mk = (l) => l.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '$1'), L1 = [], L2 = []; let dulu = '';
-    String(n).split('\n').forEach((l) => { if (/^\|/.test(l)) { const c = l.split('|').slice(1, -1).map((x) => x.trim()); if (/^\|/.test(dulu) && c.length === 2) L2.push(`<b>${c[0].replace(/\*/g, '')}</b>: ${mk(c[1]).replace(/<\/?b>/g, '')}`); } else if (/^(- )?[^#>!|{\[-].*\*\*/.test(l)) L1.push(mk(l.replace(/^- /, ''))); dulu = l; });
+    String(n).split('\n').forEach((l) => { if (/^\|/.test(l)) { const c = l.split('|').slice(1, -1).map((x) => x.trim()); if (/^\|/.test(dulu) && c.length === 2) L2.push(`<b>${c[0].replace(/\*/g, '')}</b>: ${mk(c[1]).replace(/<\/?b>/g, '')}`); } else if (/^(- )?[^#>!|{\[-].*\*\*/.test(l)) L1.push(mk(l.replace(/^[-*~] /, ''))); dulu = l; });
     const ok = (l) => { const k = plain(l); return k.length > 16 && k.length < 200 && !/^((\S+ ){0,2}(ini|itu)\b|(Ia|Mereka|Beliau|Baginda|Kerana|This|These|That|It|They|He|She)\b)/.test(k); }, a = L1.filter(ok).slice(0, 5); return a.concat(L2.filter(ok).slice(0, 6 - a.length));
   }
 

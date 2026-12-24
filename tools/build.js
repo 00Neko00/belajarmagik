@@ -17,7 +17,7 @@ for (const [id, from] of Object.entries(FROM)) {
   const f = path.join(out, 'index.html'); let h = fs.readFileSync(f, 'utf8');
   h = h.replace(/\s*<script src="js\/rakaman\.js"><\/script>/, '');
   h = h.replace(/\s*<meta name="claude:search"[^>]*>/, '').replace(/\s*<link rel="manifest"[^>]*>/, '');
-  const tags = ['config.js', 'js/apps.js', 'js/topik.js', 'js/bm.js'].map((x) => `<script src="../../${x}"></script>`).join('') + `<script src="../../js/bridge.js" data-app="${id}"></script>`;
+  const tags = ['config.js', 'js/apps.js', 'js/topik.js', 'js/bm.js'].map((x) => `<script src="../../${x}"></script>`).join('') + `<script src="../../js/suara-laman.js"></script><script src="../../js/bridge.js" data-app="${id}"></script>`;
   if (!/<link rel="icon"/.test(h)) h = h.replace('</title>', '</title>\n<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">');
   h = h.replace(/<\/title>/, `</title>\n${tags}`); fs.writeFileSync(f, h);
 }
