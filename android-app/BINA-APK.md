@@ -31,3 +31,5 @@ Untuk versi baharu, naikkan `versionCode` dan `versionName` dalam `android/app/b
 - Kunci dan kata laluannya **tidak** disimpan dalam repo ini, yang boleh dilihat oleh semua orang.
 - GitHub boleh menandatangani sendiri jika rahsia repo `BM_KEYSTORE_B64` (fail .jks sebagai base64) dan `BM_KEY_PASS` diisi. Tanpanya, APK release tidak ditandatangani.
 - APK yang siap ditandatangani diletakkan dalam `download/BelajarMagik.apk`.
+
+Alat siasatan dalam `uji/`: `buka.js` membuka app berulang kali tanpa penyahpepijat dan mengira skrin putih; `kelip.js` merakam skrin semasa berpindah halaman dan menyenaraikan perubahan mengejut. "Halaman kosong" dalam `uji.js` setakat ini hanya berlaku semasa penyahpepijat disambung.
