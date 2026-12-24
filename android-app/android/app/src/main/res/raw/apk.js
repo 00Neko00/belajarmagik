@@ -42,8 +42,10 @@
     resume() {}
   }
   const synth = new Synth(), load = () => { voices = JSON.parse(N.voices()).map((v) => new Voice(v)); };
-  on.voices = () => { load(); fire(synth, 'voiceschanged'); };
+  on.voices = () => { load(); if (voices.length) fire(synth, 'voiceschanged'); };
   load();
+  // Enjin suara boleh berkata "sedia" sebelum senarai suaranya siap, jadi tanya lagi selama setengah minit.
+  let tries = 0; const poll = setInterval(() => { if (voices.length || ++tries > 30) clearInterval(poll); else on.voices(); }, 1000);
   for (const [k, value] of Object.entries({ speechSynthesis: synth, SpeechSynthesisUtterance: Utterance, SpeechSynthesisVoice: Voice })) Object.defineProperty(window, k, { value, configurable: true, writable: true });
   addEventListener('pagehide', () => N.stopSpeaking());
 
