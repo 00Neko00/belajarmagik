@@ -20,6 +20,11 @@
   const skala = (x, y, k, s) => (k <= 0.01 ? '' : `<g transform="translate(${f1(x)} ${f1(y)}) scale(${k.toFixed(3)})">${s}</g>`);
 
   // ---------- Snowy (js/snowy.js) ----------
+  /** kepala Snowy di sebelah kapsyen (.vm-m, viewBox -62 -62 124 110) untuk babak penuh */
+  function kepala(T, cakap) {
+    const st = still.matches, m = cakap && !st ? Math.abs(Math.sin(T * 11) * Math.sin(T * 4.3 + 1)) : 0.3;
+    return `<g transform="translate(0 2) scale(.8)">${SNOWY.gKepala({ rasa: 'hai', kelip: !st && T % 3.4 > 3.25, mulut: 0.12 + m * 0.88 })}</g>`;
+  }
   /** Snowy penuh, kaki di x,y */
   function momo(x, y, k, T, cakap, warna, lambai) {
     const st = still.matches, m = cakap && !st ? Math.abs(Math.sin(T * 11) * Math.sin(T * 4.3 + 1)) : 0.3;
