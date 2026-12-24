@@ -5,7 +5,7 @@
 const V = 'belajarmagik-3', FON = 'belajarmagik-fon';
 const SENARAI = {/*mula*/
 'index.html':'16851d489b',
-'config.js':'d455ab8479',
+'config.js':'709583d99d',
 'manifest.json':'929d612bdd',
 'apps/ak/css/pelbagai.css':'389038e55c',
 'apps/ak/css/style.css':'2ba7911c3b',
