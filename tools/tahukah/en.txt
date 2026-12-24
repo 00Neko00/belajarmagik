@@ -1,0 +1,15 @@
+@Wikipedia: Pangram|https://en.wikipedia.org/wiki/Pangram
+s|Ayat "The quick brown fox jumps over the lazy dog" mengandungi semua 26 huruf. Ayat seperti ini dipanggil pangram.|"The quick brown fox jumps over the lazy dog" uses all 26 letters. A sentence like this is called a pangram.
+@Wikipedia: English language|https://en.wikipedia.org/wiki/English_language
+m|Kira-kira 28% perkataan Inggeris moden berasal daripada bahasa Perancis dan 28% lagi daripada bahasa Latin.|About 28% of modern English words come from French, and another 28% from Latin.
+s|Perkataan "sky", "egg" dan "cake" dalam bahasa Inggeris datang daripada bahasa orang Viking.|The English words "sky", "egg" and "cake" came from the language of the Vikings.
+s|Lebih 1.4 bilion orang di dunia bertutur dalam bahasa Inggeris, mengikut anggaran tahun 2021.|More than 1.4 billion people speak English, according to a 2021 estimate.
+@Wikipedia: Letter frequency|https://en.wikipedia.org/wiki/Letter_frequency
+s|Huruf yang paling kerap digunakan dalam bahasa Inggeris ialah E.|The most common letter in English is E.
+m|Huruf Z dan Q ialah antara huruf paling jarang dalam teks bahasa Inggeris.|Z and Q are among the rarest letters in English writing.
+@Wikipedia: Ampersand|https://en.wikipedia.org/wiki/Ampersand
+s|Simbol & dahulu diajar sebagai huruf ke-27 dalam abjad Inggeris.|The & sign was once taught as the 27th letter of the English alphabet.
+m|Simbol & berasal daripada huruf e dan t yang dicantumkan. "Et" bermaksud "dan" dalam bahasa Latin.|The & sign began as the letters e and t joined together. "Et" means "and" in Latin.
+@Wikipedia: Palindrome|https://en.wikipedia.org/wiki/Palindrome
+s|"Madam" dan "racecar" ialah palindrom: sama jika dieja dari depan atau belakang.|"Madam" and "racecar" are palindromes: they read the same forwards and backwards.
+m|Penulis James Joyce mencipta perkataan palindrom "tattarrattat" untuk bunyi ketukan di pintu.|The writer James Joyce made up the palindrome "tattarrattat" for the sound of a knock on the door.

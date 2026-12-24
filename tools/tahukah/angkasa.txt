@@ -1,0 +1,51 @@
+@NASA|https://science.nasa.gov/venus/venus-facts/
+s|Zuhrah ialah planet paling panas dalam sistem suria, walaupun Utarid lebih dekat dengan Matahari.|Venus is the hottest planet in the solar system, even though Mercury is closer to the Sun.
+s|Zuhrah berputar sangat perlahan. Satu putarannya mengambil 243 hari Bumi.|Venus spins very slowly. One full turn takes 243 Earth days.
+m|Dari matahari terbit hingga matahari terbenam di Zuhrah, anda perlu menunggu kira-kira 117 hari Bumi.|From sunrise to sunset on Venus, you would wait about 117 Earth days.
+@NASA|https://science.nasa.gov/jupiter/jupiter-facts/
+s|Kalau Musytari berongga seperti bola, 1,000 buah Bumi boleh muat di dalamnya.|If Jupiter were hollow like a ball, 1,000 Earths could fit inside.
+s|Musytari ialah planet terbesar, tetapi satu harinya hanya kira-kira 10 jam.|Jupiter is the largest planet, but its day lasts only about 10 hours.
+r|Bintik Merah Besar di Musytari ialah ribut gergasi yang lebih lebar daripada Bumi.|Jupiter's Great Red Spot is a giant storm wider than Earth.
+s|Ganymede, bulan Musytari, lebih besar daripada planet Utarid.|Ganymede, a moon of Jupiter, is bigger than the planet Mercury.
+m|Io, salah satu bulan Musytari, ialah tempat dengan gunung berapi paling aktif dalam sistem suria.|Io, one of Jupiter's moons, is the most volcanically active place in the solar system.
+s|Musytari juga ada gelang. Gelang itu sangat malap dan hanya ditemui pada tahun 1979 oleh kapal angkasa Voyager 1.|Jupiter has rings too. They are very faint and were only discovered in 1979 by the Voyager 1 spacecraft.
+@NASA|https://science.nasa.gov/saturn/facts/
+s|Zuhal kurang tumpat daripada air. Kalau ada tab mandi yang cukup besar, Zuhal akan terapung!|Saturn is less dense than water. If there were a bathtub big enough, Saturn would float!
+s|Zuhal ada 274 bulan yang telah disahkan setakat Mac 2025, jauh lebih banyak daripada planet lain.|Saturn had 274 confirmed moons as of March 2025, far more than any other planet.
+m|Gelang Zuhal terbentang sejauh 282,000 km, tetapi gelang utamanya biasanya hanya setebal kira-kira 10 meter.|Saturn's rings stretch out 282,000 km, yet the main rings are typically only about 10 metres thick.
+@NASA|https://science.nasa.gov/moon/facts/
+s|Jarak Bumi ke Bulan cukup jauh untuk memuatkan 30 buah Bumi yang disusun sebaris.|The gap between Earth and the Moon could fit 30 Earths in a row.
+s|Bulan semakin jauh daripada Bumi, kira-kira 2.5 cm setiap tahun.|The Moon is slowly moving away from Earth, by about 2.5 cm each year.
+r|Kita sentiasa nampak muka Bulan yang sama dari Bumi.|From Earth, we always see the same side of the Moon.
+m|Siang di Bulan boleh mencapai 127 °C, tetapi kawasan gelapnya boleh jatuh hingga −173 °C.|The Moon can reach 127 °C in full sunlight, but drop to −173 °C in darkness.
+r|Angkasawan pernah meninggalkan bendera, alatan dan sebuah kamera di Bulan.|Astronauts left flags, equipment and even a camera on the Moon.
+m|Ada molekul air pada permukaan Bulan yang disinari Matahari, bukan hanya di kawah yang gelap.|There is water on the sunlit surface of the Moon, not only in dark craters.
+@NASA|https://science.nasa.gov/sun/facts/
+s|Matahari mengandungi 99.8% daripada semua jisim dalam sistem suria kita.|The Sun holds 99.8% of all the mass in our solar system.
+s|Kira-kira 1.3 juta buah Bumi diperlukan untuk memenuhi isi padu Matahari.|It would take about 1.3 million Earths to fill the Sun's volume.
+m|Teras Matahari sepanas kira-kira 15 juta °C.|The Sun's core is about 15 million °C.
+m|Korona, lapisan luar Matahari, jauh lebih panas daripada lapisan di bawahnya. Saintis masih mengkaji sebabnya.|The corona, the Sun's outer layer, is much hotter than the layers just below it. Scientists are still studying why.
+m|Tenaga dari teras Matahari mengambil kira-kira 170,000 tahun untuk sampai ke bahagian atas zon perolakan.|Energy from the Sun's core takes about 170,000 years to reach the top of the convection zone.
+m|Bintang paling dekat selepas Matahari ialah Proxima Centauri. Cahayanya mengambil masa lebih 4 tahun untuk sampai ke sini.|The nearest star after the Sun is Proxima Centauri. Its light takes more than 4 years to get here.
+@NASA|https://science.nasa.gov/mars/facts/
+s|Gunung berapi terbesar dalam sistem suria berada di Marikh. Namanya Olympus Mons.|The largest volcano in the solar system is on Mars. It is called Olympus Mons.
+s|Satu hari di Marikh hampir sama panjang dengan satu hari di Bumi: 24.6 jam.|A day on Mars is almost as long as a day on Earth: 24.6 hours.
+m|Valles Marineris di Marikh ialah ngarai sepanjang 3,870 km.|Valles Marineris on Mars is a canyon 3,870 km long.
+r|Langit di Marikh kelihatan berjerebu dan kemerahan kerana debu yang terapung.|The sky on Mars looks hazy and reddish because of floating dust.
+@NASA|https://science.nasa.gov/mercury/facts/
+s|Satu tahun di Utarid hanya 88 hari Bumi. Hari jadi anda akan tiba empat kali setahun!|A year on Mercury is only 88 Earth days. You would have about four birthdays in one Earth year!
+m|Satu kitaran siang dan malam di Utarid ialah 176 hari Bumi, iaitu dua kali tahunnya sendiri.|One day-and-night cycle on Mercury lasts 176 Earth days, which is two of its own years.
+m|Walaupun paling dekat dengan Matahari, malam di Utarid boleh sesejuk −180 °C kerana hampir tiada atmosfera.|Mercury is closest to the Sun, yet its nights can fall to −180 °C because it has almost no atmosphere.
+@NASA|https://science.nasa.gov/uranus/facts/
+s|Uranus berputar secara mengiring, dengan kecondongan hampir 98 darjah.|Uranus spins on its side, tilted by almost 98 degrees.
+s|Satu tahun di Uranus bersamaan dengan kira-kira 84 tahun di Bumi.|One year on Uranus is about 84 Earth years.
+r|Uranus berwarna biru kehijauan kerana gas metana dalam atmosferanya.|Uranus looks blue-green because of methane gas in its atmosphere.
+m|William Herschel menemui Uranus pada tahun 1781. Pada mulanya dia menyangka planet itu komet atau bintang.|William Herschel discovered Uranus in 1781. At first he thought it was a comet or a star.
+@NASA|https://science.nasa.gov/neptune/neptune-facts/
+s|Neptun ialah planet pertama yang ditemui dengan bantuan pengiraan matematik.|Neptune was the first planet found with the help of mathematical calculations.
+s|Angin di Neptun boleh melebihi 1,900 km sejam, kira-kira sembilan kali lebih kuat daripada angin di Bumi.|Winds on Neptune can blow faster than 1,900 km/h, about nine times stronger than on Earth.
+s|Satu tahun di Neptun bersamaan dengan kira-kira 165 tahun di Bumi.|One year on Neptune lasts about 165 Earth years.
+m|Triton, bulan Neptun, ialah satu-satunya bulan besar yang mengelilingi planetnya mengikut arah yang bertentangan dengan putaran planet itu.|Triton, a moon of Neptune, is the only large moon that orbits in the opposite direction to its planet's spin.
+@Wikipedia: Speed of light|https://en.wikipedia.org/wiki/Speed_of_light
+s|Cahaya Matahari mengambil masa kira-kira 8 minit untuk sampai ke Bumi.|Sunlight takes about 8 minutes to reach Earth.
+s|Cahaya dari Bulan sampai ke Bumi dalam masa 1.3 saat sahaja.|Light from the Moon reaches Earth in only 1.3 seconds.
