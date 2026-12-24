@@ -1,5 +1,5 @@
 /* Satu Profil dan Tetapan: tetapan bersama sampai ke setiap app, laluan profil lama dibuka di halaman bersama, dan nilai lama dikekalkan. */
-const {B,start,ctx,ok}=require('./lib');const RENDAH=['mm','bm','en','sn','sj','rb','mz'],B25=['ta','zh','ar','de','ja'],BESAR=['m2','b2','e2','n2','s2','g2','z2','am','fz','km','bi','ak'],KEKAL=['am','km','ar','de','zh','ja','ta','ak'];
+const {B,start,ctx,ok}=require('./lib');const RENDAH=['mm','bm','en','sn','sj','rb','mz'],B25=['ta','zh','ar','de','ja'],BESAR=['m2','r2','b2','e2','n2','s2','g2','z2','am','fz','km','bi','ak'],KEKAL=['am','km','ar','de','zh','ja','ta','ak'];
 const sedia=async(p,y,lama={})=>{await p.goto(B+'config.js');await p.evaluate(([y,lama])=>{const s=(k,v)=>localStorage.setItem(k,JSON.stringify(v));s('bmk.sesi',{uid:'tetamu',role:'student',name:'Zara',kid:'k1',lang:'ms'});s('bmk.murid.tetamu',[{id:'k1',name:'Zara',y,ys:new Date().getFullYear(),groups:[]}]);Object.entries(lama).forEach(([k,v])=>s('bmk.d.tetamu.k1.'+k,v))},[y,lama])};
 (async()=>{const b=await start();let step='';try{
  const p=await ctx(b);step='lama';await sedia(p,4,{'bm|bm_sound':{enabled:false,music:false},'bm|bm_p_saya':{id:'saya',name:'Zara',tahun:4,xp:5,units:{},streak:{last:'',count:0},tests:[],games:{}}});

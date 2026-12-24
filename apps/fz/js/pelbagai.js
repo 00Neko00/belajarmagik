@@ -56,6 +56,7 @@
       return { h: `<div class="nv-t"><div class="nv-tt"><small>${L('Debit', 'Debit')}</small><b>${t}</b><small>${L('Kredit', 'Credit')}</small></div><div class="nv-tb">${sisi(d, 0.1)}${sisi(k, 0.45)}</div></div>` + kk(0.7) }; }
     if (s.includes(' ⚖ ')) return { h: `<div class="nv-b">${s.split(' ⚖ ').map((x, i) => { const j = x.indexOf(': '); return masuk(0.05 + i * 0.3, j < 0 ? benda(x) : `<b>${A.fmt(x.slice(0, j))}</b>${x.slice(j + 2).split(', ').map((y) => `<span>${A.fmt(y)}</span>`).join('')}`, 'kotak'); }).join('')}</div>` };
     if (/ [→·] /.test(s)) { const l = s.split(/ ([→·+]) /), n = (l.length + 1) / 2; return { h: `<div class="nv-r n${n}${padat(l) > 34 ? ' padat p2' : padat(l) > 21 ? ' padat' : ''}">${l.map((x, j) => (j % 2 ? masuk(0.02 + (j * 0.31) / n, x === '·' ? '' : x, 'anak') : masuk(0.06 + (j * 0.31) / n, benda(x), 'simpul'))).join('')}</div>` + kk(0.72) }; }
+    if (/\p{L}/u.test(s)) return { h: masuk(0.05, benda(s), 'tunggal') + kk(0.4) };
     const l = s.split(/\s+/).filter(Boolean); return { h: `<div class="nv-r e n${l.length}">${l.map((x, i) => masuk(0.03 + (i * 0.4) / l.length, `<span class="nv-e">${x}</span>`, 'simpul apung')).join('')}</div>` + kk(0.35) };
   }
   function babak(id) {
@@ -98,7 +99,7 @@
     const gerak = () => { const p = diam.matches ? 1 : V.p, b = V.B[V.i];
       papan.querySelectorAll('[data-a]').forEach((x) => { const q = lembut((p - x.dataset.a) / 0.13), k = x.classList; x.style.opacity = q; x.style.transform = k.contains('pudar') ? '' : k.contains('kiri') || k.contains('baris') ? `translateX(${(1 - q) * -6}%)` : `scale(${0.7 + 0.3 * q})${k.contains('apung') && !diam.matches ? ` translateY(${Math.sin(V.T * 2 + x.dataset.a * 20) * 4}%)` : ''}`; });
       const m = papan.querySelector('.nv-masa i'); if (m) m.style.transform = `scaleX(${1 - p})`; if (b.lukis) b.lukis(papan.querySelector('[data-lukis]'), Math.min(1, p * 1.25)); };
-    const muatkan = () => { const f = papan.firstElementChild; f.style.transform = ''; const g = V.B[V.i].rajah ? 1 : Math.min(1, papan.clientHeight * 0.9 / f.offsetHeight); if (g < 1) f.style.transform = `scale(${g})`; }; // babak yang panjang dikecilkan supaya muat
+    const muatkan = () => { const f = papan.firstElementChild; f.style.transform = ''; const g = V.B[V.i].rajah ? 1 : Math.min(1, papan.clientHeight * 0.86 / f.offsetHeight); if (g < 1) f.style.transform = `scale(${g})`; }; // babak yang panjang dikecilkan supaya muat
     new ResizeObserver(muatkan).observe(papan);
     const senyap = () => { V.baca++; if (V.sebut) { V.sebut = false; S.cancel(); } };
     const tutur = () => { senyap(); const v = S && V.on && V.suara && pilihSuara(); if (!v) return; const n = V.baca, u = new SpeechSynthesisUtterance(sebutan(V.B[V.i].say)); u.voice = v; u.lang = v.lang; u.rate = V.lambat ? 0.75 : 1; u.onend = u.onerror = () => { if (n === V.baca) V.sebut = false; }; V.sebut = true; V.had = performance.now() + 45000; S.cancel(); S.speak(u); V.u = u; };
