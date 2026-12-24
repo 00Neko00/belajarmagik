@@ -30,9 +30,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        n: ${{ fromJSON('["","","sambung","sambung"]') }}
+        n: [lama, baharu, lama2, baharu2]
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: which ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg) > /dev/null
+      - if: startsWith(matrix.n, 'lama')
+        run: git checkout d86914b00c1e9ee48b0da6f759b050c83dc2ef83 -- android-app/android
 
       - uses: actions/setup-java@v4
         with:
@@ -93,7 +98,7 @@ jobs:
           # swiftshader_indirect (lalai) menghentikan seluruh telefon maya apabila Matematik Tambahan dilukis
           emulator-options: -no-window -gpu swangle_indirect -no-snapshot -noaudio -no-boot-anim
           disable-animations: true
-          script: cd android-app/uji && npm install --no-save --no-package-lock playwright-core@1 && node buka.js "$RUNNER_TEMP/out/app-awam-debug.apk" "$RUNNER_TEMP/out/uji" 24 ${{ matrix.n }}
+          script: cd android-app/uji && npm install --no-save --no-package-lock playwright-core@1 && timeout 300 node kelip.js "$RUNNER_TEMP/out/app-awam-debug.apk" "$RUNNER_TEMP/out/uji"
 
       - name: Punca kegagalan
         if: failure()
@@ -106,6 +111,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: BelajarMagik-apk-${{ strategy.job-index }}
+          name: BelajarMagik-apk-${{ matrix.n }}
           path: ${{ runner.temp }}/out/
           retention-days: 30

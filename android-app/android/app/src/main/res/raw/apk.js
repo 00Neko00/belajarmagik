@@ -86,5 +86,5 @@
     saveText: (name, text) => N.saveFile(name, 'application/json', base64(text)),
     setLandscape: (x) => N.setLandscape(!!x),
   };
-  N.setLandscape(false); // jika halaman sebelumnya ditinggalkan semasa skrin melintang
+  if (window === top) N.setLandscape(false); // jika halaman sebelumnya ditinggalkan semasa skrin melintang
 })();
