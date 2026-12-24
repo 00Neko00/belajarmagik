@@ -18,3 +18,17 @@ m|Pada tahun 2023, 15,110 orang bermain angklung bersama-sama di Jakarta dan men
 s|Sape ialah alat muzik Orang Ulu di Borneo yang diukir daripada sebatang kayu.|The sapeh is an instrument of the Orang Ulu of Borneo, carved from a single block of wood.
 @Wikipedia: Gong|https://en.wikipedia.org/wiki/List_of_English_words_of_Malay_origin
 r|Perkataan "gong" meniru bunyi alat muzik itu: "gonggg!"|The word "gong" copies the sound the instrument makes: "gonggg!"
+@Wikipedia: Violin|https://en.wikipedia.org/wiki/Violin
+m|Rambut penggesek biola secara tradisinya diambil daripada ekor kuda.|The hair on a violin bow traditionally comes from a horse's tail.
+m|Biola dalam bentuk sekarang muncul di utara Itali pada awal abad ke-16.|The violin in its present form appeared in northern Italy in the early 16th century.
+@Wikipedia: Happy Birthday to You|https://en.wikipedia.org/wiki/Happy_Birthday_to_You
+s|Lagu "Happy Birthday to You" ialah lagu paling dikenali dalam bahasa Inggeris, menurut Guinness World Records 1998.|"Happy Birthday to You" is the most recognised song in English, according to Guinness World Records in 1998.
+s|Melodi "Happy Birthday to You" datang daripada lagu "Good Morning to All".|The tune of "Happy Birthday to You" comes from a song called "Good Morning to All".
+@Wikipedia: Gamelan|https://en.wikipedia.org/wiki/Gamelan
+s|"Gamelan" berasal daripada perkataan Jawa "gamel", yang bermaksud memukul alat muzik dengan pemukul.|"Gamelan" comes from the Javanese word "gamel", meaning to strike an instrument with a mallet.
+s|Muzik gamelan dibawa ke angkasa pada cakera emas kapal angkasa Voyager.|Gamelan music travelled into space on the golden records of the Voyager spacecraft.
+@Wikipedia: Guitar|https://en.wikipedia.org/wiki/Guitar
+m|Gitar elektrik pertama kali dipatenkan pada tahun 1937.|The electric guitar was first patented in 1937.
+m|Gitar klasik dahulu menggunakan tali daripada usus haiwan.|Classical guitars used to have strings made from animal gut.
+@Wikipedia: Mek Mulung|https://en.wikipedia.org/wiki/Mek_Mulung
+m|Mek Mulung ialah teater tradisional Melayu yang hanya terdapat di Kedah.|Mek Mulung is a traditional Malay theatre found only in Kedah.

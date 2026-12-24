@@ -51,3 +51,34 @@ m|1,729 ialah nombor terkecil yang boleh ditulis sebagai hasil tambah dua kuasa 
 m|3² + 4² = 5² dan 3³ + 4³ + 5³ = 6³.|3² + 4² = 5² and 3³ + 4³ + 5³ = 6³.
 s|Papan dam atau catur 8 × 8 mengandungi 204 segi empat sama, bukan 64, kalau semua saiz dikira.|An 8 × 8 chessboard has 204 squares, not 64, if you count every size.
 s|Ada 40,320 cara untuk menyusun 8 buah buku pada satu rak.|There are 40,320 ways to arrange 8 books on a shelf.
+@Wikipedia: Archimedes|https://en.wikipedia.org/wiki/Archimedes
+s|Archimedes berkata tentang tuas: "Berikan saya tempat berpijak, dan saya akan gerakkan Bumi."|Archimedes said about levers: "Give me a place to stand on, and I will move the Earth."
+m|Isi padu sfera ialah dua pertiga daripada isi padu silinder yang muat-muat mengelilinginya.|The volume of a sphere is two-thirds of the volume of the cylinder that just fits around it.
+@Wikipedia: Prime number|https://en.wikipedia.org/wiki/Prime_number
+s|Nombor perdana tidak pernah habis. Sentiasa ada yang lebih besar.|Prime numbers never run out. There is always a bigger one.
+s|Nombor perdana gergasi yang ditemui pada Oktober 2024 mempunyai lebih 41 juta digit.|A giant prime number found in October 2024 has more than 41 million digits.
+m|Nombor perdana digunakan untuk menjaga keselamatan mesej rahsia di Internet.|Prime numbers are used to keep secret messages safe on the Internet.
+m|Sesetengah riang-riang keluar dari tanah setiap 7, 13 atau 17 tahun. Semuanya nombor perdana!|Some cicadas come out of the ground every 7, 13 or 17 years. All of them are prime numbers!
+m|Setiap nombor genap lebih daripada 2 dipercayai hasil tambah dua nombor perdana, tetapi belum ada yang dapat membuktikannya.|Every even number above 2 is thought to be the sum of two primes, but nobody has been able to prove it.
+@Wikipedia: Abacus|https://en.wikipedia.org/wiki/Abacus
+s|Papan pengira tertua yang pernah ditemui bertarikh kira-kira 300 SM.|The oldest counting board ever found dates to about 300 BC.
+@Wikipedia: Magic square|https://en.wikipedia.org/wiki/Magic_square
+s|Dalam segi empat ajaib 3 × 3, setiap baris, lajur dan pepenjuru berjumlah 15.|In a 3 × 3 magic square, every row, column and diagonal adds up to 15.
+m|Terdapat tepat 880 segi empat ajaib berlainan bersaiz 4 × 4.|There are exactly 880 different 4 × 4 magic squares.
+@Wikipedia: Rubik's Cube|https://en.wikipedia.org/wiki/Rubik%27s_Cube
+s|Kiub Rubik boleh disusun dalam kira-kira 43 kuintilion cara, tetapi sentiasa boleh diselesaikan dalam 20 langkah atau kurang.|A Rubik's Cube has about 43 quintillion arrangements, but can always be solved in 20 moves or fewer.
+s|Ernő Rubik mengambil masa kira-kira sebulan untuk menyelesaikan kiub ciptaannya sendiri.|Ernő Rubik took about a month to solve his own cube.
+@Wikipedia: Four color theorem|https://en.wikipedia.org/wiki/Four_color_theorem
+s|Empat warna sudah cukup untuk mewarnakan mana-mana peta supaya kawasan bersebelahan tidak sama warna.|Four colours are enough to colour any map so that no neighbouring regions share a colour.
+m|Teorem empat warna, dibuktikan pada tahun 1976, ialah teorem besar pertama yang dibuktikan dengan bantuan komputer.|The four colour theorem, proved in 1976, was the first major theorem proved with a computer's help.
+@Wikipedia: Srinivasa Ramanujan|https://en.wikipedia.org/wiki/Srinivasa_Ramanujan
+m|Ahli matematik India, Ramanujan, menghasilkan hampir 3,900 keputusan matematik, kebanyakannya identiti dan persamaan.|The Indian mathematician Ramanujan produced nearly 3,900 results, mostly identities and equations.
+@Wikipedia: Wheat and chessboard problem|https://en.wikipedia.org/wiki/Wheat_and_chessboard_problem
+s|Letak 1 biji gandum pada petak pertama papan catur, kemudian gandakan setiap petak. Jumlahnya lebih 18 kuintilion biji!|Put 1 grain on the first chessboard square, then double it each square. The total is more than 18 quintillion grains!
+@Wikipedia: Metric system|https://en.wikipedia.org/wiki/Metric_system
+m|Pada tahun 1791, meter ditakrifkan berdasarkan saiz Bumi.|In 1791, the metre was defined from the size of the Earth.
+s|Jisim satu liter air sejuk hampir tepat 1 kilogram.|One litre of cold water has a mass of almost exactly 1 kilogram.
+@Wikipedia: Tower of Hanoi|https://en.wikipedia.org/wiki/Tower_of_Hanoi
+m|Menara Hanoi dengan 64 cakera memerlukan kira-kira 585 bilion tahun jika satu cakera digerakkan setiap saat.|A Tower of Hanoi with 64 discs would take about 585 billion years at one move per second.
+@Wikipedia: Hindu–Arabic numerals|https://en.wikipedia.org/wiki/Hindu%E2%80%93Arabic_numeral_system
+s|Sistem nombor 0 hingga 9 yang kita guna dicipta oleh ahli matematik India dan disebarkan oleh ahli matematik Arab.|The number system we use, 0 to 9, was invented by Indian mathematicians and spread by Arabic mathematicians.

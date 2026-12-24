@@ -22,3 +22,19 @@ m|Perlombongan dan aktiviti ketenteraan dilarang di Antartika di bawah sistem tr
 @Wikipedia: Dead Sea|https://en.wikipedia.org/wiki/Dead_Sea
 s|Laut Mati sangat masin sehingga sesiapa sahaja mudah terapung di dalamnya.|The Dead Sea is so salty that anyone can float in it easily.
 m|Tebing Laut Mati ialah daratan paling rendah di Bumi, lebih 430 meter di bawah aras laut.|The shores of the Dead Sea are the lowest land on Earth, more than 430 metres below sea level.
+@Wikipedia: Volcano|https://en.wikipedia.org/wiki/Volcano
+s|Mungkin ada lebih sejuta gunung berapi di dasar laut.|There may be more than a million volcanoes on the ocean floor.
+m|Awan gas dan abu panas dari gunung berapi, dipanggil aliran piroklastik, boleh mencapai kira-kira 850 °C.|Clouds of hot gas and ash from volcanoes, called pyroclastic flows, can reach about 850 °C.
+m|Pemindahan penduduk sebelum letusan Gunung Pinatubo di Filipina dipercayai menyelamatkan 20,000 nyawa.|Moving people away before Mount Pinatubo erupted in the Philippines is believed to have saved 20,000 lives.
+@Wikipedia: Krakatoa 1883|https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa
+s|Letusan Krakatoa di Indonesia pada tahun 1883 kedengaran hingga ke Perth, Australia, lebih 3,000 km jauhnya.|The 1883 eruption of Krakatoa in Indonesia was heard in Perth, Australia, more than 3,000 km away.
+m|Gelombang tekanan daripada letusan Krakatoa mengelilingi dunia lebih tiga kali.|The pressure wave from Krakatoa's eruption circled the globe more than three times.
+@Wikipedia: Earthquake|https://en.wikipedia.org/wiki/Earthquake
+s|Kira-kira 500,000 gempa bumi dikesan setiap tahun. Kebanyakannya terlalu kecil untuk dirasai.|About 500,000 earthquakes can be detected each year. Most are too small to feel.
+m|Kira-kira 90% gempa bumi berlaku di Lingkaran Api Pasifik.|About 90% of earthquakes happen along the Pacific Ring of Fire.
+m|Setiap kenaikan satu magnitud gempa bermaksud tenaga yang dilepaskan kira-kira 30 kali ganda lebih besar.|Each step up in earthquake magnitude means about 30 times more energy released.
+m|Gempa bumi paling kuat yang pernah diukur berlaku di Chile pada tahun 1960.|The strongest earthquake ever measured happened in Chile in 1960.
+@Wikipedia: Tide|https://en.wikipedia.org/wiki/Tide
+s|Air laut biasanya pasang dan surut kira-kira dua kali sehari, terutamanya kerana tarikan graviti Bulan.|The tide usually rises and falls about twice a day, mainly because of the Moon's gravity.
+m|Hari di Bumi menjadi semakin panjang. Dalam 600 juta tahun, ia bertambah kira-kira 2 jam.|Days on Earth are getting longer. In 600 million years they have grown by about 2 hours.
+m|Teluk Fundy di Kanada sering disebut sebagai tempat dengan air pasang tertinggi di dunia.|The Bay of Fundy in Canada is often said to have the highest tides in the world.
