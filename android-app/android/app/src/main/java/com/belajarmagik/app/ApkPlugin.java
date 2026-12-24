@@ -204,6 +204,7 @@ public class ApkPlugin extends Plugin {
             getActivity().runOnUiThread(() -> {
                 MainActivity act = (MainActivity) getActivity();
                 boolean land = on && act.getResources().getConfiguration().smallestScreenWidthDp < 600;
+                if (land == act.fullScreen) return; // tiada perubahan: jangan susun semula tetingkap, kerana skrin boleh berkelip
                 act.setRequestedOrientation(land ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE : ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
                 WindowInsetsControllerCompat bars = WindowCompat.getInsetsController(act.getWindow(), act.getWindow().getDecorView());
                 bars.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
