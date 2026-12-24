@@ -2,13 +2,11 @@
 window.BM_CONFIG = {
   name: 'BelajarMagik',
   owner: 'Amirul',           // untuk baris hak cipta
-  guru: ['Wafiy', 'Hafizi', 'Huzaifah', 'Firdaus', 'Lukman'], // penghargaan guru di laman utama
   contactEmail: '',          // e-mel untuk soalan privasi (wajib diisi sebelum pelancaran)
   beta: true,                // papar "Versi percubaan"; tukar kepada false (dan buang meta robots dalam index.html) semasa pelancaran
   privacyDraft: true,        // tukar kepada false selepas notis privasi disahkan
-  // Alamat laman MateMagik (langganan, kelas dan pantauan masih di sana)
+  // Alamat MateMagik (kemajuan Matematik dibaca sahaja, tidak pernah diubah)
   mate: { mm: 'https://00neko00.github.io/matemagik/rendah/', m2: 'https://00neko00.github.io/matemagik/menengah/' },
-  pentadbir: '1fbb68910b4fa5db70061419668ee5e04f53c63f276ffa3d896f84009ab03daf', // cap SHA-256 e-mel pentadbir MateMagik (pelan penuh dalam app Matematik)
   // Projek Firebase yang sama dengan MateMagik, jadi satu akaun untuk kedua-duanya.
   // apiKey Firebase bukan rahsia; data dilindungi oleh firestore.rules.
   firebase: {
