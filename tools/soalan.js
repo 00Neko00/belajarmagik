@@ -6,8 +6,6 @@
 const fs = require('fs'), path = require('path'), http = require('http');
 const ROOT = path.join(__dirname, '..'), OUT = path.join(ROOT, 'soalan'), MATE = process.argv[2] || '';
 const ONLY = (process.argv[3] || '').split(',').filter(Boolean), PER = 16;
-// Subjek satu bahasa: sumber tunggal ialah SATU_BAHASA dalam js/apps.js
-const SATU = (0, eval)('(' + /SATU_BAHASA = (\{[^}]*\})/.exec(fs.readFileSync(path.join(ROOT, 'js/apps.js'), 'utf8'))[1] + ')');
 const APPS = fs.readdirSync(path.join(ROOT, 'apps')).filter((x) => fs.existsSync(path.join(ROOT, 'apps', x, 'index.html')));
 
 // Dijalankan dalam halaman app. Memulangkan { tahun: { topik: [[q, [betul, ...salah], sebab]] } }
@@ -137,7 +135,7 @@ function kumpul({ id, lang, PER }) {
   fs.mkdirSync(OUT, { recursive: true }); const LF = path.join(OUT, 'senarai.json'); let S = {}; try { S = JSON.parse(fs.readFileSync(LF, 'utf8')); } catch (e) { /* baharu */ }
   for (const id of Object.keys(R).sort()) {
     for (const f of fs.readdirSync(OUT)) if (f.startsWith(id + '-')) fs.rmSync(path.join(OUT, f));
-    S[id] = {}; const { ms, en } = R[id], mono = !!SATU[id]; let n = 0, k = 0;
+    S[id] = {}; const { ms, en } = R[id], mono = ['bm', 'b2', 'en', 'e2'].includes(id); let n = 0, k = 0;
     for (const lv in ms) { const two = !mono && en[lv] ? 2 : 1; S[id][lv] = two; for (const [l, d] of [['ms', ms], ['en', en]].slice(0, two)) { const s = JSON.stringify(d[lv]); k += s.length; fs.writeFileSync(path.join(OUT, `${id}-${lv}-${l}.json`), s); } n += Object.values(ms[lv]).reduce((a, x) => a + x.length, 0); }
     console.log(id, 'tahap', Object.keys(ms).join(''), 'topik', Object.values(ms).reduce((a, x) => a + Object.keys(x).length, 0), 'soalan', n, Math.round(k / 1024) + ' KB');
   }

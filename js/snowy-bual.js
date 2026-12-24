@@ -47,7 +47,7 @@
   function indeks(D) {
     const isi = [], df = new Map(), tambah = (x) => { x.w = new Set(rata(x.teks).split(' ').filter((w) => w.length > 1)); x.w.forEach((w) => df.set(w, (df.get(w) || 0) + 1)); isi.push(x); };
     for (const i in D) { for (const g of D[i].g) tambah({ j: 'g', i, k: g[4], a: rata(g[0]), b: rata(g[1]), g, teks: `${g[0]} ${g[1]}` }); for (const k in D[i].t) D[i].t[k].forEach((f) => tambah({ j: 'f', i, k, f, teks: f.join(' ') })); }
-    for (const i in TOPIK) if (SUBJEK[i] && buka(i)) { const r = D.mm ? SUBJEK[i][5] !== 'm' : SUBJEK[i][5] === 'm'; if (r) for (const k in TOPIK[i]) { const t = TOPIK[i][k]; tambah({ j: 't', i, k, a: rata(t[0]), b: rata(t[1]), teks: t.cari || `${t[0]} ${t[1]}` }); } }
+    for (const i in TOPIK) if (SUBJEK[i] && buka(i)) { const r = D.mm ? SUBJEK[i][5] !== 'm' : SUBJEK[i][5] === 'm'; if (r) for (const k in TOPIK[i]) { const t = TOPIK[i][k]; tambah({ j: 't', i, k, a: rata(t[0]), b: rata(t[1]), teks: `${t[0]} ${t[1]}` }); } }
     return { isi, df, n: isi.length };
   }
   /* Padanan perkataan: sama, atau satu bentuk kata yang lain (tumbuhan/tumbuh, plants/plant). */
