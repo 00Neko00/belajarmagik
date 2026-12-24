@@ -1,5 +1,6 @@
 /* Senarai versi untuk halaman "Apa yang baharu". Yang terbaharu di atas. Tambah satu entri setiap kali laman dikemas kini. */
 window.BM_VERSI = [
+  { v: '1.17', d: '2026-12-24', ms: ['Video Bahasa Melayu, English, Sejarah, Reka Bentuk dan Teknologi dan Pendidikan Muzik sekolah rendah kini dibaca dengan rakaman suara Aisyah.', 'Video Sains, Sejarah dan Reka Bentuk dan Teknologi rendah tidak lagi tersekat di tengah jalan.'], en: ['Primary Bahasa Melayu, English, History, Design and Technology and Music videos are now read with recordings of the Aisyah voice.', 'Primary Science, History and Design and Technology videos no longer freeze partway.'] },
   { v: '1.16', d: '2026-12-24', ms: ['Halaman baharu untuk memuat turun app Android, dengan langkah memasang.'], en: ['A new page to download the Android app, with install steps.'] },
   { v: '1.15', d: '2026-12-24', ms: ['BelajarMagik percuma semasa tempoh percubaan. Anggaran harga akan datang kini ada di laman utama.'], en: ['BelajarMagik is free during the trial period. Estimated coming prices are now on the home page.'] },
   { v: '1.14', d: '2026-12-24', ms: ['Tahukah Anda? kini ada lebih 1,000 fakta, termasuk topik baharu Sukan.'], en: ['Did You Know? now has more than 1,000 facts, including a new Sports topic.'] },
