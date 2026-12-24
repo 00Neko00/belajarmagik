@@ -5,7 +5,7 @@
 const V = 'belajarmagik-3', FON = 'belajarmagik-fon';
 const SENARAI = {/*mula*/
 'index.html':'16851d489b',
-'config.js':'944438e717',
+'config.js':'c122be5758',
 'manifest.json':'929d612bdd',
 'apps/ak/css/pelbagai.css':'b8bbc8f7e7',
 'apps/ak/css/style.css':'2ba7911c3b',
@@ -800,7 +800,7 @@ const SENARAI = {/*mula*/
 'apps/zh/js/talks.js':'bb14d807e2',
 'apps/zh/js/words.js':'c2a2db8d0d',
 'css/bingkai.css':'946e9242aa',
-'css/site.css':'1749b4c29e',
+'css/site.css':'0a2750dfef',
 'css/snowy.css':'502bbd3999',
 'icons/icon-192.png':'eea2dc0ac6',
 'icons/icon-512.png':'3273351bf5',
@@ -840,7 +840,7 @@ const SENARAI = {/*mula*/
 'icons/subjek/zh.svg':'1fa3293ab2',
 'js/alat.js':'4047022456',
 'js/album.js':'788bb73c17',
-'js/app.js':'7f3196a3be',
+'js/app.js':'0e7e0a2328',
 'js/apps.js':'f1746062cb',
 'js/art.js':'b46ccd003d',
 'js/bar.js':'188fa13ba9',
