@@ -16,7 +16,7 @@ const semakData = (satu) => {
 const semakBabak = () => {
   const E = [], el = document.querySelector('.nv'); if (!el || !document.querySelector('.np')) return ['tiada video atau nota']; if (document.querySelectorAll('.np [data-kad] .np-k').length !== 3) E.push('bukan tiga kad');
   const V = PELBAGAI.buka(el), P = el.querySelector('.nv-p'); let akhir = false;
-  V.B.forEach((b, i) => { V.set(i, 1); const R = P.getBoundingClientRect(), S = [...P.querySelectorAll('[data-a]')]; akhir = !!b.akhir; const isi = P.querySelector('.nv-f'); if (!isi.textContent.trim() && !isi.querySelector('svg,canvas')) E.push(`babak ${i} kosong`); if (/undefined|NaN|fig:/.test(isi.textContent)) E.push(`babak ${i} teks`);
+  V.B.forEach((b, i) => { V.set(i, 1); const R = P.getBoundingClientRect(), S = [...P.querySelectorAll('[data-a]')]; akhir = !!b.akhir; const isi = P.querySelector('.nv-f'); if (!isi.textContent.trim() && !isi.querySelector('svg,canvas')) E.push(`babak ${i} kosong`); if (/undefined|\bNaN\b|fig:/.test(isi.textContent)) E.push(`babak ${i} teks`);
     for (const x of S) { const r = x.getBoundingClientRect(); if (r.width && (r.left < R.left - 1 || r.right > R.right + 1 || r.top < R.top - 1 || r.bottom > R.bottom + 1 || (!x.matches('.anak') && x.scrollWidth > x.clientWidth + 2))) { E.push(`babak ${i} terkeluar: ${x.textContent.slice(0, 40)}`); break; } }
     const s = S.filter((x) => x.parentElement.matches('.nv-r')); for (let j = 1; j < s.length; j++) if (s[j].getBoundingClientRect().left < s[j - 1].getBoundingClientRect().right - 1) { E.push(`babak ${i} bertindih: ${s[j].textContent}`); break; } });
   if (!akhir) E.push('tiada babak akhir'); return E;

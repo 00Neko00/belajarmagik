@@ -13,6 +13,7 @@ const KEY = 'addmathmagik.v1';
 const S = Object.assign({ lang: 'ms', name: null, pr: {}, hist: [], paper: null, prac: null, best: {} }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })());
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* tiada storan */ } };
 App.lang = S.lang;
+if (window.RAJAH) RAJAH.pasang(() => App.lang === 'en');
 const chap = (id) => App.chapters.find((c) => c.id === id);
 /* penguasaan: setiap subtopik penuh selepas 2 jawapan betul */
 const mastery = (c) => c.gens.reduce((s, g) => s + Math.min(2, (S.pr[g.id] || [0, 0])[0]), 0) / (2 * c.gens.length);
@@ -96,7 +97,7 @@ AFTER.laman = () => { $('#hx').oninput = (e) => { heroX = +e.target.value; $('#h
 VIEWS.bab = (id, sub) => {
   const c = chap(id), i = App.chapters.indexOf(c), p = App.chapters[i - 1], n = App.chapters[i + 1], pr = sub === 'latihan', lab = LABS.find((l) => l.ch === id);
   return `<div class="chead"><p>${L('Tingkatan', 'Form')} ${c.f}, ${L('Bab', 'Chapter')} ${c.n}</p><h1>${L(...c.t)}</h1><div class="tabs"><a href="#${id}" ${pr ? '' : 'aria-current="page"'}>${L('Nota', 'Notes')}</a><a href="#${id}--latihan" ${pr ? 'aria-current="page"' : ''}>${L('Latihan', 'Practice')}</a>${lab ? `<a href="#makmal--${lab.id}">${L('Makmal graf', 'Graph lab')}</a>` : ''}</div></div>
-  ${pr ? `<div class="prac"><aside><h2>${L('Subtopik', 'Subtopics')}</h2><div class="subs"><button type="button" data-g="" >${L('Campuran', 'Mixed')}</button>${c.gens.map((g) => { const [ok, all] = S.pr[g.id] || [0, 0]; return `<button type="button" data-g="${g.id}">${L(...g.l)}<small>${all ? `${ok}/${all}` : ''}</small></button>`; }).join('')}</div></aside><section id="q" class="sheet"></section></div>` : `<article class="notes">${mx(c.notes())}</article>`}
+  ${pr ? `<div class="prac"><aside><h2>${L('Subtopik', 'Subtopics')}</h2><div class="subs"><button type="button" data-g="" >${L('Campuran', 'Mixed')}</button>${c.gens.map((g) => { const [ok, all] = S.pr[g.id] || [0, 0]; return `<button type="button" data-g="${g.id}">${L(...g.l)}<small>${all ? `${ok}/${all}` : ''}</small></button>`; }).join('')}</div></aside><section id="q" class="sheet"></section></div>` : `${window.RAJAH ? RAJAH.nota(id) : ''}<article class="notes">${mx(c.notes())}</article>`}
   <div class="pn">${p ? `<a href="#${p.id}">${L('Sebelum', 'Previous')}: ${L(...p.t)}</a>` : '<span></span>'}${n ? `<a href="#${n.id}">${L('Seterusnya', 'Next')}: ${L(...n.t)}</a>` : ''}</div>`;
 };
 AFTER.bab = (id, sub) => {
