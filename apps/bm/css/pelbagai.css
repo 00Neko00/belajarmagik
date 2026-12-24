@@ -49,4 +49,4 @@
 .nv-as { font-size: 1.3em; line-height: 1.35; } .nv-f .nv-as { font-size: 1.5em; } .nv-r.n3 .nv-as { font-size: 1.25em; } .nv-r.padat .nv-as { font-size: 1.1em; }
 /* unsur soalan app sendiri (gambar, kotak ayat) dipadatkan di dalam video supaya pilihan jawapan kekal boleh dibaca */
 .nv .nv-sq :is(.gambar, .bigpic) { font-size: 9cqw; line-height: 1.15; margin: 1cqw 0; } .nv .nv-sq :is(.bigword, .suku, .bignum) { font-size: 6cqw; line-height: 1.25; margin: 1cqw 0; } .nv .nv-sq .petunjuk { font-size: 4.4cqw; line-height: 1.3; margin: 1cqw 0; }
-.nv .nv-sq :is(.ayat, .defn) { margin: 1.2cqw 0; padding: 1.2cqw 2.4cqw; line-height: 1.4; } .nv .nv-sq :is(.kepingan, .visbox) { margin: 1.2cqw 0; gap: 1.2cqw; } .nv .nv-sq .kepingan > span { padding: .6cqw 2cqw; } .nv .nv-sq .qi { margin: 0; }
+.nv .nv-sq :is(.ayat, .defn) { margin: 1.2cqw 0; padding: 1.2cqw 2.4cqw; line-height: 1.4; } .nv .nv-sq :is(.kepingan, .visbox) { margin: 1.2cqw 0; gap: 1.2cqw; } .nv .nv-sq .kepingan > span { padding: .6cqw 2cqw; } .nv .nv-sq .qi { margin: 0; } .nv .nv-sq .visbox { zoom: .7; flex-wrap: wrap; justify-content: center; }

@@ -1,0 +1,14 @@
+/* Bina pautan ujian: node tools/uji.js  →  uji/ (salinan laman ini dengan nama dan storan peranti sendiri).
+   Versi awam di akar repo tidak berubah. Akaun Firebase sama, tetapi kemajuan pada peranti, log masuk dan cache diasingkan. */
+const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..'), OUT = path.join(R, 'uji');
+const AMBIL = ['index.html', 'config.js', 'manifest.json', 'sw.js', 'apps', 'css', 'icons', 'js', 'lib', 'main', 'soalan'];
+fs.rmSync(OUT, { recursive: true, force: true }); AMBIL.forEach((f) => fs.cpSync(path.join(R, f), path.join(OUT, f), { recursive: true }));
+const ubah = (f, l) => { const p = path.join(OUT, f); let s = fs.readFileSync(p, 'utf8'); l.forEach(([a, b]) => { if (!s.includes(a)) throw new Error(`${f}: tiada "${a}"`); s = s.split(a).join(b); }); fs.writeFileSync(p, s); };
+ubah('config.js', [["name: 'BelajarMagik'", "name: 'BelajarMagik Uji'"]]);
+ubah('manifest.json', [['"name": "BelajarMagik"', '"name": "BelajarMagik Uji"'], ['"short_name": "BelajarMagik"', '"short_name": "BM Uji"']]);
+ubah('sw.js', [["'belajarmagik-", "'bmuji-"]]);
+ubah('js/album.js', [["buka: '2027-01-04'", "buka: '2026-12-24'"]]); // halaman penggal pertama boleh dicuba sebelum penggal bermula; buang baris ini selepas 4 Januari 2027
+ubah('js/bm.js', [['firebase.initializeApp(C.firebase); F.auth = firebase.auth(); F.db = firebase.firestore();', "const fa = firebase.initializeApp(C.firebase, 'bmuji'); F.auth = fa.auth(); F.db = fa.firestore();"]]);
+for (const d of ['js', 'main']) for (const f of fs.readdirSync(path.join(OUT, d))) if (f.endsWith('.js')) { const p = path.join(OUT, d, f), s = fs.readFileSync(p, 'utf8'), t = s.replace(/(['"`])bmk([.-])/g, '$1bmu$2'); if (t !== s) fs.writeFileSync(p, t); }
+require('./senarai.js').tulis(OUT); // cap jari dikira selepas semua penggantian di atas
+console.log('uji/ siap');

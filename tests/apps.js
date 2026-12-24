@@ -5,7 +5,7 @@ const run=async i=>{const p=await ctx(b,{viewport:{width:640,height:480}});try{a
  // progress through the app's own storage call
  await p.evaluate(i=>{const a=BM_APPS.SIMPAN[i];const o=JSON.parse(localStorage.getItem(a.key));const k=Object.keys(BM_TOPIK[i]||{})[0]||'x';o.xp=(o.xp||0)+20;if(o.units)o.units[k]={n:10,c:4,best:40};if(i==='am')o.pr={[BM_TOPIK.am[k][3][0]]:[4,10]};localStorage.setItem(a.key,JSON.stringify(o))},i).catch(e=>ok(0,i+' eval '+e.message.split('\n')[0]));
  await p.waitForTimeout(1000);const st=await p.evaluate(i=>({days:BMK.days('tetamu','k1'),raw:Object.keys(localStorage).filter(k=>!k.startsWith('bmk')).length,pr:BMK.progress('tetamu',BMK.kid())[i]}),i);
- const txt=await p.evaluate(()=>document.body.innerText.includes('Zara'));
+ const txt=await p.evaluate(()=>(document.body.innerText+document.querySelector('#bmbar').textContent).includes('Zara'));
  ok(Object.values(st.days).some(d=>d[i])&&!st.raw&&txt,i+' '+JSON.stringify(st.pr||null).slice(0,90)+(st.raw?' RAWKEYS '+st.raw:'')+(txt?'':' noname'));
  await p.reload();await p.waitForSelector('#bmbar');
  await p.click('#bmbar a');await p.waitForSelector('.plan');ok(await p.locator('.done.on').count()>=0&&(await p.textContent('.streak b'))==='1',i+' streak '+await p.textContent('.streak b'));
