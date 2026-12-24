@@ -209,7 +209,7 @@ ${g && r !== 'teacher' ? `<label class="agree" for="mv"><input type="checkbox" i
     try { await F.init(); if (!F.user || F.user.uid !== s.uid) { BM.setSesi(null); return go('masuk'); } await F.pullKids(s.uid).catch(() => {}); await BM.mate.segerak(s.uid); } catch (e) { console.warn('matemagik', e); }
     if (!route().startsWith('buka-')) return; if (BM.mate.siap(s.uid, BM.kid(), i)) return location.replace(`apps/${i}/index.html`);
     $('#mt').innerHTML = `${L('Kemajuan MateMagik belum dapat diambil. Sambung ke internet sekali, kemudian ia boleh dibuka tanpa internet.', 'Your MateMagik progress could not be loaded yet. Connect to the internet once, then it also opens offline.')}`; $('#mt').insertAdjacentHTML('afterend', `<div class="row"><button class="btn" data-a="matelagi">${L('Cuba lagi', 'Try again')}</button><a class="btn line" href="#belajar">${L('Kembali', 'Back')}</a></div>`); }
-  function draw(keep) {
+  function draw(keep, segerak) {
     let r = route(); const s = BM.sesi(); if (/^(betulkan|tahap|ringkasan)\?/.test(r)) r = r.split('?')[0];
     if (r.startsWith('buka-')) { const i = r.slice(5); if (SUBJEK[i] && s && $('#app').firstChild) toast(L('Membuka', 'Opening') + ' ' + subj(i) + '…'); if (!SUBJEK[i] || !ready(i)) return go('utama'); if (SUBJEK[i][8] === 'luar') return location.replace(C.mate[i]); if (s && BM.kid() && window.BM_APPS.MATE[i] && !BM.mate.siap(s.uid, BM.kid(), i)) return muatMate(i); if (s && BM.kid()) return location.replace(`apps/${i}/index.html`); S.next = i; return location.replace(s ? '#belajar' : '#masuk'); }
     if (/^sertai(\?|$)/.test(r)) return location.replace('main/talian.html#/' + r); // pautan dan kod QR kuiz kelas
@@ -225,7 +225,7 @@ ${g && r !== 'teacher' ? `<label class="agree" for="mv"><input type="checkbox" i
     const a = document.activeElement, sel = a && a.dataset && a.dataset.a && `[data-a="${a.dataset.a}"]${a.dataset.v ? `[data-v="${CSS.escape(a.dataset.v)}"]` : ''}`, held = keep && $('#app form') ? [...$('#app form').elements].filter((e) => e.id).map((e) => [e.id, e.type === 'checkbox' ? e.checked : e.value]) : [];
     /* Selepas segerak, halaman dilukis semula hanya jika isinya berubah: melukis semula tanpa sebab membuat skrin berkelip. */
     const html = ['masuk', 'daftar', 'tetamu'].includes(r) ? V.auth(r) : V[r](), sl = syncLine(), inti = html.split(sl).join('');
-    if (r === last && !keep && inti === S.lukis && $('#app').firstChild) { const e = $('#sync'); if (e) e.outerHTML = sl; topbar(r); return; } S.lukis = inti;
+    if (segerak && r === last && inti === S.lukis && $('#app').firstChild) { const e = $('#sync'); if (e) e.outerHTML = sl; topbar(r); return; } S.lukis = inti;
     $('#app').innerHTML = html;
     topbar(r);
     held.forEach(([id, v]) => { const e = document.getElementById(id); if (e) e.type === 'checkbox' ? (e.checked = v) : (e.value = v); });
@@ -244,7 +244,7 @@ ${g && r !== 'teacher' ? `<label class="agree" for="mv"><input type="checkbox" i
       for (const k of BM.kids(s.uid)) if ((k.groups || []).length) { const g = await F.share(s.uid, k); if (g.length !== k.groups.length) await putKid({ ...k, groups: g }); }
       await TG.ambil();
     } catch (e) { console.warn('segerak', e); msg = e.code ? nice(F.nice(e)) : nice(e); }
-    syncing = false; S.sync = msg; if (['belajar', 'album', 'main', 'akaun', 'profil'].includes(S.route)) { if (!['akaun', 'profil'].includes(S.route) && !document.querySelector('dialog') && !(document.activeElement && document.activeElement.matches('input'))) draw(); else setSync(msg); } }
+    syncing = false; S.sync = msg; if (['belajar', 'album', 'main', 'akaun', 'profil'].includes(S.route)) { if (!['akaun', 'profil'].includes(S.route) && !document.querySelector('dialog') && !(document.activeElement && document.activeElement.matches('input'))) draw(false, true); else setSync(msg); } }
   async function putKid(k) { const s = BM.sesi(), l = BM.kids(s.uid), i = l.findIndex((x) => x.id === k.id); k = { ...k, at: Date.now() }; if (i < 0) l.push(k); else l[i] = k; BM.setKids(s.uid, l); if (!guest()) { try { await F.init(); await F.saveKid(k); } catch (e) { S.sync = nice(F.nice(e)); } } return k; }
   /** Perubahan yang perlu dibawa ke rekod MateMagik murid ini pada segerak berikutnya (js/mate.js). */
   const keMate = (x) => ({ tunda: { ...(BM.kid() || {}).tunda, ...x } });
@@ -254,7 +254,7 @@ ${g && r !== 'teacher' ? `<label class="agree" for="mv"><input type="checkbox" i
     BM.setSesi({ uid, email: u.email, role: acc.role, name: acc.name || (info && info.name) || '', kid: old && old.uid === uid ? old.kid : '', lang: S.lang });
     let err = ''; try { await F.pullKids(uid); } catch (e) { err = nice(F.nice(e)); }
     for (const k of kids || []) await putKid(k);
-    if (!BM.kids(uid).length) { const y = await F.mate(), x = { r: y.r || [], m: y.m || [] }, all = new Map(); const add = (p, key) => { const n = String(p.name || '').trim(); if (!n) return; const id = n.toLowerCase(); all.set(id, { ...(all.get(id) || mk(n, F.mateYear(p))), [key]: p.id }); }; x.r.forEach((p) => add(p, 'mm')); x.m.forEach((p) => add(p, 'm2'));
+    if (!BM.kids(uid).length) { const y = await F.mate(), x = { r: y.r || [], m: y.m || [] }, all = new Map(); const add = (p, key) => { const n = String(p.name || '').trim(); if (!n) return; const id = n.toLowerCase(); all.set(id, { ...(all.get(id) || mk(n, F.mateYear(p), { id: 'mt' + String(p.id).toLowerCase().replace(/[^a-z0-9]/g, '') })), [key]: p.id }); /* id tetap: dua peranti yang log masuk serentak tidak mencipta murid berganda */ }; x.r.forEach((p) => add(p, 'mm')); x.m.forEach((p) => add(p, 'm2'));
       const l = [...all.values()].slice(0, one ? 1 : 5); for (const k of l) await putKid(k); if (l.length && !one) toast(L(`${l.length} anak dibawa daripada MateMagik.`, `Brought ${l.length} children over from MateMagik.`)); }
     if (acc.role === 'teacher' && !BM.kids(uid).length) await putKid(mk(acc.name || L('Cikgu', 'Teacher'), 5));
     const s = BM.sesi(), k = BM.kids(uid); if (!k.some((x) => x.id === s.kid)) BM.setSesi({ ...s, kid: k[0] ? k[0].id : '' });
