@@ -1,0 +1,14 @@
+/* Rajah pengajaran (js/rajah.js) */
+.rj { display: grid; gap: 14px; margin: 0 0 16px; }
+@media (min-width: 900px) { .rj:has(figure + figure) { grid-template-columns: 1fr 1fr; } }
+.rj figure { margin: 0; padding: 12px; background: #fff; border: 2px solid #24304f; border-radius: 16px; }
+.rj figcaption { font-weight: 800; margin: 0 0 8px; color: #24304f; }
+.rj-s { display: block; width: 100%; height: auto; }
+.rj p { margin: 8px 0 0; font-size: .95rem; color: #24304f; }
+.rj-v .rj-s { width: 100%; height: 100%; }
+/* telefon: rajah mengisi lebar skrin supaya label kekal sekurang-kurangnya kira-kira 10 px */
+@media (max-width: 480px) {
+  .rj { margin-inline: calc(50% - 50vw); }
+  .rj figure { padding: 10px 0; border-width: 2px 0; border-radius: 0; }
+  .rj figcaption, .rj p { padding: 0 14px; }
+}
