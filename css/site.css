@@ -205,3 +205,13 @@ header .btn,.brand span{white-space:nowrap}
 }
 .beza{width:100%;margin-top:14px;padding:10px 14px;border-radius:16px;border:2px dashed var(--line);font-size:14px;color:var(--ink2);text-align:center}.beza b{display:block;color:var(--ink)}.beza.on{border:2px solid var(--sun);background:var(--sun);color:#1e1b4b}.beza.on b{color:#1e1b4b}
 #bmbar[hidden]{display:none}
+/* --- susun atur mudah: halaman Belajar --- */
+.btn.next{font-size:18px;min-height:60px;padding:12px 28px;flex:none;max-width:100%}.dash .siap{flex:none;font-weight:700;background:#ffffff26;border-radius:16px;padding:12px 20px}
+.group-h{margin:28px 0 14px}
+.petak{grid-template-columns:repeat(4,minmax(0,1fr))}
+.petak .s{grid-template-columns:minmax(0,1fr);justify-items:start;align-content:space-between;gap:12px;padding:16px}.petak .s .ico{width:64px}.petak .s h3{font-size:18px;line-height:1.25;overflow-wrap:anywhere}.petak .s small,.petak .s .lv{display:none}.petak .s b{margin-top:2px}.petak .bar{width:100%;margin:0}
+.vbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-bottom:26px;padding:10px 18px;border-radius:18px;background:var(--soft)}.vbar p{flex:1 1 220px;margin:0}
+#bmquick.rumah{padding:0;margin-top:44px;color:var(--ink)}
+.versi{display:grid;gap:16px;margin-top:26px}.versi ul{margin:0;padding-left:22px;display:grid;gap:6px}.versi .tag{vertical-align:middle}
+@media(max-width:1000px){.petak{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.petak{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.petak .s{padding:14px;border-radius:20px}.petak .s .ico{width:56px}.petak .s h3{font-size:16px}.btn.next{width:100%}.dash .av{margin:4px}#toast{bottom:84px}}
