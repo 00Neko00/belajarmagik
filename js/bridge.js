@@ -6,7 +6,7 @@
   const home = (h) => BM.root + 'index.html#' + h;
   if (!se || !kid) { location.replace(home('buka-' + app)); document.write('<plaintext hidden>'); return; }
   const uid = se.uid, guest = uid === BM.GUEST, a = A.SIMPAN[app] || A.MATE[app], mate = BM.mate && A.MATE[app] ? BM.mate : null, pre = BM.base(uid, kid.id, app), g = BM.g(uid, kid.id, app), s = BM.s(uid, kid.id, app);
-  const year = BM.year(kid), en = se.lang === 'en', L = (m, e) => ((document.documentElement.lang || (en ? 'en' : 'ms')).startsWith('en') ? e : m);
+  const year = BM.year(kid), satu = A.SATU_BAHASA[app], en = A.bahasa(app, se.lang) === 'en', L = (m, e) => ((document.documentElement.lang || (en ? 'en' : 'ms')).startsWith('en') ? e : m);
   if (A.MATE[app] && !(mate && mate.sedia(uid, kid, app, en ? 'en' : 'ms'))) { location.replace(home('buka-' + app)); document.write('<plaintext hidden>'); return; } // rekod MateMagik mesti diambil dahulu
   A.seed(app, g, s, kid, year, en ? 'en' : 'ms'); BM.guna(uid, kid, app, en ? 'en' : 'ms');
 
@@ -16,7 +16,7 @@
     addEventListener('hashchange', (e) => { if (!PROF.test(location.hash)) return; e.stopImmediatePropagation(); const o = e.oldURL.split('#')[1]; history.replaceState(null, '', location.pathname + (o ? '#' + o : '')); sessionStorage.setItem('bmk.balik', app); location.href = home('profil'); }, true); }
   /* Butang bunyi atau bahasa di dalam app mengubah tetapan bersama juga. */
   const kongsi = (k, v) => { try { if (k === A.bunyi(app)) { const x = JSON.parse(v), t = BM.tetapan(uid, kid), n = { ...t, b: x.enabled !== false, m: x.music !== false }; if (n.b !== t.b || n.m !== t.m) { kid.set = n; BM.ubahKid(uid, kid.id, { set: n }); } }
-    else if (k === a.langKey) BM.bahasa(v); else if (app === 'am' && k === a.key) { const l = JSON.parse(v).lang; if (l && l !== (BM.sesi() || {}).lang) BM.bahasa(l); } } catch (e) { /* */ } };
+    else if (k === a.langKey) { if (!satu) BM.bahasa(v); } else if (app === 'am' && k === a.key) { const l = JSON.parse(v).lang; if (l && l !== (BM.sesi() || {}).lang) BM.bahasa(l); } } catch (e) { /* */ } };
 
   /* Hari berturut-turut dikira daripada semua subjek, jadi app ini bermula dengan bilangan yang sama. */
   (() => { if (mate) return; const k = a.key, p = BM.jget(pre + k, null), o = p && p.streak; if (!o || typeof o !== 'object' || typeof o.count !== 'number' || typeof o.last !== 'string') return;
@@ -64,6 +64,7 @@
   // Bar kembali di atas setiap app, dan ayat "disimpan pada peranti ini" yang tidak lagi benar untuk akaun
   const css = document.createElement('style');
   css.textContent = '#bmbar{min-height:56px;background:#1e1b4b}header.top,header#top{top:var(--bmh,56px)!important;padding-inline:max(12px,calc(50% - var(--bmw,1024px)/2))!important}header.top>nav,header#top>nav{margin-left:0!important}header.kosong{display:none!important}html{scroll-padding-top:130px}.bmoff,body header a.brand{display:none!important}#bmgift{position:fixed;right:12px;bottom:max(84px,calc(env(safe-area-inset-bottom) + 72px));z-index:9999;display:flex;align-items:center;gap:12px;width:min(340px,calc(100vw - 24px));box-sizing:border-box;padding:10px 6px 10px 14px;border-radius:20px;border:3px solid #ffd84d;background:#1e1b4b;color:#fff;font:500 14px/1.35 Lexend,Nunito,Outfit,system-ui,sans-serif;text-align:left;box-shadow:0 10px 30px #0006;animation:bmgift .35s ease-out}#bmgift i{font:normal 42px/1 system-ui,sans-serif}#bmgift div{flex:1;min-width:0}#bmgift b{display:block;font-size:15px}#bmgift span{color:#d9d5f7}#bmgift button{width:44px;height:44px;border:0;background:none;color:#fff;font-size:24px;cursor:pointer}@keyframes bmgift{from{transform:translateY(24px);opacity:0}}@media(prefers-reduced-motion:reduce){#bmgift{animation:none}}@media print{#bmgift{display:none}}';
+  if (satu) css.textContent += '.langsw,.langrow{display:none!important}'; // subjek satu bahasa: tiada butang BM/EN
   /* Tetapan, tukar murid, sandaran dan padam kini berada pada halaman Profil dan Tetapan bersama. */
   if (kekal) css.textContent += { am: '#out,#rst', km: '#out,.card:has(#bk)', ar: '.optbar:has([data-act=snd]),[data-act=out-user],[data-act=del]', de: '.card:has(#bak),[data-act=logout],[data-act=wipe]', zh: '[data-act=logout]', ja: '#prof,[data-act=logout],[data-act=erase]', ta: '#profForm,[data-act=logout],[data-act=del]', ak: '.card:has(#pform),.card:has([data-act=wipe])' }[app] + '{display:none!important}';
   /* Kaca kabur (backdrop-filter) yang banyak menyebabkan skrin telefon berkelip semasa menatal: diganti dengan latar biasa. */
