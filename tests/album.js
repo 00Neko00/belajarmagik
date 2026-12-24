@@ -1,7 +1,7 @@
 /* Album bersama sebagai tetamu (tanpa emulator): jumlah daripada beberapa app dan MateMagik, hadiah dalam app tanpa album, dan paparan telefon.
    Guna: node tests/album.js */
 const { B, start, ctx, ok } = require('./lib'), S = '/tmp/shots/';
-(async () => { const b = await start(), p = await ctx(b, { viewport: { width: 390, height: 844 } }); p.setDefaultTimeout(9000); let step = ''; try {
+(async () => { const b = await start(), p = await ctx(b, { viewport: { width: 390, height: 844 } }); p.setDefaultTimeout(9000); await p.clock.setFixedTime(new Date(2026, 11, 24, 10)); /* sebelum halaman penggal dibuka; lihat album-halaman.js */ let step = ''; try {
   const all = 'am fz km bi ak n2 ar'.split(' ');
   await p.goto(B + 'config.js'); await p.evaluate(() => { const y = new Date().getFullYear(), s = (k, v) => localStorage.setItem(k, JSON.stringify(v)), d = 'bmk.d.tetamu.k1.';
     s('bmk.sesi', { uid: 'tetamu', role: 'student', name: 'Zara', kid: 'k1', lang: 'ms' }); s('bmk.murid.tetamu', [{ id: 'k1', name: 'Zara', y: 10, ys: y, groups: [] }]);
