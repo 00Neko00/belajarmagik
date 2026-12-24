@@ -27,7 +27,7 @@ tf: [['Skala 1 : 50 000 bermaksud 1 cm mewakili 0.5 km.', 1, '50 000 cm ÷ 100 0
 k: [['Jarak dua bandar ialah 6 cm pada peta 1 : 100 000. Kereta bergerak 60 km sejam. Berapakah masa perjalanan?', '6 minit', ['1 minit', '60 minit', '10 minit'], 'Jarak sebenar 6 km. 6 ÷ 60 jam = 0.1 jam = 6 minit.'],
  ['Kamu mahu merancang laluan berjalan kaki di dalam bandar. Peta manakah yang paling sesuai?', 'Peta 1 : 10 000', ['Peta 1 : 500 000', 'Peta 1 : 1 000 000', 'Peta 1 : 5 000 000'], 'Skala yang lebih besar menunjukkan jalan kecil dengan jelas.'],
  ['Sebuah lebuh raya baharu memendekkan perjalanan daripada dua jam kepada satu jam. Apakah yang telah berkurang?', 'Jarak relatif', ['Skala peta', 'Keluasan bandar', 'Latitud bandar'], 'Jarak relatif diukur dengan masa.']],
-m: [['Hai, saya Momo! Peta mengecilkan dunia supaya muat dalam beg sekolah!', '🌍 ; 🤏 ; 🎒'], ['Skala <b>1 : 50 000</b>: 1 cm di peta ialah <b>0.5 km</b> di tempat sebenar.', '=1 cm ➜ 0.5 km'], ['Jalan berliku? Guna <b>benang</b>!', '〰️ ; 🧵 ; 📏']] },
+m: [['Hai, saya Snowy! Peta mengecilkan dunia supaya muat dalam beg sekolah!', '🌍 ; 🤏 ; 🎒'], ['Skala <b>1 : 50 000</b>: 1 cm di peta ialah <b>0.5 km</b> di tempat sebenar.', '=1 cm ➜ 0.5 km'], ['Jalan berliku? Guna <b>benang</b>!', '〰️ ; 🧵 ; 📏']] },
 
 { id: 'topografi', icon: '🗺️', title: 'Peta Topografi',
 n: `
@@ -62,7 +62,7 @@ tf: [['Rujukan grid enam angka lebih tepat daripada empat angka.', 1, 'Enam angk
 k: [['Dua laluan mendaki tersedia. Laluan A melintasi kontur yang rapat. Laluan B melintasi kontur yang jauh. Yang manakah sesuai untuk warga emas?', 'Laluan B kerana cerunnya landai', ['Laluan A kerana cerunnya landai', 'Laluan A kerana lebih pendek', 'Laluan B kerana lebih curam'], 'Kontur yang jauh menunjukkan cerun yang landai.'],
  ['Pasukan penyelamat menerima rujukan grid empat angka bagi mangsa di hutan. Apakah masalahnya?', 'Kawasan carian ialah seluruh satu petak', ['Rujukan itu tidak menunjukkan negeri', 'Rujukan itu hanya untuk laut', 'Rujukan itu berubah mengikut masa'], 'Empat angka hanya menunjukkan petak. Enam angka memberi titik yang lebih tepat.'],
  ['Peta menunjukkan paya bakau, jeti dan rumah berjajar di pantai. Apakah kegiatan ekonomi utama yang paling mungkin?', 'Perikanan', ['Penanaman teh', 'Perlombongan timah', 'Penternakan lembu tenusu'], 'Jeti dan rumah di tepi pantai menunjukkan kampung nelayan.']],
-m: [['Hai, saya Momo! Peta topografi macam komik: penuh dengan simbol!', '🗺️ ; 🔣'], ['Kontur <b>rapat</b> = curam. Kontur <b>jauh</b> = landai.', '🧗 ; 🚶'], ['Rujukan grid: baca <b>timuran dahulu</b>, kemudian utaraan. Ke kanan, barulah ke atas!', '➡️ ; ⬆️']] },
+m: [['Hai, saya Snowy! Peta topografi macam komik: penuh dengan simbol!', '🗺️ ; 🔣'], ['Kontur <b>rapat</b> = curam. Kontur <b>jauh</b> = landai.', '🧗 ; 🚶'], ['Rujukan grid: baca <b>timuran dahulu</b>, kemudian utaraan. Ke kanan, barulah ke atas!', '➡️ ; ⬆️']] },
 
 { id: 'gerakanbumi', icon: '🌗', title: 'Pergerakan Bumi, Cuaca dan Iklim',
 n: `
@@ -98,7 +98,7 @@ tf: [['Bumi berputar dari barat ke timur.', 1, 'Sebab itu Matahari kelihatan ter
 k: [['Jika paksi Bumi tidak condong, apakah yang akan berlaku?', 'Empat musim tidak akan terjadi', ['Siang dan malam tidak akan terjadi', 'Bumi berhenti berputar', 'Matahari tidak terbit'], 'Setiap tempat akan menerima jumlah cahaya yang hampir sama sepanjang tahun.'],
  ['Keluarga kamu mahu bermain salji di New Zealand. Bulan manakah yang sesuai?', 'Julai', ['Disember', 'Januari', 'Februari'], 'Hemisfera selatan mengalami musim sejuk dari Jun hingga Ogos.'],
  ['Mengapakah waktu puasa di Norway pada bulan Jun lebih panjang daripada di Malaysia?', 'Hemisfera utara condong ke arah Matahari', ['Norway lebih dekat dengan Khatulistiwa', 'Bumi berputar lebih perlahan di Norway', 'Norway berada di hemisfera selatan'], 'Siang di latitud tinggi sangat panjang pada bulan Jun.']],
-m: [['Hai, saya Momo! Bumi berpusing macam gasing sambil berlari keliling Matahari!', '🌍 ; 🌀 ; ☀️'], ['<b>Putaran</b> 24 jam ➜ siang dan malam. <b>Peredaran</b> 365¼ hari ➜ musim.', '🌗 ; 🌸☀️🍂❄️'], ['Paksi Bumi <b>condong 23½°</b>. Itulah rahsia empat musim!', '📐 ; 🌍']] },
+m: [['Hai, saya Snowy! Bumi berpusing macam gasing sambil berlari keliling Matahari!', '🌍 ; 🌀 ; ☀️'], ['<b>Putaran</b> 24 jam ➜ siang dan malam. <b>Peredaran</b> 365¼ hari ➜ musim.', '🌗 ; 🌸☀️🍂❄️'], ['Paksi Bumi <b>condong 23½°</b>. Itulah rahsia empat musim!', '📐 ; 🌍']] },
 
 { id: 'cuacamalaysia', icon: '⛈️', title: 'Cuaca dan Iklim di Malaysia',
 n: `
@@ -134,7 +134,7 @@ tf: [['Iklim Malaysia ialah iklim Khatulistiwa.', 1, 'Panas dan lembap sepanjang
 k: [['Majlis sukan sekolah di Kelantan mahu diadakan pada bulan Disember. Apakah nasihat terbaik?', 'Tukar ke bulan April atau Jun', ['Teruskan kerana Disember kering', 'Tukar ke bulan Januari', 'Adakan pada waktu malam'], 'Monsun Timur Laut membawa hujan lebat ke Kelantan dari November hingga Mac.'],
  ['Satu lereng gunung sangat lembap, tetapi lereng sebelahnya kering. Mengapa?', 'Udara kehilangan wap air sebelum melintasi gunung', ['Lereng kering lebih dekat dengan laut', 'Matahari tidak menyinari lereng lembap', 'Lereng kering lebih tinggi'], 'Lereng kering ialah lindungan hujan.'],
  ['Kerajaan mahu mengurangkan kesan jerebu dengan cepat. Apakah langkah terbaik di sekolah?', 'Menangguhkan aktiviti luar apabila IPU tinggi', ['Membakar sampah sekolah', 'Membuka semua tingkap', 'Menambah latihan sukan di padang'], 'IPU ialah Indeks Pencemaran Udara. Nilai tinggi bermaksud udara tidak sihat.']],
-m: [['Hai, saya Momo! Panas pagi, hujan petang. Mana payung saya?', '☀️ ; ⛈️ ; ☂️'], ['<b>Cuaca</b> untuk hari ini. <b>Iklim</b> untuk bertahun-tahun.', '📅 ; 📚'], ['<b>Monsun Timur Laut</b>: November hingga Mac. Pantai timur hujan lebat!', '🌬️ ; 🌧️ ; 🌊']] },
+m: [['Hai, saya Snowy! Panas pagi, hujan petang. Mana payung saya?', '☀️ ; ⛈️ ; ☂️'], ['<b>Cuaca</b> untuk hari ini. <b>Iklim</b> untuk bertahun-tahun.', '📅 ; 📚'], ['<b>Monsun Timur Laut</b>: November hingga Mac. Pantai timur hujan lebat!', '🌬️ ; 🌧️ ; 🌊']] },
 
 { id: 'pengangkutan', icon: '🚆', title: 'Pengangkutan di Malaysia',
 n: `
@@ -166,7 +166,7 @@ tf: [['Pengangkutan laut sesuai untuk barang berat dan besar.', 1, 'Kos bagi set
 k: [['Bandar kamu sesak setiap pagi. Apakah penyelesaian jangka panjang yang terbaik?', 'Menambah baik pengangkutan awam', ['Menambah tempat letak kereta di pusat bandar', 'Mengurangkan bilangan bas', 'Menurunkan harga kereta'], 'Pengangkutan awam membawa lebih ramai orang dengan ruang jalan yang sedikit.'],
  ['Landasan kereta api baharu disiapkan di pantai timur. Apakah kesan ekonomi yang paling mungkin?', 'Barang dan pelancong bergerak lebih mudah', ['Semua pelabuhan ditutup', 'Petani berhenti bekerja', 'Harga barang naik sepuluh kali ganda'], 'Perhubungan yang baik menarik pelaburan dan pelancong.'],
  ['Mengapakah kawasan pedalaman Sarawak lambat membangun?', 'Perhubungan jalan raya sukar dan mahal dibina', ['Tiada sungai', 'Tiada penduduk', 'Iklimnya terlalu sejuk'], 'Kawasan bergunung-ganang dan berhutan meningkatkan kos pembinaan.']],
-m: [['Hai, saya Momo! Naik apa ke sekolah? Saya naik bahu kawan!', '🐱 ; 🚌'], ['<b>Laut</b> murah tetapi perlahan. <b>Udara</b> pantas tetapi mahal.', '🚢💰 ; ✈️💸'], ['Kurangkan sesak: naik <b>bas, LRT</b> dan <b>MRT</b>!', '🚌 ; 🚈 ; 😊']] },
+m: [['Hai, saya Snowy! Naik apa ke sekolah? Saya naik bahu kawan!', '🐱 ; 🚌'], ['<b>Laut</b> murah tetapi perlahan. <b>Udara</b> pantas tetapi mahal.', '🚢💰 ; ✈️💸'], ['Kurangkan sesak: naik <b>bas, LRT</b> dan <b>MRT</b>!', '🚌 ; 🚈 ; 😊']] },
 
 { id: 'telekomunikasi', icon: '📡', title: 'Telekomunikasi di Malaysia',
 n: `
@@ -202,7 +202,7 @@ tf: [['GPS menggunakan satelit.', 1, 'Isyarat daripada beberapa satelit menentuk
 k: [['Kamu menerima mesej "Empangan pecah, sebarkan segera!" tanpa sumber. Apakah tindakan terbaik?', 'Semak dengan saluran rasmi dahulu', ['Sebarkan kepada semua kumpulan', 'Tambah gambar supaya lebih menarik', 'Padam telefon'], 'Berita palsu menimbulkan panik dan boleh menjadi kesalahan undang-undang.'],
  ['Apakah cara paling berkesan untuk mengurangkan jurang digital di pedalaman?', 'Menambah menara dan pusat Internet komuniti', ['Menaikkan harga data', 'Mengurangkan waktu sekolah', 'Menutup pejabat pos'], 'Prasarana dan akses murah membolehkan lebih ramai orang berhubung.'],
  ['Telekomunikasi semakin maju. Mengapakah pengangkutan masih penting?', 'Barang fizikal masih perlu dihantar', ['Internet boleh menghantar makanan', 'Semua orang bekerja dari rumah', 'Telefon tidak menggunakan elektrik'], 'Beli-belah dalam talian malah menambah penghantaran barang.']],
-m: [['Hai, saya Momo! Meow saya boleh sampai ke Sabah dalam satu saat!', '🐱 ; 📱 ; ⚡'], ['Telekomunikasi: <b>Internet, telefon, penyiaran, satelit</b>.', '🌐 ; 📞 ; 📺 ; 🛰️'], ['Berita pelik? <b>Semak dahulu</b>, jangan terus sebar!', '🤨 ; 🔎 ; ✅']] },
+m: [['Hai, saya Snowy! Meow saya boleh sampai ke Sabah dalam satu saat!', '🐱 ; 📱 ; ⚡'], ['Telekomunikasi: <b>Internet, telefon, penyiaran, satelit</b>.', '🌐 ; 📞 ; 📺 ; 🛰️'], ['Berita pelik? <b>Semak dahulu</b>, jangan terus sebar!', '🤨 ; 🔎 ; ✅']] },
 
 { id: 'iklimasia', icon: '🐪', title: 'Kepelbagaian Iklim di Asia',
 n: `
@@ -234,7 +234,7 @@ tf: [['Jepun mengalami empat musim.', 1, 'Jepun terletak di kawasan hawa sederha
 k: [['Bandar A dan B terletak pada latitud yang sama, tetapi A jauh lebih sejuk. Apakah sebab yang paling mungkin?', 'A terletak di tempat yang lebih tinggi', ['A lebih dekat dengan Khatulistiwa', 'A mempunyai penduduk lebih ramai', 'A terletak di tepi laut'], 'Suhu menurun apabila altitud bertambah.'],
  ['Negara gurun mahu menanam sayur sendiri. Apakah kaedah yang paling sesuai?', 'Rumah hijau dengan titisan air terkawal', ['Sawah yang ditenggelami air', 'Ladang tanpa pengairan', 'Menunggu musim salji'], 'Titisan air menjimatkan air dan rumah hijau mengawal suhu.'],
  ['Hujan monsun di India lewat sebulan. Apakah kesan yang paling mungkin?', 'Penanaman padi terjejas dan harga makanan naik', ['Pelancong ski bertambah', 'Gurun berubah menjadi hutan', 'Suhu turun di bawah takat beku'], 'Petani bergantung pada hujan monsun untuk mengairi sawah.']],
-m: [['Hai, saya Momo! Unta tak perlu payung, beruang kutub tak perlu kipas!', '🐪 ; 🐻‍❄️'], ['Asia ada iklim <b>Khatulistiwa, monsun, gurun</b> dan <b>tundra</b>.', '🌴 ; 🌧️ ; 🏜️ ; ❄️'], ['Iklim menentukan <b>tanaman, pakaian</b> dan <b>rumah</b>.', '🌾 ; 👕 ; 🏠']] },
+m: [['Hai, saya Snowy! Unta tak perlu payung, beruang kutub tak perlu kipas!', '🐪 ; 🐻‍❄️'], ['Asia ada iklim <b>Khatulistiwa, monsun, gurun</b> dan <b>tundra</b>.', '🌴 ; 🌧️ ; 🏜️ ; ❄️'], ['Iklim menentukan <b>tanaman, pakaian</b> dan <b>rumah</b>.', '🌾 ; 👕 ; 🏠']] },
 
 { id: 'angkutasia', icon: '🚄', title: 'Pengangkutan di Asia',
 n: `
@@ -267,7 +267,7 @@ tf: [['Shinkansen ialah kereta api laju Jepun.', 1, 'Perkhidmatannya bermula pad
 k: [['Sebuah kapal besar tersangkut dan menutup Terusan Suez selama seminggu. Apakah kesannya kepada Malaysia?', 'Barang dari Eropah lewat sampai', ['Selat Melaka menjadi kering', 'Harga getah menjadi sifar', 'Kapal terbang tidak boleh mendarat'], 'Kapal perlu menunggu atau mengelilingi Afrika.'],
  ['Mengapakah Jepun memilih kereta api laju bagi menghubungkan bandar besarnya?', 'Bandarnya padat dan sebaris di tanah pamah pantai', ['Jepun tidak mempunyai jalan raya', 'Jepun tidak mempunyai laut', 'Penduduknya sangat sedikit'], 'Ramai penumpang tinggal di sepanjang satu koridor.'],
  ['Sebuah negara kepulauan mahu menghubungkan penduduknya. Apakah pilihan yang paling sesuai?', 'Feri dan lapangan terbang kecil', ['Rangkaian kereta api panjang', 'Unta', 'Terowong antara semua pulau'], 'Pulau dipisahkan oleh laut, dan terowong sangat mahal.']],
-m: [['Hai, saya Momo! Kereta api terapung? Ya, namanya <b>Maglev</b>!', '🚄 ; 🧲'], ['<b>Shinkansen</b> di Jepun. <b>Tuk-tuk</b> di Thailand. <b>Changi</b> di Singapura.', '🇯🇵 ; 🇹🇭 ; 🇸🇬'], ['<b>Terusan Suez</b> ialah jalan pintas kapal dari Asia ke Eropah.', '🚢 ; ✂️ ; 🌍']] },
+m: [['Hai, saya Snowy! Kereta api terapung? Ya, namanya <b>Maglev</b>!', '🚄 ; 🧲'], ['<b>Shinkansen</b> di Jepun. <b>Tuk-tuk</b> di Thailand. <b>Changi</b> di Singapura.', '🇯🇵 ; 🇹🇭 ; 🇸🇬'], ['<b>Terusan Suez</b> ialah jalan pintas kapal dari Asia ke Eropah.', '🚢 ; ✂️ ; 🌍']] },
 
 { id: 'pemanasan', icon: '🌡️', title: 'Pemanasan Global',
 n: `
@@ -302,7 +302,7 @@ tf: [['Karbon dioksida ialah gas rumah hijau.', 1, 'Gas ini banyak dihasilkan ol
 k: [['Kelas kamu mahu mengurangkan jejak karbon. Tindakan manakah yang paling berkesan setiap hari?', 'Berjalan kaki atau berkongsi kereta ke sekolah', ['Membakar daun kering di padang', 'Memasang lampu pada waktu siang', 'Membeli botol plastik baharu setiap hari'], 'Pengangkutan ialah punca besar karbon dioksida.'],
  ['Mengapakah satu negara sahaja tidak dapat menyelesaikan masalah pemanasan global?', 'Gas rumah hijau bergerak di seluruh atmosfera', ['Setiap negara mempunyai atmosfera sendiri', 'Hanya negara kaya yang ada matahari', 'Suhu berhenti di sempadan negara'], 'Sebab itu perjanjian antarabangsa diperlukan.'],
  ['Suhu di pusat bandar lebih tinggi daripada di pinggir bandar. Apakah penyelesaian yang sesuai?', 'Menambah taman dan bumbung hijau', ['Menambah jalan berturap', 'Menambah penyaman udara', 'Menebang pokok di tepi jalan'], 'Tumbuhan memberi teduhan dan menyejukkan udara. Keadaan ini dipanggil pulau haba bandar.']],
-m: [['Hai, saya Momo! Bumi demam! Panasnya!', '🌍 ; 🤒 ; 🌡️'], ['<b>Gas rumah hijau</b> macam selimut. Selimut terlalu tebal, Bumi terlalu panas!', '🛌 ; 🌍 ; 🥵'], ['Bantu Bumi: <b>jimat elektrik, tanam pokok, naik bas</b>.', '💡 ; 🌳 ; 🚌']] },
+m: [['Hai, saya Snowy! Bumi demam! Panasnya!', '🌍 ; 🤒 ; 🌡️'], ['<b>Gas rumah hijau</b> macam selimut. Selimut terlalu tebal, Bumi terlalu panas!', '🛌 ; 🌍 ; 🥵'], ['Bantu Bumi: <b>jimat elektrik, tanam pokok, naik bas</b>.', '💡 ; 🌳 ; 🚌']] },
 
 { id: 'teknologihijau', icon: '♻️', title: 'Teknologi Hijau',
 n: `
@@ -332,5 +332,5 @@ tf: [['Panel solar ialah contoh teknologi hijau.', 1, 'Panel solar tidak membaka
 k: [['Sekolah mahu mengurangkan bil elektrik dan karbon. Apakah pelaburan jangka panjang yang terbaik?', 'Memasang panel solar di atas bumbung', ['Menambah penyaman udara', 'Menggunakan penjana diesel', 'Memasang lampu berwarna'], 'Panel solar menjana elektrik daripada cahaya matahari selama bertahun-tahun.'],
  ['Kereta elektrik dicas dengan elektrik daripada arang batu. Apakah penilaian yang paling wajar?', 'Lebih baik jika elektriknya daripada sumber boleh baharu', ['Tiada kaitan dengan alam sekitar', 'Pasti lebih kotor daripada kereta petrol', 'Tidak menggunakan tenaga langsung'], 'Manfaat kereta elektrik bergantung juga pada punca elektriknya.'],
  ['Kilang sawit menghasilkan banyak sabut dan tandan kosong. Apakah penggunaan hijau yang sesuai?', 'Dibakar terkawal sebagai biojisim untuk elektrik', ['Dibuang ke dalam sungai', 'Dibakar secara terbuka', 'Ditanam di tapak sanitari sahaja'], 'Sisa bertukar menjadi sumber tenaga.']],
-m: [['Hai, saya Momo! Saya suka berjemur. Panel solar pun sama!', '🐱 ; ☀️ ; 🔋'], ['<b>Teknologi hijau</b> memelihara alam dan menjimatkan sumber.', '🌱 ; ⚙️'], ['Burung hantu menjaga ladang daripada tikus. <b>Tiada racun!</b>', '🦉 ; 🐀 ; ✅']] },
+m: [['Hai, saya Snowy! Saya suka berjemur. Panel solar pun sama!', '🐱 ; ☀️ ; 🔋'], ['<b>Teknologi hijau</b> memelihara alam dan menjimatkan sumber.', '🌱 ; ⚙️'], ['Burung hantu menjaga ladang daripada tikus. <b>Tiada racun!</b>', '🦉 ; 🐀 ; ✅']] },
 ];
