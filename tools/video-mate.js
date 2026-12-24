@@ -1,0 +1,16 @@
+/* Video pendek untuk Matematik (mm, m2). Repo MateMagik tidak diubah: skrip video disalin dari <sumber>/nota-video-src dan dimuatkan selepas js/app.js.
+   Dipanggil oleh tools/build.js sebelum tools/video-soalan.js. Boleh dijalankan sendiri: node tools/video-mate.js [folder sumber] [id,id] */
+const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
+// "RM2." di hujung ayat: titik ialah noktah, bukan sebahagian daripada nombor
+const BETUL = (s) => s.split('\\bRM\\s?(\\d[\\d.]*)').join('\\bRM\\s?(\\d+(?:\\.\\d+)?)');
+const JS = { mm: ['rajah', 'pelbagai', 'mm/lukis-mate', 'mm/lukis-rendah', 'mm/isi-snowy', 'mm/isi-baharu', 'mm/pelbagai-app'] };
+const CSS = { mm: ['pelbagai', 'rajah', 'mm/video-mate'] };
+module.exports = function (src, ids) {
+  for (const id of ids || Object.keys(JS)) { const A = path.join(ROOT, 'apps', id), h = path.join(A, 'index.html'), S = path.join(src, 'nota-video-src'); if (!JS[id] || !fs.existsSync(h)) continue;
+    const salin = (L, d) => L.map((f) => { const n = path.basename(f) + '.' + d; fs.writeFileSync(path.join(A, d, n), BETUL(fs.readFileSync(path.join(S, f + '.' + d), 'utf8'))); return `${d}/${n}`; }), css = salin(CSS[id], 'css'), js = salin(JS[id], 'js');
+    fs.copyFileSync(path.join(S, id, `soalan-${id}.js`), path.join(ROOT, 'js/soalan-video', id + '.js'));
+    let s = fs.readFileSync(h, 'utf8'); if (s.includes('js/pelbagai-app.js')) continue; const app = '<script src="js/app.js"></script>', tema = '<link rel="stylesheet" href="css/theme.css">';
+    if (s.split(app).length !== 2 || s.split(tema).length !== 2) throw new Error(`apps/${id}/index.html telah berubah: semak tools/video-mate.js`);
+    s = s.replace(tema, tema + css.map((f) => `\n  <link rel="stylesheet" href="${f}">`).join('')).replace(app, app + js.map((f) => `\n  <script src="${f}"></script>`).join('')); fs.writeFileSync(h, s); }
+};
+if (require.main === module) { const ids = process.argv[3] ? process.argv[3].split(',') : undefined; module.exports(process.argv[2] || '/mnt/project-files', ids); require('./video-soalan')(ids || Object.keys(JS)); console.log('video Matematik siap'); }
