@@ -1,5 +1,5 @@
 /* Bar atas yang sama di laman utama, dalam setiap app subjek dan dalam MateMagik. Fail ini berdiri sendiri: ia tidak bergantung pada fail lain.
-   BM_BAR(el, o): o = { root, lang, name (nama produk), kid, here (tab semasa), tabs: [[laluan, label]], sub: { icon, name, go }, t: { xp, n }, extra (html dipercayai) }
+   BM_BAR(el, o): o = { root, lang, tema (r rendah, m menengah, l laman), name (nama produk), kid, here (tab semasa), tabs: [[laluan, label]], sub: { icon, name, go }, t: { xp, n }, extra (html dipercayai) }
      Dengan o.sub (dalam app): butang kembali dan nama subjek sahaja, kerana app itu ada menunya sendiri. Tanpa o.sub: menu laman utama.
    BM_BAR.quick(el, o): Geng Haiwan Piksel, Kancil Kilat dan Album sebagai tiga butang. */
 (function () {
@@ -27,7 +27,9 @@
 #bmquick a{display:flex;align-items:center;gap:14px;min-height:76px;padding:8px;border-radius:20px;border:2px solid #dcd6f7;background:#fff;color:#1e1b4b;text-decoration:none}
 #bmquick a:hover{border-color:#6246ea}
 #bmquick img,#bmquick i{width:104px;height:60px;object-fit:cover;object-position:50% 85%;border-radius:13px;flex:none;display:grid;place-items:center;font:normal 32px/1 system-ui,sans-serif;background:#dcd6ff}
-@media(max-width:760px){#bmbar .bmkid{display:none}#bmbar nav{position:fixed;inset:auto 0 0;z-index:901;padding:6px max(6px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom));border-bottom:0;border-top:1px solid #dcd6f7}#bmbar nav a{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:4px;padding:0 2px;min-height:52px;font-size:13px}#bmbar nav a i{font-size:22px}body.bmnav{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+#bmbar[data-tema=r] .bmr{background:radial-gradient(2px 2px at 8% 30%,#fff,#fff0),radial-gradient(2px 2px at 37% 70%,#ffe58a,#fff0),radial-gradient(2px 2px at 58% 25%,#fff,#fff0),radial-gradient(2px 2px at 83% 75%,#9be8ff,#fff0),#1e1b4b}
+#bmbar[data-tema=m] .bmr{background:#0c1524}#bmbar[data-tema=m] .bmback{background:#5ef0d0;color:#0c1524;border-radius:10px}#bmbar[data-tema=m] nav a{border-radius:10px;font-weight:600}#bmbar[data-tema=m] nav a[aria-current]{background:#0c1524}
+@media(max-width:820px){#bmbar .bmkid{display:none}#bmbar nav{position:fixed;inset:auto 0 0;z-index:901;padding:6px max(6px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom));border-bottom:0;border-top:1px solid #dcd6f7}#bmbar nav a{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:4px;padding:0 2px;min-height:52px;font-size:13px}#bmbar nav a i{font-size:22px}body.bmnav{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 #bmquick a{flex-direction:column;justify-content:flex-start;gap:6px;padding:6px 6px 10px;font-size:14px;text-align:center}#bmquick div{gap:8px}#bmquick img,#bmquick i{width:100%;height:54px}}
 @media(max-width:560px){#bmbar .bmr{gap:8px;padding-inline:12px}#bmbar .bmback{padding:0 10px}#bmbar .bmback b{display:none}#bmbar .bmsub{font-size:16px;margin:0}#bmbar .bmin .bmsub b{white-space:normal;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}#bmbar .bmt{gap:8px;font-size:14px}#bmbar .bmhome{font-size:17px}}
 @media(max-height:480px){#bmbar{position:relative}:root{--bmh:48px}}
@@ -39,7 +41,7 @@
   function bar(el, o) {
     style(); const L = (m, e) => (o.lang === 'en' ? e : m), url = (h) => esc(o.root + (o.root ? 'index.html' : '') + '#' + h);
     const tot = o.t ? `<span class="bmt"><span title="${L('Mata daripada semua subjek', 'Points from every subject')}" aria-label="${L(`${o.t.xp} mata daripada semua subjek`, `${o.t.xp} points from every subject`)}">⭐ ${num(o.t.xp)}</span><span title="${L('Hari belajar berturut-turut', 'Learning days in a row')}" aria-label="${L(`${o.t.n} hari berturut-turut`, `${o.t.n} days in a row`)}">🔥 ${o.t.n}</span></span>` : '', kid = o.kid ? `<span class="bmkid">${esc(o.kid)}</span>` : '';
-    document.body.classList.toggle('bmnav', !o.sub);
+    document.body.classList.toggle('bmnav', !o.sub); el.dataset.tema = o.tema || 'r';
     if (o.sub) {
       el.innerHTML = `<div class="bmr bmin"><a class="bmback lk" href="${url('belajar')}" aria-label="${L('Kembali ke semua subjek', 'Back to all subjects')}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>${L('Semua subjek', 'All subjects')}</b></a><a class="bmsub" href="#" aria-label="${esc(o.sub.name)}: ${L('halaman depan subjek', 'subject home')}"><img src="${esc(o.sub.icon)}" alt=""><b>${esc(o.sub.name)}</b></a><span class="bmgap"></span>${kid}${tot}</div>`;
       el.querySelector('.bmsub').onclick = (e) => { e.preventDefault(); o.sub.go(); };
