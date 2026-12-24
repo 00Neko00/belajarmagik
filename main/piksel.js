@@ -1659,7 +1659,7 @@ html.pk-open,html.pk-open body{overflow:hidden;background:#1b1530}
   // Each finger goes to the NEAREST button (the gaps count too), a finger can slide from ◀ to ▶,
   // and a quick tap is held for at least 90 ms so the game never misses it (old buttons lost taps shorter than a frame).
   function bindTouch(root, T) {
-    if (!root || root._pkT === T) return; root._pkT = T;
+    if (!root) return; if (root._pkT === T) { root._pkLepas(); return; } root._pkT = T;
     const ptr = new Map(), sticky = {};
     const btns = () => [...root.querySelectorAll('.pk-touch [data-t]')];
     const near = (x, y) => { if (root.querySelector('.pk-pause:not([hidden]), .pk-q:not([hidden])')) return null; let best = null, bd = 1e9; for (const b of btns()) { const r = b.getBoundingClientRect(); if (!r.width) continue; const d = Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2)); if (d < r.width * 0.9 && d < bd) { bd = d; best = b; } } return best; };
@@ -1679,8 +1679,12 @@ html.pk-open,html.pk-open body{overflow:hidden;background:#1b1530}
     const up = (e) => { if (!ptr.has(e.pointerId)) return; e.preventDefault(); ptr.delete(e.pointerId); sync(); setTimeout(sync, 100); };
     root.addEventListener('pointerup', up, { passive: false }); root.addEventListener('pointercancel', up);
     root.addEventListener('contextmenu', (e) => { if (e.target.closest && e.target.closest('.pk-touch')) e.preventDefault(); });
-    const habis = (e) => { if (!e.touches.length && ptr.size) { ptr.clear(); sync(); setTimeout(sync, 100); } }; window.addEventListener('touchend', habis, true); window.addEventListener('touchcancel', habis, true);
-    document.addEventListener('visibilitychange', () => { if (document.hidden) { ptr.clear(); sync(); } });
+    // tiada butang boleh kekal ditekan: bilangan jari sebenar (touches) sentiasa menang, dan semuanya dilepaskan apabila permainan dilukis semula, saiz butang ditukar atau halaman dibuka semula
+    const semak = (e) => { let n = ptr.size - e.touches.length; if (n <= 0) return; for (const k of [...ptr.keys()]) if (n-- > 0) ptr.delete(k); sync(); setTimeout(sync, 100); };
+    for (const t of ['touchstart', 'touchend', 'touchcancel']) window.addEventListener(t, semak, { capture: true, passive: true });
+    const lepas = (root._pkLepas = () => { ptr.clear(); Object.keys(sticky).forEach((k) => delete sticky[k]); sync(); });
+    window.addEventListener('pageshow', lepas); window.addEventListener('pagehide', lepas); document.addEventListener('visibilitychange', () => { if (document.hidden) lepas(); });
+    root.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-pkbs],[data-pk],[data-kk]')) lepas(); });
     window.addEventListener('blur', () => { ptr.clear(); Object.keys(sticky).forEach((k) => delete sticky[k]); sync(); });
   }
   // ---- touch-button size (chosen in the pause menu, kept on this device) ----
