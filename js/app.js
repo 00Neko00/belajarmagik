@@ -211,7 +211,7 @@ ${g && r !== 'teacher' ? `<label class="agree" for="mv"><input type="checkbox" i
     $('#mt').innerHTML = `${L('Kemajuan MateMagik belum dapat diambil. Sambung ke internet sekali, kemudian ia boleh dibuka tanpa internet.', 'Your MateMagik progress could not be loaded yet. Connect to the internet once, then it also opens offline.')}`; $('#mt').insertAdjacentHTML('afterend', `<div class="row"><button class="btn" data-a="matelagi">${L('Cuba lagi', 'Try again')}</button><a class="btn line" href="#belajar">${L('Kembali', 'Back')}</a></div>`); }
   function draw(keep) {
     let r = route(); const s = BM.sesi(); if (/^(betulkan|tahap|ringkasan)\?/.test(r)) r = r.split('?')[0];
-    if (r.startsWith('buka-')) { const i = r.slice(5); if (!SUBJEK[i] || !ready(i)) return go('utama'); if (SUBJEK[i][8] === 'luar') return location.replace(C.mate[i]); if (s && BM.kid() && window.BM_APPS.MATE[i] && !BM.mate.siap(s.uid, BM.kid(), i)) return muatMate(i); if (s && BM.kid()) return location.replace(`apps/${i}/index.html`); S.next = i; return location.replace(s ? '#belajar' : '#masuk'); }
+    if (r.startsWith('buka-')) { const i = r.slice(5); if (SUBJEK[i] && s && $('#app').firstChild) toast(L('Membuka', 'Opening') + ' ' + subj(i) + '…'); if (!SUBJEK[i] || !ready(i)) return go('utama'); if (SUBJEK[i][8] === 'luar') return location.replace(C.mate[i]); if (s && BM.kid() && window.BM_APPS.MATE[i] && !BM.mate.siap(s.uid, BM.kid(), i)) return muatMate(i); if (s && BM.kid()) return location.replace(`apps/${i}/index.html`); S.next = i; return location.replace(s ? '#belajar' : '#masuk'); }
     if (/^sertai(\?|$)/.test(r)) return location.replace('main/talian.html#/' + r); // pautan dan kod QR kuiz kelas
     if (!['masuk', 'daftar', 'tetamu'].includes(r) && !(V[r] && r !== 'auth')) r = 'utama';
     if (s && r === 'utama' && dipasang()) r = 'belajar'; // app: Belajar ialah halaman pertama
@@ -223,7 +223,10 @@ ${g && r !== 'teacher' ? `<label class="agree" for="mv"><input type="checkbox" i
     if (r !== 'gambar') S.av = null; if (['belajar', 'album', 'gambar'].includes(r)) newSeason();
     if (r === 'baharu') BM.jset('bmk.versi', VS[0].v); S.route = r; document.documentElement.lang = S.lang; document.documentElement.dataset.gaya = LAMAN.includes(r) || !s ? 'l' : tema(BM.kid()); document.body.style.background = '';
     const a = document.activeElement, sel = a && a.dataset && a.dataset.a && `[data-a="${a.dataset.a}"]${a.dataset.v ? `[data-v="${CSS.escape(a.dataset.v)}"]` : ''}`, held = keep && $('#app form') ? [...$('#app form').elements].filter((e) => e.id).map((e) => [e.id, e.type === 'checkbox' ? e.checked : e.value]) : [];
-    $('#app').innerHTML = ['masuk', 'daftar', 'tetamu'].includes(r) ? V.auth(r) : V[r]();
+    /* Selepas segerak, halaman dilukis semula hanya jika isinya berubah: melukis semula tanpa sebab membuat skrin berkelip. */
+    const html = ['masuk', 'daftar', 'tetamu'].includes(r) ? V.auth(r) : V[r](), sl = syncLine(), inti = html.split(sl).join('');
+    if (r === last && !keep && inti === S.lukis && $('#app').firstChild) { const e = $('#sync'); if (e) e.outerHTML = sl; topbar(r); return; } S.lukis = inti;
+    $('#app').innerHTML = html;
     topbar(r);
     held.forEach(([id, v]) => { const e = document.getElementById(id); if (e) e.type === 'checkbox' ? (e.checked = v) : (e.value = v); });
     if (r !== last) { if (last) scrollTo(0, 0); last = r; if (r === 'kelas') loadGroup(); if (r === 'album') loadBunyi(); } else if (sel) { const e = $('#app ' + sel); if (e) e.focus({ preventScroll: true }); }

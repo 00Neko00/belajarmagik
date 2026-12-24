@@ -5,6 +5,8 @@ const ROOT = path.join(__dirname, '..'), SRC = process.argv[2] || '/mnt/project-
 const FROM = { bm: 'rendah-duet/bm', en: 'rendah-duet/en', sn: 'rendah-duet/sains', sj: 'rendah-duet/sejarah', rb: 'rendah-duet/reka', mz: 'rendah-duet/muzik', am: 'addmathmagik', fz: 'fizikmagik', km: 'kimiamagik', bi: 'biomagik', ak: 'akaunmagik', b2: 'bahasamagik-menengah', e2: 'english-menengah', n2: 'sainsmenengah', s2: 'sejarah/sejarahmagik-menengah', g2: 'geografi/geografimagik-menengah', r2: 'rekamagik-menengah', z2: 'muzikmagik-menengah',
   ta: 'rendah-duet/asal/tamil', zh: 'rendah-duet/asal/mandarin', ar: 'rendah-duet/asal/arab', de: 'rendah-duet/asal/jerman', ja: 'rendah-duet/asal/jepun' };
 const ONLY = (process.argv[4] || '').split(',').filter(Boolean), want = (id) => !ONLY.length || ONLY.includes(id);
+// Tahan lukisan pertama sehingga halaman siap dibaca, supaya skrin tidak berkelip kosong semasa berpindah halaman (pelayar lama mengabaikannya)
+const TAHAN = '<link rel="expect" href="#bm-siap" blocking="render">', SIAP = '<i id="bm-siap" hidden></i>\n</body>';
 const SKIP = /^(src|src-kamus|build\.py|extra\.css|README\.md|sw\.js|manifest\.json)$/;
 for (const [id, from] of Object.entries(FROM)) {
   if (!want(id)) continue;
@@ -17,9 +19,9 @@ for (const [id, from] of Object.entries(FROM)) {
   const f = path.join(out, 'index.html'); let h = fs.readFileSync(f, 'utf8');
   h = h.replace(/\s*<script src="js\/rakaman\.js"><\/script>/, '');
   h = h.replace(/\s*<meta name="claude:search"[^>]*>/, '').replace(/\s*<link rel="manifest"[^>]*>/, '');
-  const tags = ['config.js', 'js/apps.js', 'js/topik.js', 'js/bm.js'].map((x) => `<script src="../../${x}"></script>`).join('') + `<script src="../../js/bridge.js" data-app="${id}"></script>`;
+  const tags = TAHAN + ['config.js', 'js/apps.js', 'js/topik.js', 'js/bm.js', 'js/bar.js'].map((x) => `<script src="../../${x}"></script>`).join('') + `<script src="../../js/bridge.js" data-app="${id}"></script>`;
   if (!/<link rel="icon"/.test(h)) h = h.replace('</title>', '</title>\n<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">');
-  h = h.replace(/<\/title>/, `</title>\n${tags}`); fs.writeFileSync(f, h);
+  h = h.replace(/<\/title>/, `</title>\n${tags}`).replace('</body>', SIAP); fs.writeFileSync(f, h);
 }
 /* MateMagik (rendah → mm, menengah → m2): app yang sama, tanpa log masuk, pemasangan, dan permainan yang sudah dikongsi oleh BelajarMagik. Folder MateMagik hanya dibaca. */
 for (const [id, from] of Object.entries(MATE ? { mm: 'rendah', m2: 'menengah' } : {})) {
@@ -32,8 +34,8 @@ for (const [id, from] of Object.entries(MATE ? { mm: 'rendah', m2: 'menengah' } 
   Object.assign(c, { apkUrl: '', versionUrl: '', webVersion: '', adminEmails: [], contactEmail: '' }, id === 'm2' ? { primaryUrl: m + 'rendah/', premiumUrl: m + 'rendah/index.html#/premium', liveUrl: '../../main/talian.html#/live', joinUrl: '../../main/talian.html#/sertai' } : { secondaryUrl: m + 'menengah/' });
   fs.writeFileSync(path.join(out, 'config.js'), `/* Dijana oleh tools/build.js daripada ${from}/config.js MateMagik */\nwindow.MM_CONFIG = ${JSON.stringify(c, null, 2)};\n`);
   let h = fs.readFileSync(path.join(src, 'index.html'), 'utf8').replace(KONGSI, '').replace(/\s*<meta (?:name="(?:claude:|twitter:)|property="og:)[^>]*>/g, '').replace(/\s*<link rel="manifest"[^>]*>/, '').replace(/\s*<script>\/\* Android app:[\s\S]*?<\/script>/, '');
-  const tags = ['config.js', 'js/apps.js', 'js/topik.js', 'js/bm.js', 'js/mate.js'].map((x) => `<script src="../../${x}"></script>`).join('') + `<script src="../../js/bridge.js" data-app="${id}"></script>`;
-  h = h.replace(/<\/title>/, `</title>\n${tags}`).replace(/(<script src="js\/sync\.js"><\/script>)/, '$1\n  <script src="../../js/mate-app.js"></script>');
+  const tags = TAHAN + ['config.js', 'js/apps.js', 'js/topik.js', 'js/bm.js', 'js/mate.js', 'js/bar.js'].map((x) => `<script src="../../${x}"></script>`).join('') + `<script src="../../js/bridge.js" data-app="${id}"></script>`;
+  h = h.replace(/<\/title>/, `</title>\n${tags}`).replace('</body>', SIAP).replace(/(<script src="js\/sync\.js"><\/script>)/, '$1\n  <script src="../../js/mate-app.js"></script>');
   if (!h.includes('mate-app.js') || /AndroidBridge/.test(h)) throw new Error('index.html MateMagik telah berubah: semak tools/build.js'); fs.writeFileSync(path.join(out, 'index.html'), h);
 }
 (async () => {
