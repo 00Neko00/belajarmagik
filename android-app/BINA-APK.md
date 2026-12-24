@@ -7,7 +7,17 @@ Setiap kemas kini laman terus sampai ke app. APK baharu hanya perlu apabila baha
 |---|---|
 | `offline.html` | Dipapar apabila tiada internet dan laman belum pernah disimpan |
 | `android/.../ApkPlugin.java` dan `res/raw/apk.js` | Memberi laman suara telefon, cetak dan simpan fail, yang tiada dalam WebView Android |
+| `sedia.js` | Alamat laman awam dan laman ujian; menyediakan fail web untuk kedua-dua app |
 | `uji/uji.js` | Ujian pada telefon maya, terhadap laman sebenar dalam mod Tetamu |
+
+## Dua app
+
+| App | Nama pakej | Membuka |
+|---|---|---|
+| BelajarMagik (`awam`, ikon kuning) | `com.belajarmagik.app` | laman sebenar |
+| BelajarMagik Uji (`uji`, ikon biru) | `com.belajarmagik.app.uji` | laman ujian, alamatnya dalam `sedia.js` |
+
+Kedua-duanya boleh dipasang serentak. Versi baharu diberi melalui app ujian dahulu; `download/BelajarMagik.apk` hanya ditukar selepas disahkan pemilik.
 
 ## Bina
 
@@ -21,3 +31,5 @@ Untuk versi baharu, naikkan `versionCode` dan `versionName` dalam `android/app/b
 - Kunci dan kata laluannya **tidak** disimpan dalam repo ini, yang boleh dilihat oleh semua orang.
 - GitHub boleh menandatangani sendiri jika rahsia repo `BM_KEYSTORE_B64` (fail .jks sebagai base64) dan `BM_KEY_PASS` diisi. Tanpanya, APK release tidak ditandatangani.
 - APK yang siap ditandatangani diletakkan dalam `download/BelajarMagik.apk`.
+
+Alat siasatan dalam `uji/`: `buka.js` membuka app berulang kali tanpa penyahpepijat dan mengira skrin putih; `kelip.js` merakam skrin semasa berpindah halaman dan menyenaraikan perubahan mengejut. "Halaman kosong" dalam `uji.js` setakat ini hanya berlaku semasa penyahpepijat disambung.

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ikon biru supaya app ujian mudah dibezakan daripada app awam yang kuning -->
+    <color name="ic_launcher_background">#7CC7FF</color>
+</resources>

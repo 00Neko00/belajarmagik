@@ -6,6 +6,10 @@ name: Bina APK Android
 
 on:
   workflow_dispatch:
+    inputs:
+      telefon:
+        description: 'Ulang ujian pada beberapa telefon maya serentak, contohnya [1,2,3]'
+        default: '[1]'
   push:
     paths:
       - 'android-app/**'
@@ -23,6 +27,10 @@ jobs:
   apk:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        n: ${{ fromJSON(inputs.telefon || '[1]') }}
     steps:
       - uses: actions/checkout@v4
 
@@ -39,10 +47,7 @@ jobs:
         working-directory: android-app
         run: |
           npm ci
-          mkdir -p www
-          cp offline.html www/offline.html
-          cp offline.html www/index.html
-          npx cap sync android
+          npm run sedia
 
       - name: Kunci tandatangan (hanya jika rahsia repo diisi)
         env:
@@ -63,7 +68,7 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon assembleRelease assembleDebug
           mkdir -p "$RUNNER_TEMP/out"
-          cp app/build/outputs/apk/release/*.apk app/build/outputs/apk/debug/*.apk "$RUNNER_TEMP/out/"
+          cp app/build/outputs/apk/*/release/*.apk app/build/outputs/apk/*/debug/*.apk "$RUNNER_TEMP/out/"
           ls -l "$RUNNER_TEMP/out"
 
       - name: Benarkan KVM untuk telefon maya
@@ -72,6 +77,12 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
+      - name: Rekod memori dan log semasa ujian
+        run: |
+          nproc; free -m; df -h /
+          nohup sh -c 'while sleep 5; do date +%T; free -m | sed -n 2,3p; ps -eo rss,comm --sort=-rss | head -4; done' > "$RUNNER_TEMP/memori.txt" 2>&1 &
+          nohup sh -c 'while sleep 2; do "$ANDROID_HOME/platform-tools/adb" -s emulator-5554 logcat -b main,system,crash -v time; done' > "$RUNNER_TEMP/logcat.txt" 2>/dev/null &
+
       - name: Uji pada telefon maya
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -79,12 +90,22 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_6
+          # swiftshader_indirect (lalai) menghentikan seluruh telefon maya apabila Matematik Tambahan dilukis
+          emulator-options: -no-window -gpu swangle_indirect -no-snapshot -noaudio -no-boot-anim
           disable-animations: true
-          script: cd android-app/uji && npm install --no-save --no-package-lock playwright-core@1 && CSS=../../css/site.css node uji.js "$RUNNER_TEMP/out/app-debug.apk" "$RUNNER_TEMP/out/uji" ../../download/BelajarMagik.apk
+          script: cd android-app/uji && npm install --no-save --no-package-lock playwright-core@1 && CSS=../../css/site.css node uji.js "$RUNNER_TEMP/out/app-awam-debug.apk" "$RUNNER_TEMP/out/uji" ../../download/BelajarMagik.apk "$RUNNER_TEMP/out/app-uji-debug.apk" && PKG=com.belajarmagik.app.uji SITE=https://00neko00.github.io/belajarmagik/uji/ node uji.js "$RUNNER_TEMP/out/app-uji-debug.apk" "$RUNNER_TEMP/out/uji-laman-ujian"
+
+      - name: Punca kegagalan
+        if: failure()
+        run: |
+          tail -60 "$RUNNER_TEMP/memori.txt"
+          sudo dmesg | grep -iE "oom|killed|segfault|qemu|emulator" | tail -20 || true
+          grep -aiE "lowmemorykiller|FATAL|has died|Fatal signal|am_crash|crashed|renderer|OutOfMemory|onTrimMemory" "$RUNNER_TEMP/logcat.txt" | tail -80 || true
+          echo "--- app"; grep -aE "belajarmagik|WebViewFactory|webview_zygote|Killing|ANR in|installd|PackageManager: .*(webview|tts|gms)" "$RUNNER_TEMP/logcat.txt" | cut -c1-260 | tail -120 || true
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: BelajarMagik-apk
+          name: BelajarMagik-apk-${{ matrix.n }}
           path: ${{ runner.temp }}/out/
           retention-days: 30

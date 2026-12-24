@@ -42,8 +42,10 @@
     resume() {}
   }
   const synth = new Synth(), load = () => { voices = JSON.parse(N.voices()).map((v) => new Voice(v)); };
-  on.voices = () => { load(); fire(synth, 'voiceschanged'); };
+  on.voices = () => { load(); if (voices.length) fire(synth, 'voiceschanged'); };
   load();
+  // Enjin suara boleh berkata "sedia" sebelum senarai suaranya siap, jadi tanya lagi selama setengah minit.
+  let tries = 0; const poll = setInterval(() => { if (voices.length || ++tries > 30) clearInterval(poll); else on.voices(); }, 1000);
   for (const [k, value] of Object.entries({ speechSynthesis: synth, SpeechSynthesisUtterance: Utterance, SpeechSynthesisVoice: Voice })) Object.defineProperty(window, k, { value, configurable: true, writable: true });
   addEventListener('pagehide', () => N.stopSpeaking());
 
@@ -74,8 +76,15 @@
   HTMLAnchorElement.prototype.click = function () { if (isFile(this)) save(this); else click.call(this); };
   addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[download]'); if (isFile(a) && !e.defaultPrevented) { e.preventDefault(); save(a); } });
 
-  // ---------- MateMagik ----------
-  // MateMagik mengenali app Android melalui AndroidBridge. appVersion kosong supaya ia tidak menawarkan APK MateMagik di sini.
-  if (location.pathname.startsWith('/matemagik/')) window.AndroidBridge = { appVersion: () => '', print: (t) => N.print(t || document.title), setLandscape: (x) => N.setLandscape(!!x) };
-  else N.setLandscape(false);
+  // ---------- AndroidBridge ----------
+  // Permainan dan app yang berasal daripada MateMagik mencari AndroidBridge untuk memutar skrin, mencetak dan menyimpan sandaran.
+  // appVersion kosong supaya MateMagik tidak menawarkan APK MateMagik di sini.
+  const base64 = (text) => { let b = ''; new TextEncoder().encode(text).forEach((x) => { b += String.fromCharCode(x); }); return btoa(b); };
+  window.AndroidBridge = {
+    appVersion: () => '',
+    print: (title) => N.print(title || document.title),
+    saveText: (name, text) => N.saveFile(name, 'application/json', base64(text)),
+    setLandscape: (x) => N.setLandscape(!!x),
+  };
+  if (window === top) N.setLandscape(false); // jika halaman sebelumnya ditinggalkan semasa skrin melintang
 })();
