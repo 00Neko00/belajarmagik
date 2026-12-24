@@ -26,10 +26,14 @@ window.BM_CONFIG = {
 /* Rakaman suara (fail dalam suara/<id>/). app = app yang ada rakaman; subjek lain guna suara peranti. Cara menambah: js/suara-laman.js.
    Diluluskan untuk laman awam pada 24 Disember 2026. Rakaman baharu masuk ke uji/suara dan PEK dalam tools/uji.js dahulu. */
 window.BM_SUARA_PEK = [
-  { id: 'aisyah', nama: 'Aisyah', bahasa: 'ms', tahap: 'rendah', app: ['bm', 'sj', 'rb', 'mz'] },
-  { id: 'aisyah', nama: 'Aisyah', bahasa: 'en', tahap: 'rendah', app: ['en'] },
+  { id: 'aisyah', nama: 'Aisyah', bahasa: 'ms', tahap: 'rendah', app: ['bm', 'sj', 'rb', 'mz', 'sn', 'mm', 'laman'] },
+  { id: 'aisyah', nama: 'Aisyah', bahasa: 'en', tahap: 'rendah', app: ['en', 'sn', 'mm', 'laman'] },
+  { id: 'shahrul', nama: 'Shahrul', bahasa: 'ms', tahap: 'menengah', app: ['b2'] },
+  { id: 'shahrul', nama: 'Shahrul', bahasa: 'en', tahap: 'menengah', app: ['e2'] }, // r2 ditambah apabila semua 20 video siap dirakam
 ];
 /* Rakaman narator Blackgate dalam suara/blackgate/<ms|en>/, dimainkan oleh main/blackgate-suara.js. Buang baris ini untuk kembali kepada suara peranti. */
 window.BM_NARATOR = { ms: 'Zain', en: 'Callum' };
-window.BM_SUARA_PEK = [{"id":"aisyah","nama":"Aisyah","bahasa":"ms","tahap":"rendah","app":["bm","sj","rb","mz"]},{"id":"aisyah","nama":"Aisyah","bahasa":"en","tahap":"rendah","app":["en"]}];
+/* Bunyi haiwan album dalam js/bunyi-data.js. Buang baris ini untuk kembali kepada bunyi asal; jika ElevenLabs tidak membenarkannya, padam juga js/bunyi-data.js. */
+window.BM_BUNYI_RAKAMAN = true;
+window.BM_SUARA_PEK = [{"id":"aisyah","nama":"Aisyah","bahasa":"ms","tahap":"rendah","app":["bm","sj","rb","mz","sn","mm","laman"]},{"id":"aisyah","nama":"Aisyah","bahasa":"en","tahap":"rendah","app":["en","sn","mm","laman"]},{"id":"shahrul","nama":"Shahrul","bahasa":"ms","tahap":"menengah","app":["b2"]},{"id":"shahrul","nama":"Shahrul","bahasa":"en","tahap":"menengah","app":["e2"]}];
 window.BM_NARATOR = {"ms":"Zain","en":"Callum"};

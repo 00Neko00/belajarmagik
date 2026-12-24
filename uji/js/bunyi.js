@@ -1,5 +1,6 @@
 /* Suara haiwan untuk album, dijana dengan Web Audio (daripada MateMagik js/sound.js). Dimuatkan di halaman album sahaja.
-   Jika fail bunyi/haiwan-<id>.mp3 wujud, tambah id itu pada ADA dan fail itu dimainkan. Haiwan lain, dan fail yang gagal dimuat, kekal dengan suara Web Audio. */
+   SUIS: window.BM_BUNYI_RAKAMAN = true dalam config.js memuatkan rakaman daripada js/bunyi-data.js ({ '<id pelekat>': '<mp3 base64>' }).
+   Tanpa suis itu, dan bagi haiwan tanpa rakaman atau rakaman yang gagal, suara Web Audio dimainkan. */
 (function () {
   let ctx = null, sfxGain = null;
   function ac() {
@@ -80,14 +81,14 @@
         if (st === 3) [84, 88, 91, 96].forEach((n, i) => tone(NOTE(n), t + 0.75 + i * 0.07, 0.4, { type: 'triangle', vol: 0.1 }));
       });
   }
-  const ADA = window.BM_BUNYI_ADA || []; // cth. ['kucing', 'p271_hamster']
-  const fail = {}; let main = null, giliran = 0;
+  // ---------- rakaman ----------
+  const ROOT = document.currentScript.src.replace(/bunyi\.js.*$/, ''), siap = {}; let kini = null, giliran = 0;
+  if (window.BM_BUNYI_RAKAMAN && !window.BM_BUNYI_DATA) { const e = document.createElement('script'); e.src = ROOT + 'bunyi-data.js'; document.head.append(e); } // belum siap atau gagal dimuat: suara asal
+  const buka = (id) => (siap[id] = siap[id] || new Promise((res, rej) => { const b = atob(window.BM_BUNYI_DATA[id]), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); ctx.decodeAudioData(u.buffer, res, rej); }));
   function bunyi(kind, stage, id) {
-    const g = ++giliran; if (main) { main.pause(); main = null; }
-    if (!ADA.includes(id)) return animal(kind, stage);
-    const a = fail[id] = fail[id] || new Audio(`bunyi/haiwan-${id}.mp3`), ganti = () => { if (g === giliran && main === a) { main = null; delete fail[id]; animal(kind, stage); } };
-    main = a; a.currentTime = 0; a.onerror = ganti;
-    const p = a.play(); if (p) p.catch(ganti);
+    const g = ++giliran; if (kini) { try { kini.stop(); } catch (e) { /* sudah tamat */ } kini = null; }
+    if (!window.BM_BUNYI_RAKAMAN || !(window.BM_BUNYI_DATA || {})[id] || !ac()) return animal(kind, stage);
+    buka(id).then((b) => { if (g !== giliran) return; kini = ctx.createBufferSource(); kini.buffer = b; kini.connect(ctx.destination); kini.start(); }).catch(() => { if (g === giliran) animal(kind, stage); });
   }
   window.BM_BUNYI = bunyi;
 })();
