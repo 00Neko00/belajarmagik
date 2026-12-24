@@ -1,11 +1,11 @@
-/* Pelajaran Momo Tahun 2 hingga 6 untuk BahasaMagik (sambungan js/momo-bm.js). Isinya ikut nota setiap topik. */
+/* Pelajaran Snowy Tahun 2 hingga 6 untuk BahasaMagik (sambungan js/momo-bm.js). Isinya ikut nota setiap topik. */
 (function () {
   const { besar, kata, padan, beza, hai } = window.MOMO, P = window.KIDS.semua;
   const s = (say, pic) => ({ say, pic }), jom = (q, c, a, say = 'Giliran kamu! 💪') => ({ say, try: { q, c, a } });
   const pel = (id, tahun) => Object.entries(tahun).forEach(([t, l]) => { P[`${t}-${id}`] = l; });
 
   // ---------- Ejaan ----------
-  const huruf2 = [s('Hai! Jom jadi juara <b>ejaan</b> bersama-sama Momo!', hai()), s('<b>Digraf</b>: dua konsonan, satu bunyi.', kata(['🌸|bunga', '🦟|nyamuk', '📜|syarat', '🔚|akhir']))];
+  const huruf2 = [s('Hai! Jom jadi juara <b>ejaan</b> bersama-sama Snowy!', hai()), s('<b>Digraf</b>: dua konsonan, satu bunyi.', kata(['🌸|bunga', '🦟|nyamuk', '📜|syarat', '🔚|akhir']))];
   pel('ejaan', {
     2: [...huruf2,
       s('<b>Diftong</b>: dua vokal dalam <b>satu</b> suku kata. Pulau ada dua suku kata: pu, lau.', kata(['🏖️|pantai', '🏝️|pulau', '😲|amboi'])),
@@ -27,7 +27,7 @@
       s('Baca perlahan-lahan. Semua suku kata mesti ada.', beza('anugerh', 'anuge<b>rah</b> 🏆')),
       s('Kata ganda ditulis penuh dengan tanda sempang.', beza('bersunguh2', 'bersun<b>gg</b>uh-sun<b>gg</b>uh')),
       jom('Ucapan manakah yang dieja dengan betul? 🎉', ['tahnia', 'tahniyah', 'tahniah'], 2)],
-    6: [s('Hai! Semak ejaan sebelum menghantar karangan. Itu rahsia Momo!', hai()),
+    6: [s('Hai! Semak ejaan sebelum menghantar karangan. Itu rahsia Snowy!', hai()),
       s('Semak <b>di</b> dahulu. Kata kerja rapat, tempat jarak.', padan([['rapat', 'dianugerahkan, ditangkap'], ['jarak', 'di hadapan, di universiti']])),
       s('Semak <b>gabungan huruf</b>: sy, kh, ng dan ny.', kata(['👥|mesyuarat', '🤝|khidmat', '🏢|syarikat', '🙏|bersungguh-sungguh'])),
       s('Semak perkataan pinjaman juga.', beza('technologi', '<b>tek</b>nologi 💻')),
@@ -49,7 +49,7 @@
       s('Untuk orang yang dihormati, guna <b>beliau</b>. Untuk raja, sultan atau nabi, guna <b>baginda</b>.', padan([['beliau', '👨‍🏫 guru besar'], ['baginda', '👑 sultan']])),
       s('<b>Anda</b> digunakan dalam iklan, borang dan pengumuman.', besar('📢 <b>Anda</b> dijemput hadir!')),
       jom('Encik Rahman ialah guru besar kami. ___ sangat ramah.', ['Beliau', 'Baginda', 'Mereka'], 0)],
-    3: [s('Hai! Hari ini Momo masuk istana! 👑 Jom belajar kata ganti nama istana.', hai()),
+    3: [s('Hai! Hari ini Snowy masuk istana! 👑 Jom belajar kata ganti nama istana.', hai()),
       s('Raja menyebut dirinya <b>beta</b>. Rakyat memanggil raja <b>tuanku</b>. Rakyat menyebut dirinya <b>patik</b>.', padan([['beta', '👑 raja, diri sendiri'], ['tuanku', '🙇 panggilan kepada raja'], ['patik', '🙇 rakyat, diri sendiri']])),
       s('<b>Beliau</b> untuk orang yang dihormati. <b>Baginda</b> untuk raja, sultan atau nabi.', padan([['beliau', 'guru besar'], ['baginda', 'sultan']])),
       s('Untuk kawan, guna <b>saya</b> atau <b>aku</b>. Untuk guru, guna <b>saya</b>.', besar('Cikgu, <b>saya</b> sudah siap. 🙋')),
@@ -88,7 +88,7 @@
       s('<b>Gulung</b> untuk tikar. <b>Ikat</b> untuk sayur.', kata(['|segulung tikar', '🥬|seikat bayam'])),
       s('Untuk <b>kumpulan</b>, ada perkataannya sendiri.', kata(['🐘|sekawan gajah', '🍌|sesikat pisang', '🥥|setandan kelapa'])),
       jom('tiga ___ pantun 📜', ['rangkap', 'patah', 'gulung'], 0)],
-    5: [s('Hai! Momo ada penjodoh bilangan yang jarang didengar.', hai()),
+    5: [s('Hai! Snowy ada penjodoh bilangan yang jarang didengar.', hai()),
       s('<b>Papan</b> untuk petai. <b>Rumpun</b> untuk buluh dan serai. <b>Das</b> untuk tembakan.', kata(['🫛|sepapan petai', '🎋|serumpun buluh', '💥|sedas tembakan'])),
       s('Untuk kumpulan orang dan benda:', kata(['💂|sepasukan askar', '🔑|segugus kunci', '🎻|sekumpulan pemuzik'])),
       s('Lihat <b>sifat</b> benda itu: panjang, nipis, leper, tajam atau berkumpulan.', padan([['nipis', 'helai'], ['leper', 'keping'], ['tajam', 'bilah']])),
@@ -102,7 +102,7 @@
 
   // ---------- Kata kerja; ayat aktif dan pasif ----------
   pel('kerja', {
-    2: [s('Hai! <b>Kata kerja</b> menunjukkan perbuatan. Buat gayanya bersama-sama Momo!', kata(['🤸|melompat', '✍️|menulis', '🍳|memasak', '🏊|berenang'])),
+    2: [s('Hai! <b>Kata kerja</b> menunjukkan perbuatan. Buat gayanya bersama-sama Snowy!', kata(['🤸|melompat', '✍️|menulis', '🍳|memasak', '🏊|berenang'])),
       s('Tanya: <b>Apakah yang dia buat?</b>', besar('🥛 Adik <b>minum</b> susu di dapur.')),
       s('Uji dengan <b>sedang</b>.', beza('sedang <b>meja</b>', 'sedang <b>makan</b>')),
       s('Di padang kita berlari. Di perpustakaan kita membaca.', padan([['⚽ padang', 'berlari'], ['📚 perpustakaan', 'membaca'], ['🏊 kolam renang', 'berenang']])),
@@ -119,7 +119,7 @@
   pel('aktif', {
     4: pasif(s('Hai! Satu cerita boleh ditulis dengan dua cara: <b>aktif</b> dan <b>pasif</b>.', hai()), [jom('Tukarkan kepada ayat pasif: "Polis menangkap pencuri itu."', ['Pencuri itu ditangkap oleh polis.', 'Pencuri itu menangkap polis.', 'Polis ditangkap oleh pencuri itu.'], 0)]),
     5: pasif(s('Hai! Jom tukar ayat <b>aktif</b> kepada <b>pasif</b>, dan sebaliknya.', hai()), [jom('Tukarkan kepada ayat aktif: "Sampah dikutip oleh murid-murid."', ['Sampah mengutip murid-murid.', 'Murid-murid mengutip sampah.', 'Murid-murid dikutip sampah.'], 1)]),
-    6: pasif(s('Hai! Ulang kaji ayat <b>aktif</b> dan <b>pasif</b> bersama-sama Momo.', hai()), [s('Ayat tanpa objek tidak boleh dipasifkan. Adik tidur: tiada objek!', besar('😴 Adik tidur.')), jom('Ayat pasif manakah yang betul?', ['Surat itu dihantar oleh kami.', 'Surat itu telah kami hantar.', 'Surat itu kami dihantar.'], 1)]),
+    6: pasif(s('Hai! Ulang kaji ayat <b>aktif</b> dan <b>pasif</b> bersama-sama Snowy.', hai()), [s('Ayat tanpa objek tidak boleh dipasifkan. Adik tidur: tiada objek!', besar('😴 Adik tidur.')), jom('Ayat pasif manakah yang betul?', ['Surat itu dihantar oleh kami.', 'Surat itu telah kami hantar.', 'Surat itu kami dihantar.'], 1)]),
   });
 
   // ---------- Kata adjektif ----------
@@ -301,7 +301,7 @@
   // ---------- Pemahaman ----------
   const cari = s('Lihat <b>kata tanya</b> dalam soalan. Ia memberitahu apa yang perlu dicari.', padan([['Siapakah', 'nama orang 🧒'], ['Di manakah', 'tempat 🏠'], ['Bilakah', 'waktu ⏰'], ['Mengapakah', 'sebab 💭']]));
   pel('faham', {
-    2: [s('Hai! Baca dan <b>faham</b> cerita bersama-sama Momo.', hai()), s('Dengar cerita ini.', besar('🌱 Datuk mempunyai sebuah kebun di belakang rumah. Datuk menanam cili, bayam dan tomato.')), cari,
+    2: [s('Hai! Baca dan <b>faham</b> cerita bersama-sama Snowy.', hai()), s('Dengar cerita ini.', besar('🌱 Datuk mempunyai sebuah kebun di belakang rumah. Datuk menanam cili, bayam dan tomato.')), cari,
       s('Cari ayat dalam cerita yang menjawab soalan itu.', besar('❓ ➜ 📖 ➜ 🔎 ➜ ✍️')), jom('Datuk mempunyai sebuah kebun di belakang rumah. Di manakah kebun datuk?', ['di tepi sungai', 'di belakang rumah', 'di sekolah'], 1)],
     3: [s('Hai! Jom jadi <b>detektif cerita</b>. 🔎', hai()), cari,
       s('Tidak faham satu perkataan? Baca ayat <b>sebelum</b> dan <b>selepasnya</b>.', besar('⬅️ perkataan ➡️')),
@@ -343,7 +343,7 @@
 
   // ---------- KBAT ----------
   const kbat = (a, ...x) => [s(a, hai()), ...x];
-  const langkah = s('Langkah Momo: baca <b>semua</b> pilihan, buang yang salah, kemudian cari kata petunjuk.', besar('📖 ➜ <s>B</s> ➜ 🔎 ➜ 💡'));
+  const langkah = s('Langkah Snowy: baca <b>semua</b> pilihan, buang yang salah, kemudian cari kata petunjuk.', besar('📖 ➜ <s>B</s> ➜ 🔎 ➜ 💡'));
   pel('kbat', {
     2: kbat('Hai! Soalan <b>KBAT</b> ialah teka-teki untuk otak. 🧠', langkah, s('<b>Tetapi</b> menunjukkan perkara yang berlawanan.', besar('Baju Ali kotor <b>tetapi</b> baju Abu bersih. 👕')), jom('Kura-kura berjalan lambat, tetapi arnab berlari ___. 🐢🐇', ['lambat', 'cepat', 'berat'], 1)),
     3: kbat('Hai! KBAT meminta kita <b>membandingkan</b> dan memberi <b>sebab</b>.', langkah, s('Malas ialah kata adjektif. Jadi, kita guna <b>tidak</b>.', beza('Dia <b>bukan</b> malas.', 'Dia <b>tidak</b> malas.')), jom('Ayat manakah yang betul?', ['Kucing itu bukan lapar.', 'Kucing itu tidak lapar.', 'Kucing itu ialah lapar.'], 1)),
