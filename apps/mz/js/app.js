@@ -342,7 +342,9 @@
       ${(() => { const l = window.STUDIO.forUnit(t, id); return l.length ? `<div class="stu-links">${l.map((k) => `<a class="chip" href="#/studio/${k}?t=${t}">${window.STUDIO.list[k].i} ${window.ENGINE.tx(window.STUDIO.list[k].n)}</a>`).join('')}</div>` : ''; })()}
       ${window.MOMO ? MOMO.view(t, id) : ''}
       ${window.ANEKA ? ANEKA.atas(`${t}-${id}`) : ''}
-      <article class="notes">${math(u.notes())}</article>`, '#/');
+      ${window.PELBAGAI ? PELBAGAI.video(`${t}/${id}`) : ''}
+      <article class="notes">${math(u.notes())}</article>
+      ${window.PELBAGAI ? PELBAGAI.nota(`${t}/${id}`) : ''}`, '#/');
   }
 
   // ----- studio -----
