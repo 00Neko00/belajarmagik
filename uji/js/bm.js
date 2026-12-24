@@ -49,7 +49,7 @@
   BM.load = (uid, kid, app, o) => { const b = base(uid, kid, app); return Object.entries(o).every(([k, v]) => set(b + k, v)); };
   BM.appsOf = (uid, kid) => { const b = `bmu.d.${uid}.${kid}.`; return [...new Set(keys(b).map((k) => k.slice(b.length).split('|')[0]))]; };
   BM.wipeKid = (uid, kid) => { [...keys(`bmu.d.${uid}.${kid}.`), ...keys(`bmu.m.${uid}.${kid}.`)].forEach(del); };
-  BM.wipeUser = (uid) => { [...keys(`bmu.d.${uid}.`), ...keys(`bmu.m.${uid}.`), ...keys(`bmu.mate.${uid}.`), ...keys(`bmu.jumlah.${uid}.`), ...keys(`bmu.pk.${uid}.`), 'bmu.murid.' + uid].forEach(del); };
+  BM.wipeUser = (uid) => { [...keys(`bmu.d.${uid}.`), ...keys(`bmu.m.${uid}.`), ...keys(`bmu.mate.${uid}.`), ...keys(`bmu.jumlah.${uid}.`), ...keys(`bmu.pk.${uid}.`), ...keys(`bmu.pkx.${uid}.`), 'bmu.pkl.' + uid, 'bmu.murid.' + uid].forEach(del); };
   /** Salin semua kemajuan tetamu kepada murid akaun (digabungkan, tidak menggantikan). */
   BM.move = (u1, k1, u2, k2) => { BM.appsOf(u1, k1).forEach((a) => { const x = BM.dump(u1, k1, a), y = BM.dump(u2, k2, a), o = { ...x }; Object.keys(y).forEach((k) => { o[k] = BM.mergeRaw(y[k], x[k], k); }); BM.load(u2, k2, a, o); BM.dirty(u2, k2, a); }); };
 
@@ -163,7 +163,8 @@
     await F.signOut(); };
 
   // ---------- MateMagik: senarai profil dalam akaun ini (null = gagal dibaca). Penyegerakan ada dalam js/mate.js ----------
-  F.mate = async () => { const one = async (c) => { try { return (await F.u().collection(c).get()).docs.map((d) => d.data().profile).filter((p) => p && p.id && p.kind !== 'parent'); } catch (e) { return null; } }; const [r, m] = await Promise.all([one('profiles'), one('menengah')]); return { r, m }; };
+  F.mate = async () => { const one = async (c) => { try { return (await F.u().collection(c).get()).docs.map((d) => d.data().profile).filter((p) => p && p.id); } catch (e) { return null; } }, anak = (l) => l && l.filter((p) => p.kind !== 'parent'), dewasa = (l) => (l || []).filter((p) => p.kind === 'parent');
+    const [r, m] = await Promise.all([one('profiles'), one('menengah')]); return { r: anak(r), m: anak(m), ibR: dewasa(r), ibM: dewasa(m) }; }; // ib = profil Ayah dan Ibu: hanya untuk kemajuan permainan
   F.mateYear = (p) => (p.form ? +p.form + 6 : p.tahunAuto !== false && p.dob ? Math.min(11, Math.max(1, new Date().getFullYear() - +String(p.dob).slice(0, 4) - 6)) : +p.tahun || 1);
 
   // ---------- kelas guru dan kod keluarga ----------
@@ -190,6 +191,19 @@
   /* Tugasan: senarai disimpan pada kumpulan dan disalin ke rekod setiap murid yang diterima. Murid hanya membaca rekod sendiri dan menulis `hasil`. */
   F.setTugas = async (list, mids) => { try { const b = F.db.batch(), g = G(F.user.uid); b.update(g, { tugas: list }); mids.forEach((m) => b.update(g.collection('members').doc(m), { tugas: list })); await b.commit(); } catch (e) { throw nice(e); } };
   F.tugas = async (k) => { const out = []; for (const g of k.groups || []) { try { const d = await mdoc(g.gid, k.id).get(), x = d.exists ? d.data() : {}; if (x.ok) (x.tugas || []).forEach((t) => out.push({ ...t, gid: g.gid, dari: g.by, r: (x.hasil || {})[t.id] })); } catch (e) { /* luar talian */ } } return out; };
+  /* Jemputan Duel Keluarga. Anak yang memakai akaun ibu bapa menerimanya melalui belajar/duel_<murid>; anak yang ada akaun sendiri melalui rekod keluarganya:
+     hanya ibu atau bapa yang memiliki keluarga itu boleh menulis senarai `tugas`, jadi jemputan diletakkan di situ sebagai { id: 'duel', ... } dan peraturan tidak berubah. */
+  const samaNama = (a, b) => String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
+  F.anak = async () => { await F.init(); const l = BM.kids(F.user.uid).map((k) => ({ nama: k.name, y: BM.year(k), ke: [{ kid: k.id }] })); const g = await F.group().catch(() => null); if (!g || g.kind !== 'keluarga') return l;
+    (await F.members().catch(() => [])).filter((m) => m.ok).forEach((m) => { const s = l.find((x) => samaNama(x.nama, m.name)); if (s) { s.ke.push({ mid: m.mid }); s.y = +m.y || s.y; } else l.push({ nama: m.name, y: +m.y || 1, ke: [{ mid: m.mid }] }); }); return l; };
+  /** Hantar jemputan kepada seorang anak, atau tarik balik jika inv kosong. Memulangkan bilangan tempat yang menerimanya. */
+  F.jemput = async (ke, inv) => (await Promise.all(ke.map(async (t) => { try {
+    if (t.kid) { const r = F.col().doc('duel_' + t.kid); await (inv ? r.set({ jenis: 'duel', murid: t.kid, ...inv }) : r.delete()); }
+    else { const r = G(F.user.uid).collection('members').doc(t.mid); await F.db.runTransaction(async (tx) => { const d = await tx.get(r); if (d.exists) tx.update(r, { tugas: [...(d.data().tugas || []).filter((x) => x.id !== 'duel'), ...(inv ? [{ id: 'duel', ...inv }] : [])] }); }); }
+    return 1; } catch (e) { return 0; } }))).reduce((a, b) => a + b, 0);
+  /** Dengar jemputan untuk semua murid pada akaun ini. cb(murid, jemputan atau null). Memulangkan fungsi berhenti. */
+  F.dengar = (kids, cb) => { const off = []; kids.forEach((k) => { const l = {}, beri = (i, v) => { l[i] = v; cb(k, Object.values(l).find(Boolean) || null); }; off.push(F.col().doc('duel_' + k.id).onSnapshot((d) => beri('a', d.exists ? d.data() : null), () => {}));
+    (k.groups || []).filter((g) => g.kind !== 'kelas').forEach((g) => off.push(mdoc(g.gid, k.id).onSnapshot((d) => { const x = d.exists ? d.data() : {}; beri(g.gid, x.ok ? (x.tugas || []).find((t) => t.id === 'duel') || null : null); }, () => {}))); }); return () => off.forEach((f) => f()); };
   /** Simpan markah satu cubaan. Markah terbaik dikekalkan; hasil tugasan yang sudah dipadam dibuang. */
   F.hantar = async (gid, kid, id, m) => { try { const ref = mdoc(gid, kid), d = (await ref.get()).data() || {}, h = {}; (d.tugas || []).forEach((t) => { const r = (d.hasil || {})[t.id]; if (r) h[t.id] = r; }); const o = h[id] || {}, r = (h[id] = { b: Math.max(+o.b || 0, m), k: (+o.k || 0) + 1, at: Date.now() }); await ref.update({ hasil: h }); return r; } catch (e) { throw nice(e); } };
   if (BM.ringan()) { document.documentElement.classList.add('bm-ringan', 'lite'); const s = document.createElement('style'); s.textContent = 'html.bm-ringan *,html.bm-ringan *::before,html.bm-ringan *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;backdrop-filter:none!important}'; document.head.appendChild(s); }
