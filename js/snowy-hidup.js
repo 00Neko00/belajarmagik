@@ -43,7 +43,7 @@
   // ---------- memandang penunjuk, tunduk semasa menatal ----------
   let bingkai = 0; addEventListener('pointermove', (e) => { if (!main || e.pointerType !== 'mouse') return; if (tidur) bangun(); jaga = Date.now(); if (bingkai || sibuk) return;
     bingkai = requestAnimationFrame(() => { bingkai = 0; const r = b.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height * 0.38, d = Math.hypot(x, y) || 1, k = Math.min(1, d / 220); pandang((x / d) * 4.5 * k, (y / d) * 4 * k); }); }, { passive: true });
-  let tatal = 0, dulu = 0; addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - dulu) < 6) return; dulu = y; if (tidur) bangun(); jaga = Date.now(); b.classList.add('sw-tunduk'); clearTimeout(tatal); tatal = setTimeout(() => b.classList.remove('sw-tunduk'), 900); }, { passive: true });
+  let tatal = 0, dulu = 0, lukis = Date.now(); /* lukis: halaman baru dilukis, jadi tatalan itu bukan daripada murid */ addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - dulu) < 6) return; dulu = y; if (Date.now() - lukis < 1500) return; if (tidur) bangun(); jaga = Date.now(); b.classList.add('sw-tunduk'); clearTimeout(tatal); tatal = setTimeout(() => b.classList.remove('sw-tunduk'), 900); }, { passive: true });
 
   // ---------- buka perbualan ----------
   const muat = (src) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = (window.BM ? BM.root : '') + src; s.onload = ok; s.onerror = () => { s.remove(); no(new Error(src)); }; document.head.append(s); });
@@ -53,7 +53,7 @@
   window.SNOWY_HIDUP = { butang: b, buka: (ya) => { b.classList.toggle('sw-buka', ya); b.setAttribute('aria-expanded', ya); hidup(); } };
 
   // ---------- bila Snowy muncul ----------
-  function kemas() {
+  function kemas() { lukis = Date.now();
     const r = (decodeURIComponent(location.hash.slice(1)) || 'utama').split('?')[0], app = document.getElementById('app');
     b.hidden = !app || !app.firstChild || SEMBUNYI.includes(r) || r.startsWith('buka-') || !!app.querySelector('main.auth'); b.setAttribute('aria-label', L('Tanya Snowy', 'Ask Snowy')); if (b.hidden && window.SNOWY_BUAL) SNOWY_BUAL.tutup(); hidup();
     if (!b.hidden && !window.BM.get('bmk.snowy')) { BM.set('bmk.snowy', '1'); setTimeout(() => { if (b.hidden || b.classList.contains('sw-buka')) return; kata.textContent = L('Hai! Ketik saya jika kamu ada soalan.', 'Hi! Tap me if you have a question.'); kata.hidden = false; if (!kurang.matches) lakon('sw-lambai', 2300, { rasa: 'hai', mulut: 0.4 }); setTimeout(() => { kata.hidden = true; }, 6500); }, 1600); }
