@@ -70,12 +70,16 @@
   } });
   const rajah = (S, svg, say) => { const vb = (/viewBox="([^"]+)"/.exec(svg) || [])[1]; if (!vb || /NaN/.test(svg)) return null; const isi = svg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
     return { say, full: true, sec: 7, d: (p) => penuh(S, vb, `<g opacity="${sg(p, 0, 0.12).toFixed(2)}">${isi}</g>`) }; };
-  function soalan(S, u) {
-    if (!window.ANEKA || !ANEKA.bank) return []; const b = ANEKA.bank(u); let q = null;
+  // ---------- soalan dalam video (tools/video-soalan.js) ----------
+  const tetap = (S) => ((window.SOALAN_VIDEO || {})[L('ms', 'en')] || {})[`${S.t}/${S.id}`] || null, noktah = (s) => (/[.!?]$/.test(s) ? s : s + '.');
+  function soalan(S, u, lagi) {
+    if (!window.ANEKA || !ANEKA.bank) return []; const b = ANEKA.bank(u); let q = lagi ? null : tetap(S); const st = { j: null, n: 4 };
     for (let i = 0; i < 40 && !q; i++) { const x = b[Math.floor(Math.random() * b.length)], y = x && x.make(); if (y && y.choices && y.choices.length > 2 && y.choices.length < 5 && !/<svg|<img|<table/.test(y.q + y.choices.join('')) && plain(y.q).length < 130 && y.choices.every((c) => plain(c).length < 60) && y.choices.includes(y.answer)) q = y; }
-    if (!q) return []; const s = plain(q.q), C = q.choices.map(plain), a = q.choices.indexOf(q.answer), sebab = (q.steps || []).map(plain).filter((x) => !/→|: \d{4}\.?$/.test(x) && !/^(Kata kunci|Key words?|Clue|Petunjuk|Jawapan|Answer)/i.test(x)).join(' ');
-    const lukis = (p, T, jwb) => { const h = Math.min(42, 164 / C.length); return pentas(S, p, T, teks(CX, PY + 46, s, 380, 72, 21) + C.map((c, j) => { const y = PY + 90 + j * h, ok = jwb && j === a, r = sg(p, 0.1 + j * 0.06, 0.22 + j * 0.06); return `<g opacity="${(jwb ? (ok ? 1 : 0.4) : r).toFixed(2)}">${kotak(PX + 28, y, 356, h - 7, ok ? '#c9f2df' : '#f4f7fb', ok ? '#168a5c' : '#b9c4d6', ok ? 4 : 2, 11)}${teks(PX + 48, y + h / 2 - 3.5, 'ABCD'[j], 24, 24, 16, { b: 900 })}${teks(PX + 70, y + h / 2 - 3.5, c, 286, h - 9, 18, { a: 'start' })}${ok ? emo(PX + 366, y + h / 2 - 3.5, '✅', 20, sg(p, 0.05, 0.2)) : ''}</g>`; }).join('') + (jwb ? '' : `<path d="M${PX + 24} ${PY + PH - 10}H${f1(PX + 24 + (PW - 48) * (1 - p))}" stroke="${S.c}" stroke-width="6" stroke-linecap="round"/>`)); };
-    return [{ say: `${L('Berhenti dan fikir!', 'Stop and think!')} ${s}`, sec: 9, d: (p, T) => lukis(p, T, false) }, { say: `${L('Jawapannya', 'The answer is')} <b>${esc(C[a])}</b>. ${esc(sebab)}`, sec: 5, d: (p, T) => lukis(p, T, true) }];
+    if (!q) return []; const s = plain(q.q), C = q.choices.map(plain); st.n = C.length; const a = q.choices.indexOf(q.answer), sebab = (q.steps || []).map(plain).filter((x) => !/→|: \d{4}\.?$/.test(x) && !/^(Kata kunci|Key words?|Clue|Petunjuk|Jawapan|Answer)/i.test(x)).join(' ');
+    const lukis = (p, T, jwb) => { const h = Math.min(42, 164 / C.length); return pentas(S, p, T, teks(CX, PY + 46, s, 380, 72, 21) + C.map((c, j) => { const y = PY + 90 + j * h, ok = jwb && j === a, r = sg(p, 0.1 + j * 0.06, 0.22 + j * 0.06), tak = jwb && st.j === j && j !== a; return `<g opacity="${(jwb ? (ok || tak ? 1 : 0.4) : r).toFixed(2)}">${kotak(PX + 28, y, 356, h - 7, ok ? '#c9f2df' : tak ? '#ffe1dc' : '#f4f7fb', ok ? '#168a5c' : tak ? '#c0392b' : '#b9c4d6', ok || tak ? 4 : 2, 11)}${teks(PX + 48, y + h / 2 - 3.5, 'ABCD'[j], 24, 24, 16, { b: 900 })}${teks(PX + 70, y + h / 2 - 3.5, c, 286, h - 9, 18, { a: 'start' })}${ok ? emo(PX + 366, y + h / 2 - 3.5, '✅', 20, sg(p, 0.05, 0.2)) : tak ? emo(PX + 366, y + h / 2 - 3.5, '❌', 20, 1) : ''}</g>`; }).join('') + (jwb ? '' : `<path d="M${PX + 24} ${PY + PH - 10}H${f1(PX + 24 + (PW - 48) * (1 - p))}" stroke="${S.c}" stroke-width="6" stroke-linecap="round"/>`)); };
+    return [{ say: `${L('Berhenti dan fikir!', 'Stop and think!')} ${s}`, sec: 9, soal: st, baca: [L('Berhenti dan fikir!', 'Stop and think!'), q.sebut || s, ...C.map((c, j) => `${'ABCD'[j]}: ${noktah(c)}`)].join(' '),
+      kena: (x, y) => { const h = Math.min(42, 164 / C.length), j = Math.floor((y - PY - 90) / h); return x > PX + 20 && x < PX + 392 && j >= 0 && j < C.length ? j : null; }, d: (p, T) => lukis(p, T, false) },
+    { get say() { return `${st.j === null ? '' : `<b>${st.j === a ? L('Betul!', 'Correct!') : L('Belum tepat.', 'Not quite.')}</b> `}${L('Jawapannya', 'The answer is')} <b>${esc(C[a])}</b>. ${esc(sebab)}`; }, get baca() { return `${st.j === null ? '' : st.j === a ? L('Betul! ', 'Correct! ') : L('Belum tepat. ', 'Not quite. ')}${L('Jawapannya', 'The answer is')} ${noktah(C[a])} ${sebab}`; }, sec: 5, d: (p, T) => lukis(p, T, true) }];
   }
   function sejarahPoin(n) { // ayat dan jadual nota Sejarah yang ada kata tebal
     const mk = (l) => l.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '$1'), L1 = [], L2 = []; let dulu = '';
@@ -83,7 +87,7 @@
     const ok = (l) => { const k = plain(l); return k.length > 16 && k.length < 200 && !/^((\S+ ){0,2}(ini|itu)\b|(Ia|Mereka|Beliau|Baginda|Kerana|This|These|That|It|They|He|She)\b)/.test(k); }, a = L1.filter(ok).slice(0, 5); return a.concat(L2.filter(ok).slice(0, 6 - a.length));
   }
 
-  function babak(t, id) {
+  function babak(t, id, lagi) {
     const C = window.CURRICULUM[t], u = C && C.units.find((x) => x.id === id), M = ((window.MOMO_ISI || {})[t] || {})[id]; if (!u || !M) return null;
     const S = { c: u.color || '#ffb648', cakap: false, u, t, id, title: plain(u.title) }, r = u.raw, D = u.data, B = [];
     B.push({ say: `${L('Topik hari ini', 'Today’s topic')}: <b>${u.title}</b>.`, sec: 3, d: (p, T) => pentas(S, p, T, skala(CX, CY - 44, pop(sg(p, 0, 0.35)), emo(0, 0, plain(u.icon), 104)) + `<g opacity="${sg(p, 0.15, 0.4).toFixed(2)}">${teks(CX, CY + 66, S.title, 370, 92, 34, { b: 900 })}</g>`, { lambai: true }) });
@@ -101,14 +105,14 @@
       const P = sejarahPoin(D.n); P.forEach((s, i) => B.push(isiPenting(S, s, i + 1, P.length)));
       const tl = (D.tl || []).slice(0, 8); if (tl.length > 1) tl.forEach((_, i) => B.push(garisMasa(S, tl, i)));
     }
-    B.push(...soalan(S, u));
+    B.push(...soalan(S, u, lagi));
     B.push({ say: L('Syabas! Sekarang giliran kamu. Cuba latihan topik ini.', 'Well done! Now it is your turn. Try the practice for this topic.'), sec: 4, akhir: true, d: (p, T) => pentas(S, p, T, ['⭐', '⭐', '⭐'].map((e, i) => skala(CX + (i - 1) * 104, CY - 40 - (i === 1 ? 16 : 0), pop(sg(p, 0.05 + i * 0.12, 0.25 + i * 0.12)), emo(0, 0, e, 80))).join('') + teks(CX, CY + 66, L('Syabas!', 'Well done!'), 370, 60, 44, { b: 900, f: '#b4320f' }), { lambai: true }) });
     S.B = B; return S;
   }
 
   // ---------- pemain ----------
   let kini = null, no = 0; const simpan = (k, v) => { try { if (v !== undefined) localStorage.setItem('vm-' + k, v); return localStorage.getItem('vm-' + k); } catch (e) { return null; } };
-  const masa = (b) => Math.max(b.sec || 3.6, plain(b.say).split(' ').length * 0.42 + 1);
+  const masa = (b) => Math.max(b.sec || 3.6, plain(b.baca || b.say).split(' ').length * 0.42 + 1);
   const adaSuara = () => !!(window.SUARA && SUARA.sumber && SUARA.sumber());
   function html(t, id) {
     const S = babak(t, id); if (!S) return ''; const n = 'vm' + ++no, m = Math.max(1, Math.round(S.B.reduce((a, b) => a + masa(b), 0) / 60)); S.cakap = false;
@@ -122,24 +126,28 @@
   }
   const daftar = new Map();
   function buka(el) {
-    if (el._v) return el._v; const d = daftar.get(el.dataset.vm), S = babak(d.t, d.id), $ = (q) => el.querySelector(q), svg = $('.vm-s svg');
+    if (el._v) return el._v; const d = daftar.get(el.dataset.vm), $ = (q) => el.querySelector(q), svg = $('.vm-s svg'); let S = babak(d.t, d.id);
     const V = el._v = { el, S, i: 0, p: 0, T: 0, on: false, slow: false, suara: simpan('suara') !== '0', bacaan: 0, baca: false, raf: 0, last: 0, lukis: null };
     $('.vm-k').hidden = false; $('.vm-r').max = S.B.length - 1; if (!document.fullscreenEnabled) $('[data-vx=full]').hidden = true;
     const draw = () => { const b = S.B[V.i], p = still.matches ? 1 : V.p; S.cakap = V.on && (V.baca || (!V.suara || !adaSuara()) && V.p < 0.8); if (b.mount) { if (V.lukis !== b) { V.lukis = b; svg.innerHTML = ''; V.f = b.mount(svg); } V.f(p, V.T); } else { V.lukis = null; svg.innerHTML = b.d(p, V.T); } const m = $('.vm-m'); if (b.full) m.innerHTML = kepala(V.T, S.cakap); };
     const senyap = () => { V.bacaan++; if (V.baca) { V.baca = false; SUARA.berhenti(); } };
-    const sebut = () => { senyap(); if (!V.on || !V.suara || !adaSuara()) return; const n = ++V.bacaan, l = LG(); V.baca = true; V.had = performance.now() + 40000; Promise.resolve(SUARA.baca(SUARA.kemas(plain(S.B[V.i].say), l), { l, rate: V.slow ? 0.7 : undefined })).then(() => { if (n === V.bacaan) V.baca = false; }); };
+    const sebut = () => { senyap(); if (!V.on || !V.suara || !adaSuara()) return; const n = ++V.bacaan, l = LG(); V.baca = true; V.had = performance.now() + 40000; Promise.resolve(SUARA.baca(SUARA.kemas(plain(V.S.B[V.i].baca || V.S.B[V.i].say), l), { l, rate: V.slow ? 0.7 : undefined })).then(() => { if (n === V.bacaan) V.baca = false; }); };
     const ui = () => { const b = S.B[V.i]; $('.vm-b .pl').textContent = V.on ? `⏸ ${L('Jeda', 'Pause')}` : `▶ ${L('Main', 'Play')}`; $('.vm-big').hidden = true; $('[data-vx=slow]').setAttribute('aria-pressed', V.slow); const s = $('[data-vx=say]'), a = adaSuara(); s.hidden = !a; s.textContent = V.suara ? `🔊 ${L('Suara', 'Voice')}` : `🔇 ${L('Suara', 'Voice')}`; s.setAttribute('aria-pressed', V.suara); const n = $('.vm-n'); n.hidden = a; if (!a) n.textContent = L('Peranti ini belum ada suara, jadi baca sari kata di atas. Dalam Microsoft Edge pada komputer, Snowy boleh bercakap.', 'This device has no voice yet, so read the captions above. In Microsoft Edge on a computer, Snowy can speak.'); $('.vm-m').style.display = b.full ? '' : 'none'; $('.vm-go').hidden = !b.akhir; document.body.classList.toggle('vm-on', !!kini); };
-    const pergi = (i) => { V.i = Math.max(0, Math.min(S.B.length - 1, i)); V.p = 0; const b = S.B[V.i], r = $('.vm-r'); $('.vm-c p').innerHTML = b.say; r.value = V.i; r.setAttribute('aria-valuetext', `${V.i + 1} / ${S.B.length}`); r.style.setProperty('--k', `${(V.i / (S.B.length - 1)) * 100}%`); if (!V.on) V.p = 0.9; draw(); sebut(); ui(); };
+    const pergi = (i) => { V.i = Math.max(0, Math.min(S.B.length - 1, i)); V.p = 0; const b = S.B[V.i], r = $('.vm-r'); if (b.soal) b.soal.j = null; svg.style.cursor = b.kena ? 'pointer' : ''; r.max = S.B.length - 1; $('.vm-c p').innerHTML = b.say; r.value = V.i; r.setAttribute('aria-valuetext', `${V.i + 1} / ${S.B.length}`); r.style.setProperty('--k', `${(V.i / (S.B.length - 1)) * 100}%`); if (!V.on) V.p = 0.9; draw(); sebut(); ui(); };
     const henti = () => { V.on = false; cancelAnimationFrame(V.raf); senyap(); if (kini === V) kini = null; draw(); ui(); };
     const tik = (now) => {
       if (!V.on) return; if (!el.isConnected) { henti(); return; }
-      const dt = Math.min(0.1, (now - V.last) / 1000) * (V.slow ? 0.6 : 1), b = S.B[V.i]; V.last = now; V.T += dt; V.p = Math.min(1, V.p + dt / masa(b));
+      const dt = Math.min(0.1, (now - V.last) / 1000) * (V.slow ? 0.6 : 1), b = S.B[V.i]; V.last = now; V.T += dt; V.p = Math.min(b.soal && V.baca && now < V.had ? Math.max(V.p, 0.35) : 1, V.p + dt / masa(b)); // masa berfikir bermula selepas pilihan habis dibaca
       if (V.p >= 1 && !(V.baca && now < V.had)) { if (V.i < S.B.length - 1) pergi(V.i + 1); else { henti(); return; } }
       if (!still.matches || V.p < 0.05) draw(); V.raf = requestAnimationFrame(tik);
     };
-    const main = () => { if (kini && kini !== V) kini.henti(); if (window.ANIM && ANIM.stop) ANIM.stop(); kini = V; V.on = true; if (V.i === S.B.length - 1) V.i = 0; V.last = performance.now(); pergi(V.i); V.raf = requestAnimationFrame(tik); };
+    const main = () => { if (kini && kini !== V) kini.henti(); if (window.ANIM && ANIM.stop) ANIM.stop(); kini = V; V.on = true; if (V.i === S.B.length - 1) { S = V.S = babak(d.t, d.id, true); V.i = 0; } V.last = performance.now(); pergi(V.i); V.raf = requestAnimationFrame(tik); };
     Object.assign(V, { henti, main, pergi, ui, draw, set: (i, p, T = 1) => { V.on = false; pergi(i); V.p = p; V.T = T; draw(); } });
     $('.vm-r').addEventListener('input', (e) => pergi(+e.target.value));
+    /* Tekan pilihan jawapan pada gambar, atau kekunci A hingga D semasa video dimainkan. */
+    const jawab = (j) => { const b = S.B[V.i]; if (!b.soal || j === null) return; b.soal.j = j; pergi(V.i + 1); };
+    svg.addEventListener('click', (e) => { const b = S.B[V.i], m = b.kena && svg.getScreenCTM(); if (!m) return; const t = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()); jawab(b.kena(t.x, t.y)); });
+    document.addEventListener('keydown', (e) => { const b = kini === V && S.B[V.i], j = 'abcd'.indexOf(String(e.key).toLowerCase()); if (b && b.soal && j >= 0 && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && j < b.soal.n) jawab(j); });
     pergi(0); return V;
   }
   document.addEventListener('click', (e) => {
