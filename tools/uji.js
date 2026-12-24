@@ -7,6 +7,8 @@ const ubah = (f, l) => { const p = path.join(OUT, f); let s = fs.readFileSync(p,
 ubah('config.js', [["name: 'BelajarMagik'", "name: 'BelajarMagik Uji'"]]);
 ubah('manifest.json', [['"name": "BelajarMagik"', '"name": "BelajarMagik Uji"'], ['"short_name": "BelajarMagik"', '"short_name": "BM Uji"']]);
 ubah('sw.js', [["'belajarmagik-", "'bmuji-"]]);
+ubah('js/album.js', [["buka: '2027-01-04'", "buka: '2026-12-24'"]]); // halaman penggal pertama boleh dicuba sebelum penggal bermula; buang baris ini selepas 4 Januari 2027
 ubah('js/bm.js', [['firebase.initializeApp(C.firebase); F.auth = firebase.auth(); F.db = firebase.firestore();', "const fa = firebase.initializeApp(C.firebase, 'bmuji'); F.auth = fa.auth(); F.db = fa.firestore();"]]);
 for (const d of ['js', 'main']) for (const f of fs.readdirSync(path.join(OUT, d))) if (f.endsWith('.js')) { const p = path.join(OUT, d, f), s = fs.readFileSync(p, 'utf8'), t = s.replace(/(['"`])bmk([.-])/g, '$1bmu$2'); if (t !== s) fs.writeFileSync(p, t); }
+require('./senarai.js').tulis(OUT); // cap jari dikira selepas semua penggantian di atas
 console.log('uji/ siap');

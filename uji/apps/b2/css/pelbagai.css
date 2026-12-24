@@ -42,3 +42,5 @@
 .nv-c { margin: 12px 0 4px; min-height: 4.6em; font-size: 18px; line-height: 1.5; } .nv-w input { width: 100%; height: 32px; margin: 0 0 8px; accent-color: #1b2140; cursor: pointer; } .nv-bt { display: flex; flex-wrap: wrap; gap: 8px; } .nv-bt .u { min-width: 104px; } .nv-n { margin: 12px 0 0; } .nv-l8 { margin-top: 12px; }
 .nv:fullscreen { max-width: none; margin: 0; border-radius: 0; overflow: auto; display: flex; flex-direction: column; justify-content: center; } .nv:fullscreen > .np-h { display: none; } .nv:fullscreen .nv-p { width: min(100%, calc((100vh - 240px) * 16 / 9)); margin: 0 auto; } .nv:fullscreen .nv-w { width: min(100%, 1000px); margin: 0 auto; }
 @media print { .nv, .np-b { display: none !important; } }
+/* formula KaTeX: sebaris, dan langkah kiraan cukup besar pada telefon */
+.nv .katex { font-size: 1.08em; } .nv-i.rumus .katex { white-space: nowrap; } .nv-i.rumus:has(.katex) { font-size: 5.2cqw; padding: 3cqw; } .nv-cs .katex { font-size: 1.3em; }

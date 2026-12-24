@@ -23,23 +23,29 @@
     const y = new Date(), t = BM.day(), d = { ...BM.hari(uid, kid.id) }; delete d[t]; y.setDate(y.getDate() - 1); const n = BM.streak(d), last = o.last, c = o.count;
     if (last === t) o.count = Math.max(c, n + 1); else if (n) { o.last = BM.day(y); o.count = n; } if (o.last !== last || o.count !== c) BM.set(pre + k, JSON.stringify(p)); })();
 
+  BM.set('bmk.akhir.' + kid.id, app); // untuk butang Sambung di laman utama
   const count = () => { const r = A.read(app, g); return r ? r.xp + Object.values(r.t).reduce((n, x) => n + x[0], 0) : 0; };
   let repaint = () => {}, start = count(), t1, t2, laju = false, busy = false, leaving = false;
   const leave = () => { if (leaving) return; leaving = true; location.href = home('belajar'); };
   const changed = () => { BM.dirty(uid, kid.id, app); clearTimeout(t1); t1 = setTimeout(() => { if (mate) { const p = mate.baca(uid, kid, app); if (p) mate.ringkas(uid, kid, app, p); } check(); repaint(); }, 800); if (guest) return; laju = laju || !mate || count() !== start; clearTimeout(t2); t2 = setTimeout(push, laju ? 5000 : 3e5); }; // MateMagik mengira masa belajar setiap minit: itu sahaja tidak perlu dihantar serta-merta
-  const check = () => { const n = count(); if (n <= start) return; start = n; if (UL) UL.semak(); const first = !(BM.days(uid, kid.id)[BM.day()] || {})[app]; BM.markDay(uid, kid.id, app); if (AL) gift(first); };
+  const check = () => { pelekatApp(); const n = count(); if (n <= start) return; start = n; if (UL) UL.semak(); const first = !(BM.days(uid, kid.id)[BM.day()] || {})[app]; BM.markDay(uid, kid.id, app); if (AL && TANPA) gift(first); };
 
   { const s = document.createElement('script'); s.src = BM.root + 'js/zum.js'; document.head.appendChild(s); } // butang Besarkan bagi rajah berlabel kecil
   let UL = null; { const s = document.createElement('script'); s.src = BM.root + 'js/ulang.js'; s.onload = () => { UL = window.BM_ULANG; UL.mula(uid, kid.id, app); }; document.head.appendChild(s); } // kesilapan dan masa belajar
   if (!guest) setTimeout(() => { const s = document.createElement('script'); s.src = BM.root + 'js/jemputan.js'; document.head.appendChild(s); }, 2500); // jemputan Duel Keluarga
 
-  /* App tanpa album sendiri: pelekat dimenangi di sini dan masuk ke album bersama. Kad kecil di bucu, supaya soalan atau ujian tidak terganggu. */
-  let AL = null; const queue = [];
-  if (A.TANPA_ALBUM.includes(app)) { const s = document.createElement('script'); s.src = BM.root + 'js/album.js'; s.onload = () => { AL = window.BM_ALBUM; AL.begin(uid, kid.id, app, A.read(app, g) || { t: {} }); }; document.head.appendChild(s); }
-  const WHY = { hari: ['Hadiah belajar hari ini', 'Today’s learning gift'], topik: ['Satu topik mencapai 80%', 'A topic reached 80%'], betul: ['20 jawapan betul lagi', '20 more correct answers'] };
+  /* App tanpa album sendiri: pelekat dimenangi di sini dan masuk ke album bersama. App yang ada album sendiri: setiap pelekatnya turut memberi satu pelekat halaman penggal.
+     Kad kecil di bucu, supaya soalan atau ujian tidak terganggu. */
+  let AL = null; const queue = [], TANPA = A.TANPA_ALBUM.includes(app);
+  const milikApp = () => { try { return Object.values(JSON.parse(g(A.kunci(app, g))).stickers || {}).reduce((x, y) => x + (Math.floor(+y) || 0), 0); } catch (e) { return -1; } };
+  let punya = TANPA ? 0 : milikApp();
+  function pelekatApp() { if (TANPA || !AL) return; const n = milikApp(); if (n < 0) return; const d = punya < 0 ? 0 : Math.min(2, n - punya); punya = n; for (let i = 0; i < d; i++) { const x = AL.bonus(uid, kid.id, app); if (x && (x.n === 1 || x.grew)) queue.push({ ...x, why: 'album' }); } if (d > 0) tunggu(); }
+  function tunggu() { if (document.querySelector('.reveal,.gover.modal,dialog[open]')) setTimeout(tunggu, 600); else if (queue.length && !document.getElementById('bmgift')) show(); } // selepas app menutup kad pelekatnya sendiri
+  { const s = document.createElement('script'); s.src = BM.root + 'js/album.js'; s.onload = () => { AL = window.BM_ALBUM; if (TANPA) AL.begin(uid, kid.id, app, A.read(app, g) || { t: {} }); }; document.head.appendChild(s); }
+  const WHY = { hari: ['Hadiah belajar hari ini', 'Today’s learning gift'], topik: ['Satu topik mencapai 80%', 'A topic reached 80%'], betul: ['20 jawapan betul lagi', '20 more correct answers'], album: ['Bonus album penggal ini', 'This term’s album bonus'] };
   function gift(first) { const r = A.read(app, g); if (!r) return; AL.earned(uid, kid.id, app, r, first).forEach(([why, luck]) => { const x = AL.award(uid, kid.id, app, luck); if (x) queue.push({ ...x, why }); }); if (queue.length && !document.getElementById('bmgift')) show(); }
-  function show() { const x = queue.shift(); if (!x || !document.body) return; const s = x.s, st = AL.STAGE[AL.stageOf(s, x.n)], d = document.createElement('div'); d.id = 'bmgift'; d.setAttribute('role', 'status');
-    d.innerHTML = `<i aria-hidden="true">${AL.face(s, x.n)}</i><div><b>${x.n === 1 ? L('Pelekat baharu', 'New sticker') : x.grew ? L('Haiwan anda membesar', 'Your animal grew') : L('Dapat lagi', 'Got it again')}: ${L(s.ms, s.en)}</b><span>${x.grew ? L(st[0], st[1]) + ' · ' : ''}${L(...WHY[x.why])}</span></div><button type="button" aria-label="${L('Tutup', 'Close')}">×</button>`;
+  function show() { const x = queue.shift(); if (!x || !document.body) return; const s = x.s, st = s && AL.STAGE[AL.stageOf(s, x.n)], d = document.createElement('div'); d.id = 'bmgift'; d.setAttribute('role', 'status'); if (x.siap) queue.unshift({ trofi: x.siap });
+    d.innerHTML = x.trofi ? `<i aria-hidden="true">🏆</i><div><b>${L('Trofi baharu', 'New trophy')}: ${L(x.trofi.ms, x.trofi.en)}</b><span>${L('Semua haiwan halaman ini sudah dikumpul', 'Every animal on this page is collected')}</span></div><button type="button" aria-label="${L('Tutup', 'Close')}">×</button>` : `<i aria-hidden="true">${AL.face(s, x.n)}</i><div><b>${x.n === 1 ? L('Pelekat baharu', 'New sticker') : x.grew ? L('Haiwan anda membesar', 'Your animal grew') : L('Dapat lagi', 'Got it again')}: ${L(s.ms, s.en)}</b><span>${x.grew ? L(st[0], st[1]) + ' · ' : ''}${L(...WHY[x.why])}</span></div><button type="button" aria-label="${L('Tutup', 'Close')}">×</button>`;
     const off = () => { clearTimeout(t); d.remove(); setTimeout(show, 300); }, t = setTimeout(off, 6000); d.querySelector('button').onclick = off; document.body.append(d); }
   async function push() { if (busy || guest) return; busy = true; laju = false; try { const F = BM.F; await F.init(); if (F.user && F.user.uid === uid) { await F.push(uid, kid.id, app, true); if (BM.appsOf(uid, kid.id).includes('_laman')) await F.push(uid, kid.id, '_laman', true); await F.share(uid, kid); } } catch (e) { /* cuba lagi pada simpanan seterusnya atau di laman utama */ } busy = false; }
 
@@ -81,8 +87,10 @@
   function bar(b, q) {
     const S = A.SUBJEK[app]; let t0 = '';
     const front = () => { const x = document.querySelector('a.brand'); if (x) x.click(); else location.hash = '#/'; scrollTo(0, 0); };
+    /* Tukar subjek terus dari sini, tanpa kembali ke laman utama. */
+    const senarai = () => Object.keys(A.SUBJEK).filter((i) => { const x = A.SUBJEK[i]; return x[8] === 'ada' && (x[5] === 'b' ? !!(BM.appsOf(uid, kid.id).includes(i)) : year >= x[6] && year <= x[7]); }).map((i) => ({ id: i, href: `${BM.root}apps/${i}/index.html`, icon: `${BM.root}icons/subjek/${i}.svg`, name: L(A.SUBJEK[i][1], A.SUBJEK[i][2]) }));
     const paint = () => { if (!window.BM_BAR) return; const t = BM.total(uid, kid.id), l = lang(), v = l + t.xp + '|' + t.n; if (v === t0) return; t0 = v; const o = { root: BM.root, lang: l };
-      window.BM_BAR(b, { ...o, tema: year > 6 ? 'm' : 'r', name: window.BM_CONFIG.name, kid: kid.name, profil: BM.get('bmk.muka.' + kid.id) || '', sub: { id: app, icon: BM.root + 'icons/subjek/' + app + '.svg', name: L(S[1], S[2]), go: front }, t: se.role === 'teacher' ? null : t }); window.BM_BAR.quick(q, o); };
+      window.BM_BAR(b, { ...o, tema: year > 6 ? 'm' : 'r', name: window.BM_CONFIG.name, kid: kid.name, profil: BM.get('bmk.muka.' + kid.id) || '', sub: { id: app, icon: BM.root + 'icons/subjek/' + app + '.svg', name: L(S[1], S[2]), go: front, senarai }, t: se.role === 'teacher' ? null : t }); window.BM_BAR.quick(q, o); };
     /* Permainan bersama diletakkan di atas halaman Main app. App tanpa halaman Main menunjukkannya di hujung halaman depan. */
     const ADA_MAIN = 'nav a[href="#/main"],nav a[href="#main"],nav a[href="#/permainan"],nav a[href="#permainan"]';
     const where = () => { const m = document.querySelector('main'), top = MAINP.test(location.hash), end = !top && FRONT.test(location.hash) && !document.querySelector(ADA_MAIN); q.hidden = !m || !(top || end); if (q.hidden) return; q.className = end ? 'bawah' : ''; if (top && m.previousElementSibling !== q) m.before(q); if (end && m.nextElementSibling !== q) m.after(q); };

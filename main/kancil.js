@@ -540,6 +540,8 @@
   }
 
   // ---------------- online race: everyone on their own device (rooms races/{code} with game:'kancil'; link + guest join) ----------------
+  let TR = null; const terus = () => { document.documentElement.dataset.bilik = 1; if (!TR && ON.room && window.BM_TERUS) { TR = window.BM_TERUS(); pset({ sid: TR.sid, rtc: FV().delete() }).catch(() => {}); } if (TR && ON.room) TR.kemas(myId(), ON.room.seats || [], ON.ps, (d) => { if (ON.code) rref(ON.code).collection('p').doc(myId()).set(d, { merge: true }).catch(() => {}); }, dekat); };
+  function dekat(id, m) { if (!G || !G.online || !G.ghosts || G.done && G.ghosts[id] && G.ghosts[id].fin) return; const v = ON.ps[id] || {}, g = G.ghosts[id] || (G.ghosts[id] = { x: m[0], y: m[1] }); Object.assign(g, { seat: ((ON.room && ON.room.seats) || []).indexOf(id), name: v.name, a: v.a, k: v.k, sp: m[2], face: m[3] || 1, m: m[4], fin: v.fin }); g.vx = 0; g.tx = m[0]; g.ty = m[1]; g.terus = performance.now(); if (Math.abs(g.tx - g.x) > 160) { g.x = g.tx; g.y = g.ty; } }
   const ON = { code: '', room: null, ps: {}, offs: [], err: '', busy: false, sent: '', pending: '' };
   const roomLink = (code) => location.origin + location.pathname + '#/kancil?room=' + code;
   const GUEST = { on: false, db: null, uid: null };
@@ -559,12 +561,12 @@
       if (!(d.seats || []).includes(myId())) { ON.err = L('Kamu telah dikeluarkan dari bilik.', 'You were removed from the room.'); ON.room = null; ON.code = ''; onOff(); G = null; show('online'); return; }
       if (d.state === 'play' && (!prev || prev.state !== 'play' || prev.round !== d.round)) { startRace(d); return; }
       if (d.state === 'lobby' && prev && prev.state !== 'lobby') { pset({ ready: false, fin: 0 }); G = null; show('online'); return; }
-      if (SCREEN === 'online') show('online');
+      terus(); if (SCREEN === 'online') show('online');
     }, (e) => { ON.err = e.message; if (SCREEN === 'online') show('online'); }));
     ON.offs.push(rref(code).collection('p').onSnapshot((q) => {
       ON.ps = {}; q.forEach((d) => { ON.ps[d.id] = window.Sync.clean(d.data()); });
-      if (G && G.online) Object.entries(ON.ps).forEach(([id, v]) => { if (id === myId()) return; const g = G.ghosts[id] || (G.ghosts[id] = { x: v.x || 60, y: v.y || GY, rot: 0 }); Object.assign(g, { seat: ((ON.room && ON.room.seats) || []).indexOf(id), name: v.name, a: v.a, k: v.k, sp: v.s, face: v.d || 1, fin: v.fin, m: v.m || 0 }); if (v.x != null && v.at !== g.at) { if (g.at && g.lt != null && G.time > g.lt) g.vx = Math.max(-14, Math.min(14, (v.x - g.sx) / (G.time - g.lt))); else g.vx = 0; g.sx = v.x; g.lt = G.time; g.at = v.at; g.tx = v.x; g.ty = v.y; } if (g.tx == null) { g.tx = g.x; g.ty = g.y; } });
-      if (SCREEN === 'online' || SCREEN === 'result') show(SCREEN);
+      if (G && G.online) Object.entries(ON.ps).forEach(([id, v]) => { if (id === myId()) return; const g = G.ghosts[id] || (G.ghosts[id] = { x: v.x || 60, y: v.y || GY, rot: 0 }); Object.assign(g, { seat: ((ON.room && ON.room.seats) || []).indexOf(id), name: v.name, a: v.a, k: v.k, sp: v.s, face: v.d || 1, fin: v.fin, m: v.m || 0 }); if (v.x != null && v.at !== g.at && !(performance.now() - g.terus < 1500)) { if (g.at && g.lt != null && G.time > g.lt) g.vx = Math.max(-14, Math.min(14, (v.x - g.sx) / (G.time - g.lt))); else g.vx = 0; g.sx = v.x; g.lt = G.time; g.at = v.at; g.tx = v.x; g.ty = v.y; } if (g.tx == null) { g.tx = g.x; g.ty = g.y; } });
+      terus(); const ini = JSON.stringify([SCREEN, ON.room, Object.entries(ON.ps).map(([i, v]) => [i, v.name, v.a, v.k, v.ready, v.fin, v.coins])]); if ((SCREEN === 'online' || SCREEN === 'result') && ini !== ON.lukis) { ON.lukis = ini; show(SCREEN); }
     }));
   }
   const wrongGame = (d, code) => { const gm = d.game || 'piksel'; if (gm === 'kancil') return false; destroy(); location.hash = '#/' + gm + '?room=' + code; return true; };
@@ -588,7 +590,7 @@
     ON.busy = false; show('online');
   }
   async function onLeave() {
-    const r = ON.room, code = ON.code; onOff(); ON.room = null; ON.code = ''; ON.ps = {};
+    const r = ON.room, code = ON.code; onOff(); if (TR) { TR.henti(); TR = null; } ON.room = null; ON.code = ''; ON.ps = {};
     try { if (r && r.host === myId()) { await Promise.all((r.seats || []).map((id) => rref(code).collection('p').doc(id).delete().catch(() => {}))); await rref(code).delete(); }
       else if (code) { await rref(code).update({ seats: FV().arrayRemove(myId()) }).catch(() => {}); await rref(code).collection('p').doc(myId()).delete().catch(() => {}); } } catch (e) { /* */ }
   }
@@ -600,8 +602,8 @@
   }
   function onlineTick() { // send my position a few times a second; glide the others smoothly
     const p = G.p;
-    if (G.time % 20 === 0 && !p.fin && !(ON.wip && Date.now() - ON.wip < 3000)) { const s = [Math.round(p.x), Math.round(p.y), p.spin || p.loop ? 1 : 0, p.face].join(); if (s !== ON.sent) { ON.sent = s; ON.wip = Date.now(); rref(ON.code).collection('p').doc(myId()).set({ x: Math.round(p.x), y: Math.round(p.y), s: p.spin || p.loop ? 1 : 0, d: p.face, m: Math.round(Math.abs(p.on ? p.gs : p.vx) * 10) / 10, at: Date.now() }, { merge: true }).catch(() => {}).then(() => { ON.wip = 0; }); } }
-    Object.values(G.ghosts).forEach((g) => { if (g.vx && G.time - (g.lt || 0) < 40) { g.tx += g.vx; if (!g.sp) g.ty = hAt(g.tx); } g.x += (g.tx - g.x) * 0.3; g.y += (g.ty - g.y) * 0.3; g.rot = (g.rot || 0) + 0.4; }); // friends keep running at their speed between updates, along the ground
+    const tr = TR && G.time % 3 === 0 && !p.fin ? TR.hantar([Math.round(p.x), Math.round(p.y), p.spin || p.loop ? 1 : 0, p.face, Math.round(Math.abs(p.on ? p.gs : p.vx) * 10) / 10]) : TR && TR.semua(); if (!tr && G.time % 20 === 0 && !p.fin && !(ON.wip && Date.now() - ON.wip < 3000)) { const s = [Math.round(p.x), Math.round(p.y), p.spin || p.loop ? 1 : 0, p.face].join(); if (s !== ON.sent) { ON.sent = s; ON.wip = Date.now(); rref(ON.code).collection('p').doc(myId()).set({ x: Math.round(p.x), y: Math.round(p.y), s: p.spin || p.loop ? 1 : 0, d: p.face, m: Math.round(Math.abs(p.on ? p.gs : p.vx) * 10) / 10, at: Date.now() }, { merge: true }).catch(() => {}).then(() => { ON.wip = 0; }); } }
+    Object.values(G.ghosts).forEach((g) => { if (g.vx && G.time - (g.lt || 0) < 40) { g.tx += g.vx; if (!g.sp) g.ty = hAt(g.tx); } else if (g.vx) { g.vx = 0; g.tx = g.sx; g.ty = hAt(g.tx); } g.x += (g.tx - g.x) * 0.3; g.y += (g.ty - g.y) * 0.3; g.rot = (g.rot || 0) + 0.4; }); // friends keep running at their speed between updates, along the ground
   }
   function onlineFinish(p) { rref(ON.code).collection('p').doc(myId()).set({ fin: Math.max(1, Date.now() - G.startAt), x: Math.round(p.x), y: Math.round(p.y) }, { merge: true }).catch(() => {}); }
   function joinFromLink(code) {
