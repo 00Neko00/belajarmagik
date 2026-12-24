@@ -33,6 +33,8 @@ jobs:
         n: ${{ fromJSON(inputs.telefon || '[1]') }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # naik-taraf.js memerlukan APK 1.0.0 daripada sejarah
 
       - uses: actions/setup-java@v4
         with:
@@ -93,7 +95,7 @@ jobs:
           # swiftshader_indirect (lalai) menghentikan seluruh telefon maya apabila Matematik Tambahan dilukis
           emulator-options: -no-window -gpu swangle_indirect -no-snapshot -noaudio -no-boot-anim
           disable-animations: true
-          script: cd android-app/uji && npm install --no-save --no-package-lock playwright-core@1 && CSS=../../css/site.css node uji.js "$RUNNER_TEMP/out/app-awam-debug.apk" "$RUNNER_TEMP/out/uji" ../../download/BelajarMagik.apk "$RUNNER_TEMP/out/app-uji-debug.apk" && PKG=com.belajarmagik.app.uji SITE=https://00neko00.github.io/belajarmagik/uji/ node uji.js "$RUNNER_TEMP/out/app-uji-debug.apk" "$RUNNER_TEMP/out/uji-laman-ujian"
+          script: cd android-app/uji && npm install --no-save --no-package-lock playwright-core@1 && CSS=../../css/site.css node uji.js "$RUNNER_TEMP/out/app-awam-debug.apk" "$RUNNER_TEMP/out/uji" ../../download/BelajarMagik.apk "$RUNNER_TEMP/out/app-uji-debug.apk" && PKG=com.belajarmagik.app.uji SITE=https://00neko00.github.io/belajarmagik/uji/ node uji.js "$RUNNER_TEMP/out/app-uji-debug.apk" "$RUNNER_TEMP/out/uji-laman-ujian" && git show 7ace994:download/BelajarMagik.apk > "$RUNNER_TEMP/lama-1.0.0.apk" && node naik-taraf.js "$RUNNER_TEMP/lama-1.0.0.apk" ../../download/BelajarMagik.apk "$RUNNER_TEMP/out/uji-naik-taraf"
 
       - name: Punca kegagalan
         if: failure()

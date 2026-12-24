@@ -5,7 +5,7 @@
 const V = 'belajarmagik-3', FON = 'belajarmagik-fon';
 const SENARAI = {/*mula*/
 'index.html':'16851d489b',
-'config.js':'7c1977a3c7',
+'config.js':'c122be5758',
 'manifest.json':'929d612bdd',
 'apps/ak/css/pelbagai.css':'b8bbc8f7e7',
 'apps/ak/css/style.css':'2ba7911c3b',
@@ -881,7 +881,7 @@ const SENARAI = {/*mula*/
 'js/topik.js':'8a547fbc51',
 'js/tugasan.js':'ce55777873',
 'js/ulang.js':'cc5f903782',
-'js/versi.js':'0413e02d2f',
+'js/versi.js':'bb4205feca',
 'js/zum.js':'2ff8448782',
 'lib/firebase-app-compat.js':'24a1fd90a9',
 'lib/firebase-auth-compat.js':'277f6ef705',
