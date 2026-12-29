@@ -35,9 +35,7 @@
   // ---------- pautan ----------
   function pautan(i, k) {
     const s = BM.sesi(), kid = s && BM.kid(); if (!k || !kid || !TOPIK[i][k] || (A.MATE[i] && !BM.mate.siap(s.uid, kid, i)) || SUBJEK[i][8] !== 'ada') return `#buka-${i}`;
-    const p = k.indexOf('-'), a = k.slice(0, p), b = k.slice(p + 1);
-    if (['mm', 'bm', 'en', 'sn', 'sj', 'rb', 'mz', 'b2', 'e2', 's2', 'g2', 'r2', 'z2'].includes(i)) return `apps/${i}/index.html#/unit/${a}/${b}`;
-    if (i === 'm2') return `apps/m2/index.html#/bab/${a}/${b}`; if (['fz', 'bi', 'n2', 'ak', 'km'].includes(i)) return `apps/${i}/index.html#bab-${k}`; if (i === 'am') return `apps/am/index.html#${k}`; return `#buka-${i}`;
+    return A.nota(i, k) || `#buka-${i}`;
   }
   const namaTopik = (i, k) => L(TOPIK[i][k][0], TOPIK[i][k][1]);
   const bTopik = (i, k, u) => ({ t: `${L('Buka', 'Open')} ${namaTopik(i, k)}`, h: pautan(i, k), u }), bSoal = (i, k) => ({ t: L('Beri saya soalan', 'Give me a question'), f: () => soal(i, k) });
