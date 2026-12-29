@@ -28,9 +28,7 @@
     if (isObj(a) && isObj(b)) { const o = { ...a }; for (const k of Object.keys(b)) o[k] = merge(a[k], b[k]); return o; }
     return a;
   }
-  /* Pelan 10 minit (js/harian.js): jika dua peranti membuat pelan berlainan pada hari yang sama, pelan yang lebih banyak dijawab dipakai. */
-  const pelan = (a, b, o) => { const n = (x) => Object.keys((x && x.j) || {}).length; Object.keys(b).forEach((d) => { if (a[d] && n(b[d]) > n(a[d])) o[d] = { ...o[d], q: b[d].q, s: b[d].s }; }); return o; };
-  const mergeRaw = (a, b, k) => { if (a == null) return b; if (b == null || a === b) return a; try { const x = JSON.parse(a), y = JSON.parse(b), o = merge(x, y); return JSON.stringify(k === 'pelan' ? pelan(x, y, o) : o); } catch (e) { return a; } };
+  const mergeRaw = (a, b) => { if (a == null) return b; if (b == null || a === b) return a; try { return JSON.stringify(merge(JSON.parse(a), JSON.parse(b))); } catch (e) { return a; } };
 
   // ---------- sesi dan murid ----------
   const BM = { raw, get, set, del, jget, jset, day, merge, mergeRaw, GUEST: 'tetamu' };
@@ -94,7 +92,7 @@
   /** Jumlah yang sama di semua tempat: xp = mata semua subjek, MateMagik dan permainan; lv = tahap; n = hari berturut-turut.
       Salinan kecil (bmk.jumlah) dibaca oleh bar atas dalam MateMagik. */
   BM.total = (uid, kid) => { const m = jget(`bmk.mate.${uid}.${kid}`, null) || {}, h = jget(base(uid, kid, '_laman') + 'haiwan', null) || {}, sum = (x) => Object.values(x || {}).reduce((a, b) => a + (+b || 0), 0), mx = (+(m.mm || {}).xp || 0) + (+(m.m2 || {}).xp || 0);
-    const xp = BM.appsOf(uid, kid).reduce((n, a) => { const r = A.SIMPAN[a] && A.read(a, BM.g(uid, kid, a)); return n + (r ? +r.xp || Object.values(r.t).reduce((p, x) => p + (+x[0] || 0), 0) : 0); }, 0) + mx + (sum(h.lv) + sum(h.kk)) * 10 + ['bonus', 'harian'].reduce((n, x) => n + Object.keys(jget(base(uid, kid, '_laman') + x, {})).length * 20, 0); // app tanpa XP: bilangan soalan
+    const xp = BM.appsOf(uid, kid).reduce((n, a) => { const r = A.SIMPAN[a] && A.read(a, BM.g(uid, kid, a)); return n + (r ? +r.xp || Object.values(r.t).reduce((p, x) => p + (+x[0] || 0), 0) : 0); }, 0) + mx + (sum(h.lv) + sum(h.kk)) * 10 + Object.keys(jget(base(uid, kid, '_laman') + 'bonus', {})).length * 20; // app tanpa XP: bilangan soalan
     const o = { xp, lv: Math.floor(Math.sqrt(xp / 50)) + 1, n: BM.streak(BM.hari(uid, kid)) }, k = `bmk.jumlah.${uid}.${kid}`, v = JSON.stringify({ xp: o.xp, n: o.n }); if (get(k) !== v) BM.set(k, v); return o; };
 
   // ---------- Firebase ----------
@@ -209,9 +207,7 @@
   const minggu = (uid, kid, a) => { const had = new Date(), o = { h: {}, t: {} }; had.setDate(had.getDate() - 6); const awal = day(had), L7 = (n) => Object.entries(jget(base(uid, kid, '_laman') + n, {})).filter(([d]) => d >= awal);
     L7('masa').forEach(([d, x]) => Object.entries(x).forEach(([i, s]) => { if (i.split('|')[1] === a) o.h[d] = (o.h[d] || 0) + s; }));
     L7('kerja').forEach(([d, x]) => Object.entries(x).forEach(([i, e]) => { const [, app, t] = i.split('|'); if (app !== a) return; o.h[d] = o.h[d] || 0; const r = (o.t[t] = o.t[t] || [0, 0]); r[0] += e.n; r[1] += e.c; })); return Object.keys(o.h).length ? o : null; };
-  const card = (uid, k) => { const pr = BM.progress(uid, k), apps = {}; Object.keys(A.SUBJEK).forEach((a) => { const w = minggu(uid, k.id, a), x = pr[a] || (w && { p: 0, n: 0, t: {} }); if (x && (x.n || w)) apps[a] = { ...x, ...(w ? { w } : {}) }; });
-    const had = new Date(); had.setDate(had.getDate() - 6); const h = Object.keys(jget(base(uid, k.id, '_laman') + 'harian', {})).filter((d) => d >= day(had)); if (h.length) apps._pelan = { h: Object.fromEntries(h.map((d) => [d, 1])) }; // hari pelan 10 minit disiapkan
-    return { name: k.name, y: BM.year(k), apps, streak: BM.streak(BM.hari(uid, k.id)), at: Date.now() }; };
+  const card = (uid, k) => { const pr = BM.progress(uid, k), apps = {}; Object.keys(A.SUBJEK).forEach((a) => { const w = minggu(uid, k.id, a), x = pr[a] || (w && { p: 0, n: 0, t: {} }); if (x && (x.n || w)) apps[a] = { ...x, ...(w ? { w } : {}) }; }); return { name: k.name, y: BM.year(k), apps, streak: BM.streak(BM.hari(uid, k.id)), at: Date.now() }; };
   BM.kad = card;
   F.join = async (uid, k, g) => { try { await mdoc(g.gid, k.id).set({ uid: F.user.uid, cid: k.id, code: g.code, ok: false, ...card(uid, k) }); } catch (e) { throw nice(e); } };
   F.leave = (gid, kid) => mdoc(gid, kid).delete().catch(() => {});
