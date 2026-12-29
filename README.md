@@ -16,7 +16,6 @@ Hak Cipta © 2026 Amirul. Hak cipta terpelihara.
 | `js/suara-laman.js` | Satu suara untuk Snowy, video dan nota di seluruh laman: rakaman ElevenLabs, atau suara peranti untuk ayat tanpa rakaman. Cara menambah rakaman ada di atas fail itu. Ujian: `node tests/suara.js` |
 | `apps/<id>/` | Salinan setiap app subjek. Jangan ubah di sini; ubah sumbernya dan jalankan `tools/build.js` |
 | `js/permainan.js`, `main/` | Geng Haiwan Piksel, Kancil Kilat dan Kedai Haiwan. Tiga fail permainan disalin daripada MateMagik dengan `tools/permainan.js` |
-| `js/harian.js` | Pelan 10 minit setiap murid: kesilapan lama (`js/ulang.js`), topik lemah dan topik seterusnya. Halamannya dalam `js/alat.js`. Ujian: `tests/harian.js`, `tests/harian-akaun.js` |
 | `js/tugasan.js` | Tugasan guru dan ibu bapa: borang, senarai murid dan halaman menjawab. Ujian: `tests/tugasan.js` |
 | `main/talian.html`, `main/langsung.js` | Kuiz kelas langsung, Serigala Nombor, Blackgate, Duel dan Battle Online. `live.js`, `blackgate.js`, `duel.js`, `rduel.js` dan `talian.css` dijana daripada MateMagik dengan `tools/talian.js`. Ujian: `tests/talian.js`. Rakaman narrator Blackgate: `main/blackgate-suara.js`, ujian `tests/narator.js` |
 | `soalan/` | Soalan objektif daripada setiap app untuk permainan, dijana oleh `tools/soalan.js` |

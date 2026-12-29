@@ -31,8 +31,6 @@ function kumpul({ id, lang, PER }) {
       if (n.nodeType !== 1) return '';
       const kids = [...n.childNodes].map(walk).join('');
       if (n.namespaceURI.includes('MathML')) { const t = n.localName; if (!MATH.has(t)) return kids; const a = ['display', 'stretchy', 'fence', 'mathvariant', 'linethickness', 'displaystyle'].map((k) => (n.hasAttribute(k) ? ` ${k}="${n.getAttribute(k)}"` : '')).join(''); return `<${t}${a}>${kids}</${t}>`; }
-      if (n.classList.contains('mat')) return `<math><mrow><mo>(</mo><mtable>${[...n.children].map((r) => `<mtr>${[...r.children].map((x) => { const v = esc(x.textContent.trim()); return `<mtd><mrow>${v[0] === '−' ? `<mo>−</mo><mn>${v.slice(1)}</mn>` : `<mn>${v}</mn>`}</mrow></mtd>`; }).join('')}</mtr>`).join('')}</mtable><mo>)</mo></mrow></math>`; // matriks Matematik menengah
-      if (/^(LI|TR|H[1-6])$/.test(n.tagName)) return kids + (n.nextElementSibling ? '<br>' : ''); // baris senarai tidak bercantum
       if (!OK.has(n.tagName)) return kids;
       const t = n.tagName.toLowerCase(); if (t === 'br') return '<br>';
       const c = [...n.classList].map((x) => KL[x]).find(Boolean), l = n.getAttribute('lang');

@@ -100,15 +100,11 @@
     let t = {}; try { t = a.top(p, (window.BM_TOPIK || {})[app] || {}); } catch (e) { /* profil rosak: anggap kosong */ }
     return { xp: p.xp || 0, t };
   }
-  /** Alamat nota satu topik dalam app subjeknya, atau '' jika app itu dibuka di halaman depannya sahaja. */
-  const nota = (i, k) => { const p = k.indexOf('-'), a = k.slice(0, p), b = k.slice(p + 1);
-    if (['mm', 'bm', 'en', 'sn', 'sj', 'rb', 'mz', 'b2', 'e2', 's2', 'g2', 'r2', 'z2'].includes(i)) return `apps/${i}/index.html#/unit/${a}/${b}`;
-    if (i === 'm2') return `apps/m2/index.html#/bab/${a}/${b}`; if (['fz', 'bi', 'n2', 'ak', 'km'].includes(i)) return `apps/${i}/index.html#bab-${k}`; return i === 'am' ? `apps/am/index.html#${k}` : ''; };
   const TANPA_ALBUM = ['am', 'fz', 'km', 'bi', 'ak', 'n2', 'ar', 'm2']; // app yang tiada album pelekat sendiri: bridge.js memberi pelekat untuknya
   /* Profil dan Tetapan dikongsi (index.html#profil). `hala` = laluan profil lama setiap app: dibuka di halaman bersama.
      KEKAL = app yang halaman profilnya mengandungi kemajuan atau panduan subjek: halaman itu kekal dengan nama baharu, tanpa tetapan. */
   const KEKAL = { am: ['📈', 'Kemajuan', 'Progress'], km: ['📈', 'Kemajuan', 'Progress'], ar: ['📈', 'Kemajuan', 'Progress'], de: ['📈', 'Kemajuan', 'Progress'], zh: ['📈', 'Kemajuan', 'Progress'], ja: ['📈', 'Kemajuan', 'Progress'], ta: ['📖', 'Panduan', 'Guide'], ak: ['ℹ️', 'Sumber', 'Sources'] };
   const LAGI = { m2: [['#/kad', 'Kad Pemain', 'Player Card'], ['#/sijil', 'Sijil saya', 'My certificates']], bi: [['#laporan', 'Laporan', 'Report']], n2: [['#laporan', 'Laporan', 'Report']] }; // pautan yang dahulu hanya ada pada halaman profil app itu
   const bunyi = (app) => (MATE[app] ? 'mm_sound' : ['am', 'km', 'ak'].includes(app) || !SIMPAN[app] ? '' : SIMPAN[app].pre + 'sound');
-  window.BM_APPS = { nota, SATU_BAHASA, bahasa, KEKAL, LAGI, bunyi, SUBJEK, IKON, WARNA, SIMPAN, MATE, kunci, TANPA_ALBUM, seed, read };
+  window.BM_APPS = { SATU_BAHASA, bahasa, KEKAL, LAGI, bunyi, SUBJEK, IKON, WARNA, SIMPAN, MATE, kunci, TANPA_ALBUM, seed, read };
 })();
