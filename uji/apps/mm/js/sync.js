@@ -186,7 +186,15 @@
       if (s.has('both') || (s.has('rendah') && s.has('menengah'))) return 'both';
       return s.size ? [...s][0] : null;
     },
-    famPrem() { const x = this.ownApps(); return { premium: !!x, papps: x || 'both' }; },
+    famPrem() { const x = this.ownApps(); return { premium: !!x, papps: x || 'both', premUntil: x ? this.ownUntil() : null }; },
+    /** the last day of this account's OWN paid / temporary Premium (null = no end date: admin, pilot, unlimited) */
+    ownUntil(a) {
+      a = a || this.acct || {}; const now = Date.now();
+      if (this.isAdmin() || (a.pilot && !(this.pilotMeta && this.pilotMeta.until && this.pilotMeta.until < now)) || (a.plan === 'premium' && !a.planUntil)) return null;
+      return Math.max(a.plan === 'premium' && a.planUntil > now ? a.planUntil : 0, a.tempUntil > now ? a.tempUntil : 0) || null;
+    },
+    /** a class or family gives Premium only until its owner's last paid day */
+    shares(x) { return !!x.premium && !(x.premUntil && x.premUntil <= Date.now()); },
     isAdmin() { return !!(this.user && this.adminEmails().includes((this.user.email || '').toLowerCase())); },
     udoc(uid) { return this.db.collection('users').doc(uid || this.user.uid); },
     pilotRef() { return this.db.collection('meta').doc('pilot'); },
@@ -262,9 +270,9 @@
       else if (a.pilot && !(this.pilotMeta && this.pilotMeta.until && this.pilotMeta.until < now)) { premium = true; source = 'pilot'; }
       else if (a.plan === 'premium' && this.covers(a.planApps) && (!a.planUntil || a.planUntil > now)) { premium = true; source = 'premium'; }
       else if (a.tempUntil && a.tempUntil > now && this.covers(a.tempApps)) { premium = true; source = 'temp'; }
-      else if (this.classes.some((c) => c.premium && this.covers(c.papps))) { premium = true; source = 'class'; }
-      else if ((this.families || []).some((f) => f.premium && this.covers(f.papps))) { premium = true; source = 'family'; }
-      this.plan = { premium, source, role: a.role || 'parent', until: source === 'temp' ? a.tempUntil : source === 'pilot' ? ((this.pilotMeta && this.pilotMeta.until) || null) : (a.planUntil || null), pilotEnded: !!(a.pilot && this.pilotMeta && this.pilotMeta.until && this.pilotMeta.until < now), apps: source === 'premium' ? (a.planApps || 'both') : source === 'temp' ? (a.tempApps || 'both') : premium ? 'both' : null, own: this.ownApps(a), registered: this.registered(a) };
+      else if (this.classes.some((c) => this.shares(c) && this.covers(c.papps))) { premium = true; source = 'class'; }
+      else if ((this.families || []).some((f) => this.shares(f) && this.covers(f.papps))) { premium = true; source = 'family'; }
+      this.plan = { premium, source, role: a.role || 'parent', until: source === 'temp' ? a.tempUntil : source === 'pilot' ? ((this.pilotMeta && this.pilotMeta.until) || null) : source === 'premium' ? (a.planUntil || null) : null, pilotEnded: !!(a.pilot && this.pilotMeta && this.pilotMeta.until && this.pilotMeta.until < now), apps: source === 'premium' ? (a.planApps || 'both') : source === 'temp' ? (a.tempApps || 'both') : premium ? 'both' : null, own: this.ownApps(a), registered: this.registered(a) };
       return this.plan;
     },
     profileLimit() { const r = (this.acct && this.acct.role) || 'parent'; return r === 'parent' ? 5 : 1; },
@@ -406,7 +414,7 @@
         hasn't blocked it for them. Returns the field the game saves so the Firestore rule can check it, or null. */
     bgVia() {
       if (!this.user) return null;
-      const u = this.user.uid, ok = (x) => x.premium && (x.students || []).includes(u) && !x.noBlackgate && !(x.noBgHost || []).includes(u);
+      const u = this.user.uid, ok = (x) => this.shares(x) && (x.students || []).includes(u) && !x.noBlackgate && !(x.noBgHost || []).includes(u);
       const c = (this.classes || []).find(ok); if (c) return { viaClass: c.id };
       const f = (this.families || []).find(ok); if (f) return { viaFam: f.id };
       return null;
