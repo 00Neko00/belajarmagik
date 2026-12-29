@@ -13,8 +13,8 @@
   // Question text is HTML (fractions, pictures). In a room made by someone else, anything that could run code is taken out.
   const safeHtml = (h) => {
     const t = document.createElement('template'); t.innerHTML = h;
-    t.content.querySelectorAll('script,style,iframe,object,embed,link,meta,base,form,template,animate,set,animateMotion,animateTransform').forEach((e) => e.remove());
-    t.content.querySelectorAll('*').forEach((e) => [...e.attributes].forEach((a) => { const v = a.value.replace(/\s+/g, '').toLowerCase(); if (/^on/i.test(a.name) || a.name === 'srcdoc' || (/^(href|src|xlink:href|action|formaction)$/i.test(a.name) && !/^(#|data:image\/)/.test(v))) e.removeAttribute(a.name); }));
+    t.content.querySelectorAll('script,style,iframe,object,embed,link,meta,base,form,template,animate,set,animateMotion,animateTransform,noscript,noembed,noframes,xmp,plaintext,textarea,title,input,button,select,video,audio,annotation-xml,foreignObject').forEach((e) => e.remove());
+    t.content.querySelectorAll('*').forEach((e) => [...e.attributes].forEach((a) => { const v = a.value.replace(/\s+/g, '').toLowerCase(); if (/^on/i.test(a.name) || a.name === 'srcdoc' || (/^(href|src|xlink:href|action|formaction)$/i.test(a.name) && !/^(#|data:image\/)/.test(v)) || (a.name === 'style' && /url\(|position:(fixed|sticky|absolute)|expression|@import|\\/.test(v))) e.removeAttribute(a.name); else if (/[<>]/.test(a.value)) a.value = a.value.replace(/[<>]/g, (c) => SWAP[c]); }));
     return t.innerHTML;
   };
   const tidy = (v) => (typeof v === 'string' ? (v.includes('<') ? safeHtml(v) : v) : Array.isArray(v) ? v.map(tidy) : v && Object.getPrototypeOf(v) === Object.prototype ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, tidy(x)])) : v);
