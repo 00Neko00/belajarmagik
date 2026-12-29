@@ -1,6 +1,6 @@
 /* Tiga alat belajar: betulkan kesilapan, masa belajar untuk ringkasan mingguan, dan kuiz penempatan. Logik sahaja; halamannya dalam js/alat.js.
    Dipakai oleh laman utama, permainan (main/main.js) dan setiap app (melalui bridge.js). Disimpan sebagai app '_laman':
-     salah  { "<app>|<tahap>|<bahasa>|<topik>|<cap soalan>": { w: minit terakhir salah, r: minit terakhir dibetulkan } }
+     salah  { "<app>|<tahap>|<bahasa>|<topik>|<cap soalan>": { w: minit terakhir salah, r: minit dibetulkan, r2: minit betul sekali lagi, seminggu selepas itu } }
      masa   { tarikh: { "<peranti>|<app>": saat } }
      kerja  { tarikh: { "<peranti>|<app>|<topik>": { n: soalan, c: betul } } }
      tahap  { app: { tarikh: tahap yang dicadangkan } }
@@ -8,7 +8,7 @@
    dan setiap peranti mempunyai kiraannya sendiri. Soalan itu sendiri tidak disimpan, hanya capnya; teksnya diambil daripada soalan/. */
 (function () {
   const BM = window.BMK || window.BM, A = window.BM_APPS, { SUBJEK } = A, TOPIK = () => window.BM_TOPIK || {};
-  const JEDA = 2, HAD = 100, SIMPAN_HARI = 35, DIAM = 120, LANGKAH = 10; // hari sebelum soalan datang semula; had soalan terbuka; hari rekod disimpan; saat tanpa sentuhan sebelum masa berhenti; saat setiap kiraan
+  const JEDA = 2, SEMAK = 7, HAD = 100, SIMPAN_HARI = 35, DIAM = 120, LANGKAH = 10; // hari sebelum soalan datang semula; hari selepas dibetulkan sebelum disemak sekali lagi; had soalan terbuka; hari rekod disimpan; saat tanpa sentuhan sebelum masa berhenti; saat setiap kiraan
   const kunci = (u, k, n) => BM.base(u, k, '_laman') + n, baca = (u, k, n) => { const x = BM.jget(kunci(u, k, n), {}); return x && typeof x === 'object' && !Array.isArray(x) ? x : {}; };
   const tulis = (u, k, n, x) => { BM.jset(kunci(u, k, n), x); BM.dirty(u, k, '_laman'); };
   const minit = () => Math.floor(Date.now() / 6e4), hariKe = (m) => { const d = new Date(m * 6e4); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
@@ -34,12 +34,16 @@
     if (!sampai(s[id]) && buka(s[id])) return false; // sudah menunggu gilirannya
     s[id] = { ...s[id], w: Math.max(minit(), (+(s[id] || {}).r || 0) + 1) }; const lama = minit() - 60 * 1440; Object.keys(s).forEach((i) => { if (!buka(s[i]) && (+s[i].r || 0) < lama) delete s[i]; }); tulis(u, k, 'salah', s); return true;
   }
-  const jawab = (u, k, id, betul) => { const s = baca(u, k, 'salah'), e = s[id] || {}, m = Math.max(minit(), (+e.w || 0) + 1); s[id] = betul ? { ...e, r: m } : { ...e, w: Math.max(minit(), (+e.r || 0) + 1) }; tulis(u, k, 'salah', s); };
+  const jawab = (u, k, id, betul) => { const s = baca(u, k, 'salah'), e = s[id] || {}, m = Math.max(minit(), (+e.w || 0) + 1); s[id] = betul ? (buka(e) || !e.r ? { ...e, r: m } : { ...e, r2: Math.max(m, +e.r + 1) }) : { ...e, w: Math.max(minit(), (+e.r || 0) + 1) }; tulis(u, k, 'salah', s); };
   const giliran = (u, k) => Object.entries(baca(u, k, 'salah')).filter(([i, e]) => sampai(e) && SUBJEK[i.split('|')[0]]).sort((a, b) => a[1].w - b[1].w).map(([i]) => i);
+  /** Soalan yang sudah dibetulkan seminggu lalu dan belum disemak sekali lagi (pelan harian). */
+  const semula = (u, k) => Object.entries(baca(u, k, 'salah')).filter(([i, e]) => e && !buka(e) && e.r && !(+e.r2 > +e.r) && hariKe(minit()) - hariKe(+e.r) >= SEMAK && SUBJEK[i.split('|')[0]]).sort((a, b) => a[1].r - b[1].r).map(([i]) => i);
+  const terbuka = (u, k) => Object.entries(baca(u, k, 'salah')).filter(([, e]) => buka(e)).map(([i]) => i);
   const menunggu = (u, k) => Object.values(baca(u, k, 'salah')).filter((e) => buka(e) && !sampai(e)).length;
   /** Muat soalan yang sudah sampai giliran. Soalan yang tiada lagi dalam fail diganti dengan soalan lain daripada topik yang sama. */
+  async function cari(id) { const [app, lv, l, t, c] = id.split('|'), b = await bank(app, +lv, l), T = b && dalam(b.d, lv, t), q = T && (b.d[T].find((x) => cap(x) === c) || kocok(b.d[T])[0]); return q ? { id, app, t: kunciTopik(app, lv, T), f: T, q } : null; }
   async function muat(u, k, n = 10) {
-    const out = []; for (const id of giliran(u, k)) { if (out.length >= n) break; const [app, lv, l, t, c] = id.split('|'); let b; try { b = await bank(app, +lv, l); } catch (e) { continue; } const T = b && dalam(b.d, lv, t), q = T && (b.d[T].find((x) => cap(x) === c) || kocok(b.d[T])[0]); if (q) out.push({ id, app, t: kunciTopik(app, lv, T), q }); }
+    const out = []; for (const id of giliran(u, k)) { if (out.length >= n) break; try { const x = await cari(id); if (x) out.push(x); } catch (e) { continue; } }
     return out;
   }
 
@@ -86,8 +90,8 @@
       hr.forEach(([d, v]) => { hari.add(d); sa += +v || 0; }); if (sa) { s += sa; masa.push([a, sa]); }
       if (hr.length) Object.entries(w.t || {}).forEach(([k, v]) => { const [q, b] = v || [], N = +q || 0, C = Math.min(N, +b || 0); n += N; c += C; if (N >= 5 && (T[a] || {})[k]) mg.push({ a, k, s: Math.round((C / N) * 100) }); });
       Object.entries(x.t || {}).forEach(([k, v]) => { if ((T[a] || {})[k]) sm.push({ a, k, s: Math.min(100, Math.max(0, +v || 0)) }); }); });
-    const pilih = (l) => ({ kuat: l.filter((x) => x.s >= 80).sort((p, q) => q.s - p.s).slice(0, 3), lemah: l.filter((x) => x.s < 70).sort((p, q) => p.s - q.s).slice(0, 3) }), m = pilih(mg), a = pilih(sm);
-    return { awal, hari: hari.size, saat: s, n, c, masa: masa.sort((p, q) => q[1] - p[1]), kuat: m.kuat.length ? m.kuat : a.kuat, lemah: m.lemah.length ? m.lemah : a.lemah, kuatMinggu: !!m.kuat.length, lemahMinggu: !!m.lemah.length, at };
+    const pelan = Object.keys((((apps || {})._pelan || {}).h) || {}).filter((d) => d >= awal && d <= BM.day()).length, pilih = (l) => ({ kuat: l.filter((x) => x.s >= 80).sort((p, q) => q.s - p.s).slice(0, 3), lemah: l.filter((x) => x.s < 70).sort((p, q) => p.s - q.s).slice(0, 3) }), m = pilih(mg), a = pilih(sm);
+    return { awal, pelan, hari: hari.size, saat: s, n, c, masa: masa.sort((p, q) => q[1] - p[1]), kuat: m.kuat.length ? m.kuat : a.kuat, lemah: m.lemah.length ? m.lemah : a.lemah, kuatMinggu: !!m.kuat.length, lemahMinggu: !!m.lemah.length, at };
   }
 
   // ---------- kuiz penempatan ----------
@@ -108,5 +112,5 @@
   const simpanTahap = (u, k, app, lv) => { const t = baca(u, k, 'tahap'); t[app] = { ...t[app], [BM.day()]: lv }; tulis(u, k, 'tahap', t); };
   const tahapAkhir = (u, k, app) => { const t = baca(u, k, 'tahap')[app] || {}, d = Object.keys(t).sort().pop(); return d ? t[d] : 0; };
 
-  window.BM_ULANG = { JEDA, JUMLAH, teks, cap, kocok, catat, jawab, giliran, menunggu, muat, salahPadaSkrin, mula, semak, satu, jam, berhenti, tuang, ringkas, tahapApp, subjekTahap, kuiz, langkah, cadang, soalanTahap, simpanTahap, tahapAkhir };
+  window.BM_ULANG = { JEDA, JUMLAH, SEMAK, baca, tulis, ambil, bank, dalam, tempat, kunciTopik, cari, semula, terbuka, teks, cap, kocok, catat, jawab, giliran, menunggu, muat, salahPadaSkrin, mula, semak, satu, jam, berhenti, tuang, ringkas, tahapApp, subjekTahap, kuiz, langkah, cadang, soalanTahap, simpanTahap, tahapAkhir };
 })();
