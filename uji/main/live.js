@@ -161,7 +161,7 @@
     const S = M().S, d = Object.fromEntries(new FormData(f)), t = +d.t, kind = d.kind;
     const ids = [...f.querySelectorAll('input[name=u]:checked')].map((x) => x.value);
     if (!ids.length && kind !== 'blackgate') throw new Error(L('Pilih sekurang-kurangnya satu.', 'Pick at least one.'));
-    const db = live(), Sy = window.Sync;
+    const Sy = window.Sync; await Sy.sah(); const db = live();
     if (!Sy.user) throw new Error(L('Sila log masuk sebagai guru.', 'Please log in as a teacher.'));
     let pin = '', tries = 0;
     do { pin = String(100000 + Math.floor(Math.random() * 900000)); tries++; } while ((await gref(db, pin).get().catch(() => ({ exists: false }))).exists && tries < 6);
@@ -174,8 +174,7 @@
       const a = Sy.acct || {}, now = Date.now(), own = Sy.isAdmin() || ((a.role === 'teacher') && Sy.plan && Sy.plan.premium) || !!a.pilot || (a.plan === 'premium' && (!a.planUntil || a.planUntil > now)) || (a.tempUntil > now);
       const via = own ? null : Sy.bgVia && Sy.bgVia(); if (via) Object.assign(game, via); // Premium through a teacher's class or a parent's family
     }
-    await gref(db, pin).set(game);
-    await gref(db, pin).collection('secret').doc('key').set({ qs, roles: {} });
+    await Promise.all([gref(db, pin).set(game), gref(db, pin).collection('secret').doc('key').set({ qs, roles: {} })]);
     S.lvLast = pin; try { sessionStorage.setItem('mm_lv_last', pin); } catch (e) { /* */ }
     location.hash = '#/live?pin=' + pin;
   }
