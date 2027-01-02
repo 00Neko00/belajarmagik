@@ -33,16 +33,8 @@ const ubah = {
     // rakaman narrator Blackgate (main/blackgate-suara.js): say(ayat, klip) memainkan klip jika ada, jika tidak suara peranti membaca ayat itu
     ['function say(txt) {\n    try {\n', "function say(txt, klip, x) {\n    try {\n      const g0 = (LV.h && LV.h.g) || (LV.p && LV.p.g) || {}, hos = !(LV.p && !LV.h);\n      if (window.BGS.main(klip, { ...x, matang: !!g0.mature, senyap: LV.mute, dengung: hos ? humOn : null, ganti: txt ? () => say(txt) : null }) || !txt) return;\n"],
     ['h.g = s.data(); draw(); hostTick(); }', "const baru = !h.g; h.g = s.data(); draw(); hostTick(); if (baru && h.g.kind === 'blackgate' && h.g.state === 'lobby') say('', ['lobi']); }"],
-    // lukis semula di luar skrin: kandungan lama tidak ditanggalkan, jadi animasi (kotak nama putih, kad, bulan) tidak bermula semula dan skrin tidak berkelip
-    [/    const old = app \? \[\.\.\.app\.childNodes\] : \[\];\n    M\(\)\.render\(\);\n[\s\S]*?\n    \}\n(?=    window\.scrollTo\(0, y\);)/, () => "    try { const tmp = document.createElement('div'); M().render(tmp); morphChildren(app, tmp); } catch (e) { M().render(); }\n"],
-    // denyut 'hb' setiap 8 saat bagi setiap pemain bukan perubahan yang perlu dilukis
-    ["p.unsub.push(ref.collection('players').onSnapshot((s) => { p.all = {}; s.forEach((d) => (p.all[d.id] = window.Sync.clean(d.data()))); if (p.g && p.g.state === 'lobby') draw(); }));", "p.unsub.push(ref.collection('players').onSnapshot((s) => { const inti = () => JSON.stringify(Object.entries(p.all || {}).map(([id, { hb, ...x }]) => [id, x])), lama = inti(); p.all = {}; s.forEach((d) => (p.all[d.id] = window.Sync.clean(d.data()))); if (p.g && p.g.state === 'lobby' && inti() !== lama) draw(); }));"],
-    ["const sb = $('#lvStartWrap'); if (sb) sb.innerHTML = startBtn();", "const sb = $('#lvStartWrap'); if (sb) patch(sb, startBtn());"],
-    // Blackgate: apabila semua pemain sebenar sudah keluar, tinggal pemain demo sahaja, jadi jangan tunggu masa penuh
-    ["if (!activeIds().some((id) => !isBot(id))) {", "if (!activeIds().some((id) => !isBot(id) && (g.kind !== 'blackgate' || (h.players[id].status || 'awake') !== 'out'))) {"],
-    // menu dibuka daripada ingatan; tunggu akaun disahkan sebelum mencipta. Dua tulisan dihantar bersama (pelayan memprosesnya mengikut turutan)
+    // menu dibuka daripada ingatan; tunggu akaun disahkan sebelum mencipta.
     ["const db = live(), Sy = window.Sync;\n    if (!Sy.user)", "const Sy = window.Sync; await Sy.sah(); const db = live();\n    if (!Sy.user)"],
-    ["await gref(db, pin).set(game);\n    await gref(db, pin).collection('secret').doc('key').set({ qs, roles: {} });", "await Promise.all([gref(db, pin).set(game), gref(db, pin).collection('secret').doc('key').set({ qs, roles: {} })]);"],
     ["LV.mute = !LV.mute; try {", "LV.mute = !LV.mute; window.BGS.henti(); try {"],
   ],
   'blackgate.js': [
@@ -61,9 +53,6 @@ const ubah = {
     ["if (!voiceOn()) return;\n", "const V = K().LV; if (!voiceOn() || (V.h && V.p && V.h.pin === V.p.pin)) return;\n    const baki = Object.values((V.p && V.p.all) || {}).filter((x) => (x.status || 'awake') !== 'out').length;\n"],
     ['if (line) setTimeout(() => speak(line), 250);', "if (line) setTimeout(() => K().say(plain(line), window.BGS.babak(g, baki), { sambung: g.state === 'end' }), 250);"],
     [/if \(d\) speak\(`\$\{L\(d\.ms, d\.en\)\}\. \$\{L\(\.\.\.d\.d\)\}\$\{Rr\.mates && Rr\.mates\.length \? '\. ' \+ (.*?) : ''\}`\); return;/, (m, a) => `if (d) { const rakan = Rr.mates && Rr.mates.length ? ${a} : ''; K().say(plain(\`\${L(d.ms, d.en)}. \${L(...d.d)}\${rakan && '. ' + rakan}\`), ['kad-' + Rr.role], { lepas: () => rakan && speak(rakan) }); } return;`],
-    // tiada pemain sebenar yang tinggal: tiada siapa untuk berbincang, jadi teruskan selepas berita pagi dibaca
-    ["const n = alive().length, wait = ", "const n = alive().length, demo = !alive().some((id) => !K().isBot(id)), wait = g.state === 'day' && demo ? 12000 : "],
-    ["if (g.state === 'day') setTimeout(", "if (g.state === 'day' && !demo) setTimeout("],
     [/localStorage/g, 'sessionStorage'], [/MateMagik(?=<\/a>|<\/span>)/g, 'BelajarMagik'],
   ],
   'rduel.js': [[TAHUN, TAHUN2], ['const sync = () => window.Sync;', 'const sync = () => window.SyncDuel;'], [/localStorage/g, 'sessionStorage'],
