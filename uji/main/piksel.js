@@ -11,7 +11,7 @@
   const L = (a, b) => (window.L ? window.L(a, b) : a);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
-  const TS = 16, VH = 15; // tile size (px) and level height (tiles)
+  let XT = 0, XB = 0; const TS = 16, VH = 15; // tile size (px) and level height (tiles)
   function rng(seed) { let s = (seed >>> 0) || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
   const hash = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
   function shade(hex, f) { // f<0 darker, f>0 lighter
@@ -756,7 +756,7 @@
   function readInput(p) {
     const m = p.ctrl === 'solo' ? SOLO : KMAP[p.ctrl] || SOLO, any = (arr) => arr.some((k) => KEYS.has(k));
     const s = { l: any(m.l), r: any(m.r), j: any(m.j), d: any(m.d), a: any(m.a) };
-    if (p.ctrl === 'solo' || p.i === 0) { for (const k of 'lrjda') s[k] = s[k] || !!TOUCH[k]; }
+    if (p.ctrl === 'solo' || p.i === 0) { if (!s.l && !s.r) s.ax = TOUCH.ax; for (const k of 'lrjda') s[k] = s[k] || !!TOUCH[k]; }
     let pads = []; try { pads = navigator.getGamepads ? [...navigator.getGamepads()] : []; } catch (e) { /* */ }
     const gp = p.ctrl === 'solo' ? pads.find(Boolean) : pads[p.i];
     if (gp) { const ax = gp.axes[0] || 0, ay = gp.axes[1] || 0, b = (n) => gp.buttons[n] && gp.buttons[n].pressed; s.l = s.l || ax < -0.4 || b(14); s.r = s.r || ax > 0.4 || b(15); s.j = s.j || b(0) || b(12); s.d = s.d || ay > 0.6 || b(13); s.a = s.a || b(2) || b(1) || b(5); }
@@ -774,8 +774,9 @@
     else {
       const inp = readInput(p), jE = inp.j && !p.pj, dE = inp.d && !p.pd, aE = inp.a && !p.pa; p.pj = inp.j; p.pd = inp.d; p.pa = inp.a;
       const run = inp.a && !p.pow ? 1.3 : 1;
-      const sp = an.spd * (p.star ? 1.2 : 1) * run, maxV = 2.1 * sp, acc = p.on ? 0.22 : 0.16;
-      if (inp.r && !inp.l) { p.vx = Math.min(p.vx + acc * (p.vx < 0 ? 2.2 : 1), maxV); p.face = 1; }
+      const sp = an.spd * (p.star ? 1.2 : 1) * run, ax = inp.ax || 1, maxV = 2.1 * sp * ax, acc = p.on ? 0.22 : 0.16;
+      if (ax < 1 && (inp.r !== inp.l) && p.vx * (inp.r ? 1 : -1) > maxV) { p.vx *= 0.92; p.face = inp.r ? 1 : -1; }
+      else if (inp.r && !inp.l) { p.vx = Math.min(p.vx + acc * (p.vx < 0 ? 2.2 : 1), maxV); p.face = 1; }
       else if (inp.l && !inp.r) { p.vx = Math.max(p.vx - acc * (p.vx > 0 ? 2.2 : 1), -maxV); p.face = -1; }
       else { p.vx *= p.on ? 0.8 : 0.96; if (Math.abs(p.vx) < 0.05) p.vx = 0; }
       if (jE) p.buf = 7; else if (p.buf > 0) p.buf--;
@@ -946,13 +947,13 @@
     const c = G.ctx, VW = G.vw, H = VH * TS, T = G.tiles, w = G.w, t = G.time;
     const sx = G.shake ? (Math.random() - 0.5) * G.shake : 0, sy = G.shake ? (Math.random() - 0.5) * G.shake : 0;
     const cam = Math.round(G.cam);
-    const gr = c.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, w.sky[0]); gr.addColorStop(1, w.sky[1]); c.fillStyle = gr; c.fillRect(0, 0, VW, H);
-    const layer = (img, f, drift = 0) => { const off = -(((cam * f + drift) % 512) + 512) % 512; for (let x = off; x < VW; x += 512) c.drawImage(img, Math.round(x), 0); };
+    const gr = c.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, w.sky[0]); gr.addColorStop(1, w.sky[1]); c.save(); c.translate(0, XT); c.fillStyle = gr; c.fillRect(0, -XT, VW, H + XT + XB);
+    const layer = (img, f, drift = 0) => { const off = -(((cam * f + drift) % 512) + 512) % 512; for (let x = off; x < VW; x += 512) { const rx = Math.round(x); if (XT) c.drawImage(img, 0, 0, 512, 1, rx, -XT, 512, XT); c.drawImage(img, rx, 0); if (XB) c.drawImage(img, 0, H - 1, 512, 1, rx, H, 512, XB); } };
     const look = G.bg.look;
     const c0 = Math.max(0, Math.floor(cam / TS) - 1), c1 = Math.min(G.W - 1, Math.ceil((cam + VW) / TS) + 1);
     skyFX(c, VW, H, t, w, look);
     layer(G.bg.mtn, 0.1); layer(G.bg.clouds, 0.06, t * 0.12); layer(G.bg.far, 0.28); bgLife(c, VW, t, w, cam);
-    if (look.shafts) shafts(c, VW, H, t);
+    if (look.shafts) { c.save(); c.translate(0, -XT); shafts(c, VW, H + XT + XB, t); c.restore(); }
     layer(G.bg.near, 0.52);
     if (look.torches) { const off = -(((cam * 0.52) % 512) + 512) % 512; for (let k = -1; k < VW / 512 + 1; k++) for (let i = 0; i < 3; i++) { const tx = off + k * 512 + i * 170 + 71, ty = 126; if (tx < -40 || tx > VW + 40) continue; const fl = 1 + Math.sin(t * 0.3 + i) * 0.12 + Math.random() * 0.06; const gl = c.createRadialGradient(tx, ty, 1, tx, ty, 34 * fl); gl.addColorStop(0, 'rgba(255,190,90,.55)'); gl.addColorStop(1, 'rgba(255,140,40,0)'); c.fillStyle = gl; c.fillRect(tx - 40, ty - 40, 80, 80); c.fillStyle = '#ffb02e'; c.beginPath(); c.ellipse(tx, ty - 2, 3 * fl, 6 * fl, 0, 0, 7); c.fill(); c.fillStyle = '#fff3b0'; c.beginPath(); c.ellipse(tx, ty, 1.5, 3, 0, 0, 7); c.fill(); } }
     c.save(); c.translate(Math.round(-cam + sx), Math.round(sy));
@@ -1013,9 +1014,11 @@
       if (G.players.length > 1) tag(c, 'P' + (p.i + 1), p.x + p.w / 2, p.y - 9, PCOL[p.i]); else if (G.online) tag(c, String(CFG.name || L('Kamu', 'You')).slice(0, 10), p.x + p.w / 2, p.y - 9 - (p.big ? 12 : 0), PCOL[0]);
     });
     G.parts.forEach((q) => { c.fillStyle = q.col; c.fillRect(Math.round(q.x), Math.round(q.y), q.s, q.s); });
+    if (XB) for (let x = c0; x <= c1; x++) { if (G.T[VH - 1][x] === '#') for (let y = 0; y < XB; y += TS) c.drawImage(T.fill, x * TS, H + y); else if (look.liquid) { c.fillStyle = { sky: '#ffffff', lava: '#c01d00', swamp: '#2e6b4a', sea: '#1565c0' }[look.liquid] || '#1e6fd0'; c.fillRect(x * TS, H, TS, XB + 4); } }
     c.restore();
-    ambient(c, VW, H, t, look.amb, cam);
-    if (G.startAt && Date.now() < G.startAt + 800) { const n = Math.ceil((G.startAt - Date.now()) / 1000); c.fillStyle = 'rgba(0,0,0,.25)'; c.fillRect(0, 0, VW, H); c.fillStyle = '#fff'; c.font = 'bold 48px "Courier New", monospace'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(n > 0 ? String(n) : L('MULA!', 'GO!'), VW / 2, H / 2); }
+    c.save(); c.translate(0, -XT); ambient(c, VW, H + XT + XB, t, look.amb, cam); c.restore();
+    if (G.startAt && Date.now() < G.startAt + 800) { const n = Math.ceil((G.startAt - Date.now()) / 1000); c.fillStyle = 'rgba(0,0,0,.25)'; c.fillRect(0, -XT, VW, H + XT + XB); c.fillStyle = '#fff'; c.font = 'bold 48px "Courier New", monospace'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(n > 0 ? String(n) : L('MULA!', 'GO!'), VW / 2, H / 2); }
+    c.restore();
   }
 
   // ---------------- living background: animated things behind the action, different in every theme ----------------
@@ -1125,7 +1128,7 @@
     const el = document.createElement('div'); el.className = 'pk-coach'; stage.appendChild(el);
     const coarse = matchMedia('(pointer:coarse)').matches || 'ontouchstart' in window;
     let i = 0, t = 0, shown = -1, over = false, wait = 0;
-    const hint = (ids) => root.querySelectorAll('.pk-touch [data-t]').forEach((b) => b.classList.toggle('hint', (ids || []).includes(b.dataset.t)));
+    const hint = (ids) => root.querySelectorAll('.pk-touch [data-t], .pk-joy').forEach((b) => b.classList.toggle('hint', (ids || []).includes(b.dataset.t || 'r')));
     const end = (msg) => { over = true; hint([]); el.className = 'pk-coach yay'; el.innerHTML = `<span class="pk-coach-i">🎉</span><div class="pk-coach-b"><b>${msg}</b></div>`; setTimeout(() => el.remove(), 2600); onEnd && onEnd(); };
     function draw() {
       const s = steps[i], keys = coarse ? s.touch : s.kb;
@@ -1331,7 +1334,7 @@
     return `<div class="pk-scr pk-game"><div class="pk-hud"><div class="pk-ps"></div><div class="pk-lv">${esc(levelName(G.lv))}</div><div class="pk-hb"><button class="pk-ib" data-pk="pause">⏸</button><button class="pk-ib" data-pk="music">${SAVE.music ? '🎵' : '🔇'}</button></div></div>
       <div class="pk-stage"><canvas id="pkCv"></canvas><div class="pk-q" hidden></div><div class="pk-msg"></div>
       <div class="pk-pause" hidden><h3>⏸ ${L('Rehat', 'Paused')}</h3><button class="pk-btn gold" data-pk="resume">▶ ${L('Sambung', 'Resume')}</button>${G.online ? '' : `<button class="pk-btn" data-pk="restart">🔁 ${L('Mula semula', 'Restart')}</button>`}<button class="pk-btn" data-pk="quit">🏠 ${L('Menu', 'Menu')}</button>${coarse ? bsizeRow() : ''}</div></div>
-      ${coarse && G.players.length === 1 ? `<div class="pk-touch"><div><button data-t="l">◀</button><button data-t="r">▶</button></div><div><button data-t="d">⬇</button><button data-t="a" class="a">✦</button><button data-t="j" class="j">⤒</button></div></div>` : ''}</div>`;
+      ${coarse && G.players.length === 1 ? `<div class="pk-touch"><div><div class="pk-joy"><i></i></div></div><div><button data-t="d">⬇</button><button data-t="a" class="a">✦</button><button data-t="j" class="j">⬆</button></div></div>` : ''}</div>`;
   }
   function setupGame() {
     const cv = ROOT.querySelector('#pkCv'); G.cv = cv; G.ctx = cv.getContext('2d'); fit(); modalHud(); hud();
@@ -1341,11 +1344,11 @@
     if (G.lv.n === 1 && G.players.length === 1 && !G.online) {
       const p = G.players[0], x0 = p.x; let runT = 0;
       G.coach = makeCoach(ROOT, [
-        { icon: '🏃', ms: 'Tekan untuk bergerak ke kanan', en: 'Press to move right', kb: ['→'], touch: ['▶'], t: ['r'], done: () => p.x > x0 + 40 },
-        { icon: '⤴️', ms: 'Lompat! Tahan lebih lama = lompat lebih tinggi', en: 'Jump! Hold longer = jump higher', kb: ['↑', 'Space'], touch: ['⤒'], t: ['j'], done: () => !p.on && p.vy < -1 },
+        { icon: '🏃', ms: 'Bergerak ke kanan', en: 'Move right', kb: ['→'], touch: ['🕹️ ▶'], t: ['r'], done: () => p.x > x0 + 40 },
+        { icon: '⤴️', ms: 'Lompat! Tahan lebih lama = lompat lebih tinggi', en: 'Jump! Hold longer = jump higher', kb: ['↑', 'Space'], touch: ['⬆'], t: ['j'], done: () => !p.on && p.vy < -1 },
         { icon: '💨', ms: 'Tahan butang ini sambil bergerak untuk lari laju', en: 'Hold this while moving to run fast', kb: ['X', 'Shift'], touch: ['✦'], t: ['a', 'r'], done: () => (runT = p.pa && Math.abs(p.vx) > 0.5 ? runT + 1 : 0) > 25 },
-        { icon: '🐌', ms: 'Lompat dan pijak musuh dari atas untuk kalahkannya', en: 'Jump and stomp enemies from above to beat them', kb: ['↑'], touch: ['⤒'], t: ['j'], done: () => G.enemies.some((e) => !e.alive && e.k !== 'api') },
-        { icon: '✨', ms: 'Kotak Kuasa bercahaya: lompat & hantuk dari bawah untuk dapat kuasa!', en: 'Glowing Power Block: jump & hit it from below to get a power-up!', kb: ['↑'], touch: ['⤒'], t: ['j'], done: () => G.stats.qAll > 0 },
+        { icon: '🐌', ms: 'Lompat dan pijak musuh dari atas untuk kalahkannya', en: 'Jump and stomp enemies from above to beat them', kb: ['↑'], touch: ['⬆'], t: ['j'], done: () => G.enemies.some((e) => !e.alive && e.k !== 'api') },
+        { icon: '✨', ms: 'Kotak Kuasa bercahaya: lompat & hantuk dari bawah untuk dapat kuasa!', en: 'Glowing Power Block: jump & hit it from below to get a power-up!', kb: ['↑'], touch: ['⬆'], t: ['j'], done: () => G.stats.qAll > 0 },
         { icon: '🏁', ms: 'Kutip 🪙 syiling (100 = 1 nyawa) dan sampai ke bendera! Kemudian jawab soalan untuk buka peringkat 2', en: 'Grab 🪙 coins (100 = 1 life) and reach the flag! Then answer a question to unlock level 2', kb: [], touch: [], t: [], done: () => true, min: 220 },
       ]);
     }
@@ -1353,10 +1356,12 @@
   function fit() {
     if (!G || !G.cv) return; const st = ROOT.querySelector('.pk-stage'); if (!st) return;
     const r = { width: st.clientWidth, height: st.clientHeight }, H = VH * TS, asp = Math.max(1, r.width / Math.max(1, r.height)); // layout size (also right when the game is turned sideways)
-    G.vw = clamp(Math.round(H * asp), 256, document.documentElement.classList.contains('mm-land') ? 600 : 420); if (G.cv.width !== G.vw) G.cv.width = G.vw; if (G.cv.height !== H) G.cv.height = H; // phone in landscape: fill the whole width
-    const sc = Math.min(r.width / G.vw, r.height / H); G.cv.style.width = Math.floor(G.vw * sc) + 'px'; G.cv.style.height = Math.floor(H * sc) + 'px';
+    G.vw = clamp(Math.round(H * asp), 256, document.documentElement.classList.contains('mm-land') ? 600 : 420); if (G.cv.width !== G.vw) G.cv.width = G.vw; [XT, XB] = tegak(r, G.vw, H, 32); const HX = H + XT + XB; if (G.cv.height !== HX) G.cv.height = HX; // phone in landscape: fill the whole width
+    const sc = Math.min(r.width / G.vw, r.height / HX); G.cv.style.width = Math.floor(G.vw * sc) + 'px'; G.cv.style.height = Math.floor(HX * sc) + 'px';
     G.ctx.imageSmoothingEnabled = false;
   }
+  // ruang tambahan (piksel permainan) untuk kanvas w x h dalam pentas r: tanah sekurang-kurangnya setinggi butang sentuh
+  function tegak(r, w, h, tanah) { if (!document.documentElement.classList.contains('mm-tegak')) return [0, 0]; const ex = Math.max(0, Math.floor(w * r.height / Math.max(1, r.width)) - h), t = document.querySelector('.pk-root .pk-touch'), b = t ? Math.ceil(t.offsetHeight * w / Math.max(1, r.width)) - tanah : 0, xb = Math.min(ex, Math.max(b, Math.round(ex * 0.4))); return [ex - xb, xb]; }
   function hud() {
     if (!ROOT || !G) return; const ps = ROOT.querySelector('.pk-ps'); if (!ps) return;
     const hh = `<span class="pk-chip life">🐾×${G.online ? '∞' : Math.max(0, RUN.lives)}</span><span class="pk-chip life">⏱ ${G.online ? '' : Math.ceil(G.clock / 60)}</span>` + G.players.map((p) => `<span class="pk-chip" style="--c:${PCOL[p.i]}">${img(p.a, p.k, 0, 'tiny')}${G.players.length > 1 ? `<b>P${p.i + 1}</b>` : ''}<em>🪙${p.coins}</em>${p.big ? '<i>⬆</i>' : ''}${p.pow ? POW[p.pow].i.repeat(p.pow === 'cili' || p.pow === 'ais' ? p.lvl || 1 : 1) : ''}${p.star > 0 ? '⭐' : ''}${p.fin ? ` 🏁${p.rank}` : ''}${p.dead ? ' 💫' : ''}</span>`).join('');
@@ -1592,7 +1597,7 @@ html.pk-open,html.pk-open body{overflow:hidden;background:#1b1530}
 .pk-link{width:100%;font-family:"Courier New",monospace;font-size:13px;padding:8px 10px;border-radius:10px;border:0;margin:4px 0;text-align:center}
 .pk-btn.wa{background:#25d366;color:#fff;text-decoration:none;display:inline-block;box-shadow:0 5px 0 #128c4a}
 .pk-share small{display:block;opacity:.8;margin-top:4px}
-.wp-world{padding:12px}.wp-head{display:flex;align-items:center;gap:6px}.wp-head .wp{background:rgba(29,23,38,.35);flex:none}.wp-head .wp:disabled{opacity:.35}
+.wp-world{padding:12px 12px 22px}.wp-head{display:flex;align-items:center;gap:6px}.wp-head .wp{background:rgba(29,23,38,.35);flex:none}.wp-head .wp:disabled{opacity:.35}
 .wp-t{flex:1;text-align:center;line-height:1.1}.wp-t b{display:block;font-size:22px;font-family:"Courier New",monospace;text-shadow:0 2px 0 rgba(255,255,255,.6)}.wp-t small{font-size:13px;opacity:.7}.wp-t span{font-weight:800;opacity:.85}
 .wp-path{display:grid;grid-template-columns:repeat(5,1fr);gap:14px 8px;margin:14px 0 6px;justify-items:center}
 .wp-path .wp-n:nth-child(n+6){grid-row:2}.wp-path .wp-n:nth-child(6){grid-column:5}.wp-path .wp-n:nth-child(7){grid-column:4}.wp-path .wp-n:nth-child(8){grid-column:3}.wp-path .wp-n:nth-child(9){grid-column:2}.wp-path .wp-n:nth-child(10){grid-column:1}
@@ -1630,7 +1635,12 @@ html.pk-open,html.pk-open body{overflow:hidden;background:#1b1530}
 .pk-game,.pk-game .pk-stage,.pk-game canvas{touch-action:none}.pk-touch{display:flex;justify-content:space-between;padding:2px 8px 8px;user-select:none;-webkit-user-select:none;touch-action:none}.pk-touch div{display:flex;gap:12px;align-items:flex-end}
 .pk-touch button{width:70px;height:70px;border-radius:50%;border:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:rgba(255,255,255,.18);color:#fff;font-size:28px;box-shadow:0 4px 0 rgba(0,0,0,.4);touch-action:none}
 .pk-touch button.j{background:rgba(255,210,63,.6);width:84px;height:84px}
-.pk-touch button{zoom:var(--pkbs,1.2)}
+.pk-touch button,.pk-joy{zoom:var(--pkbs,1.2)}
+.pk-touch .pk-joy{--jr:128px;display:block;position:relative;flex:none;width:var(--jr);height:var(--jr);border-radius:50%;background:radial-gradient(circle,rgba(20,14,40,.28) 55%,rgba(255,255,255,.22));box-shadow:inset 0 0 0 3px rgba(255,255,255,.55),0 4px 0 rgba(0,0,0,.35);pointer-events:auto;touch-action:none}
+.pk-joy::before,.pk-joy::after{content:"";position:absolute;top:50%;margin-top:-8px;border:8px solid transparent}.pk-joy::before{left:3px;border-right-color:#fff}.pk-joy::after{right:3px;border-left-color:#fff}
+.pk-joy i{position:absolute;z-index:1;left:25%;top:25%;width:50%;height:50%;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff,#cfc8ea 45%,#8d82bd);box-shadow:0 4px 0 rgba(0,0,0,.4);transform:translateX(calc(var(--jx,0) * var(--jr) * .24))}.pk-joy.on i{background:radial-gradient(circle at 35% 28%,#fff,#ffe58a 45%,#ffc21f)}
+.pk-touch.leg .pk-joy,.pk-touch.epic .pk-joy{box-shadow:inset 0 0 0 3px var(--aura),0 0 14px 2px var(--aura),0 4px 0 rgba(0,0,0,.35)}.pk-touch .pk-joy.hint{box-shadow:0 0 0 4px #ffd23f,0 0 22px 6px rgba(255,210,63,.7);animation:pkHint .8s ease-in-out infinite alternate}
+@media (max-width:600px),(max-height:600px){html .pk-touch .pk-joy{--jr:84px;opacity:.85}}
 .pk-touch.leg button{position:relative;overflow:hidden;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.45),color-mix(in srgb,var(--aura) 55%,transparent) 70%);box-shadow:0 0 0 3px var(--aura),0 0 18px 4px var(--aura),0 4px 0 rgba(0,0,0,.4)}
 .pk-touch.leg button::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.6) 50%,transparent 58%);animation:pkShine 2.6s linear infinite;pointer-events:none;will-change:transform}
 .pk-touch.leg button.on{box-shadow:0 0 0 4px #fff,0 0 30px 10px var(--aura);transform:translateY(3px) scale(.96)}
@@ -1662,22 +1672,25 @@ html.pk-open,html.pk-open body{overflow:hidden;background:#1b1530}
   // and a quick tap is held for at least 90 ms so the game never misses it (old buttons lost taps shorter than a frame).
   function bindTouch(root, T) {
     if (!root) return; if (root._pkT === T) { root._pkLepas(); return; } root._pkT = T;
-    const ptr = new Map(), sticky = {};
+    const ptr = new Map(), sticky = {}, joy = { dataset: { t: '' }, x: 0, ax: 1 }; Object.defineProperty(T, 'ax', { value: 1, writable: true });
+    const joyAt = (x, y, mula) => { const el = root.querySelector('.pk-joy'); if (!el || (mula && root.querySelector('.pk-pause:not([hidden]), .pk-q:not([hidden])'))) return false; const r = el.getBoundingClientRect(), R = r.width / 2; if (!R) return false; const dx = x - r.left - R, dy = y - r.top - R; if (mula && Math.hypot(dx, dy) > R * 1.3) return false;
+      const v = clamp((document.documentElement.classList.contains('mm-rot') ? dy : dx) / (R * 0.6), -1, 1), m = Math.abs(v); joy.x = v; joy.dataset.t = m < 0.2 ? '' : v < 0 ? 'l' : 'r'; joy.ax = m >= 0.7 ? 1 : 0.4 + 0.6 * Math.max(0, m - 0.2) / 0.5; return true; };
     const btns = () => [...root.querySelectorAll('.pk-touch [data-t]')];
     const near = (x, y) => { if (root.querySelector('.pk-pause:not([hidden]), .pk-q:not([hidden])')) return null; let best = null, bd = 1e9; for (const b of btns()) { const r = b.getBoundingClientRect(); if (!r.width) continue; const d = Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2)); if (d < r.width * 0.9 && d < bd) { bd = d; best = b; } } return best; };
     const sync = () => {
       if (root._pkT !== T) return;
       const now = performance.now(), held = new Set([...ptr.values()].filter(Boolean).map((b) => b.dataset.t));
       for (const k of Object.keys(T)) T[k] = held.has(k) || (sticky[k] || 0) > now ? 1 : 0;
+      const jg = [...ptr.values()].includes(joy), je = root.querySelector('.pk-joy'); T.ax = jg ? joy.ax : 1; if (je) { je.classList.toggle('on', jg); je.style.setProperty('--jx', jg ? joy.x : 0); }
       btns().forEach((b) => b.classList.toggle('on', held.has(b.dataset.t)));
     };
-    const press = (b) => { if (!b) return; sticky[b.dataset.t] = performance.now() + 90; setTimeout(sync, 100); };
+    const press = (b) => { if (!b || !b.dataset.t) return; sticky[b.dataset.t] = performance.now() + 90; setTimeout(sync, 100); };
     root.addEventListener('pointerdown', (e) => {
-      if (e.pointerType === 'mouse' && e.button) return; const lain = e.target.closest && e.target.closest('button'); if (lain && !lain.closest('.pk-touch')) return; const b = near(e.clientX, e.clientY); if (!b) return;
+      if (e.pointerType === 'mouse' && e.button) return; const lain = e.target.closest && e.target.closest('button'); if (lain && !lain.closest('.pk-touch')) return; const b = joyAt(e.clientX, e.clientY, true) ? joy : near(e.clientX, e.clientY); if (!b) return;
       e.preventDefault(); try { root.setPointerCapture(e.pointerId); } catch (x) { /* */ }
       ptr.set(e.pointerId, b); press(b); sync();
     }, { passive: false });
-    root.addEventListener('pointermove', (e) => { if (!ptr.has(e.pointerId)) return; e.preventDefault(); const b = near(e.clientX, e.clientY); if (b !== ptr.get(e.pointerId)) { ptr.set(e.pointerId, b); press(b); sync(); } }, { passive: false });
+    root.addEventListener('pointermove', (e) => { if (!ptr.has(e.pointerId)) return; e.preventDefault(); if (ptr.get(e.pointerId) === joy) { joyAt(e.clientX, e.clientY); sync(); return; } const b = near(e.clientX, e.clientY); if (b !== ptr.get(e.pointerId)) { ptr.set(e.pointerId, b); press(b); sync(); } }, { passive: false });
     const up = (e) => { if (!ptr.has(e.pointerId)) return; e.preventDefault(); ptr.delete(e.pointerId); sync(); setTimeout(sync, 100); };
     root.addEventListener('pointerup', up, { passive: false }); root.addEventListener('pointercancel', up);
     root.addEventListener('contextmenu', (e) => { if (e.target.closest && e.target.closest('.pk-touch')) e.preventDefault(); });
@@ -1696,7 +1709,7 @@ html.pk-open,html.pk-open body{overflow:hidden;background:#1b1530}
   const bsizeRow = () => `<div class="pk-bsize"><span>🔘 ${L('Saiz butang', 'Button size')}</span>${BSIZES.map(([v, t]) => `<button class="${v === bsize() ? 'on' : ''}" data-pkbs="${v}">${t}</button>`).join('')}</div>`;
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-pkbs]'); if (!b) return; try { localStorage.setItem('mm_pk_bsize', b.dataset.pkbs); } catch (x) { /* */ } applyBsize(); b.parentNode.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); });
   applyBsize();
-  window.PIXCORE = { legOf, touchFx, bsizeRow, bindTouch, canUse, combos: () => combos(), fixSel: () => fixSel(), auraFx, skinFx, seasonState, SEASONS, RAR, bgLife, makeCoach, idleFrame, voice, countUp, worldPage, unlockQuiz, lvInfo, NLV, migrateTop, animalSprite, enemySprite, itemSprite, bossSprite, backgrounds, skyFX, shafts, ambient, liquid, WORLDS, ANIMALS, AN, skinOf, SND, beep, music, newQuestion, fmt: (h) => fmt(h), css, shade, rng, hash, clamp, esc, painter, grid, toCanvas,
+  window.PIXCORE = { tegak, legOf, touchFx, bsizeRow, bindTouch, canUse, combos: () => combos(), fixSel: () => fixSel(), auraFx, skinFx, seasonState, SEASONS, RAR, bgLife, makeCoach, idleFrame, voice, countUp, worldPage, unlockQuiz, lvInfo, NLV, migrateTop, animalSprite, enemySprite, itemSprite, bossSprite, backgrounds, skyFX, shafts, ambient, liquid, WORLDS, ANIMALS, AN, skinOf, SND, beep, music, newQuestion, fmt: (h) => fmt(h), css, shade, rng, hash, clamp, esc, painter, grid, toCanvas,
     useCfg: (c) => { CFG = Object.assign({}, CFG, c || {}); load(); return SAVE; }, save: () => save(), get SAVE() { return SAVE; } };
   window.PIKSEL = { view, mount, destroy, ANIMALS, WORLDS, LEVELS,
     _t: { buildLevel, animalSprite, enemySprite, bossSprite, itemSprite, answer: (i) => answer(i), givePower: (p, k) => givePower(p, k), RUN, newGame: (lv, r, o) => { load(); return newGame(lv, r, o); }, step: () => step(), render: () => render(), menQ, get G() { return G; }, set G(v) { G = v; }, KEYS, TOUCH, cfg: (c) => { CFG = Object.assign({}, CFG, c); load(); } } };
