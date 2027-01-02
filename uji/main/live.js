@@ -116,14 +116,7 @@
     // a new step of the game (night → morning → vote…) starts at the top; any other redraw keeps your place
     const gg = (LV.p && LV.p.g) || (LV.h && LV.h.g) || {}, step = (gg.state || '') + ':' + (gg.i || '') + ':' + (gg.round || '') + ':' + !!(LV.p && LV.p.g && LV.p.sent && LV.p.sent[LV.p.g.i]);
     const y = LV.lastStep && LV.lastStep !== step ? 0 : window.scrollY; LV.lastStep = step;
-    const old = app ? [...app.childNodes] : [];
-    M().render();
-    if (app && old.length) {
-      try {
-        const tmp = document.createElement('div'); tmp.append(...app.childNodes); app.replaceChildren(...old);
-        morphChildren(app, tmp);
-      } catch (e) { M().render(); }
-    }
+    try { const tmp = document.createElement('div'); M().render(tmp); morphChildren(app, tmp); } catch (e) { M().render(); }
     window.scrollTo(0, y);
   }
   function stopAll(o) { if (!o) return; (o.unsub || []).forEach((f) => { try { f(); } catch (e) { /* */ } }); o.unsub = []; clearInterval(o.tick); }
@@ -217,7 +210,7 @@
   }
   function updLobby() {
     const h = LV.h; if (!h || !h.g) return;
-    if (h.g.state === 'lobby') { const el = $('#lvPlayers'); if (el) { patch(el, playerChips(h.players, true)); const c = $('#lvPc'); if (c) c.textContent = Object.keys(h.players).length; const sb = $('#lvStartWrap'); if (sb) sb.innerHTML = startBtn(); } else draw(); }
+    if (h.g.state === 'lobby') { const el = $('#lvPlayers'); if (el) { patch(el, playerChips(h.players, true)); const c = $('#lvPc'); if (c) c.textContent = Object.keys(h.players).length; const sb = $('#lvStartWrap'); if (sb) patch(sb, startBtn()); } else draw(); }
     else { updCount(); const pl = $('#lvPlist'); if (pl) patch(pl, playerChips(h.players, true)); }
   }
   // 🟢 online = this player's phone checked in during the last 20 s; ✅ = pressed "Ready". Demo players are always both.
@@ -249,7 +242,7 @@
       const left = Math.max(0, Math.ceil(g.dur - (Date.now() - start) / 1000)); const el = $('#lvTime'); if (el) { el.textContent = left; el.classList.toggle('low', left <= 5); }
       if (left <= 0) { clearInterval(h.tick); hostResolve(); }
     }, 250);
-    if (!activeIds().some((id) => !isBot(id))) { clearTimeout(h.botT); h.botT = setTimeout(() => { if (h.g && h.g.i === g.i) hostResolve(); }, 5000); } // demo only: bots answer quickly
+    if (!activeIds().some((id) => !isBot(id) && (g.kind !== 'blackgate' || (h.players[id].status || 'awake') !== 'out'))) { clearTimeout(h.botT); h.botT = setTimeout(() => { if (h.g && h.g.i === g.i) hostResolve(); }, 5000); } // demo only: bots answer quickly
   }
 
   async function hostStart() {
@@ -546,7 +539,7 @@
     const lv = await window.Sync.liveApp(); p.uid = lv.uid; p.db = lv.db; const ref = gref(lv.db, pin);
     p.unsub.push(ref.onSnapshot((s) => { const old = p.g; p.g = s.exists ? window.Sync.tidy(s.data()) : { gone: true }; if (!old || old.i !== p.g.i || old.state !== p.g.state) { if (p.g.kind === 'blackgate' && window.BG && old && old.state !== p.g.state) window.BG.cue(p.g); p.pick = null; p.bg = {}; p.localStart = Date.now(); if (['q', 'night', 'vote'].includes(p.g.state)) beep('tick'); } draw(); playerTick(); }, () => { p.g = { gone: true }; draw(); }));
     p.unsub.push(ref.collection('players').doc(lv.uid).onSnapshot((s) => { const first = !p.me && s.exists, strip = (o) => { if (!o) return ''; const { hb, ...rest } = o; return JSON.stringify(rest); }, nx = s.exists ? s.data() : null, same = !first && strip(p.me) === strip(nx); p.me = nx; if (first) setTimeout(pBeat, 0); if (!s.exists && p.g && !p.g.gone) p.kicked = true; if (!same || !s.exists) draw(); }));
-    p.unsub.push(ref.collection('players').onSnapshot((s) => { p.all = {}; s.forEach((d) => (p.all[d.id] = window.Sync.clean(d.data()))); if (p.g && p.g.state === 'lobby') draw(); }));
+    p.unsub.push(ref.collection('players').onSnapshot((s) => { const inti = () => JSON.stringify(Object.entries(p.all || {}).map(([id, { hb, ...x }]) => [id, x])), lama = inti(); p.all = {}; s.forEach((d) => (p.all[d.id] = window.Sync.clean(d.data()))); if (p.g && p.g.state === 'lobby' && inti() !== lama) draw(); }));
     p.unsub.push(ref.collection('roles').doc(lv.uid).onSnapshot((s) => { p.role = s.exists ? s.data() : null; draw(); }, () => {}));
     // heartbeat: tells the teacher's screen this phone is still online (every 8 s)
     pBeat(); const hb = setInterval(() => { if (LV.p === p) pBeat(); }, 8000); p.unsub.push(() => clearInterval(hb));

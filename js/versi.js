@@ -1,5 +1,6 @@
 /* Senarai versi untuk halaman "Apa yang baharu". Yang terbaharu di atas. Tambah satu entri setiap kali laman dikemas kini. */
 window.BM_VERSI = [
+  { v: '1.27', d: '2027-01-02', ms: ['Blackgate tidak lagi berkelip putih, dan terbuka lebih cepat.', 'Apabila semua pemain sebenar sudah keluar, Blackgate tidak lagi menunggu masa penuh.'], en: ['Blackgate no longer flickers white, and opens faster.', 'When every real player is out, Blackgate no longer waits for the full time.'] },
   { v: '1.25', d: '2026-12-29', ms: ['Perlindungan tambahan untuk akaun dan rekod murid.'], en: ['Extra protection for accounts and pupils’ records.'] },
   { v: '1.24', d: '2026-12-25', ms: ['Bunyi pelekat yang dimenangi dalam setiap subjek kini sama seperti dalam album.'], en: ['Stickers won in any subject now make the same sound as in the album.'] },
   { v: '1.23', d: '2026-12-25', ms: ['Suara Aisyah untuk video Sains sekolah rendah, 15 video Matematik dan Snowy di laman utama.', 'Suara Shahrul untuk video Bahasa Melayu dan English sekolah menengah.', 'Bunyi haiwan baharu dalam album.'], en: ['The Aisyah voice for primary Science videos, 15 Mathematics videos and Snowy on the main page.', 'The Shahrul voice for secondary Bahasa Melayu and English videos.', 'New animal sounds in the album.'] },

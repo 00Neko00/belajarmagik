@@ -33,8 +33,8 @@
     bgVia() { if (!this.user) return null; const u = this.user.uid, ok = (x) => x.premium && (x.students || []).includes(u) && !x.noBlackgate && !(x.noBgHost || []).includes(u), c = this.classes.find(ok), f = this.families.find(ok); return c ? { viaClass: c.id } : f ? { viaFam: f.id } : null; } });
   const tetamu = `${L('Pemain', 'Player')} ${10 + Math.floor(Math.random() * 90)}`;
   window.SyncDuel = { clean: BM.clean, tidy: BM.tidy, user: null, db: null, get acct() { return { name: this.nama || (Sync.acct && Sync.acct.name) || tetamu }; }, async init() { const l = await Sync.liveApp(); this.user = { uid: l.uid }; this.db = l.db; } };
-  let akaunP = null; const akaun = () => (akaunP = akaunP || (async () => { if (guest) return; await F.init(); if (!F.user || F.user.uid !== se.uid) return; const u = F.user.uid, d = await F.u().get(), a = d.exists ? d.data() : {}, kini = Date.now();
-    const q = (c) => F.db.collection(c).where('students', 'array-contains', u).get().then((r) => r.docs.map((x) => ({ id: x.id, ...BM.clean(x.data()) }))).catch(() => []); [Sync.classes, Sync.families] = await Promise.all([q('classes'), q('families')]);
+  let akaunP = null; const akaun = () => (akaunP = akaunP || (async () => { if (guest) return; await F.init(); if (!F.user || F.user.uid !== se.uid) return; const u = F.user.uid, kini = Date.now();
+    const q = (c) => F.db.collection(c).where('students', 'array-contains', u).get().then((r) => r.docs.map((x) => ({ id: x.id, ...BM.clean(x.data()) }))).catch(() => []); const [d, kelas, keluarga] = await Promise.all([F.u().get(), q('classes'), q('families')]), a = d.exists ? d.data() : {}; Sync.classes = kelas; Sync.families = keluarga;
     const premium = a.pilot === true || (a.tempUntil || 0) > kini || (a.plan === 'premium' && (a.planUntil == null || a.planUntil > kini)); // sama seperti premiumOf dalam firestore.rules
     if (!(premium && a.role === 'teacher')) Sync.admin = await F.db.collection('users').doc('bmu-semak-admin').get().then(() => true, () => false); // hanya admin boleh membaca dokumen akaun lain
     Sync.acct = a; Sync.plan = { premium: premium || Sync.admin }; Sync.user = F.user; })().catch((e) => { akaunP = null; throw mati(e); }));
@@ -47,7 +47,7 @@
   const tunggu = () => `<div class="tl-page"><p class="tl-tunggu" role="status">${L('Memuatkan…', 'Loading…')}</p></div>`;
   let ralat = null, perlu = '';
   /** Jalankan kerja sekali, kemudian lukis semula. Memulangkan true apabila sudah siap. */
-  const sudah = {}; const dulu = (k, kerja) => { if (sudah[k] === 1) return true; if (!sudah[k]) { sudah[k] = 2; ralat = null; kerja().then(() => { sudah[k] = 1; }, (e) => { sudah[k] = 3; ralat = e.message; }).then(render); } return false; };
+  const sudah = {}; const dulu = (k, kerja) => { if (sudah[k] === 1) return true; if (!sudah[k]) { sudah[k] = 2; ralat = null; kerja().then(() => { sudah[k] = 1; }, (e) => { sudah[k] = 3; ralat = e.message; }).then(() => render()); } return false; };
   const soalan = (y) => dulu('t' + y, () => sedia(y).then(() => { if (!BANK[y]) throw new Error(L('Soalan tidak dapat dimuatkan. Semak internet dan cuba lagi.', 'The questions could not be loaded. Check the internet and try again.')); }));
   function html(parts, q) {
     const r = parts[0], y = Math.min(11, Math.max(1, +(q.get('t') || (r === 'live' && S.lvT) || (r === 'duel2' && S.rdT) || (S.p && S.p.tahun) || 4)));
@@ -64,10 +64,12 @@
     }
     return null;
   }
-  function render() {
+  /** ke: lukis ke dalam elemen di luar skrin (draw() dalam live.js membandingkannya dengan skrin), atau terus ke #app. */
+  function render(ke) {
+    const el = ke || $('#app');
     const [p, qs] = location.hash.replace(/^#\/?/, '').split('?'), parts = p.split('/'); const x = html(parts, new URLSearchParams(qs || ''));
-    if (x == null) { $('#app').innerHTML = tunggu(); clearTimeout(perlu); perlu = setTimeout(() => location.replace(balik), 700); return; } // beri masa untuk menutup bilik
-    clearTimeout(perlu); $('#app').innerHTML = ralat && x === tunggu() ? kotak(L('Belum dapat dibuka', 'Could not open'), esc(ralat), `<button class="btn primary" onclick="location.reload()">${L('Cuba lagi', 'Try again')}</button>`) : x;
+    if (x == null) { el.innerHTML = tunggu(); clearTimeout(perlu); perlu = setTimeout(() => location.replace(balik), 700); return; } // beri masa untuk menutup bilik
+    clearTimeout(perlu); el.innerHTML = ralat && x === tunggu() ? kotak(L('Belum dapat dibuka', 'Could not open'), esc(ralat), `<button class="btn primary" onclick="location.reload()">${L('Cuba lagi', 'Try again')}</button>`) : x;
   }
   window.MM = { S, esc, toast, shell, confetti, render, tunggu, genOne, unitOf, topik, sedia, tahun, math: (x) => x, tahunOpt: (t) => TAHUN.map((y) => `<option value="${y}" ${y === t ? 'selected' : ''}>${tahun(y)}</option>`).join(''), save: () => { if (kid) { BM.markDay(se.uid, kid.id, 'main'); if (!guest) F.init().then(() => F.user && F.user.uid === se.uid && F.push(se.uid, kid.id, '_laman', true)).catch(() => {}); } } };
 

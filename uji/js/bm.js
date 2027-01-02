@@ -108,11 +108,11 @@
   const nice = (e) => { const m = ERR[e && e.code]; const x = new Error(m ? L(m[0], m[1]) : (e && e.message) || String(e)); x.code = e && e.code; return x; };
   const here = document.currentScript.src.replace(/js\/bm\.js.*$/, '');
   BM.root = here;
-  const script = (src) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = here + src; s.onload = ok; s.onerror = () => no(new Error(L('Tiada sambungan internet.', 'No internet connection.'))); document.head.appendChild(s); });
+  const script = (src) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = here + src; s.async = false; s.onload = ok; s.onerror = () => no(new Error(L('Tiada sambungan internet.', 'No internet connection.'))); document.head.appendChild(s); });
   let up = null; const F = { user: null };
   F.nice = nice;
   F.init = () => (up = up || (async () => {
-    for (const x of ['app', 'auth', 'firestore']) await script(`lib/firebase-${x}-compat.js`);
+    await Promise.all(['app', 'auth', 'firestore'].map((x) => script(`lib/firebase-${x}-compat.js`))); // muat turun serentak, dijalankan mengikut turutan
     const fa = firebase.initializeApp(C.firebase, 'bmuji'); F.auth = fa.auth(); F.db = fa.firestore();
     if (window.BM_EMU) { F.auth.useEmulator('http://127.0.0.1:9099', { disableWarnings: true }); F.db.useEmulator('127.0.0.1', 8089); } // ujian tempatan sahaja
     await new Promise((ok) => { const off = F.auth.onAuthStateChanged((u) => { F.user = u; off(); ok(); }); });

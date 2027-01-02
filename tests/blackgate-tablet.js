@@ -1,0 +1,20 @@
+/* Blackgate pada tablet (emulator): skrin tidak berkelip semasa pemain berdenyut setiap 8 saat, dan permainan tidak menunggu masa penuh apabila tinggal pemain demo sahaja. */
+const { B, start, ctx, ok } = require('./lib');
+(async () => { const b = await start(), fb = require('firebase/compat/app').default || require('firebase/compat/app'); require('firebase/compat/auth'); fb.initializeApp({ apiKey: 'x', projectId: 'matemagic-45e80' }); fb.auth().useEmulator('http://127.0.0.1:9099', { disableWarnings: true });
+  const e = await require('@firebase/rules-unit-testing').initializeTestEnvironment({ projectId: 'matemagic-45e80', firestore: { host: '127.0.0.1', port: 8089 } }), em = `tb${Date.now()}${Math.random().toString(36).slice(2, 7)}@test.com`, uid = (await fb.auth().createUserWithEmailAndPassword(em, 'bolabiru77')).user.uid;
+  const tanpaRules = (f) => e.withSecurityRulesDisabled((c) => f(c.firestore())); await tanpaRules((d) => d.doc('users/' + uid).set({ email: em, name: 'Cikgu Aina', role: 'teacher', plan: 'premium', planUntil: Date.now() + 864e6, createdAt: Date.now() }));
+  const G = await ctx(b, { viewport: { width: 800, height: 1200 }, hasTouch: true, isMobile: true }); G.setDefaultTimeout(15000); let kod = 0;
+  try { await G.goto(B + '#masuk'); await G.fill('#em', em); await G.fill('#pw', 'bolabiru77'); await G.click('#masuk .btn.wide'); await G.waitForFunction((u) => (BM.sesi() || {}).uid === u, uid);
+    await G.addInitScript(() => { window.ANIM = []; document.addEventListener('animationstart', (x) => ANIM.push(x.target.className + ' ' + x.animationName), true); });
+    await G.goto(B + 'main/talian.html#/live?k=blackgate'); await G.click('#lvSetup [type=submit]'); await G.waitForSelector('.lv-pin'); await G.click('[data-lv=bots]'); await G.fill('#lvHpName', 'Amir'); await G.click('[data-lv=hostjoin]'); await G.waitForSelector('.lv-hpme'); await G.waitForSelector('[data-lv=start]:not([disabled])'); await G.waitForTimeout(600);
+    await G.evaluate(() => { ANIM.length = 0; window.PERTAMA = document.querySelector('.lv-stage'); PERTAMA.dataset.uji = 1; }); await G.waitForTimeout(9500);
+    const a = await G.evaluate(() => ({ n: ANIM.length, sama: PERTAMA === document.querySelector('.lv-stage') && PERTAMA.isConnected })); ok(!a.n && a.sama, `lobi: tiada animasi bermula semula dalam 9.5 saat (${a.n})`);
+    const gelap = await G.evaluate(() => getComputedStyle(document.body).backgroundColor); ok(gelap === 'rgb(13, 9, 9)', 'latar halaman gelap ' + gelap);
+    await G.click('[data-lv=start]'); await G.waitForSelector('.bg-card'); await G.waitForFunction(() => LIVE_CORE.LV.p.role); await G.waitForTimeout(500);
+    await G.evaluate(() => { ANIM.length = 0; LIVE_CORE.draw(); LIVE_CORE.draw(); }); await G.waitForTimeout(400); const k = await G.evaluate(() => ANIM.slice()); ok(!k.length, 'kad: lukis semula tidak memulakan semula animasi ' + k.join(', '));
+    // pemain sebenar yang tunggal sudah keluar: malam tamat selepas kira-kira 5 saat, bukan 40, dan pagi tidak menunggu 2 minit
+    const [pin, id] = await G.evaluate(() => [LIVE_CORE.LV.h.pin, LIVE_CORE.LV.p.uid]); await tanpaRules((d) => d.doc(`live/${pin}/players/${id}`).update({ status: 'out', out: { r: 1, when: 'vote' } })); await G.waitForFunction((i) => LIVE_CORE.LV.h.players[i].status === 'out', id);
+    const t = Date.now(); await G.click('.bg-go'); await G.waitForFunction(() => LIVE_CORE.LV.h.g.state === 'night'); await G.waitForFunction(() => ['day', 'end'].includes(LIVE_CORE.LV.h.g.state), null, { timeout: 12000 }); ok(1, `malam tamat dalam ${((Date.now() - t) / 1000).toFixed(1)} saat`);
+    if (await G.evaluate(() => LIVE_CORE.LV.h.g.state) === 'day') { const s = Date.now(); await G.waitForFunction(() => ['vote', 'end'].includes(LIVE_CORE.LV.h.g.state), null, { timeout: 18000 }); ok(1, `pagi diteruskan dalam ${((Date.now() - s) / 1000).toFixed(1)} saat`); }
+    ok(!G.errs.length, 'tiada ralat ' + G.errs.slice(0, 3).join(' | ')); } catch (x) { kod = 1; ok(0, x.message.slice(0, 300)); }
+  await b.close(); await e.cleanup(); process.exit(kod); })();
