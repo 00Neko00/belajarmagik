@@ -33,11 +33,19 @@
     bgVia() { if (!this.user) return null; const u = this.user.uid, ok = (x) => x.premium && (x.students || []).includes(u) && !x.noBlackgate && !(x.noBgHost || []).includes(u), c = this.classes.find(ok), f = this.families.find(ok); return c ? { viaClass: c.id } : f ? { viaFam: f.id } : null; } });
   const tetamu = `${L('Pemain', 'Player')} ${10 + Math.floor(Math.random() * 90)}`;
   window.SyncDuel = { clean: BM.clean, tidy: BM.tidy, user: null, db: null, get acct() { return { name: this.nama || (Sync.acct && Sync.acct.name) || tetamu }; }, async init() { const l = await Sync.liveApp(); this.user = { uid: l.uid }; this.db = l.db; } };
-  let akaunP = null; const akaun = () => (akaunP = akaunP || (async () => { if (guest) return; await F.init(); if (!F.user || F.user.uid !== se.uid) return; const u = F.user.uid, kini = Date.now();
+  /* Ingatan hak akaun pada peranti ini (peranan, Premium, sekatan): menu terus dibuka sementara akaun disemak di belakang.
+     Hanya untuk paparan. Permainan dicipta selepas semakan selesai (Sync.sah), dan firestore.rules tetap memutuskan. */
+  const INGAT = 'bmk.main.' + (se ? se.uid : ''), kecil = (l, u) => l.map((x) => ({ id: x.id, premium: !!x.premium, noBlackgate: !!x.noBlackgate, noBgHost: (x.noBgHost || []).filter((i) => i === u), students: [u] }));
+  const rupa = () => { const a = Sync.acct || {}, u = se.uid; return { acct: { role: a.role || '', plan: a.plan || '', planUntil: a.planUntil || null, tempUntil: a.tempUntil || 0, pilot: a.pilot === true }, premium: Sync.plan.premium, admin: Sync.admin, classes: kecil(Sync.classes, u), families: kecil(Sync.families, u) }; };
+  /** Guna hak yang diingati. Memulangkan false jika tiada, atau jika Premium yang diingati sudah tamat. */
+  const ingat = () => { const r = guest ? null : BM.jget(INGAT, null), a = r && r.acct; if (!a || (a.plan === 'premium' && a.planUntil && a.planUntil < Date.now())) return false; Object.assign(Sync, { acct: a, plan: { premium: r.premium }, admin: r.admin, classes: r.classes, families: r.families, user: { uid: se.uid } }); return true; };
+  Sync.sah = async () => { await akaun(); if (!Sync.user) throw new Error(L('Sila log masuk semula.', 'Please log in again.')); if (!Sync.admin && Sync.acct.role !== 'teacher' && (Sync.bgBlock() || Sync.bgHostBlock())) { render(); throw new Error(L('Blackgate disekat untuk akaun ini.', 'Blackgate is blocked for this account.')); } };
+  let akaunP = null; const akaun = () => (akaunP = akaunP || (async () => { if (guest) return; await F.init(); if (!F.user || F.user.uid !== se.uid) { Object.assign(Sync, { user: null, acct: null, plan: { premium: false }, admin: false }); BM.del(INGAT); return; } const u = F.user.uid, kini = Date.now();
     const q = (c) => F.db.collection(c).where('students', 'array-contains', u).get().then((r) => r.docs.map((x) => ({ id: x.id, ...BM.clean(x.data()) }))).catch(() => []); const [d, kelas, keluarga] = await Promise.all([F.u().get(), q('classes'), q('families')]), a = d.exists ? d.data() : {}; Sync.classes = kelas; Sync.families = keluarga;
     const premium = a.pilot === true || (a.tempUntil || 0) > kini || (a.plan === 'premium' && (a.planUntil == null || a.planUntil > kini)); // sama seperti premiumOf dalam firestore.rules
     if (!(premium && a.role === 'teacher')) Sync.admin = await F.db.collection('users').doc('bmk-semak-admin').get().then(() => true, () => false); // hanya admin boleh membaca dokumen akaun lain
-    Sync.acct = a; Sync.plan = { premium: premium || Sync.admin }; Sync.user = F.user; })().catch((e) => { akaunP = null; throw mati(e); }));
+    else Sync.admin = false;
+    Sync.acct = a; Sync.plan = { premium: premium || Sync.admin }; Sync.user = F.user; BM.jset(INGAT, rupa()); })().catch((e) => { akaunP = null; throw mati(e); }));
 
   // ---------- paparan ----------
   let S = { p: kid ? { name: kid.name, tahun: BM.year(kid) } : null };
@@ -48,6 +56,9 @@
   let ralat = null, perlu = '';
   /** Jalankan kerja sekali, kemudian lukis semula. Memulangkan true apabila sudah siap. */
   const sudah = {}; const dulu = (k, kerja) => { if (sudah[k] === 1) return true; if (!sudah[k]) { sudah[k] = 2; ralat = null; kerja().then(() => { sudah[k] = 1; }, (e) => { sudah[k] = 3; ralat = e.message; }).then(() => render()); } return false; };
+  /** Akaun untuk halaman cipta permainan: guna ingatan dahulu, dan lukis semula hanya jika semakan memberi jawapan lain. */
+  const akaunCepat = (q) => { if (sudah.akaun) return sudah.akaun === 1 || (!!sudah.cepat && !q.get('pin')) || dulu('akaun', akaun); if (q.get('pin') || !ingat()) return dulu('akaun', akaun);
+    const lama = JSON.stringify(rupa()); sudah.akaun = 2; sudah.cepat = 1; akaun().then(() => { sudah.akaun = 1; if (!Sync.user || JSON.stringify(rupa()) !== lama || !$('#lvSetup')) render(); }, () => { delete sudah.akaun; delete sudah.cepat; }); return true; };
   const soalan = (y) => dulu('t' + y, () => sedia(y).then(() => { if (!BANK[y]) throw new Error(L('Soalan tidak dapat dimuatkan. Semak internet dan cuba lagi.', 'The questions could not be loaded. Check the internet and try again.')); }));
   function html(parts, q) {
     const r = parts[0], y = Math.min(11, Math.max(1, +(q.get('t') || (r === 'live' && S.lvT) || (r === 'duel2' && S.rdT) || (S.p && S.p.tahun) || 4)));
@@ -57,7 +68,7 @@
     if (r === 'duel2') return soalan(y) && dulu('duel', () => window.SyncDuel.init()) ? window.RDUEL.view(parts, q) : tunggu();
     if (r === 'live') {
       if (guest) return kotak(L('Log masuk dahulu', 'Log in first'), L('Cikgu perlu log masuk untuk mencipta permainan. Murid boleh terus masuk dengan PIN.', 'Teachers need to log in to create a game. Pupils can join with a PIN.'), `<div class="actions-row"><a class="btn primary" href="../index.html#masuk">${L('Log masuk', 'Log in')}</a><a class="btn" href="#/sertai">${L('Masuk dengan PIN', 'Join with a PIN')}</a></div>`);
-      if (!dulu('akaun', akaun)) return tunggu(); const bg = q.get('k') === 'blackgate', guru = Sync.admin || (Sync.acct && Sync.acct.role === 'teacher');
+      if (!akaunCepat(q)) return tunggu(); const bg = q.get('k') === 'blackgate', guru = Sync.admin || (Sync.acct && Sync.acct.role === 'teacher');
       if (bg && !guru && (Sync.bgBlock() || Sync.bgHostBlock())) return window.LIVE.blockedView(Sync.bgBlock() || Sync.bgHostBlock(), !Sync.bgBlock());
       if (!window.LIVE.canHost(q)) return bg ? kotak(L('Blackgate memerlukan Premium', 'Blackgate needs Premium'), L('Hanya seorang perlu ada Premium MateMagik untuk mencipta permainan. Pemain lain masuk percuma dengan PIN.', 'Only one person needs MateMagik Premium to create the game. Everyone else joins free with a PIN.'), `<a class="btn primary" href="#/sertai">${L('Masuk dengan PIN', 'Join with a PIN')}</a>`) : kotak(L('Kuiz kelas untuk Guru Premium', 'Class quizzes are for Premium Teachers'), L('Kuiz langsung dicipta oleh cikgu yang ada Premium MateMagik. Murid masuk percuma dengan PIN.', 'Live quizzes are created by teachers with MateMagik Premium. Pupils join free with a PIN.'), `<a class="btn primary" href="#/sertai">${L('Masuk dengan PIN', 'Join with a PIN')}</a>`);
       return q.get('pin') || bg || soalan(y) ? window.LIVE.hostView(q) : tunggu();

@@ -49,7 +49,7 @@
   BM.load = (uid, kid, app, o) => { const b = base(uid, kid, app); return Object.entries(o).every(([k, v]) => set(b + k, v)); };
   BM.appsOf = (uid, kid) => { const b = `bmk.d.${uid}.${kid}.`; return [...new Set(keys(b).map((k) => k.slice(b.length).split('|')[0]))]; };
   BM.wipeKid = (uid, kid) => { [...keys(`bmk.d.${uid}.${kid}.`), ...keys(`bmk.m.${uid}.${kid}.`)].forEach(del); };
-  BM.wipeUser = (uid) => { [...keys(`bmk.d.${uid}.`), ...keys(`bmk.m.${uid}.`), ...keys(`bmk.mate.${uid}.`), ...keys(`bmk.jumlah.${uid}.`), ...keys(`bmk.pk.${uid}.`), ...keys(`bmk.pkx.${uid}.`), 'bmk.pkl.' + uid, 'bmk.murid.' + uid].forEach(del); };
+  BM.wipeUser = (uid) => { [...keys(`bmk.d.${uid}.`), ...keys(`bmk.m.${uid}.`), ...keys(`bmk.mate.${uid}.`), ...keys(`bmk.jumlah.${uid}.`), ...keys(`bmk.pk.${uid}.`), ...keys(`bmk.pkx.${uid}.`), 'bmk.pkl.' + uid, 'bmk.main.' + uid, 'bmk.murid.' + uid].forEach(del); };
   /** Salin semua kemajuan tetamu kepada murid akaun (digabungkan, tidak menggantikan). */
   BM.move = (u1, k1, u2, k2) => { BM.appsOf(u1, k1).forEach((a) => { const x = BM.dump(u1, k1, a), y = BM.dump(u2, k2, a), o = { ...x }; Object.keys(y).forEach((k) => { o[k] = BM.mergeRaw(y[k], x[k], k); }); BM.load(u2, k2, a, o); BM.dirty(u2, k2, a); }); };
 

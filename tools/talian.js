@@ -40,6 +40,9 @@ const ubah = {
     ["const sb = $('#lvStartWrap'); if (sb) sb.innerHTML = startBtn();", "const sb = $('#lvStartWrap'); if (sb) patch(sb, startBtn());"],
     // Blackgate: apabila semua pemain sebenar sudah keluar, tinggal pemain demo sahaja, jadi jangan tunggu masa penuh
     ["if (!activeIds().some((id) => !isBot(id))) {", "if (!activeIds().some((id) => !isBot(id) && (g.kind !== 'blackgate' || (h.players[id].status || 'awake') !== 'out'))) {"],
+    // menu dibuka daripada ingatan; tunggu akaun disahkan sebelum mencipta. Dua tulisan dihantar bersama (pelayan memprosesnya mengikut turutan)
+    ["const db = live(), Sy = window.Sync;\n    if (!Sy.user)", "const Sy = window.Sync; await Sy.sah(); const db = live();\n    if (!Sy.user)"],
+    ["await gref(db, pin).set(game);\n    await gref(db, pin).collection('secret').doc('key').set({ qs, roles: {} });", "await Promise.all([gref(db, pin).set(game), gref(db, pin).collection('secret').doc('key').set({ qs, roles: {} })]);"],
     ["LV.mute = !LV.mute; try {", "LV.mute = !LV.mute; window.BGS.henti(); try {"],
   ],
   'blackgate.js': [
