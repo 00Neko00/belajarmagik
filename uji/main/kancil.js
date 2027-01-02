@@ -687,7 +687,7 @@
     return `<div class="pk-scr pk-game kk-game"><div class="pk-hud"><div class="pk-ps"></div><div class="pk-lv">${esc(lvName(G.lv))}</div><div class="pk-hb"><button class="pk-ib" data-kk="pause">⏸</button><button class="pk-ib" data-kk="music">${SAVE.music ? '🎵' : '🔇'}</button></div></div>
       <div class="pk-stage"><canvas id="kkCv"></canvas><div class="pk-msg"></div>
       <div class="pk-pause" hidden><h3>⏸ ${L('Rehat', 'Paused')}</h3><button class="pk-btn gold" data-kk="resume">▶ ${L('Sambung', 'Resume')}</button>${G.online ? '' : `<button class="pk-btn" data-kk="restart">🔁 ${L('Mula semula', 'Restart')}</button>`}<button class="pk-btn" data-kk="quit">${G.online ? '🚪 ' + L('Keluar perlumbaan', 'Leave race') : '🗺️ ' + L('Peta', 'Map')}</button>${coarse ? X().bsizeRow() : ''}</div></div>
-      ${coarse && G.ps.length === 1 ? `<div class="pk-touch"><div><div class="pk-joy"><i></i></div></div><div><button data-t="d">⬇</button><button data-t="j" class="j">⬆</button></div></div>` : ''}</div>`;
+      ${coarse && G.ps.length === 1 ? `<div class="pk-touch"><div><div class="pk-joy"><b></b><i></i></div></div><div><button data-t="d">⬇</button><button data-t="j" class="j">⬆</button></div></div>` : ''}</div>`;
   }
   function setupGame() {
     const cv = ROOT.querySelector('#kkCv'); G.cv = cv; G.ctx = cv.getContext('2d'); fit(); hud();

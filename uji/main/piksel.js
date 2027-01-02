@@ -1334,7 +1334,7 @@
     return `<div class="pk-scr pk-game"><div class="pk-hud"><div class="pk-ps"></div><div class="pk-lv">${esc(levelName(G.lv))}</div><div class="pk-hb"><button class="pk-ib" data-pk="pause">⏸</button><button class="pk-ib" data-pk="music">${SAVE.music ? '🎵' : '🔇'}</button></div></div>
       <div class="pk-stage"><canvas id="pkCv"></canvas><div class="pk-q" hidden></div><div class="pk-msg"></div>
       <div class="pk-pause" hidden><h3>⏸ ${L('Rehat', 'Paused')}</h3><button class="pk-btn gold" data-pk="resume">▶ ${L('Sambung', 'Resume')}</button>${G.online ? '' : `<button class="pk-btn" data-pk="restart">🔁 ${L('Mula semula', 'Restart')}</button>`}<button class="pk-btn" data-pk="quit">🏠 ${L('Menu', 'Menu')}</button>${coarse ? bsizeRow() : ''}</div></div>
-      ${coarse && G.players.length === 1 ? `<div class="pk-touch"><div><div class="pk-joy"><i></i></div></div><div><button data-t="d">⬇</button><button data-t="a" class="a">✦</button><button data-t="j" class="j">⬆</button></div></div>` : ''}</div>`;
+      ${coarse && G.players.length === 1 ? `<div class="pk-touch"><div><div class="pk-joy"><b></b><i></i></div></div><div><button data-t="d">⬇</button><button data-t="a" class="a">✦</button><button data-t="j" class="j">⬆</button></div></div>` : ''}</div>`;
   }
   function setupGame() {
     const cv = ROOT.querySelector('#pkCv'); G.cv = cv; G.ctx = cv.getContext('2d'); fit(); modalHud(); hud();
@@ -1636,9 +1636,10 @@ html.pk-open,html.pk-open body{overflow:hidden;background:#1b1530}
 .pk-touch button{width:70px;height:70px;border-radius:50%;border:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:rgba(255,255,255,.18);color:#fff;font-size:28px;box-shadow:0 4px 0 rgba(0,0,0,.4);touch-action:none}
 .pk-touch button.j{background:rgba(255,210,63,.6);width:84px;height:84px}
 .pk-touch button,.pk-joy{zoom:var(--pkbs,1.2)}
-.pk-touch .pk-joy{--jr:128px;display:block;position:relative;flex:none;width:var(--jr);height:var(--jr);border-radius:50%;background:radial-gradient(circle,rgba(20,14,40,.28) 55%,rgba(255,255,255,.22));box-shadow:inset 0 0 0 3px rgba(255,255,255,.55),0 4px 0 rgba(0,0,0,.35);pointer-events:auto;touch-action:none}
-.pk-joy::before,.pk-joy::after{content:"";position:absolute;top:50%;margin-top:-8px;border:8px solid transparent}.pk-joy::before{left:3px;border-right-color:#fff}.pk-joy::after{right:3px;border-left-color:#fff}
-.pk-joy i{position:absolute;z-index:1;left:25%;top:25%;width:50%;height:50%;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff,#cfc8ea 45%,#8d82bd);box-shadow:0 4px 0 rgba(0,0,0,.4);transform:translateX(calc(var(--jx,0) * var(--jr) * .24))}.pk-joy.on i{background:radial-gradient(circle at 35% 28%,#fff,#ffe58a 45%,#ffc21f)}
+.pk-touch .pk-joy{--jr:132px;display:block;position:relative;flex:none;width:var(--jr);height:var(--jr);margin:0 0 4px 8px;border-radius:50%;background:radial-gradient(circle,rgba(10,16,40,.2) 45%,rgba(12,20,52,.5) 68%,rgba(150,190,255,.25));box-shadow:inset 0 0 0 2px rgba(190,215,255,.7),inset 0 0 0 8px rgba(10,18,46,.28),0 0 12px rgba(0,0,0,.3);pointer-events:auto;touch-action:none;transform:translate(calc(var(--bx,0) * 1px),calc(var(--by,0) * 1px));transition:transform .18s ease-out}html .pk-touch .pk-joy.on{transition:none;animation:none}
+.pk-joy::before,.pk-joy::after{content:"";position:absolute;top:50%;margin-top:-7px;border:7px solid transparent;opacity:.75}.pk-joy::before{left:0;border-right-color:#fff}.pk-joy::after{right:0;border-left-color:#fff}.pk-joy.arah::before,.pk-joy.arah::after{opacity:.2}
+.pk-joy b{position:absolute;inset:-5px;border-radius:50%;opacity:0;transform:rotate(var(--ja,0rad));background:conic-gradient(from 55deg,transparent,#8fe3ff 35deg,#fff 35deg,#8fe3ff 36deg,transparent 70deg);-webkit-mask:radial-gradient(closest-side,transparent 87%,#000 89%);mask:radial-gradient(closest-side,transparent 87%,#000 89%)}.pk-joy.arah b{opacity:1}
+.pk-joy i{position:absolute;z-index:1;left:27%;top:27%;width:46%;height:46%;border-radius:50%;background:radial-gradient(circle at 38% 30%,rgba(255,255,255,.95),rgba(170,205,255,.8) 45%,rgba(70,110,190,.8));box-shadow:inset 0 0 0 2px rgba(255,255,255,.75),0 3px 10px rgba(0,0,0,.45);transform:translate(calc(var(--jx,0) * var(--jr) * .3),calc(var(--jy,0) * var(--jr) * .3));transition:transform .16s cubic-bezier(.3,1.6,.6,1)}.pk-joy.on i{transition:none;box-shadow:inset 0 0 0 2px #fff,0 0 16px rgba(143,227,255,.9)}
 .pk-touch.leg .pk-joy,.pk-touch.epic .pk-joy{box-shadow:inset 0 0 0 3px var(--aura),0 0 14px 2px var(--aura),0 4px 0 rgba(0,0,0,.35)}.pk-touch .pk-joy.hint{box-shadow:0 0 0 4px #ffd23f,0 0 22px 6px rgba(255,210,63,.7);animation:pkHint .8s ease-in-out infinite alternate}
 @media (max-width:600px),(max-height:600px){html .pk-touch .pk-joy{--jr:84px;opacity:.85}}
 .pk-touch.leg button{position:relative;overflow:hidden;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.45),color-mix(in srgb,var(--aura) 55%,transparent) 70%);box-shadow:0 0 0 3px var(--aura),0 0 18px 4px var(--aura),0 4px 0 rgba(0,0,0,.4)}
@@ -1672,16 +1673,23 @@ html.pk-open,html.pk-open body{overflow:hidden;background:#1b1530}
   // and a quick tap is held for at least 90 ms so the game never misses it (old buttons lost taps shorter than a frame).
   function bindTouch(root, T) {
     if (!root) return; if (root._pkT === T) { root._pkLepas(); return; } root._pkT = T;
-    const ptr = new Map(), sticky = {}, joy = { dataset: { t: '' }, x: 0, ax: 1 }; Object.defineProperty(T, 'ax', { value: 1, writable: true });
-    const joyAt = (x, y, mula) => { const el = root.querySelector('.pk-joy'); if (!el || (mula && root.querySelector('.pk-pause:not([hidden]), .pk-q:not([hidden])'))) return false; const r = el.getBoundingClientRect(), R = r.width / 2; if (!R) return false; const dx = x - r.left - R, dy = y - r.top - R; if (mula && Math.hypot(dx, dy) > R * 1.3) return false;
-      const v = clamp((document.documentElement.classList.contains('mm-rot') ? dy : dx) / (R * 0.6), -1, 1), m = Math.abs(v); joy.x = v; joy.dataset.t = m < 0.2 ? '' : v < 0 ? 'l' : 'r'; joy.ax = m >= 0.7 ? 1 : 0.4 + 0.6 * Math.max(0, m - 0.2) / 0.5; return true; };
+    const ptr = new Map(), sticky = {}, joy = { dataset: { t: '' }, x: 0, y: 0, ax: 1, bx: 0, by: 0 }; Object.defineProperty(T, 'ax', { value: 1, writable: true });
+    // seperti MLBB / Honor of Kings: jari yang mendarat di luar bulatan (bahagian kiri bawah) membawa bulatan ke situ; tombol mengikut jari ke semua arah, tetapi hanya kiri dan kanan menggerakkan watak
+    const putar = () => document.documentElement.classList.contains('mm-rot'), lokal = (x, y) => (putar() ? [y, -x] : [x, y]);
+    const joyAt = (x, y, mula) => {
+      if (mula) { const el = root.querySelector('.pk-joy'), st = root.querySelector('.pk-stage'); if (!el || !st || root.querySelector('.pk-pause:not([hidden]), .pk-q:not([hidden])')) return false; el.classList.add('on'); el.style.setProperty('--bx', 0); el.style.setProperty('--by', 0);
+        const q = el.getBoundingClientRect(), R = q.width / 2; if (!R) return false; joy.R = R; joy.cx = q.left + R; joy.cy = q.top + R; joy.bx = joy.by = 0;
+        if (Math.hypot(x - joy.cx, y - joy.cy) > R * 1.1) { const sr = st.getBoundingClientRect(), [W, H] = putar() ? [sr.height, sr.width] : [sr.width, sr.height], px = putar() ? y - sr.top : x - sr.left, py = putar() ? sr.right - x : y - sr.top;
+          if (px < 0 || px > W * 0.45 || py < H * 0.35 || near(x, y)) { el.classList.remove('on'); return false; }
+          const tx = Math.max(R, px), ty = Math.min(H - R, py), hx = putar() ? joy.cy - sr.top : joy.cx - sr.left, hy = putar() ? sr.right - joy.cx : joy.cy - sr.top, z = el.offsetWidth ? (R * 2) / el.offsetWidth : 1; joy.bx = (tx - hx) / z; joy.by = (ty - hy) / z; if (putar()) { joy.cy = sr.top + tx; joy.cx = sr.right - ty; } else { joy.cx = sr.left + tx; joy.cy = sr.top + ty; } } }
+      let [vx, vy] = lokal((x - joy.cx) / (joy.R * 0.6), (y - joy.cy) / (joy.R * 0.6)); const d = Math.hypot(vx, vy); if (d > 1) { vx /= d; vy /= d; } const m = Math.abs(vx); joy.x = vx; joy.y = vy; joy.dataset.t = m < 0.2 ? '' : vx < 0 ? 'l' : 'r'; joy.ax = m >= 0.7 ? 1 : 0.4 + 0.6 * Math.max(0, m - 0.2) / 0.5; return true; };
     const btns = () => [...root.querySelectorAll('.pk-touch [data-t]')];
     const near = (x, y) => { if (root.querySelector('.pk-pause:not([hidden]), .pk-q:not([hidden])')) return null; let best = null, bd = 1e9; for (const b of btns()) { const r = b.getBoundingClientRect(); if (!r.width) continue; const d = Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2)); if (d < r.width * 0.9 && d < bd) { bd = d; best = b; } } return best; };
     const sync = () => {
       if (root._pkT !== T) return;
       const now = performance.now(), held = new Set([...ptr.values()].filter(Boolean).map((b) => b.dataset.t));
       for (const k of Object.keys(T)) T[k] = held.has(k) || (sticky[k] || 0) > now ? 1 : 0;
-      const jg = [...ptr.values()].includes(joy), je = root.querySelector('.pk-joy'); T.ax = jg ? joy.ax : 1; if (je) { je.classList.toggle('on', jg); je.style.setProperty('--jx', jg ? joy.x : 0); }
+      const jg = [...ptr.values()].includes(joy), je = root.querySelector('.pk-joy'); T.ax = jg ? joy.ax : 1; if (je) { je.classList.toggle('on', jg); je.classList.toggle('arah', jg && Math.hypot(joy.x, joy.y) > 0.2); for (const [k, v] of [['--jx', joy.x], ['--jy', joy.y], ['--bx', joy.bx], ['--by', joy.by]]) je.style.setProperty(k, jg ? v : 0); if (jg) je.style.setProperty('--ja', Math.atan2(joy.y, joy.x) + 'rad'); }
       btns().forEach((b) => b.classList.toggle('on', held.has(b.dataset.t)));
     };
     const press = (b) => { if (!b || !b.dataset.t) return; sticky[b.dataset.t] = performance.now() + 90; setTimeout(sync, 100); };
