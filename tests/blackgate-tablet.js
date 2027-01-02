@@ -1,7 +1,7 @@
 /* Blackgate pada tablet (emulator): skrin tidak berkelip semasa pemain berdenyut setiap 8 saat, dan permainan tidak menunggu masa penuh apabila tinggal pemain demo sahaja. */
 const { B, start, ctx, ok } = require('./lib');
 (async () => { const b = await start(), fb = require('firebase/compat/app').default || require('firebase/compat/app'); require('firebase/compat/auth'); fb.initializeApp({ apiKey: 'x', projectId: 'matemagic-45e80' }); fb.auth().useEmulator('http://127.0.0.1:9099', { disableWarnings: true });
-  const e = await require('@firebase/rules-unit-testing').initializeTestEnvironment({ projectId: 'matemagic-45e80', firestore: { host: '127.0.0.1', port: 8089 } }), em = `tb${Date.now()}@test.com`, uid = (await fb.auth().createUserWithEmailAndPassword(em, 'bolabiru77')).user.uid;
+  const e = await require('@firebase/rules-unit-testing').initializeTestEnvironment({ projectId: 'matemagic-45e80', firestore: { host: '127.0.0.1', port: 8089 } }), em = `tb${Date.now()}${Math.random().toString(36).slice(2, 7)}@test.com`, uid = (await fb.auth().createUserWithEmailAndPassword(em, 'bolabiru77')).user.uid;
   const tanpaRules = (f) => e.withSecurityRulesDisabled((c) => f(c.firestore())); await tanpaRules((d) => d.doc('users/' + uid).set({ email: em, name: 'Cikgu Aina', role: 'teacher', plan: 'premium', planUntil: Date.now() + 864e6, createdAt: Date.now() }));
   const G = await ctx(b, { viewport: { width: 800, height: 1200 }, hasTouch: true, isMobile: true }); G.setDefaultTimeout(15000); let kod = 0;
   try { await G.goto(B + '#masuk'); await G.fill('#em', em); await G.fill('#pw', 'bolabiru77'); await G.click('#masuk .btn.wide'); await G.waitForFunction((u) => (BM.sesi() || {}).uid === u, uid);
